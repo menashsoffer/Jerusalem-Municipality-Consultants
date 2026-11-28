@@ -7,7 +7,9 @@ import { ROLE_LABELS } from '../src/features/users/model/permissions.ts';
 
 const PACK_URL = new URL('../../documentation/assistant/help-pack-he.md', import.meta.url);
 const pack = readFileSync(PACK_URL, 'utf8');
-const routesSource = readFileSync(new URL('../src/app-shell/routes.tsx', import.meta.url), 'utf8');
+const routesSource = ['routes.tsx', 'route-table.ts']
+  .map((f) => readFileSync(new URL(`../src/app-shell/${f}`, import.meta.url), 'utf8'))
+  .join('\n');
 
 const topics = pack.split('\n').reduce<string[][]>((all, line) => {
   if (line.startsWith('## ')) all.push([line]);
@@ -19,7 +21,7 @@ const pagePaths = pageLines.map((l) => /^עמוד: #(\/\S*)$/.exec(l)?.[1]);
 
 function routePaths(): Set<string> {
   const paths = new Set<string>(['/']);
-  for (const m of routesSource.matchAll(/path: '([^']+)'/g)) {
+  for (const m of routesSource.matchAll(/(?:path|from): '([^']+)'/g)) {
     const raw = m[1] ?? '';
     if (raw === '*') continue;
     const full = raw.startsWith('/') ? raw : `/${raw}`;

@@ -6,20 +6,10 @@ import { REDIRECTS, SCREEN_ROUTES } from '../route-table.ts';
 import { ADMIN_SCREENS } from '../screens.ts';
 import { sectionOf } from '../sections.ts';
 
-const read = (name: string) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8');
-const routesSource = read('routes.tsx');
-const tableSource = read('route-table.ts');
+const tableSource = readFileSync(new URL('../route-table.ts', import.meta.url), 'utf8');
 /** "/registries" for "registries/:version?"; the path without its parameter. */
 const baseOf = (path: string) => `/${path.replace(/\/:.*$/, '')}`;
 const ADMIN_OVERRIDE = ['addresses', 'supplier-links', 'usage', 'errors'];
-
-/** Path, title and imported module of each titled route block in routes.tsx. */
-function parseRoutes() {
-  const re =
-    /path: '([^']+)',\s*handle: \{ title: '([^']+)' \}[^]*?(?:import\('([^']+)'\)|<Navigate)/g;
-  return [...routesSource.matchAll(re)].map((m) => ({ path: m[1], title: m[2], module: m[3] }));
-}
-const today = new Map(parseRoutes().map((r) => [r.path, r]));
 
 test('the table holds the 18 staff paths with unique ids', () => {
   const paths = SCREEN_ROUTES.map((r) => r.path);
@@ -46,13 +36,28 @@ test('the table holds the 18 staff paths with unique ids', () => {
   assert.equal(new Set(SCREEN_ROUTES.map((r) => r.id)).size, SCREEN_ROUTES.length);
 });
 
-test('each row matches the title and module of routes.tsx', () => {
-  for (const row of SCREEN_ROUTES) {
-    const route = today.get(row.path);
-    assert.ok(route, row.path);
-    assert.equal(row.handle.title, route.title, row.path);
-    assert.ok(row.load.toString().includes(`'${route.module ?? ''}'`), row.path);
-  }
+test('the table keeps the path and title pairs from before', () => {
+  const pairs = SCREEN_ROUTES.map((r) => [r.path, r.handle.title]);
+  assert.deepEqual(pairs, [
+    ['catalog', 'איתור ספקים'],
+    ['supplier/new', 'הוספת ספק'],
+    ['supplier/:id', 'פרטי ספק'],
+    ['categories', 'בקשות קטגוריה'],
+    ['identifiers', 'מועמדי מזהה ספק'],
+    ['admin', 'ניהול'],
+    ['engagement', 'בקשות התקשרות'],
+    ['addresses', 'כתובות לבדיקה'],
+    ['start', 'איך מתחילים'],
+    ['registries/:version?', 'אימות מאגרים'],
+    ['load-control', 'בקרת טעינה'],
+    ['users', 'משתמשים ותפקידים'],
+    ['supplier-links', 'שיוכים לאזור האישי'],
+    ['thresholds', 'אישור הסף החודשי'],
+    ['import', 'קליטת ספקים מאקסל'],
+    ['usage', 'שימוש באתר'],
+    ['errors', 'שגיאות באתר'],
+    ['auth', 'כניסה והרשאות'],
+  ]);
 });
 
 test('sections follow sections.ts, with the admin override', () => {
