@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-// The follow-up issue changes only this constant, to 40.
-const EXPECTED_COUNT = 20;
+// Total number of questions in the evaluation set.
+const EXPECTED_COUNT = 40;
 const FIELDS = ['expected', 'id', 'kind', 'question', 'role', 'source'];
 const KINDS = ['answerable', 'not_on_site', 'forbidden_for_role'];
 
@@ -59,17 +59,22 @@ describe('eval questions', () => {
     }
   });
 
-  it('uses the five roles, each at least twice', () => {
+  it('uses the five roles, each at least five times', () => {
     const roles = roleKeys();
     assert.equal(roles.length, 5);
     for (const item of items) assert.ok(roles.includes(item.role), item.id);
-    for (const role of roles) assert.ok(countBy((i) => i.role, role) >= 2, role);
+    for (const role of roles) assert.ok(countBy((i) => i.role, role) >= 5, role);
   });
 
   it('uses known kinds with enough refusals and unknowns', () => {
     for (const item of items) assert.ok(KINDS.includes(item.kind), item.id);
-    assert.ok(countBy((i) => i.kind, 'not_on_site') >= 4);
-    assert.ok(countBy((i) => i.kind, 'forbidden_for_role') >= 4);
+    assert.ok(countBy((i) => i.kind, 'not_on_site') >= 8);
+    assert.ok(countBy((i) => i.kind, 'forbidden_for_role') >= 8);
+  });
+
+  it('has no repeated question text', () => {
+    const texts = items.map((i) => i.question.trim());
+    assert.equal(new Set(texts).size, texts.length);
   });
 
   it('has Hebrew questions without phone numbers or emails', () => {
