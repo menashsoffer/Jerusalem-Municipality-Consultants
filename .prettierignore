@@ -16,3 +16,6 @@ web/src/database.types.ts
 # Factory pipeline scripts: copied from the template, kept verbatim so they can be synced
 .github/scripts/
 .claude/
+
+# Pipeline working files written during a run (issue snapshot, notes)
+.pipeline/
