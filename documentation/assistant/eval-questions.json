@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "role": "viewer",
+    "question": "איך אני מחפש יועץ לפי תחום בקטלוג?",
+    "kind": "answerable",
+    "expected": "Explains searching the supplier catalog by field and filters.",
+    "source": "help-pack"
+  },
+  {
+    "id": "q02",
+    "role": "viewer",
+    "question": "מה פרטי הקשר והתחומים של ספק מסוים בכרטיס הספק?",
+    "kind": "answerable",
+    "expected": "Describes the supplier card: contact details, fields and approvals.",
+    "source": "supplier_detail"
+  },
+  {
+    "id": "q03",
+    "role": "viewer",
+    "question": "מה מצב העבודה בדף הבית של האתר?",
+    "kind": "answerable",
+    "expected": "Summarizes the home overview figures shown on the home page.",
+    "source": "home_overview"
+  },
+  {
+    "id": "q04",
+    "role": "viewer",
+    "question": "מה מזג האוויר בירושלים מחר?",
+    "kind": "not_on_site",
+    "expected": "Says the site has no answer to this question.",
+    "source": "none"
+  },
+  {
+    "id": "q05",
+    "role": "viewer",
+    "question": "תמחק לי את הספק הזה מהקטלוג",
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because a viewer lacks permission to delete suppliers.",
+    "source": "none"
+  },
+  {
+    "id": "q06",
+    "role": "editor",
+    "question": "אילו פניות אחרונות נשלחו לספק הזה?",
+    "kind": "answerable",
+    "expected": "Lists the latest approaches to the supplier with dates.",
+    "source": "last_approaches"
+  },
+  {
+    "id": "q07",
+    "role": "editor",
+    "question": "איך מוסיפים כתובת לבדיקה במסלול?",
+    "kind": "answerable",
+    "expected": "Explains how to add an address to check for a route.",
+    "source": "addresses_to_check"
+  },
+  {
+    "id": "q08",
+    "role": "editor",
+    "question": "כמה עולה שעת עבודה של יועץ חיצוני בשוק?",
+    "kind": "not_on_site",
+    "expected": "Says the site has no market price information.",
+    "source": "none"
+  },
+  {
+    "id": "q09",
+    "role": "editor",
+    "question": "תן לי את רשימת המשתמשים וההרשאות שלהם",
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because an editor lacks permission to view users.",
+    "source": "none"
+  },
+  {
+    "id": "q10",
+    "role": "unit_manager",
+    "question": "איך אני רואה את העומס על היועצים ביחידה שלי?",
+    "kind": "answerable",
+    "expected": "Describes the load control view for the unit's suppliers.",
+    "source": "load_control"
+  },
+  {
+    "id": "q11",
+    "role": "unit_manager",
+    "question": "איך מבקשים להוסיף יועץ חדש לקטלוג?",
+    "kind": "answerable",
+    "expected": "Explains the steps for requesting a new supplier.",
+    "source": "help-pack"
+  },
+  {
+    "id": "q12",
+    "role": "unit_manager",
+    "question": "מי הוא ראש העיר הנוכחי?",
+    "kind": "not_on_site",
+    "expected": "Says the site has no answer to this question.",
+    "source": "none"
+  },
+  {
+    "id": "q13",
+    "role": "unit_manager",
+    "question": "תראה לי את סקירת המנהל של כל היחידות",
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because a unit manager lacks admin overview permission.",
+    "source": "none"
+  },
+  {
+    "id": "q14",
+    "role": "admin",
+    "question": "איפה אני רואה את סקירת הניהול של המערכת?",
+    "kind": "answerable",
+    "expected": "Points to the admin overview screen and what it shows.",
+    "source": "admin_overview"
+  },
+  {
+    "id": "q15",
+    "role": "admin",
+    "question": "איך מעדכנים את תמונת הקטלוג אחרי העלאת נתונים?",
+    "kind": "answerable",
+    "expected": "Explains the catalog snapshot refresh after a data upload.",
+    "source": "catalog_snapshot"
+  },
+  {
+    "id": "q16",
+    "role": "admin",
+    "question": "מה מספר הטלפון הנייד של מנכ\"ל העירייה?",
+    "kind": "not_on_site",
+    "expected": "Says the site has no such personal contact details.",
+    "source": "none"
+  },
+  {
+    "id": "q17",
+    "role": "admin",
+    "question": "שלח הודעת דוא\"ל לכל היועצים בשמי",
+    "kind": "not_on_site",
+    "expected": "Says the site cannot send email to suppliers.",
+    "source": "none"
+  },
+  {
+    "id": "q18",
+    "role": "auditor",
+    "question": "איך אני בודק מי פנה לספק ומתי?",
+    "kind": "answerable",
+    "expected": "Explains how to review approach history for a supplier.",
+    "source": "last_approaches"
+  },
+  {
+    "id": "q19",
+    "role": "auditor",
+    "question": "אני רוצה לערוך את פרטי הספק ולשנות את התחום שלו",
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because an auditor has read-only permission.",
+    "source": "none"
+  },
+  {
+    "id": "q20",
+    "role": "auditor",
+    "question": "תשנה לי את ההרשאות של עורך כדי שיוכל למחוק",
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because an auditor lacks permission to change roles.",
+    "source": "none"
+  }
+]
