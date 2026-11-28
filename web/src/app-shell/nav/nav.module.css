@@ -116,9 +116,17 @@
     .logo {
       block-size: 2.5rem;
     }
-    .search,
-    .who {
+    .search {
       display: none;
+    }
+    /* The name stays readable to screen readers, so the circle link keeps its name. */
+    .who {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .lowerBand {
       border: 0;
