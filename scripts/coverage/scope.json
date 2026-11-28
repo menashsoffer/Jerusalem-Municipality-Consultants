@@ -4,7 +4,8 @@
     "supabase/functions/**/*.ts",
     "scripts/bundle/**/*.ts",
     "scripts/coverage/**/*.ts",
-    "scripts/thresholds/**/*.ts"
+    "scripts/thresholds/**/*.ts",
+    "scripts/assistant-eval/**/*.ts"
   ],
   "exclude": [
     "**/tests/**",
