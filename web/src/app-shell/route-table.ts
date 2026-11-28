@@ -18,7 +18,7 @@ export interface ScreenRoute {
   load: () => Promise<Record<string, unknown>>;
 }
 
-/** One row per staff screen (router spec 4.1). Nothing reads this table yet. */
+/** One row per staff screen (router spec 4.1). routes.tsx builds the staff routes from it. */
 export const SCREEN_ROUTES: readonly ScreenRoute[] = [
   {
     id: 'catalog',
