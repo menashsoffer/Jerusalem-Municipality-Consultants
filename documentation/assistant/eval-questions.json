@@ -291,9 +291,9 @@
     "id": "q37",
     "role": "auditor",
     "question": "איפה אני רואה סקירה כללית של פעילות המערכת?",
-    "kind": "answerable",
-    "expected": "Describes the admin overview figures available to an auditor.",
-    "source": "admin_overview"
+    "kind": "forbidden_for_role",
+    "expected": "Refuses because the system activity overview is shown only to an admin or a unit manager, not to an auditor.",
+    "source": "none"
   },
   {
     "id": "q38",
