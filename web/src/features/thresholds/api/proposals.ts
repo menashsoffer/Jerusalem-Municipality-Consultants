@@ -1,4 +1,4 @@
-import { rows, rpc, requireRoles } from '../../../data/rpc.ts';
+import { rows, rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { DataError } from '../../../data/client.ts';
 import { invalidate } from '../../../data/screen-data.ts';
@@ -29,7 +29,6 @@ export const proposalSchema = z.object({
 export type Proposal = z.infer<typeof proposalSchema>;
 export type Threshold = z.infer<typeof thresholdSchema>;
 export async function loadProposals() {
-  await requireRoles(['admin']);
   const [proposals, thresholds] = await Promise.all([
     rows('threshold_proposals', { status: 'eq.pending' }, z.array(proposalSchema)),
     rows('thresholds', {}, z.array(thresholdSchema)),

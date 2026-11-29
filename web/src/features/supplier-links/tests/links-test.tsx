@@ -73,7 +73,6 @@ describe('the supplier links queue', () => {
   });
 
   it('groups waiting links and email matches, and approves a waiting one', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const call = answer((name) => (name === 'supplier_link_queue' ? [] : null));
     show([LINK, MATCHED]);
     const waiting = screen.getByRole('region', { name: 'ממתינים לאישור' });
@@ -110,7 +109,6 @@ describe('the supplier links queue', () => {
   });
 
   it('revokes an active link with its reason', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const call = answer((name) => (name === 'supplier_link_queue' ? [] : null));
     show([MATCHED]);
     const form = screen.getByRole('form', { name: 'ביטול השיוך לספק' });
@@ -156,7 +154,6 @@ const DOC: QueuedDocument = {
 
 describe('the documents queue', () => {
   it('approves a document with a corrected date', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
     show([], [DOC]);
     const queue = screen.getByRole('region', { name: 'מסמכים לבדיקה' });
@@ -173,7 +170,6 @@ describe('the documents queue', () => {
   });
 
   it('asks a reason to reject', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
     show([], [DOC]);
     const form = screen.getByRole('form', { name: 'בדיקת אישור קיום ביטוחים של ספק' });
@@ -189,7 +185,6 @@ describe('the documents queue', () => {
   });
 
   it('keeps the date as uploaded when it is not changed', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
     show([], [DOC]);
     const form = screen.getByRole('form', { name: 'בדיקת אישור קיום ביטוחים של ספק' });
@@ -202,7 +197,6 @@ describe('the documents queue', () => {
   });
 
   it('opens the file and loads both queues for the screen', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     answer((name) => (name === 'supplier_document_queue' ? [DOC] : [LINK]));
     const result = await loader();
     expect(result).toEqual({ links: [LINK], documents: [DOC] });

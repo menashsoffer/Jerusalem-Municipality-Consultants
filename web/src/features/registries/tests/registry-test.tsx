@@ -52,7 +52,6 @@ function answer(handler: (name: string, args: unknown) => unknown) {
     .mockImplementation((name, args, schema) => Promise.resolve(schema.parse(handler(name, args))));
 }
 beforeEach(() => {
-  vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
   Object.defineProperty(HTMLDialogElement.prototype, 'close', {
     configurable: true,
     value: function (this: HTMLDialogElement) {

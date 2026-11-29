@@ -1,6 +1,6 @@
 // Which admin screens each user may open (ui-building-blocks-spec-he.md 8.1). The path and roles
-// of each card come from its route-table row, whose requireRoles check the roles mirror; the
-// database enforces them again. An admin passes all.
+// of each card come from its route-table row, which the route middleware enforces and the roles
+// mirror; the database enforces them again. An admin passes all.
 import type { Access, Role } from '../data/access.ts';
 import { permitted } from '../data/rpc.ts';
 import { ROLE_LABELS } from '../features/auth/model/access-policy.ts';
