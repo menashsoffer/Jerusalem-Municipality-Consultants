@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import * as rpc from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import { refusal } from '../../../data/client.ts';
 import * as api from '../api/approaches.ts';
 import type { RequestApproach } from '../api/approaches.ts';
@@ -68,7 +68,7 @@ describe('staff approach rules', () => {
 
 describe('recording an answer', () => {
   it('records an email offer once it is complete, and reloads the list', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+    const call = vi.spyOn(data, 'api').mockResolvedValue(null);
     const load = show([row('a'), row('b', { channel: 'portal' })]);
     expect(await screen.findByText('ספק b')).toBeDefined();
     expect(screen.queryByRole('button', { name: 'רישום תשובה של ספק b' })).toBeNull();
@@ -86,15 +86,15 @@ describe('recording an answer', () => {
     expect(await screen.findByText('התשובה של ספק a נרשמה.')).toBeDefined();
     expect(form.isConnected).toBe(false);
     expect(call).toHaveBeenCalledWith(
-      'record_approach_answer',
       {
-        answer: {
-          approach_id: 'a',
-          received_on: TODAY,
+        path: 'approaches/answer',
+        body: {
+          approachId: 'a',
+          receivedOn: TODAY,
           note: '',
           answer: 'offer',
-          offer_amount: '1200.5',
-          offer_includes_vat: true,
+          offerAmount: '1200.5',
+          offerIncludesVat: true,
         },
       },
       expect.anything(),
@@ -104,7 +104,7 @@ describe('recording an answer', () => {
 
   it('needs words for "other", a day in range, and keeps the fields after a refusal', async () => {
     const call = vi
-      .spyOn(rpc, 'rpc')
+      .spyOn(data, 'api')
       .mockRejectedValueOnce(refusal(400, 'reason:approach_answered', 'rule'));
     show([row('a')]);
     await userEvent.click(await screen.findByRole('button', { name: 'רישום תשובה של ספק a' }));
@@ -121,14 +121,14 @@ describe('recording an answer', () => {
     expect(await screen.findByText('לפנייה הזו כבר יש תשובה.')).toBeDefined();
     expect(screen.getByLabelText<HTMLInputElement>(/הערה/u).value).toBe('אין צוות');
     expect(call).toHaveBeenCalledWith(
-      'record_approach_answer',
       {
-        answer: {
-          approach_id: 'a',
-          received_on: '2026-11-23',
+        path: 'approaches/answer',
+        body: {
+          approachId: 'a',
+          receivedOn: '2026-11-23',
           note: 'אין צוות',
           answer: 'declined',
-          decline_reason: 'other',
+          declineReason: 'other',
         },
       },
       expect.anything(),
@@ -140,7 +140,7 @@ describe('recording an answer', () => {
 
 describe('extending the deadline', () => {
   it('moves the open deadlines forward with a reason', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(2);
+    const call = vi.spyOn(data, 'api').mockResolvedValue(2);
     show([row('a'), row('b', { channel: 'portal' })]);
     await userEvent.click(await screen.findByRole('button', { name: 'הארכת המועד' }));
     expect(screen.getByLabelText<HTMLInputElement>('מועד חדש').value).toBe('2026-11-30');
@@ -155,8 +155,10 @@ describe('extending the deadline', () => {
     await submit('שמירת המועד החדש');
     expect(await screen.findByText('המועד הוארך ל-03.12.2026 ב-2 פניות.')).toBeDefined();
     expect(call).toHaveBeenCalledWith(
-      'extend_approach_deadline',
-      { request: 'r1', respond_by: '2026-12-03', reason: 'כן ביקשו' },
+      {
+        path: 'approaches/extend',
+        body: { request: 'r1', respondBy: '2026-12-03', reason: 'כן ביקשו' },
+      },
       expect.anything(),
     );
   });
