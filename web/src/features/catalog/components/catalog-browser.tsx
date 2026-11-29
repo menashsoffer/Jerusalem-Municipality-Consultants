@@ -1,147 +1,27 @@
-import { useDeferredValue, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
-import { FormField } from '../../../ui/form-field.tsx';
-import { LogoDots } from '../../../ui/logo-dots.tsx';
-import { StatusMessage } from '../../../ui/status-message.tsx';
-import { filterCatalog } from '../../../catalog-filter.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
-import {
-  emptyFilters,
-  reconcile,
-  changeFilter,
-  optionsFor,
-  fallbackFilters,
-} from '../model/filters.ts';
-import {
-  addressQuery,
-  linkedFilters,
-  restoreFilters,
-  saveFilters,
-} from '../model/saved-filters.ts';
-import { clearFilters, withoutTag } from '../model/filter-groups.ts';
-import { FilterControls } from './filter-controls.tsx';
-import { ActiveFilters } from './active-filters.tsx';
-import { Results } from './results.tsx';
-import type { FallbackContext } from './no-results.tsx';
-import type { Supplier } from '../../../catalog-model.ts';
-import type { Filters } from '../../../catalog-filter.ts';
-import styles from './catalog.module.css';
-import { usage } from '../../../lib/usage-signal.ts';
+import { countByCategory } from '../model/counts.ts';
+import { emptyFilters } from '../model/filters.ts';
+import { linkedFilters } from '../model/saved-filters.ts';
+import { readSearchState } from '../model/search-state.ts';
+import { CatalogResults } from './catalog-results.tsx';
+import { GuidedStart } from './guided-start.tsx';
+
 interface Props {
   state: CatalogState;
   today: string;
 }
-/** The search survives a visit to a supplier and the way back (supplier page spec, section 3). */
-function useSavedFilters(today: string) {
-  const location = useLocation();
-  const key = location.key;
-  const linked: unknown = location.state ?? addressQuery(location.search);
-  const state = useState(() => {
-    const fresh = emptyFilters(today);
-    return restoreFilters(key, fresh) ?? linkedFilters(linked, fresh) ?? fresh;
-  });
-  const [filters] = state;
-  useEffect(() => {
-    saveFilters(key, filters);
-  }, [key, filters]);
-  return state;
-}
 
-function SearchBox({ value, change }: { value: string; change: (query: string) => void }) {
-  return (
-    <FormField
-      field={{ label: 'חיפוש ספקים', hint: 'אפשר לחפש בשם ספק, בשם קודם או בתחום.' }}
-      input={{
-        ...usage('catalog.search'),
-        type: 'search',
-        value,
-        onChange: (e) => {
-          change(e.currentTarget.value);
-        },
-      }}
-    />
-  );
-}
-
-/** A quiet note while the catalog checks for newer data in the background. */
-function RefreshStatus({ refreshing }: { refreshing: boolean }) {
-  return (
-    <StatusMessage>
-      {refreshing && (
-        <>
-          <LogoDots size="small" />
-          בודק עדכונים והרשאות…
-        </>
-      )}
-    </StatusMessage>
-  );
-}
-
-/** The search as the guided-search model sees it, and how a new one changes the filters. */
-function fallbackFor(
-  suppliers: Supplier[],
-  current: Filters,
-  setFilters: (filters: Filters) => void,
-): FallbackContext {
-  return {
-    search: { q: current.query, cat: current.category, unit: current.unit, all: false },
-    all: suppliers,
-    categories: optionsFor(suppliers, current).category.map((c) => ({
-      id: c.value,
-      name: c.label,
-    })),
-    apply: (next) => {
-      setFilters(fallbackFilters(current.today, next));
-    },
-  };
-}
-
+/** The opening screen when the address holds no search, the results otherwise. */
 export function CatalogBrowser({ state, today }: Props) {
-  const [filters, setFilters] = useSavedFilters(today);
-  const current = reconcile(filters, state.suppliers),
-    query = useDeferredValue(filters.query);
-  const matches = filterCatalog(state.suppliers, { ...current, query });
-  return (
-    <>
-      <RefreshStatus refreshing={state.refreshing} />
-      <search aria-label="חיפוש וסינון ספקים" className={styles.searchPanel}>
-        <SearchBox
-          value={filters.query}
-          change={(query) => {
-            setFilters({ ...current, query });
-          }}
-        />
-        <FilterControls
-          filters={current}
-          suppliers={state.suppliers}
-          change={(key, value) => {
-            setFilters(changeFilter(current, { key, value }, state.suppliers));
-          }}
-          replace={setFilters}
-          count={matches.length}
-        />
-        <ActiveFilters
-          filters={current}
-          suppliers={state.suppliers}
-          remove={(key) => {
-            setFilters(withoutTag(current, key));
-          }}
-          clear={() => {
-            setFilters(clearFilters(current));
-          }}
-        />
-      </search>
-      <div aria-busy={query !== filters.query}>
-        <Results
-          key={`${state.version}:${JSON.stringify({ ...current, query })}`}
-          suppliers={matches}
-          today={today}
-          reset={() => {
-            setFilters(emptyFilters(today));
-          }}
-          fallback={fallbackFor(state.suppliers, { ...current, query }, setFilters)}
-        />
-      </div>
-    </>
-  );
+  const location = useLocation();
+  const known = {
+    categoryIds: countByCategory(state.suppliers).map((entry) => entry.key),
+    unitIds: state.suppliers.flatMap((s) => s.memberships.flatMap((m) => m.unitId ?? [])),
+  };
+  const search = readSearchState(location.search, known);
+  const handedOver = linkedFilters(location.state, emptyFilters(today)) !== null;
+  const searching = search.q !== '' || search.cat !== '' || search.unit !== '' || search.all;
+  if (!searching && !handedOver) return <GuidedStart state={state} today={today} />;
+  return <CatalogResults key={location.key} state={state} today={today} />;
 }

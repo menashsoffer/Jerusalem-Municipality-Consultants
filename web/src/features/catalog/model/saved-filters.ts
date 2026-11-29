@@ -59,12 +59,19 @@ export function linkedFilters(state: unknown, fresh: Filters): Filters | null {
   const query = textOf(given.query).trim();
   const registry = textOf(given.registry);
   const validity = isValidity(given.validity) ? given.validity : '';
-  if (!query && !registry && !validity) return null;
-  return { ...fresh, query, registry, validity };
+  const category = textOf(given.category);
+  const unit = textOf(given.unit);
+  if (!query && !registry && !validity && !category && !unit) return null;
+  return { ...fresh, query, registry, validity, category, unit };
 }
 
-/** The query in the address (/catalog?q=...), as the top bar's quick search sends it. */
-export function addressQuery(search: string): { query: string } | null {
-  const query = new URLSearchParams(search).get('q');
-  return query ? { query } : null;
+/** The search in the address (/catalog?q=...&cat=...&unit=...), as links and the box send it. */
+export function addressQuery(
+  search: string,
+): { query: string; category: string; unit: string } | null {
+  const params = new URLSearchParams(search);
+  const query = params.get('q') ?? '';
+  const category = params.get('cat') ?? '';
+  const unit = params.get('unit') ?? '';
+  return query || category || unit ? { query, category, unit } : null;
 }

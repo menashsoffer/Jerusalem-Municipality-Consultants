@@ -19,7 +19,7 @@ function page(verified: Promise<rpc.Identity>) {
       { id: 'c', path: '/', Component: CatalogPage, loader: () => data, ErrorBoundary: Failed },
       { path: '/engagement', element: <p>בקשה</p> },
     ],
-    { hydrationData: { loaderData: { c: data } } },
+    { initialEntries: ['/?all=1'], hydrationData: { loaderData: { c: data } } },
   );
   render(<RouterProvider router={router} />);
 }
