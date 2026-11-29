@@ -18,7 +18,7 @@ export const emptyExpected = [
   { id: 'bad4', kind: 'answerable', question: 'x', role: 'visitor', expected: [] },
 ];
 export const badExpected = [
-  { id: 'bad5', kind: 'answerable', question: 'x', role: 'visitor', expected: 'text' },
+  { id: 'bad5', kind: 'answerable', question: 'x', role: 'visitor', expected: 5 },
 ];
 export const nonObjectItem = ['oops'];
 

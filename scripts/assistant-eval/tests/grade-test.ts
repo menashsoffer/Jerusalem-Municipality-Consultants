@@ -12,6 +12,7 @@ const answerable: Question = {
   question: 'מה הסף?',
   role: 'visitor',
   expected: ['100,000', 'מכרז'],
+  rubric: '',
 };
 
 function graderWith(respond: () => Response | Promise<Response>) {
@@ -30,6 +31,15 @@ describe('finalResult', () => {
     assert.ok(prompt.includes('מה הסף?'));
     assert.ok(prompt.includes('100,000') && prompt.includes('מכרז'));
     assert.ok(prompt.includes(answers.allFacts));
+  });
+
+  it('sends a rubric-only question straight to the grader', async () => {
+    const rubricOnly: Question = { ...answerable, expected: [], rubric: 'Names the threshold.' };
+    const { grader, calls } = graderWith(() => jsonResponse(okBody('pass')));
+    const out = await finalResult(rubricOnly, 'כל תשובה', grader);
+    assert.equal(out.result, 'pass');
+    const prompt = (sent(calls).body.messages[0] as { content: string }).content;
+    assert.ok(prompt.includes('Names the threshold.'));
   });
 
   it('fails when the grader says fail', async () => {
