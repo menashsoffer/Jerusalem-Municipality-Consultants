@@ -3,7 +3,8 @@ import { serverEnv, type ServerEnv } from '../_shared/http/env.ts';
 import { bearerToken, failure, preflight, readObject } from '../_shared/http/respond.ts';
 import { answer } from './turn.ts';
 
-// POST { question } with the caller's token. Answers from the help pack only (no data tools).
+// POST { question } with the caller's token. Answers from the help pack and read tools that run
+// with that token (_shared/assistant/tools.ts).
 
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;

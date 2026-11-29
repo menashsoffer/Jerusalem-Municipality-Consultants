@@ -169,8 +169,11 @@ describe('prompt rules and deployment', () => {
     assert.match(TOOL_RULES, /חבילת העזרה/u);
   });
 
-  it('keeps assistant out of deployed.txt', () => {
+  // Menash agreed to deploy it on 29.11; the gateway check would refuse the CORS preflight.
+  it('is deployed with its own caller check instead of the gateway one', () => {
     const list = readFileSync(new URL('../deployed.txt', import.meta.url), 'utf8');
-    assert.ok(!list.split('\n').includes('assistant'));
+    assert.ok(list.split('\n').includes('assistant'));
+    const config = readFileSync(new URL('../../config.toml', import.meta.url), 'utf8');
+    assert.match(config, /\[functions\.assistant\]\nverify_jwt = false/u);
   });
 });
