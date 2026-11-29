@@ -1,6 +1,14 @@
 import { useEffect, useRef } from 'react';
-import { Outlet, useLocation, useMatches, useNavigation, useRevalidator } from 'react-router';
+import {
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useMatches,
+  useNavigation,
+  useRevalidator,
+} from 'react-router';
 
+import { getScrollKey } from './scroll-key.ts';
 import type { RouteHandle } from './routes.tsx';
 import { SiteHeader } from './site-header.tsx';
 import { OfflineBanner } from './offline-banner.tsx';
@@ -50,11 +58,12 @@ export function Layout() {
       firstRender.current = false;
       return;
     }
-    main.current?.querySelector<HTMLElement>('h1')?.focus();
+    main.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   }, [pathname]);
 
   return (
     <>
+      <ScrollRestoration getKey={getScrollKey} />
       <a
         className="skip-link"
         href="#main"
