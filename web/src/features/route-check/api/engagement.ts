@@ -1,5 +1,6 @@
 import type { LoaderFunctionArgs } from 'react-router';
-import { identity, rpc, freshToken, type Identity } from '../../../data/rpc.ts';
+import { identity, freshToken, type Identity } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { DataError } from '../../../data/client.ts';
 import { mayWriteUnit } from '../../../data/access.ts';
@@ -12,7 +13,7 @@ import type { Channel } from '../model/approaches.ts';
 import { savedChanged } from './saved.ts';
 import '../model/approach-reasons.ts';
 
-const lastSchema = z.array(z.object({ supplier_id: z.string(), last_on: z.iso.date() }));
+const lastSchema = z.array(z.object({ supplierId: z.string(), lastOn: z.iso.date() }));
 
 /** A shared link names its suppliers; otherwise the list picked in this tab is used. */
 function pickedIds(url: URL): string[] {
@@ -28,9 +29,9 @@ async function loadSuppliers(ids: string[]): Promise<PickedSupplier[]> {
   const token = await freshToken();
   const [details, last] = await Promise.all([
     Promise.all(ids.map((id) => detail(token, id).catch(() => null))),
-    rpc('last_approaches', { suppliers: ids }, lastSchema),
+    api({ path: 'approaches/last', body: { suppliers: ids } }, lastSchema),
   ]);
-  const lastOn = new Map(last.map((row) => [row.supplier_id, row.last_on]));
+  const lastOn = new Map(last.map((row) => [row.supplierId, row.lastOn]));
   return details
     .filter((d) => d !== null)
     .map((d) => pickedSupplier(d, lastOn.get(d.supplier.id) ?? null));
@@ -57,7 +58,14 @@ export interface SavedDraft extends Draft {
 }
 
 export async function saveRequest(draft: SavedDraft): Promise<string> {
-  const id = await rpc('create_engagement_request', { draft }, z.string());
+  const body = {
+    unitId: draft.unit_id,
+    subject: draft.subject,
+    estimatedValue: draft.estimated_value,
+    valueIncludesVat: draft.value_includes_vat,
+    requestedExemption: draft.requested_exemption,
+  };
+  const { id } = await api({ path: 'engagements/create', body }, z.object({ id: z.string() }));
   void savedChanged();
   return id;
 }
@@ -72,5 +80,6 @@ export interface Approaching {
 
 /** Records the approaches; the database checks the deadline and who may record them. */
 export function recordApproaches({ respondBy, ...rest }: Approaching): Promise<number> {
-  return rpc('record_supplier_approaches', { ...rest, respond_by: respondBy }, z.number().int());
+  const count = z.object({ count: z.number().int() }).transform((c) => c.count);
+  return api({ path: 'approaches/record', body: { ...rest, respondBy } }, count);
 }

@@ -250,7 +250,7 @@ export interface Identity {
   access: Access;
 }
 /** Runs a request with a fresh token, and once more with a renewed token after a 401. */
-async function authorized<T>(request: (token: string) => Promise<T>): Promise<T> {
+export async function authorized<T>(request: (token: string) => Promise<T>): Promise<T> {
   const token = await freshToken();
   try {
     return await request(token);

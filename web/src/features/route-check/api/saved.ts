@@ -1,5 +1,6 @@
 // Saved engagement requests with the state of their latest route check (screens-spec 2.ב).
-import { rows, rpc, permitted, type Identity } from '../../../data/rpc.ts';
+import { rows, permitted, type Identity } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { invalidate } from '../../../data/screen-data.ts';
 
@@ -71,12 +72,19 @@ export interface RequestDetails {
 
 /** Runs as the signed-in user; the database refuses a closed request or another unit's. */
 export async function updateRequest(request: string, draft: RequestDetails): Promise<void> {
-  await rpc('update_engagement_request', { request, draft }, z.null());
+  const body = {
+    request,
+    subject: draft.subject,
+    estimatedValue: draft.estimated_value,
+    valueIncludesVat: draft.value_includes_vat,
+    requestedExemption: draft.requested_exemption,
+  };
+  await api({ path: 'engagements/update', body }, z.null());
   void savedChanged();
 }
 
 /** A request is never deleted: it is cancelled with a reason and leaves the list. */
 export async function cancelRequest(request: string, note: string): Promise<void> {
-  await rpc('cancel_engagement_request', { request, note }, z.null());
+  await api({ path: 'engagements/cancel', body: { request, note } }, z.null());
   void savedChanged();
 }

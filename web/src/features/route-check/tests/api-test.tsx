@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DataError } from '../../../data/client.ts';
 import * as rpc from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import type * as RpcModule from '../../../data/rpc.ts';
 import * as site from '../../../data/site.ts';
 import { replaceShortlist, shortlistIds } from '../../../lib/shortlist.ts';
@@ -19,11 +20,11 @@ vi.mock('../../../data/site.ts', () => ({
   getCatalogState: vi.fn(),
   refreshGrant: vi.fn(),
 }));
+vi.mock('../../../data/api.ts', () => ({ api: vi.fn() }));
 vi.mock('../../../data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   identity: vi.fn(),
   rows: vi.fn(),
-  rpc: vi.fn(),
   sessionToken: vi.fn(() => 'token'),
   freshToken: vi.fn(() => Promise.resolve('token')),
   recoverSession: vi.fn(() => Promise.resolve(null)),
@@ -113,7 +114,7 @@ describe('loadEngagement', () => {
     expect(value.suppliers).toEqual([]);
     expect(value.units).toEqual([{ id: 'u1', name: 'א' }]);
     expect(value.today).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
-    expect(rpc.rpc).not.toHaveBeenCalled();
+    expect(data.api).not.toHaveBeenCalled();
   });
 
   it('opens a shared list, skips suppliers that fail to load and adds the last approach', async () => {
@@ -122,14 +123,13 @@ describe('loadEngagement', () => {
     vi.mocked(site.detail).mockImplementation((_token, id) =>
       id === A ? Promise.resolve(supplierDetail(A)) : Promise.reject(new Error('gone')),
     );
-    vi.mocked(rpc.rpc).mockResolvedValue([{ supplier_id: A, last_on: '2026-10-01' }]);
+    vi.mocked(data.api).mockResolvedValue([{ supplierId: A, lastOn: '2026-10-01' }]);
     const value = await loadEngagement(
       request(`https://site.test/engagement?suppliers=${A},${B},not-an-id`),
     );
     expect(shortlistIds()).toEqual([A, B]);
-    expect(rpc.rpc).toHaveBeenCalledWith(
-      'last_approaches',
-      { suppliers: [A, B] },
+    expect(data.api).toHaveBeenCalledWith(
+      { path: 'approaches/last', body: { suppliers: [A, B] } },
       expect.anything(),
     );
     expect(value.units).toEqual([]);
@@ -150,29 +150,34 @@ describe('loadEngagement', () => {
     vi.mocked(rpc.identity).mockResolvedValue({ userId: 'x', access: access({ admin: true }) });
     vi.mocked(site.getCatalogState).mockReturnValue({ catalog: { units: [] } } as never);
     vi.mocked(site.detail).mockResolvedValue(supplierDetail(B));
-    vi.mocked(rpc.rpc).mockResolvedValue([]);
+    vi.mocked(data.api).mockResolvedValue([]);
     const value = await loadEngagement(request('https://site.test/engagement'));
     expect(value.suppliers[0]?.lastApproached).toBeNull();
   });
 });
 
 describe('engagement writes', () => {
-  it('saves a request and records approaches through the database functions', async () => {
-    vi.mocked(rpc.rpc).mockResolvedValueOnce('req-1').mockResolvedValueOnce(2);
+  it('saves a request and records approaches through the api function', async () => {
+    vi.mocked(data.api).mockResolvedValueOnce({ id: 'req-1' }).mockResolvedValueOnce(2);
     const draft = { ...DRAFT_INPUT.draft, unit_id: 'u1', subject: 'ייעוץ' };
     expect(await saveRequest(draft)).toBe('req-1');
     const approaching = { request: 'req-1', suppliers: [A, B], channel: 'portal' as const };
     expect(await recordApproaches({ ...approaching, respondBy: '2026-11-24' })).toBe(2);
-    expect(rpc.rpc).toHaveBeenNthCalledWith(
+    const body = {
+      unitId: 'u1',
+      subject: 'ייעוץ',
+      estimatedValue: draft.estimated_value,
+      valueIncludesVat: draft.value_includes_vat,
+      requestedExemption: draft.requested_exemption,
+    };
+    expect(data.api).toHaveBeenNthCalledWith(
       1,
-      'create_engagement_request',
-      { draft },
+      { path: 'engagements/create', body },
       expect.anything(),
     );
-    expect(rpc.rpc).toHaveBeenNthCalledWith(
+    expect(data.api).toHaveBeenNthCalledWith(
       2,
-      'record_supplier_approaches',
-      { ...approaching, respond_by: '2026-11-24' },
+      { path: 'approaches/record', body: { ...approaching, respondBy: '2026-11-24' } },
       expect.anything(),
     );
   });
@@ -241,20 +246,25 @@ describe('changing a saved request', () => {
     requested_exemption: null,
   };
 
-  it('sends the new details and the cancel reason to their functions', async () => {
-    vi.mocked(rpc.rpc).mockResolvedValue(null);
+  it('sends the new details and the cancel reason to their routes', async () => {
+    vi.mocked(data.api).mockResolvedValue(null);
     await updateRequest('r1', details);
     await cancelRequest('r1', 'לא רלוונטי');
-    expect(rpc.rpc).toHaveBeenNthCalledWith(
+    const body = {
+      request: 'r1',
+      subject: 'ייעוץ',
+      estimatedValue: 5,
+      valueIncludesVat: true,
+      requestedExemption: null,
+    };
+    expect(data.api).toHaveBeenNthCalledWith(
       1,
-      'update_engagement_request',
-      { request: 'r1', draft: details },
+      { path: 'engagements/update', body },
       expect.anything(),
     );
-    expect(rpc.rpc).toHaveBeenNthCalledWith(
+    expect(data.api).toHaveBeenNthCalledWith(
       2,
-      'cancel_engagement_request',
-      { request: 'r1', note: 'לא רלוונטי' },
+      { path: 'engagements/cancel', body: { request: 'r1', note: 'לא רלוונטי' } },
       expect.anything(),
     );
   });

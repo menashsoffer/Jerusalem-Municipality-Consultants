@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import * as rpc from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import * as api from '../api/approaches.ts';
 import type { RequestApproach } from '../api/approaches.ts';
 import { RequestApproaches } from '../components/request-approaches.tsx';
@@ -39,7 +39,7 @@ describe('choosing the winner', () => {
       row('a', false, 1000),
       row('b', true, null),
     ]);
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+    const call = vi.spyOn(data, 'api').mockResolvedValue(null);
     render(<RequestApproaches requestId="r1" today="2026-11-24" status="submitted" />);
     await userEvent.click(await screen.findByRole('button', { name: 'בחירת ספק a כזוכה' }));
     expect(screen.queryByRole('button', { name: 'בחירת ספק b כזוכה' })).toBeNull();
@@ -47,8 +47,7 @@ describe('choosing the winner', () => {
     await userEvent.type(within(form).getByLabelText(/נימוק/u), 'הזולה ביותר');
     await userEvent.click(within(form).getByRole('button', { name: 'בחירה כזוכה' }));
     expect(call).toHaveBeenCalledWith(
-      'award_engagement_request',
-      { request: 'r1', approach: 'a', note: 'הזולה ביותר' },
+      { path: 'approaches/award', body: { request: 'r1', approach: 'a', note: 'הזולה ביותר' } },
       expect.anything(),
     );
     expect(await screen.findByText('ספק a נבחר כזוכה, והבקשה נסגרה.')).toBeDefined();
@@ -56,7 +55,7 @@ describe('choosing the winner', () => {
 
   it('shows the refusal and lets the form be closed', async () => {
     vi.spyOn(api, 'loadRequestApproaches').mockResolvedValue([row('a', false, 1000)]);
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new Error('reason:approach_award_offer'));
+    vi.spyOn(data, 'api').mockRejectedValue(new Error('reason:approach_award_offer'));
     render(<RequestApproaches requestId="r1" today="2026-11-24" status="submitted" />);
     await userEvent.click(await screen.findByRole('button', { name: 'בחירת ספק a כזוכה' }));
     const form = screen.getByRole('form', { name: 'בחירת ספק a כזוכה' });

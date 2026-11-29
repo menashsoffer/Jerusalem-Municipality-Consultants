@@ -6,7 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { RULE_MESSAGES } from '../../../lib/rules/messages.ts';
 import * as saved from '../api/saved.ts';
 import type { SavedRequest } from '../api/saved.ts';
-import * as rpc from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import * as screenData from '../../../data/screen-data.ts';
 import { SavedRequests } from '../components/saved-requests.tsx';
 
@@ -42,7 +42,7 @@ function show(requests: SavedRequest[], edit = vi.fn()) {
 
 /** The real write functions run against a stubbed database; the list key must be marked. */
 function stubWrites() {
-  const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+  const call = vi.spyOn(data, 'api').mockResolvedValue(null);
   const changed = vi.spyOn(screenData, 'invalidate').mockResolvedValue();
   return { call, changed };
 }
@@ -107,10 +107,10 @@ describe('saved requests', () => {
     await vi.waitFor(() => {
       expect(changed).toHaveBeenCalledWith(saved.SAVED_KEY);
     });
-    expect(call.mock.calls[0]?.slice(0, 2)).toEqual([
-      'cancel_engagement_request',
-      { request: REQUEST.id, note: 'הצורך בוטל' },
-    ]);
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'engagements/cancel',
+      body: { request: REQUEST.id, note: 'הצורך בוטל' },
+    });
   });
 
   it('offers no edit for an approved request, only a check and a cancel', () => {

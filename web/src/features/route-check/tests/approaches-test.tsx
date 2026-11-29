@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import * as files from '../../../data/files.ts';
-import * as rpc from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import * as api from '../api/approaches.ts';
 import type { RequestApproach } from '../api/approaches.ts';
 import { RequestApproaches, ordered } from '../components/request-approaches.tsx';
@@ -86,17 +86,44 @@ describe('approach model', () => {
 });
 
 describe('request approaches', () => {
-  it('asks the database for the request and reads an unknown channel as other', async () => {
+  it('asks the api for the request, keeps a sealed offer sealed, reads a fax as other', async () => {
+    const answer = {
+      id: 'x',
+      answer: 'offer',
+      declineReason: null,
+      source: 'portal',
+      receivedOn: null,
+      createdAt: '2026-11-23 10:00:00+00',
+    };
+    const listed = {
+      id: 'a',
+      supplierId: 'a',
+      supplierName: 'ספק a',
+      channel: 'fax',
+      approachedOn: '2026-11-22',
+      respondBy: '2026-11-29',
+      sealed: true,
+      answer,
+    };
     const call = vi
-      .spyOn(rpc, 'rpc')
-      .mockImplementation((_name, _args, schema) =>
-        Promise.resolve(schema.parse([{ ...row('a', {}), channel: 'fax' }])),
-      );
+      .spyOn(data, 'api')
+      .mockImplementation((_call, schema) => Promise.resolve(schema.parse([listed])));
     const [first] = await api.loadRequestApproaches('r1');
-    expect(first?.channel).toBe('other');
+    expect(first).toEqual({
+      ...row('a', {}),
+      channel: 'other',
+      sealed: true,
+      answer: {
+        id: 'x',
+        answer: 'offer',
+        decline_reason: null,
+        source: 'portal',
+        received_on: null,
+        created_at: '2026-11-23 10:00:00+00',
+      },
+    });
     expect(call).toHaveBeenCalledWith(
-      'request_approaches',
-      { request_id: 'r1' },
+      { path: 'approaches/list', body: { request: 'r1' } },
       expect.anything(),
     );
   });
