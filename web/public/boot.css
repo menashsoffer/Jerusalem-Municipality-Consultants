@@ -61,4 +61,90 @@
       opacity: 1;
     }
   }
+  .boot-failed-on #root {
+    display: none;
+  }
+  .boot-failed {
+    display: grid;
+    justify-items: center;
+    padding-block: 12vh 0;
+    padding-inline: 1rem;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #3b3547;
+    &[hidden] {
+      display: none;
+    }
+  }
+  .boot-failed-card {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    inline-size: min(100%, 26rem);
+    text-align: center;
+    & h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    & ol {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      text-align: start;
+      line-height: 1.7;
+    }
+  }
+  .boot-failed-logo {
+    inline-size: 8rem;
+    block-size: auto;
+  }
+  .boot-failed-stripe {
+    display: flex;
+    inline-size: 100%;
+    block-size: 0.25rem;
+    & i {
+      flex: 1;
+      background: #522583;
+    }
+    & i:nth-child(2) {
+      background: #e6007e;
+    }
+    & i:nth-child(3) {
+      background: #f59c0e;
+    }
+    & i:nth-child(4) {
+      background: #bccf02;
+    }
+    & i:nth-child(5) {
+      background: #6093cd;
+    }
+  }
+  .boot-dots-stopped i {
+    animation: none;
+  }
+  .boot-failed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    & button {
+      padding-block: 0.625rem;
+      padding-inline: 1.25rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: #522583;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    & a {
+      color: #522583;
+      font-weight: 600;
+    }
+    & button:focus-visible,
+    & a:focus-visible {
+      outline: 3px solid #6093cd;
+      outline-offset: 2px;
+    }
+  }
 }

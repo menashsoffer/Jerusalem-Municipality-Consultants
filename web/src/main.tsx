@@ -8,6 +8,7 @@ import { PageLoader } from './ui/logo-dots.tsx';
 import { setAdminSession, getAdminSession, installKeeper } from './data/rpc.ts';
 import { browserKeeper, endedStart, watchSession } from './app-shell/session-watch.ts';
 import { eventRpcRequest, getAccess } from './data/site.ts';
+import { signalBootFailed, signalBootReady } from './lib/boot-signal.ts';
 import { EventBatcher } from './lib/tracker.ts';
 import { setTelemetryReporter, reportBoundaryError } from './lib/telemetry.ts';
 import type { TelemetryEvent } from './lib/vitals-model.ts';
@@ -67,8 +68,9 @@ try {
       <AppRouter router={router} />
     </StrictMode>,
   );
+  signalBootReady();
 } catch (error) {
   setTelemetryReporter(plain);
   reportBoundaryError(error, 'bootstrap');
-  mounted.render(<p role="alert">לא ניתן לפתוח את האתר. יש לטעון מחדש ולנסות שוב.</p>);
+  signalBootFailed();
 }

@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/brand/shield-48.png" />
     <link rel="apple-touch-icon" href="/brand/shield-180.png" />
     <title>איתור ספקים | ירושלים</title>
+    <script src="/boot.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </head>
   <body>
@@ -18,6 +19,26 @@
       <div class="boot" role="status">
         <span class="boot-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span>טוען את האתר…</span>
+      </div>
+    </div>
+    <div id="boot-failed" class="boot-failed" role="alert" hidden>
+      <div class="boot-failed-card">
+        <img src="/brand/logo.png" alt="" class="boot-failed-logo" />
+        <span class="boot-failed-stripe" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i
+        ></span>
+        <span class="boot-dots boot-dots-stopped" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i
+        ></span>
+        <h1>האתר לא נפתח</h1>
+        <ol>
+          <li>בדקו שהחיבור לאינטרנט תקין.</li>
+          <li>נסו דפדפן אחר, או חזרו לנסות מאוחר יותר.</li>
+        </ol>
+        <div class="boot-failed-actions">
+          <button type="button" data-boot="reload">טעינה מחדש</button>
+          <a href="#/catalog" data-boot="catalog">פתיחה מהקטלוג</a>
+        </div>
       </div>
     </div>
     <noscript>כדי להשתמש באתר יש להפעיל JavaScript בדפדפן.</noscript>
