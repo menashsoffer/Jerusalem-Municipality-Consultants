@@ -6,7 +6,11 @@ import { routes, type RouteHandle } from '../routes.tsx';
 
 afterEach(cleanup);
 
-const screens = routes[0]?.children ?? [];
+const top = routes[0]?.children ?? [];
+const screens = [
+  ...top.filter((r) => !r.middleware),
+  ...(top.find((r) => r.middleware)?.children ?? []),
+];
 
 describe('route table', () => {
   it('gives every screen a title', () => {
