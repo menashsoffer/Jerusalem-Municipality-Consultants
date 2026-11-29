@@ -67,9 +67,22 @@ describe('api settings', () => {
     assert.deepEqual(apiEnv(read({ SUPABASE_URL: 'https://p.test/', SUPABASE_DB_URL: 'pg' })), {
       url: 'https://p.test',
       dbUrl: 'pg',
+      issuer: 'https://p.test/auth/v1',
     });
     assert.equal(apiEnv(read({ SUPABASE_URL: 'https://p.test' })), null);
     assert.equal(apiEnv(read({ SUPABASE_DB_URL: 'pg' })), null);
+  });
+
+  it('expects the host address as issuer only in the local stack', () => {
+    const read = (values: Record<string, string>) => (name: string) => values[name];
+    const local = { SUPABASE_URL: 'http://kong:8000', SUPABASE_DB_URL: 'pg' };
+    const port = { SUPABASE_INTERNAL_HOST_PORT: '54321' };
+    assert.equal(apiEnv(read({ ...local, ...port }))?.issuer, 'http://127.0.0.1:54321/auth/v1');
+    assert.equal(apiEnv(read(local))?.issuer, 'http://kong:8000/auth/v1');
+    const hosted = { SUPABASE_URL: 'https://p.test', SUPABASE_DB_URL: 'pg', ...port };
+    assert.equal(apiEnv(read(hosted))?.issuer, 'https://p.test/auth/v1');
+    const odd = { ...local, SUPABASE_INTERNAL_HOST_PORT: '1/x' };
+    assert.equal(apiEnv(read(odd))?.issuer, 'http://kong:8000/auth/v1');
   });
 });
 
