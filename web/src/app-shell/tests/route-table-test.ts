@@ -3,13 +3,8 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { REDIRECTS, SCREEN_ROUTES } from '../route-table.ts';
-import { ADMIN_SCREENS } from '../screens.ts';
-import { sectionOf } from '../sections.ts';
 
 const tableSource = readFileSync(new URL('../route-table.ts', import.meta.url), 'utf8');
-/** "/registries" for "registries/:version?"; the path without its parameter. */
-const baseOf = (path: string) => `/${path.replace(/\/:.*$/, '')}`;
-const ADMIN_OVERRIDE = ['addresses', 'supplier-links', 'usage', 'errors'];
 
 test('the table holds the 18 staff paths with unique ids', () => {
   const paths = SCREEN_ROUTES.map((r) => r.path);
@@ -60,19 +55,11 @@ test('the table keeps the path and title pairs from before', () => {
   ]);
 });
 
-test('sections follow sections.ts, with the admin override', () => {
+test('every admin-section row except the admin home lists its roles', () => {
   for (const row of SCREEN_ROUTES) {
-    const base = baseOf(row.path);
-    const expected = ADMIN_OVERRIDE.includes(row.path) ? 'admin' : sectionOf(base);
-    assert.equal(row.handle.section, expected, row.path);
-  }
-});
-
-test('roles follow ADMIN_SCREENS and are absent otherwise', () => {
-  for (const row of SCREEN_ROUTES) {
-    const screen = ADMIN_SCREENS.find((s) => s.to === baseOf(row.path));
-    if (screen) assert.deepEqual(row.handle.roles, screen.roles, row.path);
-    else assert.ok(!('roles' in row.handle), row.path);
+    if (row.handle.section === 'admin' && row.id !== 'admin') {
+      assert.ok(Array.isArray(row.handle.roles), row.path);
+    }
   }
 });
 

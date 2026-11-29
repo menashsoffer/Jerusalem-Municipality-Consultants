@@ -1,6 +1,8 @@
 // The top-level sections of the site (DESIGN.md section 6.1). Every route belongs to one,
 // so the matching tab stays selected on the screens inside it.
 import type { Access } from '../data/access.ts';
+import { pathMatches, rowFor } from './route-match.ts';
+import { REDIRECTS, SCREEN_ROUTES } from './route-table.ts';
 
 export interface Section {
   key: 'home' | 'catalog' | 'requests' | 'admin';
@@ -16,28 +18,14 @@ export const SECTIONS: readonly Section[] = [
   { key: 'admin', label: 'ניהול', to: '/admin' },
 ];
 
-const CATALOG_PATHS = ['/catalog', '/supplier'];
-const REQUEST_PATHS = ['/engagement', '/route-check'];
-
-function startsWithAny(pathname: string, prefixes: readonly string[]): boolean {
-  return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-}
-
 /** The section a path belongs to, or null for screens outside them (sign-in, not found). */
 export function sectionOf(pathname: string): Section['key'] | null {
   if (pathname === '/') return 'home';
-  if (startsWithAny(pathname, CATALOG_PATHS)) return 'catalog';
-  if (startsWithAny(pathname, REQUEST_PATHS)) return 'requests';
-  const adminPaths = [
-    '/admin',
-    '/categories',
-    '/identifiers',
-    '/users',
-    '/thresholds',
-    '/registries',
-  ];
-  if (startsWithAny(pathname, [...adminPaths, '/load-control', '/import'])) return 'admin';
-  return null;
+  const row = rowFor(pathname, SCREEN_ROUTES);
+  if (row) return row.handle.section;
+  const old = REDIRECTS.find((r) => pathMatches(r.from, pathname));
+  const target = old ? rowFor(old.to, SCREEN_ROUTES) : undefined;
+  return target?.handle.section ?? null;
 }
 
 /**

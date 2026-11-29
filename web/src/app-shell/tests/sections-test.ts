@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
 import type { Access } from '../../data/access.ts';
+import { SCREEN_ROUTES } from '../route-table.ts';
 import { sectionOf, visibleSections } from '../sections.ts';
 
 it('keeps the catalog tab selected on supplier screens', () => {
@@ -20,6 +21,23 @@ it('puts every admin screen under admin', () => {
     assert.equal(sectionOf(path), 'admin', path);
   }
   assert.equal(sectionOf('/load-control'), 'admin');
+});
+
+it('keeps the admin tab on the four screens that lost it', () => {
+  for (const path of ['/addresses', '/supplier-links', '/usage', '/errors']) {
+    assert.equal(sectionOf(path), 'admin', path);
+  }
+});
+
+it('returns every table row its own section', () => {
+  for (const row of SCREEN_ROUTES) {
+    const path = `/${row.path
+      .split('/')
+      .filter((part) => !part.endsWith('?'))
+      .map((part) => (part.startsWith(':') ? 'sample' : part))
+      .join('/')}`;
+    assert.equal(sectionOf(path), row.handle.section, path);
+  }
 });
 
 it('selects no tab on sign-in or unknown paths, and does not match on a shared prefix', () => {
