@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { loadQuestions } from '../questions.ts';
 import * as fx from './fixtures.ts';
+import { TOOLS } from '../../../supabase/functions/_shared/assistant/tools.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'eval-q-'));
 let counter = 0;
@@ -52,6 +53,16 @@ describe('loadQuestions', () => {
   it('loads the real evaluation set', () => {
     const list = loadQuestions('documentation/assistant/eval-questions.json');
     assert.equal(list.length, 40);
+  });
+
+  it('names only real tools as sources of the real set', () => {
+    const path = 'documentation/assistant/eval-questions.json';
+    const raw = JSON.parse(readFileSync(path, 'utf8')) as { id: string; source: string }[];
+    const known = new Set(['help-pack', 'none', ...TOOLS.map((t) => t.name)]);
+    assert.deepEqual(
+      raw.filter((q) => !known.has(q.source)).map((q) => q.id),
+      [],
+    );
   });
 
   it('rejects an expected that is neither a sentence nor a list', () => {

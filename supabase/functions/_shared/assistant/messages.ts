@@ -4,8 +4,8 @@ export const MAX_QUESTION_LENGTH = 1000;
 
 export const ROLE_LINE = 'תפקיד המשתמש: מנהל מערכת (admin)';
 
-export function userMessage(question: string): string {
-  return `${ROLE_LINE}\n\n${question}`;
+export function userMessage(question: string, roleLine = ROLE_LINE): string {
+  return `${roleLine}\n\n${question}`;
 }
 
 export const QUOTA_STATUS: Readonly<Record<string, number>> = {
