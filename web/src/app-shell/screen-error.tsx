@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { useErrorReport } from './use-error-report.ts';
 import {
   Link,
@@ -12,12 +13,16 @@ import { getAccess } from '../data/site.ts';
 import { signInPath } from './session-watch.ts';
 import { rowFor } from './route-match.ts';
 import { SCREEN_ROUTES } from './route-table.ts';
-import { SupplierNotFound } from './supplier-not-found.tsx';
 import { audienceOf, mainRole } from './screens.ts';
 import { DataError } from '../data/client.ts';
 import { describeError } from '../data/errors.ts';
 import { Button } from '../ui/button.tsx';
 import controls from '../ui/control.module.css';
+
+// Rare, so it loads on demand and stays out of the first download (react-guide-he.md 6).
+const SupplierNotFound = lazy(async () => ({
+  default: (await import('./supplier-not-found.tsx')).SupplierNotFound,
+}));
 
 function CatalogLink({ quiet = false }: { quiet?: boolean }) {
   return (
@@ -52,7 +57,11 @@ export function ScreenError() {
   if (status === 401 && !getAdminSession()) return <Navigate to={signInPath(location)} replace />;
   if (status === 403) return <Forbidden pathname={location.pathname} />;
   if (status === 404 && rowFor(location.pathname, SCREEN_ROUTES)?.id === 'supplier-detail') {
-    return <SupplierNotFound />;
+    return (
+      <Suspense fallback={null}>
+        <SupplierNotFound />
+      </Suspense>
+    );
   }
   return <Failed renewed={status === 401} error={error} />;
 }

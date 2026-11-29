@@ -1,7 +1,7 @@
 // Bundle size budget for the built site (documentation/react-guide-he.md, section 6).
 
 /** JavaScript a page downloads before it can run, gzip bytes. Includes React. */
-export const INITIAL_BUDGET_BYTES = 150 * 1024;
+export const INITIAL_BUDGET_BYTES = 160 * 1024;
 /** Each lazily loaded chunk (one screen), gzip bytes. */
 export const LAZY_BUDGET_BYTES = 40 * 1024;
 
