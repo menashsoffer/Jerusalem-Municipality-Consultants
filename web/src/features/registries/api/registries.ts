@@ -1,6 +1,6 @@
 // Verifying a registry against its document (stage B, 25.11): the registries this user
 // reviews, one registry's suppliers, its "valid until", and one decision per supplier.
-import { rpc, requireRoles } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
@@ -52,12 +52,10 @@ const detailSchema = z.object({
 export type RegistryDetail = z.infer<typeof detailSchema>;
 
 export async function loadReviews(): Promise<RegistryReview[]> {
-  await requireRoles(['unit_manager']);
   return rpc('registry_reviews', {}, z.array(reviewSchema));
 }
 
 export async function loadReview(version: string): Promise<RegistryDetail> {
-  await requireRoles(['unit_manager']);
   return rpc('registry_review', { version }, detailSchema);
 }
 

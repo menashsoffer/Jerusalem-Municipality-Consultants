@@ -75,12 +75,10 @@ describe('usage dashboard', () => {
     expect(screen.queryByRole('heading', { name: 'שלבים באשפים' })).toBeNull();
   });
 
-  it('loads for an admin only, with the period and role from the address', async () => {
-    const roles = vi.spyOn(rpc, 'requireRoles').mockResolvedValue(undefined as never);
+  it('loads with the period and role from the address', async () => {
     const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(summary);
     const request = new Request('https://site.test/usage?days=90&role=supplier');
     const data = await loader({ request });
-    expect(roles).toHaveBeenCalledWith(['admin']);
     expect(data.range.days).toBe(90);
     expect(call.mock.calls[0]?.[1]).toMatchObject({ only_role: 'supplier' });
   });

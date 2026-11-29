@@ -133,7 +133,12 @@ describe('React catalog parity', () => {
       </MemoryRouter>,
     );
     const row = screen.getByRole('listitem');
-    expect(within(row).queryByRole('button')).toBeNull();
+    // The only control on the card is the request pick button.
+    expect(
+      within(row)
+        .getAllByRole('button')
+        .map((b) => b.getAttribute('aria-label')),
+    ).toEqual(['הוספת לא פעיל לבקשה']);
     expect(row.textContent).not.toMatch(/ח\.פ\./u);
     expect(within(row).getByText('לא פעיל', { selector: 'span' })).toBeDefined();
   });

@@ -205,10 +205,25 @@
       inset-block-end: calc(3.5rem + var(--space-sm) + env(safe-area-inset-bottom, 0px));
     }
   }
+  .amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-sm);
+    min-inline-size: 0;
+    & input {
+      inline-size: 10rem;
+      max-inline-size: 100%;
+    }
+    & small {
+      flex-basis: 100%;
+    }
+  }
   .shortlistActions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
+    min-inline-size: 0;
     & a {
       text-decoration: none;
     }

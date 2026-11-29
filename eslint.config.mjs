@@ -35,6 +35,28 @@ const featureZones = features.map(({ name }) => ({
   message: 'A feature does not import another feature. Move shared code to ui, data or lib.',
 }));
 
+// Layers of the api function (documentation/server-layer-guide-he.md, section 2):
+// routes -> service -> queries, and server/ never imports a domain.
+const api = './supabase/functions/api';
+const apiZones = [
+  { target: `${api}/server`, from: `${api}/domains`, message: 'server/ does not import a domain.' },
+  {
+    target: `${api}/domains/*/routes.ts`,
+    from: `${api}/domains/*/queries.ts`,
+    message: 'Routes call a service, never queries.',
+  },
+  {
+    target: `${api}/domains/*/queries.ts`,
+    from: `${api}/domains/*/service.ts`,
+    message: 'Queries do not call services.',
+  },
+];
+// Raw SQL pieces built from strings are how injection gets in (guide, section 3, rule 7).
+const rawSql = {
+  selector: "MemberExpression[object.name='sql'][property.name=/^(raw|lit|id|ref|table)$/]",
+  message: 'No SQL built from strings in the api function. Use the query builder.',
+};
+
 export default defineConfig(
   globalIgnores([
     'node_modules/**',
@@ -45,6 +67,7 @@ export default defineConfig(
     'playwright-report/**',
     'coverage/**',
     'web/src/database.types.ts',
+    'supabase/functions/api/server/database.types.ts',
   ]),
   {
     files: ['**/*.ts', '**/*.tsx'],
@@ -88,6 +111,26 @@ export default defineConfig(
     },
   },
   { files: buttonOwners, rules: { 'no-restricted-syntax': 'off' } },
+  {
+    files: ['supabase/functions/api/**/*.ts'],
+    plugins: { 'import-x': importX },
+    rules: {
+      'import-x/no-restricted-paths': ['error', { zones: apiZones }],
+      'no-restricted-syntax': ['error', rawSql],
+    },
+  },
+  {
+    files: [
+      'supabase/functions/api/domains/*/service.ts',
+      'supabase/functions/api/domains/*/queries.ts',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ group: ['hono', 'hono/*'], message: 'Only routes know about HTTP.' }] },
+      ],
+    },
+  },
   {
     files: [
       'supabase/functions/tests/**/*.ts',

@@ -6,6 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import * as reactCatalog from '../../../data/react-catalog.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { replaceShortlist, toggleShortlist } from '../../../lib/shortlist.ts';
+import { clearAmount, storedAmount } from '../../../lib/shortlist-amount.ts';
 import { access } from '../../../../tests/catalog-fixture.ts';
 import { CatalogPage, loader } from '../catalog-page.tsx';
 import { state } from './fixture.ts';
@@ -32,6 +33,7 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   replaceShortlist([]);
+  clearAmount();
 });
 
 describe('catalog page', () => {
@@ -56,7 +58,7 @@ describe('catalog page', () => {
     expect(await screen.findByRole('link', { name: 'הוספת ספק' })).toBeDefined();
     const bar = screen.getByRole('region', { name: 'בקשת התקשרות' });
     expect(bar.textContent).toMatch(/ספק אחד בבקשה/u);
-    expect(screen.getByRole('link', { name: 'מעבר לבקשה' }).getAttribute('href')).toBe(
+    expect(screen.getByRole('link', { name: 'המשך לבקשת התקשרות' }).getAttribute('href')).toBe(
       '/engagement',
     );
     await userEvent.click(screen.getByRole('button', { name: 'ניקוי' }));
@@ -64,23 +66,53 @@ describe('catalog page', () => {
     expect(screen.getByRole('searchbox', { name: 'חיפוש ספקים' })).toBeDefined();
   });
 
-  it('shows the request tray for ten seconds after an add, and not for an older list', () => {
+  it('keeps a typed amount, shows the note, clears it with ניקוי, and gives no verdict', async () => {
+    vi.spyOn(reactCatalog, 'useCatalogSnapshot').mockReturnValue(state());
+    toggleShortlist(A);
+    page(Promise.resolve({ userId: 'u', access: access() }));
+    const bar = screen.getByRole('region', { name: 'בקשת התקשרות' });
+    expect(bar.textContent).toMatch(/המסלול ייבדק בבקשה, לפי הסכום/u);
+    expect(bar.textContent).not.toMatch(/מכרז|פטור|זוטא/u);
+    await userEvent.type(screen.getByLabelText('סכום משוער בש״ח'), '250000');
+    expect(screen.getByLabelText<HTMLInputElement>('סכום משוער בש״ח').value).toBe('250,000');
+    cleanup();
+    page(Promise.resolve({ userId: 'u', access: access() }));
+    expect(screen.getByLabelText<HTMLInputElement>('סכום משוער בש״ח').value).toBe('250,000');
+    await userEvent.click(screen.getByRole('button', { name: 'ניקוי' }));
+    expect(storedAmount()).toBeNull();
+  });
+
+  it('keeps the request bar while the list has suppliers, and hides it when empty', () => {
     vi.useFakeTimers();
     try {
       vi.spyOn(reactCatalog, 'useCatalogSnapshot').mockReturnValue(state());
-      toggleShortlist(A);
       page(Promise.resolve({ userId: 'u', access: access() }));
+      expect(screen.queryByRole('region', { name: 'בקשת התקשרות' })).toBeNull();
+      act(() => {
+        toggleShortlist(A);
+      });
       expect(screen.getByRole('region', { name: 'בקשת התקשרות' })).toBeDefined();
       act(() => {
-        vi.advanceTimersByTime(10_001);
+        vi.advanceTimersByTime(15_000);
       });
-      expect(screen.queryByRole('region', { name: 'בקשת התקשרות' })).toBeNull();
-      cleanup();
-      page(Promise.resolve({ userId: 'u', access: access() }));
-      expect(screen.queryByRole('region', { name: 'בקשת התקשרות' })).toBeNull();
+      expect(screen.getByRole('region', { name: 'בקשת התקשרות' })).toBeDefined();
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('counts a supplier added from a result row without a reload', async () => {
+    const value = state();
+    const [first, ...rest] = value.suppliers;
+    if (!first) throw Error('missing fixture');
+    const picked = { ...value, suppliers: [{ ...first, id: A }, ...rest] };
+    vi.spyOn(reactCatalog, 'useCatalogSnapshot').mockReturnValue(picked);
+    toggleShortlist('10000000-0000-4000-8000-000000000002');
+    page(Promise.resolve({ userId: 'u', access: access() }));
+    const bar = screen.getByRole('region', { name: 'בקשת התקשרות' });
+    expect(bar.textContent).toMatch(/ספק אחד בבקשה/u);
+    await userEvent.click(screen.getByRole('button', { name: `הוספת ${first.name} לבקשה` }));
+    expect(bar.textContent).toMatch(/2\s*ספקים בבקשה/u);
   });
 
   it('refuses a user who is not an active member, and waits without a catalog', async () => {

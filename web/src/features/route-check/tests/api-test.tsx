@@ -22,7 +22,6 @@ vi.mock('../../../data/site.ts', () => ({
 vi.mock('../../../data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   identity: vi.fn(),
-  requireRoles: vi.fn(),
   rows: vi.fn(),
   rpc: vi.fn(),
   sessionToken: vi.fn(() => 'token'),

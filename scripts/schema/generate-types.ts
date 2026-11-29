@@ -92,14 +92,22 @@ async function generate(): Promise<string> {
   }
 }
 
+// The site and the api function each get a copy: an Edge Function bundles only files under
+// supabase/functions, and the site must not import from there.
+const OUTPUTS = [
+  new URL('../../web/src/database.types.ts', import.meta.url),
+  new URL('../../supabase/functions/api/server/database.types.ts', import.meta.url),
+];
+
 async function main(): Promise<void> {
   const result = await generate();
-  const file = new URL('../../web/src/database.types.ts', import.meta.url);
-  if (process.argv.includes('--check')) {
-    if ((await readFile(file, 'utf8')) !== result)
-      throw new Error('Database types are out of date');
-  } else {
-    await writeFile(file, result);
+  for (const file of OUTPUTS) {
+    if (process.argv.includes('--check')) {
+      if ((await readFile(file, 'utf8')) !== result)
+        throw new Error('Database types are out of date');
+    } else {
+      await writeFile(file, result);
+    }
   }
 }
 
