@@ -34,6 +34,7 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 };
 
 const REJECT = new Set([
+  'assistant_quota()',
   'home_overview()',
   'record_search(text)',
   'registry_reviews()',
