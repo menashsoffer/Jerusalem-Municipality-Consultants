@@ -1,0 +1,93 @@
+@layer features {
+  /* A catalog result row: every row has the same minimum height. */
+  .row,
+  .deferred {
+    display: grid;
+    align-content: center;
+    gap: var(--space-xs);
+    position: relative;
+    min-block-size: 4.5rem;
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-control);
+    overflow-wrap: anywhere;
+    &:hover {
+      border-color: var(--color-brand-line);
+    }
+    &:has(a:focus-visible) {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: var(--space-xs);
+    }
+  }
+  .deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 4.5rem;
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-md);
+    &:empty {
+      display: none;
+    }
+  }
+  /* The name link covers the whole row, so the row is one click target. */
+  .name {
+    color: var(--color-text);
+    font-size: var(--font-lg);
+    font-weight: var(--font-weight-strong);
+    text-decoration: none;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    &:hover {
+      color: var(--color-brand);
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  .categories,
+  .unit {
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+  .valid {
+    color: var(--color-text);
+  }
+  .expired {
+    color: var(--color-badge-danger-text);
+  }
+  .badge {
+    padding-inline: var(--space-sm);
+    border: var(--border-width) solid var(--color-badge-danger-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-badge-danger-surface);
+    color: var(--color-badge-danger-text);
+    font-size: var(--font-xs);
+    font-weight: var(--font-weight-label);
+    white-space: nowrap;
+  }
+  /* Phone: name and badge on line 1, category and unit on line 2. */
+  @media (width < 37.5rem) {
+    .row,
+    .deferred {
+      padding-inline: var(--space-md);
+    }
+    .line {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      &:nth-child(2) {
+        flex-direction: column;
+        align-items: start;
+        gap: 0;
+      }
+    }
+  }
+}

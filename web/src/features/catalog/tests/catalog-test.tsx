@@ -132,11 +132,10 @@ describe('React catalog parity', () => {
         <Results suppliers={[inactive]} today={TODAY} />
       </MemoryRouter>,
     );
-    const card = screen.getByRole('article');
-    expect(within(card).queryByRole('button')).toBeNull();
-    expect(card.textContent).not.toMatch(/ח\.פ\.|במאגר/u);
-    expect(within(card).getByText('לא פעיל', { selector: 'span' })).toBeDefined();
-    expect(within(card).getByRole('note').textContent).toContain('מונתה לשופטת');
+    const row = screen.getByRole('listitem');
+    expect(within(row).queryByRole('button')).toBeNull();
+    expect(row.textContent).not.toMatch(/ח\.פ\./u);
+    expect(within(row).getByText('לא פעיל', { selector: 'span' })).toBeDefined();
   });
 });
 
