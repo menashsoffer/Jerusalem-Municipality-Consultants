@@ -112,3 +112,85 @@ export async function insertStaffAnswer(
     .values({ ...row, source: 'staff' })
     .execute();
 }
+
+/** Who sees a request's approaches: editors and managers of its unit, admins, auditors. */
+export async function mayReadApproaches(db: Db, request: string): Promise<boolean> {
+  const result = await sql<{ ok: boolean }>`select private.in_unit(private.request_unit(${request}),
+    array['editor', 'unit_manager']) or private.can_read_all() as ok`.execute(db);
+  return result.rows[0]?.ok === true;
+}
+
+/** Members and auditors; the same people who see the catalog. */
+export async function isMember(db: Db): Promise<boolean> {
+  const result = await sql<{ ok: boolean }>`select private.is_member()
+    or private.has_role(array['auditor']) as ok`.execute(db);
+  return result.rows[0]?.ok === true;
+}
+
+/** A request's approaches with each one's current answer, sealed parts already empty. */
+export function approachList(db: Db, request: string) {
+  return db
+    .selectFrom('supplier_approaches as a')
+    .innerJoin('suppliers as s', 's.id', 'a.supplier_id')
+    .leftJoin('approach_answers as x', 'x.approach_id', 'a.id')
+    .select([
+      'a.id',
+      'a.supplier_id',
+      's.display_name',
+      'a.channel',
+      sql<string>`a.approached_on::text`.as('approached_on'),
+      sql<string | null>`a.respond_by::text`.as('respond_by'),
+      'x.id as answer_id',
+      'x.answer',
+      sql<number | null>`x.offer_amount::float8`.as('offer_amount'),
+      'x.offer_includes_vat',
+      'x.decline_reason',
+      'x.note',
+      'x.file_path',
+      'x.source',
+      sql<string | null>`x.received_on::text`.as('received_on'),
+      sql<string | null>`x.created_at::text`.as('created_at'),
+      'x.sealed',
+    ])
+    .where('a.request_id', '=', request)
+    .orderBy('s.display_name')
+    .orderBy('a.id')
+    .execute();
+}
+
+export function lastApproaches(db: Db, suppliers: readonly string[]) {
+  return db
+    .selectFrom('supplier_last_approaches')
+    .select(['supplier_id', sql<string>`last_on::text`.as('last_on')])
+    .where('supplier_id', 'in', [...suppliers])
+    .execute();
+}
+
+/** The approach with its current answer, when it belongs to the request. */
+export function awardCandidate(db: Db, request: string, approach: string) {
+  return db
+    .selectFrom('supplier_approaches as a')
+    .leftJoin('approach_answers as x', 'x.approach_id', 'a.id')
+    .select([
+      'a.id',
+      'a.supplier_id',
+      sql<string | null>`a.respond_by::text`.as('respond_by'),
+      'x.answer',
+    ])
+    .where('a.id', '=', approach)
+    .where('a.request_id', '=', request)
+    .executeTakeFirst();
+}
+
+export async function markAwarded(
+  db: Db,
+  request: string,
+  award: { supplier_id: string; awarded_approach_id: string; award_note: string | null },
+): Promise<number> {
+  const result = await db
+    .updateTable('engagement_requests')
+    .set({ status: 'awarded', ...award })
+    .where('id', '=', request)
+    .executeTakeFirst();
+  return Number(result.numUpdatedRows);
+}
