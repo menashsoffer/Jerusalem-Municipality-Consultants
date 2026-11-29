@@ -14,7 +14,10 @@ interface Props {
 
 /** What is filtered right now, each with its own ×; nothing when no filter is set. */
 export function ActiveFilters({ filters, suppliers, remove, clear }: Props) {
-  const tags = activeTags(filters, suppliers);
+  // The category and the unit are shown as answer pills, not repeated here.
+  const tags = activeTags(filters, suppliers).filter(
+    (tag) => tag.key !== 'category' && tag.key !== 'unit',
+  );
   if (!tags.length) return null;
   return (
     <div className={styles.active}>

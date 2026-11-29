@@ -1,5 +1,5 @@
-// The filter row (screens-spec-he.md 1): four filters in view and "עוד מסננים" for the rest.
-// On a phone the row is one "סינון" button that opens every filter in a bottom sheet.
+// The detailed filters, shown inside the "עוד מסננים" panel (guided search spec 3.8).
+// On a phone they are one "סינון" button that opens every filter in a bottom sheet.
 import { SelectField } from '../../../ui/select-field.tsx';
 import { Button } from '../../../ui/button.tsx';
 import { Dialog } from '../../../ui/dialog.tsx';
@@ -155,12 +155,11 @@ export function FilterControls(props: Props) {
     );
   }
   return (
-    <div className={styles.filterRow}>
+    <>
       <div className={styles.filters}>
-        <Controls keys={PRIMARY} {...props} />
+        <Controls keys={[...PRIMARY, ...MORE]} {...props} />
       </div>
-      <Opener label="עוד מסננים" count={countSet(props.filters, MORE, true)} />
-      <Sheet title="עוד מסננים" keys={MORE} {...props} />
-    </div>
+      <Toggles filters={props.filters} replace={props.replace} />
+    </>
   );
 }

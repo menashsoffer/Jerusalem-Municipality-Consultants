@@ -1,6 +1,5 @@
 import { useDeferredValue, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
-import { FormField } from '../../../ui/form-field.tsx';
 import { LogoDots } from '../../../ui/logo-dots.tsx';
 import { StatusMessage } from '../../../ui/status-message.tsx';
 import { filterCatalog } from '../../../catalog-filter.ts';
@@ -18,15 +17,16 @@ import {
   restoreFilters,
   saveFilters,
 } from '../model/saved-filters.ts';
-import { clearFilters, withoutTag } from '../model/filter-groups.ts';
+import { countSet, MORE, PRIMARY } from '../model/filter-groups.ts';
 import { FilterControls } from './filter-controls.tsx';
-import { ActiveFilters } from './active-filters.tsx';
+import { MoreFilters } from './more-filters.tsx';
+import { SearchPanel } from './search-panel.tsx';
 import { Results } from './results.tsx';
+import { isSyncState, useAddressSync } from './use-address-sync.ts';
 import type { FallbackContext } from './no-results.tsx';
 import type { Supplier } from '../../../catalog-model.ts';
 import type { Filters } from '../../../catalog-filter.ts';
-import styles from './catalog.module.css';
-import { usage } from '../../../lib/usage-signal.ts';
+import answers from './answers.module.css';
 interface Props {
   state: CatalogState;
   today: string;
@@ -35,7 +35,8 @@ interface Props {
 function useSavedFilters(today: string) {
   const location = useLocation();
   const key = location.key;
-  const linked: unknown = location.state ?? addressQuery(location.search);
+  const given: unknown = isSyncState(location.state) ? null : location.state;
+  const linked: unknown = given ?? addressQuery(location.search);
   const state = useState(() => {
     const fresh = emptyFilters(today);
     return restoreFilters(key, fresh) ?? linkedFilters(linked, fresh) ?? fresh;
@@ -45,22 +46,6 @@ function useSavedFilters(today: string) {
     saveFilters(key, filters);
   }, [key, filters]);
   return state;
-}
-
-function SearchBox({ value, change }: { value: string; change: (query: string) => void }) {
-  return (
-    <FormField
-      field={{ label: 'חיפוש ספקים', hint: 'אפשר לחפש בשם ספק, בשם קודם או בתחום.' }}
-      input={{
-        ...usage('catalog.search'),
-        type: 'search',
-        value,
-        onChange: (e) => {
-          change(e.currentTarget.value);
-        },
-      }}
-    />
-  );
 }
 
 /** A quiet note while the catalog checks for newer data in the background. */
@@ -96,21 +81,37 @@ function fallbackFor(
   };
 }
 
+/** The category and the unit are answers (pills), so they do not count as detailed filters. */
+const DETAILED = [...PRIMARY, ...MORE].filter((key) => key !== 'category' && key !== 'unit');
+
+function countText(count: number): string {
+  if (count === 0) return 'אין ספקים מתאימים';
+  return count === 1 ? 'ספק אחד מתאים' : `${count.toLocaleString('he-IL')} ספקים מתאימים`;
+}
+
 export function CatalogResults({ state, today }: Props) {
   const [filters, setFilters] = useSavedFilters(today);
+  const search = useLocation().search;
+  const [all, setAll] = useState(() => new URLSearchParams(search).get('all') === '1');
   const current = reconcile(filters, state.suppliers),
     query = useDeferredValue(filters.query);
+  useAddressSync(current, all);
   const matches = filterCatalog(state.suppliers, { ...current, query });
+  const setQuery = (text: string) => {
+    // An emptied box keeps the results instead of jumping back to the opening screen.
+    if (!text && !current.category && !current.unit) setAll(true);
+    setFilters({ ...current, query: text });
+  };
   return (
     <>
       <RefreshStatus refreshing={state.refreshing} />
-      <search aria-label="חיפוש וסינון ספקים" className={styles.searchPanel}>
-        <SearchBox
-          value={filters.query}
-          change={(query) => {
-            setFilters({ ...current, query });
-          }}
-        />
+      <SearchPanel
+        filters={current}
+        suppliers={state.suppliers}
+        setFilters={setFilters}
+        setQuery={setQuery}
+      />
+      <MoreFilters count={countSet(current, DETAILED, true)}>
         <FilterControls
           filters={current}
           suppliers={state.suppliers}
@@ -120,23 +121,17 @@ export function CatalogResults({ state, today }: Props) {
           replace={setFilters}
           count={matches.length}
         />
-        <ActiveFilters
-          filters={current}
-          suppliers={state.suppliers}
-          remove={(key) => {
-            setFilters(withoutTag(current, key));
-          }}
-          clear={() => {
-            setFilters(clearFilters(current));
-          }}
-        />
-      </search>
+      </MoreFilters>
+      <div className={answers.live}>
+        <StatusMessage>{countText(matches.length)}</StatusMessage>
+      </div>
       <div aria-busy={query !== filters.query}>
         <Results
           key={`${state.version}:${JSON.stringify({ ...current, query })}`}
           suppliers={matches}
           today={today}
           reset={() => {
+            setAll(true);
             setFilters(emptyFilters(today));
           }}
           fallback={fallbackFor(state.suppliers, { ...current, query }, setFilters)}
