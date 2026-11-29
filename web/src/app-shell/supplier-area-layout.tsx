@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { Link, Outlet, useLocation, useNavigation } from 'react-router';
-import { Button } from '../ui/button.tsx';
+import { AccountMenu } from './account-menu.tsx';
 import { BrandLogo } from './brand-logo.tsx';
-import { getAdminSession } from '../data/rpc.ts';
-import { signOut } from '../features/auth/api/session.ts';
+import nav from './nav/nav.module.css';
 
 const AREA_NAME = 'האזור האישי לספקים';
 
 /**
- * The supplier area's own frame (supplier-portal-spec-he.md 6): the brand and the stripe of
- * the staff site, without its tabs or account menu, so a supplier never sees staff screens.
+ * The supplier area's own frame (supplier-portal-spec-he.md 6, navigation-spec-he.md 6): the
+ * upper tier of the staff bar with the area's name and the account card, without staff tabs or
+ * links, so a supplier never sees staff screens.
  */
 export function SupplierAreaLayout() {
   const busy = useNavigation().state !== 'idle';
@@ -22,18 +22,13 @@ export function SupplierAreaLayout() {
   return (
     <>
       <header className="shell-header">
-        <div className="shell-header-inner">
-          <Link to="/supplier-area" className="shell-brand">
-            <BrandLogo />
-            <span className="shell-brand-area">{AREA_NAME}</span>
+        <div className={nav.upper}>
+          <Link to="/supplier-area" className={nav.brand}>
+            <BrandLogo className={nav.logo} />
+            <span className={nav.areaName}>{AREA_NAME}</span>
           </Link>
-          {getAdminSession() && (
-            <form action={signOut}>
-              <Button type="submit" variant="quiet">
-                יציאה
-              </Button>
-            </form>
-          )}
+          <div aria-hidden="true" />
+          <AccountMenu area="supplier" />
         </div>
         <div className="shell-stripe" aria-hidden="true" data-busy={busy || undefined} />
       </header>

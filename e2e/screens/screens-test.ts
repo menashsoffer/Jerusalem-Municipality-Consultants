@@ -43,6 +43,11 @@ const SCREENS: Screen[] = [
   },
   { name: 'admin', path: '/admin', ready: heading('ניהול') },
   { name: 'engagement', path: '/engagement', ready: heading(/בקשות/) },
+  {
+    name: 'supplier-area-login',
+    path: '/supplier-area/login',
+    ready: heading('האזור האישי לספקי עיריית ירושלים'),
+  },
 ];
 
 test.beforeEach(async ({ page }) => {

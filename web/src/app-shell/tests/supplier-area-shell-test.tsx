@@ -34,12 +34,21 @@ describe('the supplier area frame', () => {
     ).toBeDefined();
     expect(document.title).toBe('האזור האישי לספקים | עיריית ירושלים');
     expect(screen.queryByRole('navigation')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'יציאה' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /יציאה/, hidden: true })).toBeNull();
   });
 
-  it('offers sign-out to a signed-in person', async () => {
-    vi.spyOn(rpc, 'getAdminSession').mockReturnValue({ token: 't', exp: 0, refresh: null });
+  it('opens an account card with sign-out and no staff links to a signed-in person', async () => {
+    const claims = Buffer.from(JSON.stringify({ email: 'office@supplier.test' })).toString(
+      'base64url',
+    );
+    const token = `x.${claims}.x`;
+    vi.spyOn(rpc, 'getAdminSession').mockReturnValue({ token, exp: 0, refresh: null });
     renderArea();
-    expect(await screen.findByRole('button', { name: 'יציאה' })).toBeDefined();
+    const card = await screen.findByRole('button', { name: /office/ });
+    expect(card.getAttribute('popovertarget')).toBe('account-menu');
+    const menu = document.getElementById('account-menu');
+    expect(menu?.textContent).toContain('office@supplier.test');
+    expect(screen.getByRole('button', { name: 'יציאה מהמערכת', hidden: true })).toBeDefined();
+    expect(screen.queryByRole('navigation', { name: 'החשבון שלי', hidden: true })).toBeNull();
   });
 });

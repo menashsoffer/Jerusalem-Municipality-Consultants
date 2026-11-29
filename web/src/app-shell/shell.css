@@ -16,42 +16,9 @@
     background: var(--color-surface);
     border-block-end: var(--border-width) solid var(--color-border);
   }
-  .shell-header-inner {
-    max-inline-size: var(--page-max-size);
-    margin-inline: auto;
-    padding-inline: var(--space-xl);
-    min-block-size: 4rem;
-    padding-block: var(--space-sm);
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-  }
   .shell-stripe {
     block-size: var(--stripe-size);
     background: var(--gradient-jlm);
-  }
-  .shell-brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    color: var(--color-brand);
-    font-size: var(--font-lg);
-    font-weight: var(--font-weight-title);
-    line-height: 1.2;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  /* The product logo. Its own file carries the name, so the header shows no extra title. */
-  /* The logo file has a white background; multiply lets the cream header show through it. */
-  .shell-logo {
-    display: block;
-    block-size: 4.5rem;
-    inline-size: auto;
-    mix-blend-mode: multiply;
-  }
-  .shell-brand-area {
-    padding-inline-start: var(--space-md);
-    border-inline-start: var(--border-width) solid var(--color-border);
   }
   /* While a screen loads the stripe's colors flow from right to left (layout.tsx). */
   .shell-stripe[data-busy] {
@@ -135,14 +102,6 @@
 
   /* Phones: tabs become a bottom bar; the top bar keeps the brand and the account link. */
   @media (width < 48rem) {
-    .shell-header-inner {
-      min-block-size: 3.5rem;
-      padding-inline: var(--space-lg);
-      justify-content: space-between;
-    }
-    .shell-logo {
-      block-size: 3.5rem;
-    }
     /* A focused field is scrolled clear of the bottom bar, not under it. */
     :root {
       scroll-padding-block-end: calc(3.5rem + env(safe-area-inset-bottom, 0px));

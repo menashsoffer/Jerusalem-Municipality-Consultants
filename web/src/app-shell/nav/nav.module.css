@@ -16,6 +16,7 @@
     justify-self: start;
     display: flex;
     align-items: center;
+    text-decoration: none;
   }
   /* The logo file has a white background; multiply lets the cream header show through it. */
   .logo {
@@ -23,6 +24,15 @@
     block-size: 3rem;
     inline-size: auto;
     mix-blend-mode: multiply;
+  }
+  /* The supplier area's name beside the logo (spec 6). */
+  .areaName {
+    margin-inline-start: var(--space-md);
+    padding-inline-start: var(--space-md);
+    border-inline-start: var(--border-width) solid var(--color-border);
+    color: var(--color-brand);
+    font-weight: var(--font-weight-title);
+    white-space: nowrap;
   }
   /* Quick search (spec 3.1): centred, up to 460px. On the catalog the slot stays empty. */
   .search {
