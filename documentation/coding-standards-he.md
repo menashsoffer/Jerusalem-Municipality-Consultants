@@ -13,6 +13,7 @@ Supabase הוא מרכז המערכת: בסיס הנתונים, ההזדהות, 
 | סכמה, הרשאות, RLS, פונקציות DB | SQL (PostgreSQL) | `supabase/migrations/` | המקור היחיד לסכמה. אין שינוי ידני בלוח הבקרה |
 | לוגיקה עסקית (מנוע הכללים) | TypeScript | `supabase/functions/_shared/` | קוד טהור, בלי תלויות ובלי גישה לרשת. רץ ב-Deno וב-Node |
 | נקודות קצה בשרת | TypeScript (Deno) | `supabase/functions/<שם-בקו-מפריד>/index.ts` | Edge Functions דקות שקוראות ללוגיקה מ-`_shared` |
+| שכבת השרת של האתר | TypeScript (Deno), Hono ו-Kysely | `supabase/functions/api/` | ראוטר, סרביסים ושאילתות בטרנזקציה כמשתמש. ראו החלטה 0007 ו-[מדריך שכבת השרת](server-layer-guide-he.md) |
 | האתר | TypeScript, React | `web/` (מקור). הפלט נבנה ב-Actions ואינו נשמר בריפו | ראו החלטות 0001, 0003 ו-0006, ו-`react-guide-he.md` |
 | חילוץ נתונים ו-OCR מ-PDF ו-Excel | Python 3.12 | `scripts/` (יעבור ל-`pipeline/`) | עבודת אצווה, מקומית או ב-GitHub Actions. כותבת לטבלאות הביניים בלבד. ראו החלטות 0004 ו-0005 |
 | בדיקות | כמו הקוד הנבדק | `supabase/functions/tests/<נושא>-test.ts` ל-TypeScript (המוסכמה של Supabase), `tests/` ל-Python ול-RLS | ראו סעיף 6 |
@@ -85,6 +86,7 @@ Supabase הוא מרכז המערכת: בסיס הנתונים, ההזדהות, 
 - שם בקו מפריד (`route-check`), קובץ `index.ts`, וקוד משותף ב-`_shared/`.
 - עדיף מעט פונקציות גדולות מהרבה קטנות. נקודת הקצה רק מפרסרת קלט, בודקת אותו, קוראת ללוגיקה ב-`_shared` ומחזירה JSON.
 - `verify_jwt` נשאר פעיל, אלא אם יש החלטה מתועדת אחרת.
+- פעולה חדשה שהאתר קורא לה נכתבת בשכבת השרת (`supabase/functions/api/`) ולא כפונקציית SQL חדשה, לפי [מדריך שכבת השרת](server-layer-guide-he.md). פונקציית SQL חדשה רק לטריגר, למדיניות RLS, למשימה מתוזמנת במסד או לקריאה כבדה, עם נימוק.
 - תלויות עם גרסה נעולה (`npm:pkg@x.y.z`).
 
 ## 6. בדיקות
