@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { Button } from '../../ui/button.tsx';
 import { Dialog } from '../../ui/dialog.tsx';
 import { useCatalogSnapshot } from '../../data/react-catalog.ts';
@@ -60,6 +60,13 @@ export function AssistantChat({ asker = ask }: { asker?: typeof ask }) {
   const inputId = useId();
   const [question, setQuestion] = useState('');
   const { lines, waiting, send } = useConversation(asker);
+  const log = useRef<HTMLOListElement>(null);
+  // The dialog keeps its size and only the conversation scrolls: a new line is shown from its
+  // first word, so a long answer is read from the top.
+  useEffect(() => {
+    const newest = log.current?.lastElementChild;
+    newest?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [lines]);
   function submit(event?: SyntheticEvent): void {
     event?.preventDefault();
     const text = question.trim();
@@ -72,12 +79,14 @@ export function AssistantChat({ asker = ask }: { asker?: typeof ask }) {
   }
   return (
     <div className={styles.chat}>
-      <ol className={styles.log} role="log" aria-label="השיחה עם מנש">
+      <ol ref={log} className={styles.log} role="log" aria-label="השיחה עם מנש">
         {lines.map((line) => (
           <LineView key={line.id} line={line} />
         ))}
       </ol>
-      <p role="status">{waiting ? 'מנש חושב…' : ''}</p>
+      <p className={styles.thinking} role="status">
+        {waiting ? 'מנש חושב…' : ''}
+      </p>
       <form className={styles.form} onSubmit={submit}>
         <label htmlFor={inputId}>השאלה שלך</label>
         <textarea

@@ -31,23 +31,34 @@
     border: 0.125rem solid var(--color-surface);
     border-radius: var(--radius-pill);
   }
+  /* A fixed size: answers scroll inside the conversation, so the dialog never grows or jumps. */
   .chat {
     display: grid;
-    gap: var(--space-md);
-    inline-size: min(26rem, 100%);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: var(--space-sm);
+    inline-size: min(32rem, calc(100vi - 6rem));
+    block-size: min(34rem, calc(100dvb - 10rem));
   }
   .log {
     display: grid;
     align-content: start;
     gap: var(--space-sm);
-    min-block-size: 12rem;
-    max-block-size: 50dvb;
+    min-block-size: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     margin: 0;
-    padding: 0;
+    padding: 0 0 var(--space-xs);
     list-style: none;
   }
+  /* Always one line tall, so "מנש חושב…" appearing and going does not move the box below it. */
+  .thinking {
+    min-block-size: 1lh;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
   .bubble {
+    max-inline-size: 85%;
     padding: var(--space-sm) var(--space-md);
     border-radius: var(--radius-panel);
     white-space: pre-wrap;
@@ -69,22 +80,22 @@
   }
   .question {
     inline-size: 100%;
-    min-block-size: 4.5rem;
+    block-size: 4.5rem;
     padding: var(--space-sm);
     border: var(--border-width) solid var(--color-input-border);
     border-radius: var(--radius-control);
-    resize: vertical;
+    resize: none;
   }
   @media (width < 48rem) {
     .launcher {
       inset-block-end: calc(3.5rem + var(--space-md) + env(safe-area-inset-bottom, 0px));
     }
+  }
+  /* Phones: the dialog is a full-width sheet (ui/panel.module.css), the chat fills it. */
+  @media (width < 40rem) {
     .chat {
       inline-size: 100%;
-    }
-    .log {
-      max-block-size: none;
-      min-block-size: 55dvb;
+      block-size: calc(100dvb - 9rem);
     }
   }
 }

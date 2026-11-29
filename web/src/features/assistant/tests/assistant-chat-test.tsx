@@ -1,5 +1,5 @@
 // The "מנש" button and chat: shown to administrators only, answers shown as text.
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import * as catalog from '../../../data/react-catalog.ts';
@@ -9,6 +9,11 @@ import type { Reply } from '../api/ask.ts';
 import { AssistantChat, AssistantLauncher } from '../assistant-chat.tsx';
 
 afterEach(cleanup);
+// jsdom has no layout; the chat shows each new line from its start.
+const scrolled = vi.fn();
+beforeEach(() => {
+  Element.prototype.scrollIntoView = scrolled;
+});
 
 function signedInAs(role: Role | null): void {
   const access: Access | null = role
@@ -67,6 +72,10 @@ describe('the chat', () => {
     expect(document.querySelector('script')).toBeNull();
     expect(screen.getByRole('log').textContent).toContain('<script>x</script>');
     expect((box as HTMLTextAreaElement).value).toBe('');
+    expect(scrolled).toHaveBeenLastCalledWith({
+      block: 'start',
+      behavior: 'smooth',
+    });
   });
 
   it('shows a refusal as a line in the conversation', async () => {
