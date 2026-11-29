@@ -38,6 +38,8 @@ test('a member answers the category and unit questions, and the search survives 
     .getByRole('link', { name: /^פרטי ספק:/ })
     .first()
     .click();
+  // The catalog has an h1 too, so wait for the supplier address before going back.
+  await expect(page).toHaveURL(/#\/supplier\//);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.goBack();
   await expect(page).toHaveURL(/cat=.*&unit=/);
