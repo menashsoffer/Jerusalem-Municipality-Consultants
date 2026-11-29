@@ -7,6 +7,7 @@ import {
   COULD_NOT_FINISH,
   CUT_NOTE,
   RESULT_LIMIT,
+  ROLE_LINE,
   TOOL_RULES,
 } from '../_shared/assistant/messages.ts';
 
@@ -56,7 +57,7 @@ function setup(models: () => unknown, rpc: { status: number; body: unknown }) {
       { apiKey: 'ak', system: 'S', question: 'q', tools: { env: ENV, token: 'tok', fetcher } },
       fetcher,
     );
-  return { seen, run };
+  return { seen, run, fetcher };
 }
 
 const sequence = (...replies: unknown[]) => {
@@ -110,6 +111,36 @@ describe('runLoop', () => {
     const result = await w.run();
     assert.ok(result.ok);
     assert.equal(result.answer, 'ביניים');
+  });
+
+  it('puts the role line first, admin by default', async () => {
+    const w = setup(sequence(text('ok')), { status: 200, body: {} });
+    await w.run();
+    const sent = modelCalls(w.seen)[0]?.body.messages as { content: unknown }[];
+    assert.equal(sent[0]?.content, `${ROLE_LINE}\n\nq`);
+    const viewer = 'תפקיד המשתמש: צופה (viewer)';
+    const tools = { env: ENV, token: 'tok', fetcher: w.fetcher };
+    await runLoop({ apiKey: 'ak', system: 'S', question: 'q', roleLine: viewer, tools }, w.fetcher);
+    const again = modelCalls(w.seen)[1]?.body.messages as { content: unknown }[];
+    assert.equal(again[0]?.content, `${viewer}\n\nq`);
+  });
+
+  it('shows every tool result to the observer', async () => {
+    const w = setup(sequence(use('home_overview', {}), use('nope', {}, 't2'), text('ok')), {
+      status: 200,
+      body: { n: 1 },
+    });
+    const results: [string, boolean][] = [];
+    const tools = { env: ENV, token: 'tok', fetcher: w.fetcher };
+    const options = { apiKey: 'ak', system: 'S', question: 'q', tools };
+    await runLoop(
+      { ...options, onTool: (name, out) => results.push([name, out.isError]) },
+      w.fetcher,
+    );
+    assert.deepEqual(results, [
+      ['home_overview', false],
+      ['nope', true],
+    ]);
   });
 
   it('sums usage over rounds and lists distinct tool names in call order', async () => {

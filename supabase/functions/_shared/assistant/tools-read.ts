@@ -30,7 +30,7 @@ export const TOOLS_READ: readonly ToolDefinition[] = [
   },
   {
     name: 'load_control',
-    description: `Returns the current workload of the consultants. ${REFUSAL}`,
+    description: `Returns the data load status: jobs, imports, registry reviews. ${REFUSAL}`,
     input_schema: EMPTY,
   },
   {

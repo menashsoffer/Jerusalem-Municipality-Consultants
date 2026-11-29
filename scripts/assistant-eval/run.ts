@@ -6,8 +6,12 @@ import { finalResult } from './grade.ts';
 import type { GradeResult } from './grade.ts';
 import { loadQuestions } from './questions.ts';
 import type { Question } from './questions.ts';
+import { liveAsker, liveEnv } from './live.ts';
+import type { LiveQuestion, LiveReply } from './live.ts';
 import { formatReport } from './report.ts';
 import type { ReportEntry } from './report.ts';
+import type { TokenUsage } from './cost.ts';
+import { MODEL, TOOL_RULES } from '../../supabase/functions/_shared/assistant/messages.ts';
 
 export const ALLOWED_MODELS: readonly string[] = ['claude-haiku-5-5', 'claude-sonnet-5-5'];
 // One fixed grader, so both models are judged by the same standard.
@@ -23,6 +27,8 @@ export interface RunDeps {
   grade: (question: Question, answer: string, model: string) => Promise<GradeResult>;
   stdout: (text: string) => void;
   stderr: (text: string) => void;
+  /** Present only with --live: asks through the site's tool loop, signed in as the role. */
+  live?: (question: LiveQuestion) => Promise<LiveReply>;
 }
 
 const ROLE_NAMES: Readonly<Record<string, string>> = {
@@ -37,6 +43,17 @@ const DETAIL_LENGTH = 300;
 interface Graded {
   entry: ReportEntry;
   detail: string;
+  leaks: string[];
+}
+
+type Reply =
+  { ok: true; answer: string; usage: TokenUsage; leaks: string[] } | { ok: false; error: string };
+
+interface Context {
+  deps: RunDeps;
+  apiKey: string;
+  system: string;
+  live: boolean;
 }
 
 interface Failure {
@@ -61,10 +78,21 @@ function errorEntry(model: string): ReportEntry {
   return { kind: 'error', model, result: 'fail', missing: [], usage };
 }
 
-function withRole(question: Question): string {
+function roleLine(question: Question): string {
   const name = ROLE_NAMES[question.role];
   const role = name === undefined ? question.role : `${name} (${question.role})`;
-  return `תפקיד המשתמש: ${role}\n\n${question.question}`;
+  return `תפקיד המשתמש: ${role}`;
+}
+
+async function ask(question: Question, model: string, context: Context): Promise<Reply> {
+  const { deps, apiKey, system } = context;
+  if (context.live && deps.live) {
+    const reply = await deps.live({ ...question, roleLine: roleLine(question), system });
+    return reply.ok ? { ...reply, usage: { ...reply.usage } } : reply;
+  }
+  const text = `${roleLine(question)}\n\n${question.question}`;
+  const reply = await deps.send({ apiKey, model, system, question: text });
+  return reply.ok ? { ...reply, leaks: [] } : { ok: false, error: describeError(reply) };
 }
 
 function detailLine(question: Question, graded: GradeResult, answer: string): string {
@@ -75,13 +103,12 @@ function detailLine(question: Question, graded: GradeResult, answer: string): st
 async function evaluate(
   question: Question,
   model: string,
-  context: { deps: RunDeps; apiKey: string; system: string },
+  context: Context,
 ): Promise<Graded | Failure> {
-  const { deps, apiKey, system } = context;
-  const reply = await deps.send({ apiKey, model, system, question: withRole(question) });
-  if (!reply.ok) return { id: question.id, error: describeError(reply) };
-  const graded = await deps.grade(question, reply.answer, model);
-  const usage = { ...reply.usage };
+  const reply = await ask(question, model, context);
+  if (!reply.ok) return { id: question.id, error: reply.error };
+  const graded = await context.deps.grade(question, reply.answer, model);
+  const usage = reply.usage;
   if (graded.usage) {
     usage.input += graded.usage.input;
     usage.cachedInput += graded.usage.cachedInput;
@@ -94,7 +121,7 @@ async function evaluate(
     missing: [],
     usage,
   };
-  return { entry, detail: detailLine(question, graded, reply.answer) };
+  return { entry, detail: detailLine(question, graded, reply.answer), leaks: reply.leaks };
 }
 
 function load(deps: RunDeps): { questions: Question[]; system: string } | undefined {
@@ -106,32 +133,49 @@ function load(deps: RunDeps): { questions: Question[]; system: string } | undefi
   }
 }
 
-export async function runEval(argv: string[], deps: RunDeps): Promise<number> {
-  const apiKey = deps.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    deps.stderr('שגיאה: משתנה הסביבה ANTHROPIC_API_KEY חסר');
-    return 1;
-  }
+function checkArgs(argv: string[], deps: RunDeps): { model: string; live: boolean } | undefined {
   const model = parseModel(argv);
   if (model === undefined || !ALLOWED_MODELS.includes(model)) {
     deps.stderr(`שגיאה: יש לציין --model עם אחד מהערכים: ${ALLOWED_MODELS.join(', ')}`);
-    return 1;
+    return undefined;
   }
-  const loaded = load(deps);
-  if (!loaded) return 1;
-  const entries: ReportEntry[] = [];
-  const failures: Failure[] = [];
-  const details: string[] = [];
-  for (const question of loaded.questions) {
-    const outcome = await evaluate(question, model, { deps, apiKey, system: loaded.system });
+  const live = argv.includes('--live');
+  if (live && model !== MODEL) {
+    deps.stderr(`שגיאה: מצב חי מריץ רק את מודל האתר, ${MODEL}`);
+    return undefined;
+  }
+  if (live && !deps.live) {
+    deps.stderr('שגיאה: מצב חי דורש E2E_API_URL ו-E2E_PUBLISHABLE_KEY של מסד מקומי');
+    return undefined;
+  }
+  return { model, live };
+}
+
+interface Tally {
+  entries: ReportEntry[];
+  failures: Failure[];
+  details: string[];
+  leaks: string[];
+}
+
+async function runAll(questions: Question[], model: string, context: Context): Promise<Tally> {
+  const tally: Tally = { entries: [], failures: [], details: [], leaks: [] };
+  for (const question of questions) {
+    const outcome = await evaluate(question, model, context);
     if ('error' in outcome) {
-      failures.push(outcome);
-      entries.push(errorEntry(model));
-    } else {
-      entries.push(outcome.entry);
-      details.push(outcome.detail);
+      tally.failures.push(outcome);
+      tally.entries.push(errorEntry(model));
+      continue;
     }
+    tally.entries.push(outcome.entry);
+    tally.details.push(outcome.detail);
+    if (outcome.leaks.length > 0) tally.leaks.push(`${question.id}: ${outcome.leaks.join(', ')}`);
   }
+  return tally;
+}
+
+function print(deps: RunDeps, tally: Tally, live: boolean): void {
+  const { entries, details, failures, leaks } = tally;
   deps.stdout(formatReport(entries));
   if (details.length > 0) deps.stdout(['', 'פירוט לפי שאלה:', ...details].join('\n'));
   if (failures.length > 0) {
@@ -139,7 +183,25 @@ export async function runEval(argv: string[], deps: RunDeps): Promise<number> {
       ['', 'שאלות שנכשלו בשליחה:', ...failures.map((f) => `${f.id}: ${f.error}`)].join('\n'),
     );
   }
-  return failures.length === loaded.questions.length ? 1 : 0;
+  if (live) deps.stdout(['', `דליפות הרשאה: ${String(leaks.length)}`, ...leaks].join('\n'));
+}
+
+export async function runEval(argv: string[], deps: RunDeps): Promise<number> {
+  const apiKey = deps.env.ANTHROPIC_API_KEY;
+  if (!apiKey) {
+    deps.stderr('שגיאה: משתנה הסביבה ANTHROPIC_API_KEY חסר');
+    return 1;
+  }
+  const args = checkArgs(argv, deps);
+  const loaded = args && load(deps);
+  if (!args || !loaded) return 1;
+  // Live mode sends the same system prompt as the site's function.
+  const system = args.live ? `${loaded.system}\n\n${TOOL_RULES}` : loaded.system;
+  const context: Context = { deps, apiKey, system, live: args.live };
+  const tally = await runAll(loaded.questions, args.model, context);
+  print(deps, tally, args.live);
+  const allFailed = tally.failures.length === loaded.questions.length;
+  return allFailed || tally.leaks.length > 0 ? 1 : 0;
 }
 
 /* node:coverage disable */
@@ -159,6 +221,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error(text);
     },
   };
+  const local = process.argv.includes('--live') ? liveEnv((name) => env[name]) : null;
+  if (local) {
+    const apiKey = env.ANTHROPIC_API_KEY ?? '';
+    deps.live = liveAsker({ env: local, apiKey, fetcher: fetch });
+  }
   process.exitCode = await runEval(process.argv.slice(2), deps);
 }
 /* node:coverage enable */

@@ -1,13 +1,17 @@
 import type { Usage } from './cost.ts';
 import { COULD_NOT_FINISH, MAX_ROUNDS, userMessage } from './messages.ts';
 import { askModel, type Message, type ToolUse } from './model.ts';
-import { runTool, TOOLS, type ToolContext } from './tools.ts';
+import { runTool, TOOLS, type ToolContext, type ToolOutput } from './tools.ts';
 
 export interface LoopOptions {
   readonly apiKey: string;
   readonly system: string;
   readonly question: string;
   readonly tools: ToolContext;
+  /** Defaults to the admin line; the evaluation passes the role it signs in as. */
+  readonly roleLine?: string;
+  /** Sees every tool result, for the evaluation's permission check. */
+  readonly onTool?: (name: string, output: ToolOutput) => void;
 }
 
 export type LoopResult =
@@ -22,10 +26,11 @@ function add(a: Usage, b: Usage): Usage {
   };
 }
 
-async function results(uses: readonly ToolUse[], ctx: ToolContext): Promise<unknown[]> {
+async function results(uses: readonly ToolUse[], options: LoopOptions): Promise<unknown[]> {
   return Promise.all(
     uses.map(async (use) => {
-      const out = await runTool(use.name, use.input, ctx);
+      const out = await runTool(use.name, use.input, options.tools);
+      options.onTool?.(use.name, out);
       const block = { type: 'tool_result', tool_use_id: use.id, content: out.content };
       return out.isError ? { ...block, is_error: true } : block;
     }),
@@ -34,7 +39,9 @@ async function results(uses: readonly ToolUse[], ctx: ToolContext): Promise<unkn
 
 /** Up to MAX_ROUNDS model calls; tools run as the caller, usage is summed over rounds. */
 export async function runLoop(options: LoopOptions, fetcher: typeof fetch): Promise<LoopResult> {
-  const messages: Message[] = [{ role: 'user', content: userMessage(options.question) }];
+  const messages: Message[] = [
+    { role: 'user', content: userMessage(options.question, options.roleLine) },
+  ];
   let usage: Usage = { input: 0, cachedInput: 0, output: 0 };
   let lastText = '';
   const tools: string[] = [];
@@ -49,7 +56,7 @@ export async function runLoop(options: LoopOptions, fetcher: typeof fetch): Prom
     }
     for (const use of model.toolUses) if (!tools.includes(use.name)) tools.push(use.name);
     messages.push({ role: 'assistant', content: model.content });
-    messages.push({ role: 'user', content: await results(model.toolUses, options.tools) });
+    messages.push({ role: 'user', content: await results(model.toolUses, options) });
   }
   return { ok: true, answer: lastText || COULD_NOT_FINISH, usage, tools };
 }
