@@ -11,7 +11,7 @@ const TODAY = '2026-11-16';
 function page() {
   const value = state();
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={['/?all=1']}>
       <CatalogBrowser state={value} today={TODAY} />
     </MemoryRouter>,
   );
