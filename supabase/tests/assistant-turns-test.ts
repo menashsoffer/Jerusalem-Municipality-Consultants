@@ -92,4 +92,20 @@ describe('assistant_turns', () => {
       await assert.rejects(as(db, u, () => db.query('select private.assistant_purge_old_text()')));
     }
   });
+
+  // The function writes with the secret key, which is the service_role, not the owner. Production
+  // gives new public tables no insert or select to service_role, so the grant must be explicit.
+  it('lets the service role write and read back the log', async () => {
+    await db.exec('set role service_role');
+    try {
+      const r = await db.query<{ id: string }>(
+        `insert into public.assistant_turns (user_id, model, question)
+         values ($1, 'm', 'q') returning id`,
+        [USERS.admin],
+      );
+      assert.equal(r.rows.length, 1);
+    } finally {
+      await db.exec('reset role');
+    }
+  });
 });
