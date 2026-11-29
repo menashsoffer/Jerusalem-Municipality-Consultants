@@ -5,6 +5,8 @@ import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { DataError } from '../../data/client.ts';
 import { Skeleton } from '../../ui/skeleton.tsx';
 import { replaceShortlist, useShortlist } from '../../lib/shortlist.ts';
+import { clearAmount } from '../../lib/shortlist-amount.ts';
+import { AmountField } from './components/amount-field.tsx';
 import { PageHeader } from '../../ui/page-header.tsx';
 import { Button } from '../../ui/button.tsx';
 import controls from '../../ui/control.module.css';
@@ -39,12 +41,14 @@ function ShortlistBar() {
           </>
         )}
       </p>
+      <AmountField />
       <div className={styles.shortlistActions}>
         <Button
           variant="quiet"
           data-usage="shortlist.clear"
           onClick={() => {
             replaceShortlist([]);
+            clearAmount();
           }}
         >
           ניקוי

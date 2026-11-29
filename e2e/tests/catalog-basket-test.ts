@@ -14,6 +14,10 @@ test('a member adds a supplier from a row and the request bar fits a phone', asy
   );
   const bar = page.getByRole('region', { name: 'בקשת התקשרות' });
   await expect(bar.getByRole('link', { name: 'המשך לבקשת התקשרות' })).toBeInViewport();
+  const amount = bar.getByLabel('סכום משוער בש״ח');
+  await amount.fill('250000');
+  await expect(amount).toHaveValue('250,000');
+  await expect(amount).toBeInViewport();
   await expectNoSidewaysScroll(page);
   await bar.getByRole('button', { name: 'ניקוי' }).click();
   await expect(bar).toBeHidden();
