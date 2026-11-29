@@ -5,7 +5,7 @@ import { sql } from '../support/db.ts';
 const SUPPLIER = 'עמותת דמה לייעוץ';
 
 async function newRequest(staff: Page, subject: string): Promise<void> {
-  await staff.goto('/#/catalog');
+  await staff.goto('/#/catalog?all=1');
   await staff.getByRole('link', { name: SUPPLIER }).first().click();
   await staff.getByRole('button', { name: 'הוספה לבקשת התקשרות' }).click();
   await staff.goto('/#/engagement');

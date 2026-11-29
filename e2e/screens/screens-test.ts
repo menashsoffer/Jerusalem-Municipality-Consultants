@@ -30,7 +30,7 @@ const SCREENS: Screen[] = [
     name: 'catalog',
     path: '/catalog',
     ready: async (page) => {
-      await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
+      await expect(page.getByRole('heading', { level: 2, name: 'מה אתה מחפש?' })).toBeVisible();
     },
   },
   { name: 'supplier-new', path: '/supplier/new', ready: heading(/הוספת ספק/) },
@@ -65,7 +65,7 @@ for (const screen of SCREENS) {
 }
 
 test('the account menu opens from the card with its links and sign-out', async ({ page }) => {
-  await page.goto('/#/catalog');
+  await page.goto('/#/catalog?all=1');
   await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
   await page.getByRole('button', { name: /admin/ }).click();
   const links = page.getByRole('navigation', { name: 'החשבון שלי' });

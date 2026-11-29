@@ -44,3 +44,28 @@ export function state(): CatalogState {
     timings: { request_ms: '0', model_ms: '0' },
   };
 }
+
+/**
+ * Thirteen suppliers over thirteen root categories: supplier j sits in categories k0..kj, so
+ * category ki holds 13 - i suppliers and the counts all differ.
+ */
+export function manyState(): CatalogState {
+  const base = state();
+  const [first] = base.suppliers;
+  const member = first?.memberships[0];
+  assert.ok(first && member);
+  const category = (i: number) => ({
+    categoryId: `k${String(i)}`,
+    categoryName: `תחום ${String(i)}`,
+    parentCategoryId: null,
+    parentCategoryName: '',
+  });
+  const many = Array.from({ length: 13 }, (_, j) => ({
+    ...first,
+    id: `s${String(j)}`,
+    name: `ספק דמה ${String(j)}`,
+    searchNames: [`ספק דמה ${String(j)}`],
+    memberships: [{ ...member, categories: Array.from({ length: j + 1 }, (_, i) => category(i)) }],
+  }));
+  return { ...base, suppliers: many };
+}

@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { CatalogBrowser } from '../components/catalog-browser.tsx';
 import { filterCatalog } from '../../../catalog-filter.ts';
 import { emptyFilters } from '../model/filters.ts';
-import { state, suppliers } from './fixture.ts';
+import { manyState, state, suppliers } from './fixture.ts';
 
 const TODAY = '2026-11-16';
 
@@ -14,12 +14,12 @@ function Probe() {
   return <output data-testid="url">{location.pathname + location.search}</output>;
 }
 
-function page() {
+function page(value = state()) {
   render(
     <MemoryRouter initialEntries={['/catalog']}>
       <Routes>
         <Route path="/supplier/:id" element={<p>דף ספק</p>} />
-        <Route path="*" element={<CatalogBrowser state={state()} today={TODAY} />} />
+        <Route path="*" element={<CatalogBrowser state={value} today={TODAY} />} />
       </Routes>
       <Probe />
     </MemoryRouter>,
@@ -43,6 +43,16 @@ describe('guided box', () => {
     expect(screen.getAllByRole('option').length).toBeGreaterThan(0);
     const count = screen.getAllByRole('option').length;
     expect(screen.getByText(`${String(count)} הצעות`).getAttribute('role')).toBe('status');
+  });
+
+  it('controls its listbox and caps a group at four options', async () => {
+    const box = page(manyState());
+    const list = screen.getByRole('listbox', { hidden: true });
+    expect(box.getAttribute('aria-controls')).toBe(list.id);
+    await userEvent.type(box, 'ספק דמה');
+    expect(
+      within(screen.getByRole('group', { name: 'ספקים' })).getAllByRole('option'),
+    ).toHaveLength(4);
   });
 
   it('moves the active option with the arrows and closes with Escape', async () => {
