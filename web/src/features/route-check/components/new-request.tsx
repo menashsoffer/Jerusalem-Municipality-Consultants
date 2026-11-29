@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router';
 import { Button } from '../../../ui/button.tsx';
 import { FormActions } from '../../../ui/form-actions.tsx';
 import { toggleShortlist } from '../../../lib/shortlist.ts';
+import { storedAmount } from '../../../lib/shortlist-amount.ts';
 import { clearDraft, readDraft, writeDraft } from '../../../lib/form-draft.ts';
 import controls from '../../../ui/control.module.css';
 import type { EngagementData } from '../api/engagement.ts';
@@ -50,10 +51,15 @@ const VALUES = z.object({
  * 5.2). A saved request is never kept: the next new request must not edit it.
  */
 function useEntry() {
-  const [entry, setEntry] = useState<Entry>(() => ({
-    values: readDraft(DRAFT, VALUES) ?? EMPTY_ENTRY.values,
-    saved: null,
-  }));
+  const [entry, setEntry] = useState<Entry>(() => {
+    const values = readDraft(DRAFT, VALUES) ?? EMPTY_ENTRY.values;
+    const amount = storedAmount();
+    const filled =
+      values.estimated_value === '' && amount !== null
+        ? { ...values, estimated_value: String(amount) }
+        : values;
+    return { values: filled, saved: null };
+  });
   /** Clearing remounts the form, whose fields hold what was typed. */
   const [round, setRound] = useState(0);
   function keep(next: Entry): void {
