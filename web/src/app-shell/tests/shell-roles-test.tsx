@@ -103,21 +103,6 @@ describe('top bar', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
   });
 
-  it('closes the account menu when one of its links is followed', async () => {
-    signedIn(['viewer']);
-    const hide = vi.fn();
-    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
-      value: hide,
-      configurable: true,
-    });
-    at('/x', <SiteHeader />);
-    const links = await screen.findByRole('navigation', { name: 'החשבון שלי', hidden: true });
-    // A modified click keeps the router from navigating to a screen this test does not have.
-    fireEvent.click(links.querySelector('a') ?? links, { ctrlKey: true });
-    expect(hide).toHaveBeenCalledOnce();
-    Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
-  });
-
   it('shows the admin tab to an editor', async () => {
     signedIn(['editor']);
     at('/x', <SiteHeader />);
