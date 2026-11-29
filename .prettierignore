@@ -9,6 +9,7 @@ package-lock.json
 
 # Generated database types
 web/src/database.types.ts
+supabase/functions/api/server/database.types.ts
 /e2e-dist/
 /test-results/
 /playwright-report/
