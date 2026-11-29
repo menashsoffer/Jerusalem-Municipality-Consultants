@@ -1,4 +1,3 @@
 # Edge Functions that go to staging only, one name per line, on top of deployed.txt.
 # For trying a function before it may reach production (for example, measuring it).
 # The production job never reads this file. Lines starting with # are ignored.
-api
