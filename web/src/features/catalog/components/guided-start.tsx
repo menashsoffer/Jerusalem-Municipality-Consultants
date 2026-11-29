@@ -11,6 +11,8 @@ import { EMPTY_SEARCH_STATE, writeSearchState } from '../model/search-state.ts';
 import type { SearchState } from '../model/search-state.ts';
 import type { SuggestionCategory } from '../model/suggestions.ts';
 import { GuidedBox, type GuidedPick } from './guided-box.tsx';
+import { recordSearch } from '../model/popular-searches.ts';
+import { PopularSearches } from './popular-searches.tsx';
 import styles from './guided.module.css';
 
 interface Props {
@@ -73,17 +75,21 @@ function useStartData(state: CatalogState, today: string) {
   return { categories, ranked, total };
 }
 
-export function GuidedStart({ state, today }: Props) {
-  const go = useGo();
+function usePick(categories: SuggestionCategory[], go: Go) {
   const navigate = useNavigate();
-  const [showAll, setShowAll] = useState(false);
-  const { categories, ranked, total } = useStartData(state, today);
-  const rest = ranked.length - TOP_CATEGORIES;
-  const pick = ({ kind, id }: GuidedPick) => {
+  return ({ kind, id }: GuidedPick) => {
     if (kind === 'supplier') void navigate(`/supplier/${encodeURIComponent(id)}`);
     else if (kind === 'unit') go({ unit: id });
     else go({ cat: categories.find((c) => c.id === id)?.parentId ?? id });
   };
+}
+
+export function GuidedStart({ state, today }: Props) {
+  const go = useGo();
+  const [showAll, setShowAll] = useState(false);
+  const { categories, ranked, total } = useStartData(state, today);
+  const rest = ranked.length - TOP_CATEGORIES;
+  const pick = usePick(categories, go);
   return (
     <section className={styles.start} aria-labelledby="guided-heading">
       <h2 id="guided-heading" className={styles.heading}>
@@ -95,6 +101,12 @@ export function GuidedStart({ state, today }: Props) {
         categories={categories}
         onPick={pick}
         onSearch={(q) => {
+          recordSearch(q);
+          go({ q });
+        }}
+      />
+      <PopularSearches
+        run={(q) => {
           go({ q });
         }}
       />

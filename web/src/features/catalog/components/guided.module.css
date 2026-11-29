@@ -143,4 +143,15 @@
   .allLink {
     color: var(--color-muted);
   }
+  .popular {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: center;
+  }
+  .popularTitle {
+    margin: 0;
+    font-size: var(--font-small);
+    font-weight: var(--font-weight-label);
+    color: var(--color-muted);
+  }
 }

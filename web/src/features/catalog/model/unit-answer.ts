@@ -12,6 +12,12 @@ export function selectedUnitKey(filters: Filters, entries: CountEntry[]): string
   return entries.some((entry) => entry.key === filters.registry) ? filters.registry : '';
 }
 
+/** The entries with the user's unit moved to the front; unchanged when it is not among them. */
+export function unitFirst(entries: CountEntry[], unitId: string | null): CountEntry[] {
+  const mine = entries.find((entry) => entry.key === unitId);
+  return mine ? [mine, ...entries.filter((entry) => entry !== mine)] : entries;
+}
+
 /** The filters after pressing `key`; pressing the pressed one, or "" ("לא משנה"), clears it. */
 export function answerUnit(
   filters: Filters,
