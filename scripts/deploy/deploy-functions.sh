@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
 # Deploys the Edge Functions listed in supabase/functions/deployed.txt to the linked project.
+# In the staging job (GITHUB_JOB=staging) it also deploys supabase/functions/deployed-staging.txt,
+# so a function can be tried on staging without ever reaching production.
 set -euo pipefail
 
-list="supabase/functions/deployed.txt"
-names=$(grep -v '^\s*#' "$list" | sed 's/\s//g' | grep -v '^$' || true)
+names_in() {
+  [ -f "$1" ] || return 0
+  grep -v '^\s*#' "$1" | sed 's/\s//g' | grep -v '^$' || true
+}
+
+names=$(names_in supabase/functions/deployed.txt)
+if [ "${GITHUB_JOB:-}" = "staging" ]; then
+  names=$(printf '%s\n%s\n' "$names" "$(names_in supabase/functions/deployed-staging.txt)" \
+    | grep -v '^$' | sort -u)
+fi
 if [ -z "$names" ]; then
-  echo "No functions listed in $list; nothing to deploy."
+  echo "No functions listed; nothing to deploy."
   exit 0
 fi
 for name in $names; do
