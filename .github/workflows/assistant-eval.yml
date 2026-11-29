@@ -33,8 +33,11 @@ jobs:
     steps:
       - name: Skip models that were not chosen
         id: pick
+        env:
+          CHOSEN: ${{ inputs.models }}
+          MODEL: ${{ matrix.model }}
         run: |
-          if [ "${{ inputs.models }}" = both ] || [ "${{ inputs.models }}" = "${{ matrix.model }}" ]; then
+          if [ "$CHOSEN" = both ] || [ "$CHOSEN" = "$MODEL" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.pick.outputs.run == 'true'
@@ -47,10 +50,11 @@ jobs:
         if: steps.pick.outputs.run == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ matrix.model }}
         run: |
-          node scripts/assistant-eval/run.ts --model "${{ matrix.model }}" | tee report.txt
+          node scripts/assistant-eval/run.ts --model "$MODEL" | tee report.txt
           {
-            echo "## ${{ matrix.model }}"
+            echo "## $MODEL"
             echo '```'
             cat report.txt
             echo '```'
