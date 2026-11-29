@@ -16,11 +16,16 @@ describe('assistant_turns', () => {
     await db.close();
   });
 
-  const insert = (user: string, owner?: string) =>
+  // Only the Edge Function writes the log, with the secret key: here, the database owner.
+  const serviceInsert = (user: string, extra = 'input_tokens', value = '0') =>
+    db.query(
+      `insert into public.assistant_turns (user_id, model, question, ${extra})
+       values ($1, 'm', 'q', ${value})`,
+      [user],
+    );
+  const userInsert = (user: string) =>
     as(db, user, () =>
-      owner === undefined
-        ? db.query("insert into public.assistant_turns (model, question) values ('m', 'q')")
-        : db.query("insert into public.assistant_turns (user_id, model) values ($1, 'm')", [owner]),
+      db.query("insert into public.assistant_turns (user_id, model) values ($1, 'm')", [user]),
     );
   const count = (user: string | null) =>
     as(db, user, async () => {
@@ -30,14 +35,18 @@ describe('assistant_turns', () => {
       return r.rows[0]?.n;
     });
 
-  it('defaults user_id and rejects a foreign one', async () => {
-    await insert(USERS.viewer);
-    await assert.rejects(insert(USERS.viewer, USERS.editor));
-    const r = await db.query<{ user_id: string }>('select user_id from public.assistant_turns');
-    assert.deepEqual(
-      r.rows.map((x) => x.user_id),
-      [USERS.viewer],
-    );
+  it('denies direct inserts to signed-in users', async () => {
+    await assert.rejects(userInsert(USERS.viewer));
+    await assert.rejects(userInsert(USERS.admin));
+    const r = await db.query('select 1 from public.assistant_turns');
+    assert.equal(r.rows.length, 0);
+  });
+
+  it('rejects negative tokens and cost from the service role', async () => {
+    for (const column of ['input_tokens', 'cached_input_tokens', 'output_tokens', 'cost_usd']) {
+      await assert.rejects(serviceInsert(USERS.viewer, column, '-1'), /nonneg/u);
+    }
+    await serviceInsert(USERS.viewer);
   });
 
   it('shows rows to the owner and admin only', async () => {
