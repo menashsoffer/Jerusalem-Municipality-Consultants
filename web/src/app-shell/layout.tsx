@@ -4,6 +4,7 @@ import { Outlet, useLocation, useMatches, useNavigation, useRevalidator } from '
 import type { RouteHandle } from './routes.tsx';
 import { SiteHeader } from './site-header.tsx';
 import { OfflineBanner } from './offline-banner.tsx';
+import { AssistantLauncher } from '../features/assistant/assistant-chat.tsx';
 
 const SITE_NAME = 'איתור ספקים';
 
@@ -79,6 +80,7 @@ export function Layout() {
       >
         <Outlet />
       </main>
+      <AssistantLauncher />
     </>
   );
 }

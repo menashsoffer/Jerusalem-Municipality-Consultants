@@ -1,0 +1,90 @@
+@layer features {
+  /* Bottom-left of every staff page (left is the inline end in RTL); above the phone tab bar. */
+  .launcher {
+    position: fixed;
+    inset-inline-end: var(--space-lg);
+    inset-block-end: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--layer-raised);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-brand);
+    font-size: var(--font-small);
+    font-weight: var(--font-weight-label);
+    cursor: pointer;
+  }
+  /* The logo colors are decoration only: a ring around the picture (DESIGN.md). */
+  .ring {
+    display: block;
+    padding: 0.1875rem;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-jlm);
+    box-shadow: var(--shadow-overlay);
+  }
+  .avatar {
+    display: block;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border: 0.125rem solid var(--color-surface);
+    border-radius: var(--radius-pill);
+  }
+  .chat {
+    display: grid;
+    gap: var(--space-md);
+    inline-size: min(26rem, 100%);
+  }
+  .log {
+    display: grid;
+    align-content: start;
+    gap: var(--space-sm);
+    min-block-size: 12rem;
+    max-block-size: 50dvb;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bubble {
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-panel);
+    white-space: pre-wrap;
+  }
+  .user {
+    justify-self: start;
+    background: var(--color-brand-soft);
+  }
+  .bot {
+    justify-self: end;
+    border: var(--border-width) solid var(--color-border);
+  }
+  .refused {
+    color: var(--color-muted);
+  }
+  .form {
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .question {
+    inline-size: 100%;
+    min-block-size: 4.5rem;
+    padding: var(--space-sm);
+    border: var(--border-width) solid var(--color-input-border);
+    border-radius: var(--radius-control);
+    resize: vertical;
+  }
+  @media (width < 48rem) {
+    .launcher {
+      inset-block-end: calc(3.5rem + var(--space-md) + env(safe-area-inset-bottom, 0px));
+    }
+    .chat {
+      inline-size: 100%;
+    }
+    .log {
+      max-block-size: none;
+      min-block-size: 55dvb;
+    }
+  }
+}
