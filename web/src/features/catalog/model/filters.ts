@@ -100,3 +100,13 @@ export function changeFilter(
   const next = { ...filters, [key]: value };
   return reconcile(next, suppliers);
 }
+/**
+ * The filters a no-result fallback leads to: only its query, category and unit. Every other
+ * filter is cleared, since an old sub-category, registry or validity can match nothing there.
+ */
+export function fallbackFilters(
+  today: string,
+  next: { q: string; cat: string; unit: string },
+): Filters {
+  return { ...emptyFilters(today), query: next.q, category: next.cat, unit: next.unit };
+}

@@ -1,7 +1,13 @@
 import { suppliers } from './fixture.ts';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { optionsFor, emptyFilters, changeFilter, reconcile } from '../model/filters.ts';
+import {
+  optionsFor,
+  emptyFilters,
+  changeFilter,
+  reconcile,
+  fallbackFilters,
+} from '../model/filters.ts';
 import {
   addressQuery,
   linkedFilters,
@@ -116,5 +122,19 @@ describe('a search in the address', () => {
   it('gives nothing without a query', () => {
     assert.equal(addressQuery(''), null);
     assert.equal(addressQuery('?q='), null);
+  });
+});
+
+describe('fallback filters', () => {
+  it('keeps only the query, category and unit of the fallback and clears the rest', () => {
+    const next = fallbackFilters('2026-11-29', { q: 'חשמל', cat: 'root', unit: '' });
+    assert.deepEqual(next, {
+      ...emptyFilters('2026-11-29'),
+      query: 'חשמל',
+      category: 'root',
+    });
+    assert.equal(next.subcategory, '');
+    assert.equal(next.registry, '');
+    assert.equal(next.validity, '');
   });
 });

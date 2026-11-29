@@ -5,7 +5,13 @@ import { LogoDots } from '../../../ui/logo-dots.tsx';
 import { StatusMessage } from '../../../ui/status-message.tsx';
 import { filterCatalog } from '../../../catalog-filter.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
-import { emptyFilters, reconcile, changeFilter, optionsFor } from '../model/filters.ts';
+import {
+  emptyFilters,
+  reconcile,
+  changeFilter,
+  optionsFor,
+  fallbackFilters,
+} from '../model/filters.ts';
 import {
   addressQuery,
   linkedFilters,
@@ -85,7 +91,7 @@ function fallbackFor(
       name: c.label,
     })),
     apply: (next) => {
-      setFilters({ ...current, query: next.q, category: next.cat, unit: next.unit });
+      setFilters(fallbackFilters(current.today, next));
     },
   };
 }
