@@ -47,9 +47,10 @@ export interface Harness {
   close(): Promise<void>;
 }
 
-export async function harness(): Promise<Harness> {
+/** The app over a migrated database holding `fixture` (the access fixture by default). */
+export async function harness(fixture = ACCESS_FIXTURE): Promise<Harness> {
   const pg = await migratedDatabase();
-  await pg.exec(ACCESS_FIXTURE);
+  await pg.exec(fixture);
   const keys = await signer();
   const logged: Harness['logged'] = [];
   const db = new Kysely<Database>({ dialect: new PGliteDialect({ pglite: pg }) });

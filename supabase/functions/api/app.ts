@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 
+import { approachRoutes } from './domains/approaches/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
 import { bearer } from './server/auth.ts';
@@ -47,6 +48,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   const app = guarded(deps);
   app.route('/me', meRoutes(deps));
   app.route('/engagements', engagementRoutes(deps));
+  app.route('/approaches', approachRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
