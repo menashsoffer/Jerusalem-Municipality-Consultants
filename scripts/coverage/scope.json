@@ -10,6 +10,7 @@
   "exclude": [
     "**/tests/**",
     "web/src/database.types.ts",
+    "supabase/functions/api/server/database.types.ts",
     "web/src/main.tsx",
     "scripts/bundle/check-bundle-size.ts",
     "scripts/coverage/check-coverage.ts",
