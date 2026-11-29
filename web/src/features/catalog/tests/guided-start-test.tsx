@@ -1,5 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import * as data from '../../../data/rpc.ts';
 import { userEvent } from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { CatalogBrowser } from '../components/catalog-browser.tsx';
@@ -100,6 +101,57 @@ describe('opening screen', () => {
     );
     expect(screen.queryByRole('heading', { name: 'מה אתה מחפש?' })).toBeNull();
     expect(screen.getAllByRole('link', { name: /^פרטי ספק:/ })).toHaveLength(1);
+  });
+
+  describe('popular searches and record_search', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    function mockRpc(home: () => Promise<unknown>) {
+      return vi.spyOn(data, 'rpc').mockImplementation((name) => {
+        if (name === 'home_overview') return home();
+        return Promise.resolve(null);
+      });
+    }
+
+    it('shows the first four terms and a press searches', async () => {
+      const terms = ['ספק', 'א', 'ב', 'ג', 'ד', 'ה'].map((term) => ({ term, count: 1 }));
+      mockRpc(() => Promise.resolve({ popular_searches: terms }));
+      page();
+      const group = await screen.findByRole('region', { name: 'חיפושים נפוצים' });
+      expect(within(group).getAllByRole('button')).toHaveLength(4);
+      await userEvent.click(within(group).getByRole('button', { name: 'ספק' }));
+      expect(screen.getByTestId('url').textContent).toBe(`/catalog?q=${encodeURIComponent('ספק')}`);
+      expect(screen.getByRole('searchbox', { name: 'חיפוש ספקים' })).toHaveProperty('value', 'ספק');
+      expect(screen.getAllByRole('link', { name: /^פרטי ספק:/ }).length).toBeGreaterThan(0);
+    });
+
+    it.each([
+      ['empty', () => Promise.resolve({ popular_searches: [] })],
+      ['rejected', () => Promise.reject(new Error('down'))],
+    ])('hides the group when the list is %s', async (_name, home) => {
+      const spy = mockRpc(home);
+      page();
+      await waitFor(() => {
+        expect(spy).toHaveBeenCalled();
+      });
+      expect(screen.queryByRole('region', { name: 'חיפושים נפוצים' })).toBeNull();
+      expect(screen.getByRole('heading', { name: 'מה אתה מחפש?' })).toBeDefined();
+    });
+
+    it('records a typed term once on Enter and not a blank one', async () => {
+      const spy = mockRpc(() => Promise.resolve({}));
+      page();
+      const box = screen.getByRole('combobox');
+      await userEvent.type(box, '   {Enter}');
+      const records = () => spy.mock.calls.filter(([name]) => name === 'record_search');
+      expect(records()).toHaveLength(0);
+      await userEvent.clear(box);
+      await userEvent.type(box, 'הנדסה{Enter}');
+      expect(records()).toHaveLength(1);
+      expect(records()[0]?.[1]).toEqual({ query: 'הנדסה' });
+    });
   });
 
   it.each(['?q=ספק', '?cat=root', '?unit=u1', '?all=1'])(

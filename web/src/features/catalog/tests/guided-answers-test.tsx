@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, useLocation } from 'react-router';
+import * as data from '../../../data/rpc.ts';
 import { AnswerPills } from '../components/answer-pills.tsx';
 import { CatalogBrowser } from '../components/catalog-browser.tsx';
 import { GuidedUnit } from '../components/guided-unit.tsx';
@@ -75,6 +76,36 @@ const ENTRIES = [
   { key: 'u1', label: 'אגף א', count: 3 },
   { key: 'u2', label: 'אגף ב', count: 1 },
 ];
+
+describe('GuidedUnit my unit', () => {
+  it('lists the user unit first with a visible mark, not pressed', () => {
+    render(<GuidedUnit entries={ENTRIES} selected="" onSelect={vi.fn()} myUnitId="u2" />);
+    const buttons = within(screen.getByRole('group', { name: 'באיזו יחידה?' })).getAllByRole(
+      'button',
+    );
+    expect(buttons.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
+    expect(buttons[1]?.getAttribute('aria-label')).toBe('אגף ב, היחידה שלי, 1 ספקים');
+    const mine = screen.getByRole('button', { name: /היחידה שלי/u });
+    expect(within(mine).getByText('היחידה שלי')).toBeDefined();
+    expect(buttons[2]?.getAttribute('aria-label')).toBe('אגף א, 3 ספקים');
+  });
+
+  it.each([null, 'zz'])('keeps the order and shows no mark for unit %s', (myUnitId) => {
+    render(<GuidedUnit entries={ENTRIES} selected="" onSelect={vi.fn()} myUnitId={myUnitId} />);
+    expect(screen.queryByText('היחידה שלי')).toBeNull();
+    const labels = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+    expect(labels.slice(1)).toEqual(['אגף א, 3 ספקים', 'אגף ב, 1 ספקים']);
+  });
+
+  it('records the results search once on Enter', async () => {
+    const spy = vi.spyOn(data, 'rpc').mockResolvedValue(null);
+    vi.spyOn(data, 'identity').mockRejectedValue(new Error('x'));
+    open('/catalog?all=1');
+    await userEvent.type(screen.getByRole('searchbox', { name: 'חיפוש ספקים' }), 'תאום{Enter}');
+    expect(spy.mock.calls.filter(([name]) => name === 'record_search')).toHaveLength(1);
+    vi.restoreAllMocks();
+  });
+});
 
 describe('GuidedUnit', () => {
   it('shows a pressed "לא משנה" and one button per entry with its count in the name', () => {

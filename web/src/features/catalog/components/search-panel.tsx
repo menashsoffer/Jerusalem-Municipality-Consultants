@@ -5,6 +5,8 @@ import { countByUnit } from '../model/counts.ts';
 import { optionsFor } from '../model/filters.ts';
 import { clearFilters, withoutTag } from '../model/filter-groups.ts';
 import { answerUnit, selectedUnitKey } from '../model/unit-answer.ts';
+import { recordSearch } from '../model/popular-searches.ts';
+import { useMyUnitId } from './use-catalog-hints.ts';
 import { ActiveFilters } from './active-filters.tsx';
 import { AnswerPills, type Answer } from './answer-pills.tsx';
 import { GuidedUnit } from './guided-unit.tsx';
@@ -30,6 +32,9 @@ function SearchBox({ value, change }: { value: string; change: (query: string) =
         onChange: (e) => {
           change(e.currentTarget.value);
         },
+        onKeyDown: (e) => {
+          if (e.key === 'Enter') recordSearch(e.currentTarget.value);
+        },
       }}
     />
   );
@@ -51,6 +56,7 @@ function answersOf(filters: Filters, suppliers: Supplier[]): Answer[] {
 export function SearchPanel({ filters, suppliers, setFilters, setQuery }: Props) {
   const entries = filters.category ? countByUnit(suppliers, filters.category) : [];
   const selected = selectedUnitKey(filters, entries);
+  const myUnitId = useMyUnitId();
   const remove = (key: Answer['key']) => {
     if (key === 'query') setQuery('');
     else if (key === 'unit') setFilters(withoutTag(filters, 'unit'));
@@ -64,6 +70,7 @@ export function SearchPanel({ filters, suppliers, setFilters, setQuery }: Props)
         <GuidedUnit
           entries={entries}
           selected={selected}
+          myUnitId={myUnitId}
           onSelect={(key) => {
             setFilters(answerUnit(filters, suppliers, { key, selected }));
           }}
