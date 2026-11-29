@@ -1,20 +1,30 @@
-// Which admin screens each user may open (ui-building-blocks-spec-he.md 8.1). The roles mirror
-// each screen's own requireRoles check; the database enforces them again. An admin passes all.
+// Which admin screens each user may open (ui-building-blocks-spec-he.md 8.1). The path and roles
+// of each card come from its route-table row, whose requireRoles check the roles mirror; the
+// database enforces them again. An admin passes all.
 import type { Access, Role } from '../data/access.ts';
 import { permitted } from '../data/rpc.ts';
 import { ROLE_LABELS } from '../features/auth/model/access-policy.ts';
 import type { IconName } from '../ui/icon.tsx';
+import { basePath, rowFor } from './route-match.ts';
+import type { ScreenRoute } from './route-table.ts';
+import { SCREEN_ROUTES } from './route-table.ts';
 
-export interface AdminScreen {
-  to: string;
+/** A card as written here: it names its route-table row by id. */
+export interface AdminCard {
+  id: string;
   title: string;
   description: string;
-  roles: readonly Role[];
   group: 'work' | 'tools';
   /** The row's icon in the admin menu (navigation-spec-he.md 3.2). */
   icon: IconName;
   /** The admin_overview counter for this card, with its singular and plural wording. */
   waiting?: { key: OverviewKey; one: string; many: string };
+}
+
+/** A card with the path and roles of its row. */
+export interface AdminScreen extends AdminCard {
+  to: string;
+  roles: readonly Role[];
 }
 
 export type OverviewKey =
@@ -25,113 +35,113 @@ export type OverviewKey =
   | 'addresses_not_found'
   | 'supplier_links_pending';
 
-const EDITORS: readonly Role[] = ['editor', 'unit_manager'];
-
 /** Waiting work first, then tools. A new admin screen adds its card here. */
-export const ADMIN_SCREENS: readonly AdminScreen[] = [
+const CARDS: readonly AdminCard[] = [
   {
-    to: '/users',
+    id: 'users',
     title: 'משתמשים ותפקידים',
     description: 'מי נכנס לאתר ובאיזו הרשאה',
-    roles: ['unit_manager'],
     group: 'work',
     icon: 'person',
     waiting: { key: 'users_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
   },
   {
-    to: '/registries',
+    id: 'registries',
     title: 'אימות מאגרים',
     description: 'כל ספק מול מסמך המאגר',
-    roles: ['unit_manager'],
     group: 'work',
     icon: 'verified',
   },
   {
-    to: '/identifiers',
+    id: 'identifiers',
     title: 'מועמדי מזהה ספק',
     description: 'אישור ח.פ. שנמצא לספק',
-    roles: [],
     group: 'work',
     icon: 'shield',
     waiting: { key: 'identifiers_pending', one: 'מועמד ממתין אחד', many: 'מועמדים ממתינים' },
   },
   {
-    to: '/categories',
+    id: 'categories',
     title: 'בקשות קטגוריה',
     description: 'אישור תחומים ששויכו לספקים',
-    roles: [],
     group: 'work',
     icon: 'check',
     waiting: { key: 'categories_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
   },
   {
-    to: '/thresholds',
+    id: 'thresholds',
     title: 'אישור הסף החודשי',
     description: 'ספי ההתקשרות לפי מדד החודש',
-    roles: [],
     group: 'work',
     icon: 'calendar',
     waiting: { key: 'thresholds_pending', one: 'הצעה ממתינה אחת', many: 'הצעות ממתינות' },
   },
   {
-    to: '/addresses',
+    id: 'addresses',
     title: 'כתובות לבדיקה',
     description: 'כתובות שלא אותרו במפה',
-    roles: [],
     group: 'work',
     icon: 'pin',
     waiting: { key: 'addresses_not_found', one: 'כתובת אחת לבדיקה', many: 'כתובות לבדיקה' },
   },
   {
-    to: '/supplier-links',
+    id: 'supplier-links',
     title: 'שיוכים ומסמכים',
     description: 'ספקים שביקשו להיכנס, ומסמכים שהעלו',
-    roles: [],
     group: 'work',
     icon: 'mail',
     waiting: { key: 'supplier_links_pending', one: 'פריט אחד לבדיקה', many: 'פריטים לבדיקה' },
   },
   {
-    to: '/supplier/new',
+    id: 'supplier-new',
     title: 'הוספת ספק למאגר',
     description: 'רישום ספק חדש באחד המאגרים',
-    roles: EDITORS,
     group: 'tools',
     icon: 'personPlus',
   },
   {
-    to: '/import',
+    id: 'import',
     title: 'קליטת ספקים מאקסל',
     description: 'קובץ ספקים, בדיקה ואישור לפני קליטה',
-    roles: [],
     group: 'tools',
     icon: 'sheet',
   },
   {
-    to: '/usage',
+    id: 'usage',
     title: 'שימוש באתר',
     description: 'כמה נכנסו, איפה לוחצים ואיפה עוזבים',
-    roles: [],
     group: 'tools',
     icon: 'info',
   },
   {
-    to: '/errors',
+    id: 'errors',
     title: 'שגיאות באתר',
     description: 'איזו שגיאה ראו, איפה ולמה',
-    roles: [],
     group: 'tools',
     icon: 'error',
   },
   {
-    to: '/load-control',
+    id: 'load-control',
     title: 'בקרת טעינה',
     description: 'מה נטען מהמאגרים ומה חסר',
-    roles: ['auditor'],
     group: 'tools',
     icon: 'refresh',
   },
 ];
+
+/** Fills each card's path and roles from its row; throws when a card names no row. */
+export function resolveCards(
+  cards: readonly AdminCard[],
+  rows: readonly ScreenRoute[],
+): AdminScreen[] {
+  return cards.map((card) => {
+    const row = rows.find((r) => r.id === card.id);
+    if (!row) throw new Error(`Admin card "${card.id}" has no route-table row`);
+    return { ...card, to: basePath(row), roles: row.handle.roles ?? [] };
+  });
+}
+
+export const ADMIN_SCREENS: readonly AdminScreen[] = resolveCards(CARDS, SCREEN_ROUTES);
 
 /** The admin screens this user may open; none before access is known. */
 export function allowedScreens(access: Access | null | undefined): AdminScreen[] {
@@ -141,9 +151,9 @@ export function allowedScreens(access: Access | null | undefined): AdminScreen[]
 
 /** "מנהל יחידה או מנהל מערכת": who a screen is for, to explain a refusal. */
 export function audienceOf(pathname: string): string | null {
-  const screen = ADMIN_SCREENS.find((s) => pathname === s.to || pathname.startsWith(`${s.to}/`));
-  if (!screen) return null;
-  const names = [...screen.roles, 'admin' as const].map((role) => ROLE_LABELS[role]);
+  const roles = rowFor(pathname, SCREEN_ROUTES)?.handle.roles;
+  if (!roles) return null;
+  const names = [...roles, 'admin' as const].map((role) => ROLE_LABELS[role]);
   return names.length > 1
     ? `${names.slice(0, -1).join(', ')} או ${names.at(-1) ?? ''}`
     : (names[0] ?? null);
