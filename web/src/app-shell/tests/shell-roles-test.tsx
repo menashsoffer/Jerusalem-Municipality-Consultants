@@ -169,9 +169,33 @@ describe('errors', () => {
   });
 
   it('offers the catalog and a way back from an address that does not exist', async () => {
+    vi.spyOn(window.history, 'length', 'get').mockReturnValue(2);
     at('/nowhere', <NotFoundPage />);
-    expect(await screen.findByText('הכתובת לא קיימת באתר. אולי הקישור ישן.')).toBeDefined();
-    expect(screen.getByRole('link', { name: 'לאיתור ספקים' })).toBeDefined();
+    const heading = await screen.findByRole('heading', { level: 1, name: 'שגיאה 404' });
+    expect(document.activeElement).toBe(heading);
+    expect(document.querySelector('bdi[dir="ltr"]')?.textContent).toBe('/nowhere');
+    expect(screen.getByRole('link', { name: 'לאיתור ספקים' }).getAttribute('href')).toBe(
+      '/catalog',
+    );
     expect(screen.getByRole('button', { name: 'חזרה' })).toBeDefined();
+    expect(screen.queryByRole('link', { name: 'למסך הבית' })).toBeNull();
+  });
+
+  it('hides "back" when there is no history, and shows home to active staff', async () => {
+    signedIn(['viewer']);
+    vi.spyOn(window.history, 'length', 'get').mockReturnValue(1);
+    at('/nowhere', <NotFoundPage />);
+    expect((await screen.findByRole('link', { name: 'למסך הבית' })).getAttribute('href')).toBe('/');
+    expect(screen.queryByRole('button', { name: 'חזרה' })).toBeNull();
+  });
+
+  it('reports one not_found action, without the path', async () => {
+    const events: CustomEvent[] = [];
+    const listen = (event: Event) => events.push(event as CustomEvent);
+    window.addEventListener('usage-action', listen);
+    at('/nowhere/secret-id', <NotFoundPage />);
+    await screen.findByRole('heading', { name: 'שגיאה 404' });
+    window.removeEventListener('usage-action', listen);
+    expect(events.map((e) => String(e.detail))).toEqual(['not_found']);
   });
 });

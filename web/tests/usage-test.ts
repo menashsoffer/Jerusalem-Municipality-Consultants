@@ -12,7 +12,7 @@ import {
 } from '../src/lib/usage-model.ts';
 import { EventBatcher } from '../src/lib/tracker.ts';
 import type { TelemetryEvent } from '../src/lib/vitals-model.ts';
-import { reportStep, usage, USAGE_STEP } from '../src/lib/usage-signal.ts';
+import { reportStep, usage, USAGE_ACTION, USAGE_STEP } from '../src/lib/usage-signal.ts';
 
 type State = UsageRouter['state'];
 const matches = (...paths: (string | undefined)[]): State => ({
@@ -123,6 +123,25 @@ describe('usage session', () => {
     );
     assert.ok(h.sent.every((e) => e.device === 'mobile' && e.visit_id === 'visit-0'));
     assert.equal(h.flushes(), 1);
+  });
+
+  it('records a named action from a screen, ignoring bad names and a missing visit', () => {
+    const h = harness();
+    h.hide('hidden');
+    h.session.start();
+    h.win.dispatchEvent(new CustomEvent(USAGE_ACTION, { detail: 'not_found' }));
+    assert.equal(h.sent.length, 0);
+    h.hide('visible');
+    h.win.dispatchEvent(new CustomEvent(USAGE_ACTION, { detail: 'not_found' }));
+    h.win.dispatchEvent(new CustomEvent(USAGE_ACTION, { detail: 'לא תקין' }));
+    h.win.dispatchEvent(new CustomEvent(USAGE_ACTION, { detail: 5 }));
+    assert.deepEqual(
+      h.sent.map((e) => [e.kind, e.action ?? null]),
+      [
+        ['visit_start', null],
+        ['action', 'not_found'],
+      ],
+    );
   });
 
   it('starts a new visit when the tab comes back, and sends nothing while hidden', () => {

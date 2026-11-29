@@ -30,7 +30,7 @@ describe('hash router', () => {
   it('renders the route for the address hash', async () => {
     window.location.hash = '#/no-such-screen';
     render(<AppRouter router={createAdminRouter()} />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'הדף לא נמצא' })).toBeDefined();
+    expect(await screen.findByRole('heading', { level: 1, name: 'שגיאה 404' })).toBeDefined();
     window.location.hash = '';
   });
 });

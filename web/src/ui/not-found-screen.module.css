@@ -1,0 +1,38 @@
+@layer ui {
+  /* Desktop: no frame around the content. Phones: inside a card (below). */
+  .screen {
+    margin-inline: auto;
+    max-inline-size: 36rem;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    padding-block: var(--space-3xl);
+    padding-inline: var(--space-xl);
+    & h1:focus {
+      outline: none;
+    }
+    & p {
+      margin: 0;
+    }
+  }
+  .path {
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+  }
+  @media (width < 48rem) {
+    .screen {
+      margin-inline: var(--space-md);
+      padding-block: var(--space-xl);
+      background: var(--color-surface);
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-panel);
+    }
+  }
+}

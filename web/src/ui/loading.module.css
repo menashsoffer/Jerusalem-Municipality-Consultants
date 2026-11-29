@@ -132,6 +132,14 @@
       background: CanvasText;
     }
   }
+  /* The "not found" row: the same dots standing still, the last one fallen out of line. */
+  .dropped,
+  .dropped i {
+    animation: none;
+  }
+  .dropped i:nth-child(5) {
+    translate: 0 calc(2 * var(--loader-dot-size));
+  }
   @keyframes hop {
     0%,
     60%,
