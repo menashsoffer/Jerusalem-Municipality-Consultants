@@ -1,0 +1,57 @@
+# Manual run of the site assistant evaluation (documentation/site-assistant-spec-he.md, stage 1).
+# Sends the 40 questions in documentation/assistant/eval-questions.json to each chosen model and
+# prints the report. Runs only by hand: every run spends API credit (under $1 for both models).
+name: assistant-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: 'Models to compare'
+        type: choice
+        default: both
+        options:
+          - both
+          - claude-haiku-5-5
+          - claude-sonnet-5-5
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assistant-eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [claude-haiku-5-5, claude-sonnet-5-5]
+    steps:
+      - name: Skip models that were not chosen
+        id: pick
+        run: |
+          if [ "${{ inputs.models }}" = both ] || [ "${{ inputs.models }}" = "${{ matrix.model }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.pick.outputs.run == 'true'
+        uses: actions/checkout@v7.0.1
+      - if: steps.pick.outputs.run == 'true'
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - name: Run the evaluation
+        if: steps.pick.outputs.run == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          node scripts/assistant-eval/run.ts --model "${{ matrix.model }}" | tee report.txt
+          {
+            echo "## ${{ matrix.model }}"
+            echo '```'
+            cat report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
