@@ -1,8 +1,14 @@
 import type { Db } from '../../server/db.ts';
-import { ApiError, forbidden } from '../../server/errors.ts';
+import { ApiError, forbidden, invalid } from '../../server/errors.ts';
 import { deadlineOk, isSealed, realDay } from './deadlines.ts';
 import {
   approachById,
+  approachList,
+  awardCandidate,
+  isMember,
+  lastApproaches,
+  markAwarded,
+  mayReadApproaches,
   approachesOf,
   hasCurrentAnswer,
   insertApproaches,
@@ -12,7 +18,14 @@ import {
   moveDeadlines,
   requestStatus,
 } from './queries.ts';
-import type { Extension, Recording, SavedAnswer, StaffAnswer } from './schemas.ts';
+import type {
+  Award,
+  Extension,
+  ListedApproach,
+  Recording,
+  SavedAnswer,
+  StaffAnswer,
+} from './schemas.ts';
 
 // Approaches to suppliers and the answers staff record for them (moved from the SQL
 // functions record_supplier_approaches, extend_approach_deadline and record_approach_answer,
@@ -133,4 +146,77 @@ export async function recordAnswer({ db }: Context, input: StaffAnswer): Promise
     received_on: input.receivedOn,
   });
   return { id, answer: input.answer, ...fields, source: 'staff', receivedOn: input.receivedOn };
+}
+
+type ListRow = Awaited<ReturnType<typeof approachList>>[number];
+
+function listedAnswer(row: ListRow): ListedApproach['answer'] {
+  if (row.answer_id === null || row.answer === null || row.source === null) return null;
+  const base = {
+    id: row.answer_id,
+    answer: row.answer as 'offer' | 'declined',
+    declineReason: row.decline_reason,
+    source: row.source as 'portal' | 'staff',
+    receivedOn: row.received_on,
+    createdAt: row.created_at ?? '',
+  };
+  if (row.sealed === true && row.answer === 'offer') return base;
+  return {
+    ...base,
+    offerAmount: row.offer_amount,
+    offerIncludesVat: row.offer_includes_vat,
+    note: row.note,
+    filePath: row.file_path,
+  };
+}
+
+/** A request's approaches and answers, for its unit's staff (spec 6.4). */
+export async function listApproaches({ db }: Context, request: string) {
+  if (!(await mayReadApproaches(db, request))) throw forbidden();
+  const today = await israelToday(db);
+  return (await approachList(db, request)).map((row) => ({
+    id: row.id,
+    supplierId: row.supplier_id,
+    supplierName: row.display_name,
+    channel: row.channel,
+    approachedOn: row.approached_on,
+    respondBy: row.respond_by,
+    sealed: isSealed(row.respond_by, today),
+    answer: listedAnswer(row),
+  }));
+}
+
+const MOST_SUPPLIERS = 50;
+
+/** When each supplier was last approached by any unit, to spread the work. */
+export async function lastApproached({ db }: Context, suppliers: readonly string[]) {
+  if (!(await isMember(db))) throw forbidden();
+  if (suppliers.length > MOST_SUPPLIERS) {
+    throw new ApiError({ status: 400, code: '22023', message: 'Request refused' });
+  }
+  if (suppliers.length === 0) return [];
+  const rows = await lastApproaches(db, suppliers);
+  return rows.map((row) => ({ supplierId: row.supplier_id, lastOn: row.last_on }));
+}
+
+/**
+ * Picks the winner: an approach of this request whose current answer is an offer past its
+ * deadline. The database sets who and when, and checks the same again (check_award).
+ */
+export async function awardRequest({ db }: Context, input: Award): Promise<void> {
+  await requireEditor(db, input.request);
+  if (await requestClosed(db, input.request)) throw invalid('request_closed');
+  const note = input.note === null ? null : input.note.trim() || null;
+  if ((note ?? '').length > 2000) throw refuse('approach_award_note');
+  const target = await awardCandidate(db, input.request, input.approach);
+  const today = await israelToday(db);
+  if (target === undefined || isSealed(target.respond_by, today) || target.answer !== 'offer') {
+    throw refuse('approach_award_offer');
+  }
+  const award = {
+    supplier_id: target.supplier_id,
+    awarded_approach_id: target.id,
+    award_note: note,
+  };
+  if ((await markAwarded(db, input.request, award)) === 0) throw forbidden();
 }

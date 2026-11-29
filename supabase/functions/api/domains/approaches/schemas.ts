@@ -58,3 +58,45 @@ export type Recording = z.infer<typeof recordSchema>;
 export type Extension = z.infer<typeof extendSchema>;
 export type StaffAnswer = z.infer<typeof answerSchema>;
 export type SavedAnswer = z.infer<typeof savedAnswerSchema>;
+
+export const listSchema = z.object({ request: id }).strict();
+export const lastSchema = z.object({ suppliers: z.array(id).max(1000) }).strict();
+export const awardSchema = z
+  .object({ request: id, approach: id, note: z.string().max(4000).nullable() })
+  .strict();
+
+/** A sealed offer comes without its amount, VAT, note and file (the keys are left out). */
+const listedAnswer = z
+  .object({
+    id,
+    answer: z.enum(['offer', 'declined']),
+    offerAmount: z.number().nullable().optional(),
+    offerIncludesVat: z.boolean().nullable().optional(),
+    declineReason: z.string().nullable(),
+    note: z.string().nullable().optional(),
+    filePath: z.string().nullable().optional(),
+    source: z.enum(['portal', 'staff']),
+    receivedOn: z.string().nullable(),
+    createdAt: z.string(),
+  })
+  .strict();
+
+export const approachListSchema = z.array(
+  z
+    .object({
+      id,
+      supplierId: id,
+      supplierName: z.string(),
+      channel: z.string(),
+      approachedOn: z.iso.date(),
+      respondBy: z.iso.date().nullable(),
+      sealed: z.boolean(),
+      answer: listedAnswer.nullable(),
+    })
+    .strict(),
+);
+
+export const lastListSchema = z.array(z.object({ supplierId: id, lastOn: z.iso.date() }).strict());
+
+export type Award = z.infer<typeof awardSchema>;
+export type ListedApproach = z.infer<typeof approachListSchema>[number];

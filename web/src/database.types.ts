@@ -1552,6 +1552,12 @@ export interface PublicSchema {
       "updated_at"?: string;
     };
   };
+  "supplier_last_approaches": {
+    Row: {
+      "supplier_id": string | null;
+      "last_on": string | null;
+    };
+  };
   "supplier_names": {
     Row: {
       "id": string;

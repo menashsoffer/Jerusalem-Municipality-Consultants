@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
-import { REQUEST, SUPPLIER_ACCOUNT_FIXTURE } from '../../tests/supplier-account-fixture.ts';
+import { as } from '../../tests/pglite.ts';
+import { PEOPLE, REQUEST, SUPPLIER_ACCOUNT_FIXTURE } from '../../tests/supplier-account-fixture.ts';
 import { addDays, deadlineOk, isSealed, realDay } from '../api/domains/approaches/deadlines.ts';
 import { harness, type Harness } from './api-support.ts';
 
@@ -98,5 +99,34 @@ describe('api /approaches', () => {
       reason: 'ביקשו עוד זמן',
     });
     assert.deepEqual(await moved.json(), { count: 1 });
+  });
+
+  it('lists the request with the answer, and refuses input of the wrong shape', async () => {
+    const listed = await post('list', { request: REQUEST });
+    type Listed = [{ id: string; supplierId: string; sealed: boolean; answer: object }];
+    const [first] = (await listed.json()) as Listed;
+    assert.equal(first.supplierId, SUPPLIER);
+    assert.equal(first.sealed, true);
+    assert.deepEqual(Object.keys(first.answer).sort(), [
+      'answer',
+      'createdAt',
+      'declineReason',
+      'id',
+      'receivedOn',
+      'source',
+    ]);
+    assert.equal((await post('list', { request: REQUEST }, null)).status, 401);
+    const many = Array.from({ length: 1001 }, () => SUPPLIER);
+    assert.equal((await post('last', { suppliers: many })).status, 400);
+    const award = { request: REQUEST, approach: first.id, note: null, by: USERS.admin };
+    assert.equal((await post('award', award)).status, 400);
+  });
+
+  it('shows the last approach dates to staff only', async () => {
+    const read = (user: string) =>
+      as(h.pg, user, () => h.pg.query('select * from public.supplier_last_approaches'));
+    assert.equal((await read(USERS.viewer)).rows.length, 1);
+    assert.equal((await read(USERS.pending)).rows.length, 0);
+    assert.equal((await read(PEOPLE.owner)).rows.length, 0);
   });
 });
