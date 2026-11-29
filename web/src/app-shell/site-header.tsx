@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router';
 
 import { useCatalogSnapshot } from '../data/react-catalog.ts';
 import styles from './nav/nav.module.css';
+import { preloadHandlers } from './nav/preload.ts';
 import { AccountMenu } from './account-menu.tsx';
 import { QuickSearch } from './nav/quick-search.tsx';
 import { AdminMenu } from './nav/admin-menu.tsx';
@@ -69,6 +70,7 @@ export function SiteHeader({ busy = false }: { busy?: boolean }) {
                 <Link
                   key={section.key}
                   to={section.to}
+                  {...preloadHandlers(section.to)}
                   aria-current={section.key === current ? 'page' : undefined}
                 >
                   <Icon path={ICONS[section.key]} />
