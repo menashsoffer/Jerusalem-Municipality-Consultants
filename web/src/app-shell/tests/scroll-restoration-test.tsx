@@ -26,6 +26,10 @@ function setup(layout: () => React.JSX.Element) {
   return { router, scrollTo };
 }
 
+function scrollY(value: number) {
+  Object.defineProperty(window, 'scrollY', { value, configurable: true });
+}
+
 describe('getScrollKey', () => {
   it('joins the path and the search, so another search is another key', () => {
     expect(getScrollKey({ pathname: '/catalog', search: '?q=a' })).toBe('/catalog?q=a');
@@ -45,10 +49,25 @@ describe.each([
     expect(scrollTo).toHaveBeenLastCalledWith(0, 0);
   });
 
-  it('does not throw on back with no saved position', async () => {
-    const { router } = setup(layout);
+  it('restores the saved position on back', async () => {
+    const { router, scrollTo } = setup(layout);
+    scrollY(500);
     await act(() => router.navigate('/b'));
+    scrollY(0);
+    scrollTo.mockClear();
     await act(() => router.navigate(-1));
     expect(router.state.location.pathname).toBe('/a');
+    expect(scrollTo).toHaveBeenLastCalledWith(0, 500);
+  });
+
+  it('keys positions by address, so a new visit to the same address restores it too', async () => {
+    const { router, scrollTo } = setup(layout);
+    scrollY(300);
+    await act(() => router.navigate('/b'));
+    scrollY(0);
+    scrollTo.mockClear();
+    // A new history entry has a new location.key; only the address-based key finds the position.
+    await act(() => router.navigate('/a'));
+    expect(scrollTo).toHaveBeenLastCalledWith(0, 300);
   });
 });
