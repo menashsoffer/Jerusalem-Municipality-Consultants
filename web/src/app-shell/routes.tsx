@@ -101,6 +101,13 @@ export const routes: RouteObject[] = [
           Component: (await import('./supplier-area-login.tsx')).SupplierAreaLogin,
         }),
       },
+      {
+        path: '*',
+        handle: { title: 'לא נמצא באזור הספקים' },
+        lazy: async () => ({
+          Component: (await import('./supplier-area-not-found.tsx')).SupplierAreaNotFound,
+        }),
+      },
     ],
   },
 ];
