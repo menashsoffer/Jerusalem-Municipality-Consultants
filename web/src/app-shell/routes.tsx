@@ -5,6 +5,7 @@ import { Layout } from './layout.tsx';
 import { ScreenError } from './screen-error.tsx';
 import { PageLoader } from '../ui/logo-dots.tsx';
 import { RouteError } from './route-error.tsx';
+import { requireRouteRoles } from './roles-middleware.ts';
 import { REDIRECTS, SCREEN_ROUTES, type RouteHandle, type ScreenRoute } from './route-table.ts';
 import { getAdminSession, identity } from '../data/rpc.ts';
 
@@ -67,7 +68,12 @@ export const routes: RouteObject[] = [
           return { Component: m.HomePage, loader: m.loader };
         },
       },
-      ...SCREEN_ROUTES.map(screenRoute),
+      // One roles check before any staff screen loads (router spec 4.2).
+      {
+        middleware: [requireRouteRoles],
+        errorElement: <ScreenError />,
+        children: SCREEN_ROUTES.map(screenRoute),
+      },
       ...REDIRECTS.map(redirectRoute),
       {
         path: '*',

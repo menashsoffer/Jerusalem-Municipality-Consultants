@@ -5,7 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { REDIRECTS, SCREEN_ROUTES } from '../route-table.ts';
 import { routes } from '../routes.tsx';
 
-const staff = routes[0]?.children ?? [];
+const top = routes[0]?.children ?? [];
+const guarded = top.find((r) => r.middleware)?.children ?? [];
+const staff = [...top, ...guarded];
 const built = (path: string) => staff.find((r) => r.path === path);
 
 describe('staff routes built from the table', () => {
