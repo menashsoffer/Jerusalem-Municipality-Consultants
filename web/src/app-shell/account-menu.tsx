@@ -6,7 +6,6 @@ import { Link } from 'react-router';
 import { getAdminSession } from '../data/rpc.ts';
 import { tokenEmail } from '../data/snapshot.ts';
 import { useCatalogSnapshot } from '../data/react-catalog.ts';
-import { signOut } from '../features/auth/api/session.ts';
 import { Button } from '../ui/button.tsx';
 import { Icon } from '../ui/icon.tsx';
 import styles from './nav/nav.module.css';
@@ -78,6 +77,12 @@ function AccountDetails(props: { name: string; email: string | null; role: strin
       {props.role && <span className={styles.role}>{props.role}</span>}
     </div>
   );
+}
+
+/** Sign-out loads its module on use, so the form checks (zod) stay out of the first bundle. */
+async function signOut(): Promise<void> {
+  const session = await import('../features/auth/api/session.ts');
+  await session.signOut();
 }
 
 /** Following a link leaves the menu open in a one-page site, so each link closes it. */
