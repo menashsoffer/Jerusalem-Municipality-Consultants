@@ -160,6 +160,47 @@ export interface PublicSchema {
       "updated_at"?: string;
     };
   };
+  "assistant_turns": {
+    Row: {
+      "id": string;
+      "user_id": string;
+      "created_at": string;
+      "model": string;
+      "question": string | null;
+      "answer": string | null;
+      "tools": string[];
+      "input_tokens": number;
+      "cached_input_tokens": number;
+      "output_tokens": number;
+      "cost_usd": number;
+    };
+    Insert: {
+      "id"?: string;
+      "user_id"?: string;
+      "created_at"?: string;
+      "model": string;
+      "question"?: string | null;
+      "answer"?: string | null;
+      "tools"?: string[];
+      "input_tokens"?: number;
+      "cached_input_tokens"?: number;
+      "output_tokens"?: number;
+      "cost_usd"?: number;
+    };
+    Update: {
+      "id"?: string;
+      "user_id"?: string;
+      "created_at"?: string;
+      "model"?: string;
+      "question"?: string | null;
+      "answer"?: string | null;
+      "tools"?: string[];
+      "input_tokens"?: number;
+      "cached_input_tokens"?: number;
+      "output_tokens"?: number;
+      "cost_usd"?: number;
+    };
+  };
   "audit_log": {
     Row: {
       "id": number;
