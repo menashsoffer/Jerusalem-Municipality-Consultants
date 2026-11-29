@@ -16,14 +16,18 @@ test.afterAll(() => {
 
 test('going back from a supplier returns to the same place in the catalog', async ({ page }) => {
   await signIn(page, 'editor');
-  await page.goto('/#/catalog');
+  // Without a search the catalog opens on the guided questions, so search for the test suppliers.
+  await page.goto(`/#/catalog?q=${encodeURIComponent(PREFIX)}`);
   const cards = page.getByRole('link', { name: new RegExp(PREFIX) });
   await expect(cards.nth(40)).toBeAttached();
   const card = cards.nth(35);
   await card.scrollIntoViewIfNeeded();
-  const name = (await card.innerText()).split('\n')[0] ?? '';
+  const name = (await card.getAttribute('aria-label')) ?? '';
   await card.click();
+  // The catalog has an h1 too, so wait for the supplier address first.
+  await expect(page).toHaveURL(/#\/supplier\//);
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('link', { name: new RegExp(name.trim()) }).first()).toBeInViewport();
+  await expect(page).toHaveURL(/#\/catalog\?/);
+  await expect(page.getByRole('link', { name, exact: true })).toBeInViewport();
 });
