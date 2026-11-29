@@ -13,9 +13,14 @@ import { mainRole } from './screens.ts';
 
 const MENU_ID = 'account-menu';
 
-export function AccountMenu() {
+/**
+ * `supplier` is the supplier area's card (spec 6): no staff links, and nothing while signed out,
+ * since that area has its own sign-in screen.
+ */
+export function AccountMenu({ area = 'staff' }: { area?: 'staff' | 'supplier' }) {
   const access = useCatalogSnapshot()?.access;
   const token = getAdminSession()?.token;
+  if (area === 'supplier') return token ? <AccountCard token={token} supplier /> : null;
   if (!access || !token) {
     return (
       <Link to="/auth" className={styles.account} aria-label="כניסה למערכת" title="כניסה למערכת">
@@ -28,7 +33,13 @@ export function AccountMenu() {
   return <AccountCard token={token} role={mainRole(access)} />;
 }
 
-function AccountCard({ token, role }: { token: string; role: string | null }) {
+interface CardProps {
+  token: string;
+  role?: string | null;
+  supplier?: boolean;
+}
+
+function AccountCard({ token, role = null, supplier = false }: CardProps) {
   const email = tokenEmail(token);
   const name = email?.split('@')[0] ?? 'האזור האישי';
   return (
@@ -52,7 +63,7 @@ function AccountCard({ token, role }: { token: string; role: string | null }) {
       </Button>
       <div id={MENU_ID} popover="auto" className={styles.menu}>
         <AccountDetails name={name} email={email} role={role} />
-        <MenuLinks />
+        {!supplier && <MenuLinks />}
         <form action={signOut}>
           <Button type="submit" variant="quiet" icon="logout" className={styles.menuRow}>
             יציאה מהמערכת
