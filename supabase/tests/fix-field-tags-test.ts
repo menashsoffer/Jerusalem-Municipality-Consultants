@@ -6,12 +6,14 @@ import type { PGlite } from '@electric-sql/pglite';
 import { applyMigrations, migratedDatabase } from './pglite.ts';
 
 // The data fix of 29.11.2026 edits production fields by id, so the test seeds a coded field,
-// a duplicate with one membership and the field it merges into.
-const FIX = '20261129230000';
+// a duplicate and the field it merges into. One supplier is on both (as in production), the
+// other only on the duplicate.
+const FIX = '20261130010000';
 const UNIT = '00000000-0000-0000-0000-0000000000a1';
 const REGISTRY = '00000000-0000-0000-0000-0000000000a2';
 const VERSION = '00000000-0000-0000-0000-0000000000a3';
 const SUPPLIER = '00000000-0000-0000-0000-0000000000a4';
+const OTHER = '00000000-0000-0000-0000-0000000000a5';
 const CODED = 'a99f6bf0-17d3-4d43-9ed5-e7f48fad5ed9';
 const DUPLICATE = '420968d8-89c0-4268-be0c-0aa37af303b9';
 const KEPT = 'e96d25c9-bf14-432d-b99f-2fa4fcb49f2b';
@@ -25,9 +27,11 @@ const SEED = `
     ('${CODED}', '${REGISTRY}', 'א. תכנון ובניה'),
     ('${DUPLICATE}', '${REGISTRY}', 'נגישות מתו"ס , קונסטרוקציה, יציבות מבני ם'),
     ('${KEPT}', '${REGISTRY}', 'נגישות מתו"ס , קונסטרוקציה, יציבות מבנים');
-  insert into public.suppliers (id, display_name) values ('${SUPPLIER}', 'ספק');
-  insert into public.memberships (supplier_id, registry_version_id, registry_field_id)
-    values ('${SUPPLIER}', '${VERSION}', '${DUPLICATE}');
+  insert into public.suppliers (id, display_name) values ('${SUPPLIER}', 'ספק'), ('${OTHER}', 'אחר');
+  insert into public.memberships (supplier_id, registry_version_id, registry_field_id) values
+    ('${SUPPLIER}', '${VERSION}', '${DUPLICATE}'),
+    ('${SUPPLIER}', '${VERSION}', '${KEPT}'),
+    ('${OTHER}', '${VERSION}', '${DUPLICATE}');
 `;
 
 interface Field {
@@ -60,18 +64,19 @@ describe('fixing coded and split registry fields', () => {
     assert.equal(coded.source_code, 'א');
   });
 
-  it('moves the duplicate membership to the kept field and removes the duplicate', async () => {
+  it('removes the duplicate field and keeps one membership per supplier on the kept field', async () => {
     assert.equal(
       fields.some((f) => f.id === DUPLICATE),
       false,
     );
-    const members = await db.query<{ registry_field_id: string }>(
-      'select registry_field_id from public.memberships where supplier_id = $1',
-      [SUPPLIER],
+    const members = await db.query<{ supplier_id: string; registry_field_id: string }>(
+      'select supplier_id, registry_field_id from public.memberships where registry_version_id = $1' +
+        ' order by supplier_id',
+      [VERSION],
     );
-    assert.deepEqual(
-      members.rows.map((m) => m.registry_field_id),
-      [KEPT],
-    );
+    assert.deepEqual(members.rows, [
+      { supplier_id: SUPPLIER, registry_field_id: KEPT },
+      { supplier_id: OTHER, registry_field_id: KEPT },
+    ]);
   });
 });
