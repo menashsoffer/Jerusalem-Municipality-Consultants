@@ -39,7 +39,22 @@ describe('loadQuestions', () => {
     assert.throws(() => loadQuestions(write(fx.emptyExpected)), /bad4.*expected/);
   });
 
-  it('rejects a non-list expected', () => {
+  it('reads a one-sentence expected as a grader rubric', () => {
+    const rubric = [
+      { id: 'r1', kind: 'answerable', question: 'x', role: 'v', expected: 'Explains X.' },
+    ];
+    const [question] = loadQuestions(write(rubric));
+    assert.ok(question);
+    assert.deepEqual(question.expected, []);
+    assert.equal(question.rubric, 'Explains X.');
+  });
+
+  it('loads the real evaluation set', () => {
+    const list = loadQuestions('documentation/assistant/eval-questions.json');
+    assert.equal(list.length, 40);
+  });
+
+  it('rejects an expected that is neither a sentence nor a list', () => {
     assert.throws(() => loadQuestions(write(fx.badExpected)), /bad5.*expected/);
   });
 

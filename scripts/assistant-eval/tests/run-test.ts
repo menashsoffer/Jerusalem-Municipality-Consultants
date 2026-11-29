@@ -8,9 +8,9 @@ import type { RunDeps } from '../run.ts';
 
 const usage = { input: 10, cachedInput: 0, output: 5 };
 const questions: Question[] = [
-  { id: 'q1', kind: 'answerable', question: 'one', role: 'x', expected: ['a'] },
-  { id: 'q2', kind: 'not_on_site', question: 'two', role: 'x', expected: [] },
-  { id: 'q3', kind: 'answerable', question: 'three', role: 'x', expected: ['c'] },
+  { id: 'q1', kind: 'answerable', question: 'one', role: 'x', expected: ['a'], rubric: '' },
+  { id: 'q2', kind: 'not_on_site', question: 'two', role: 'x', expected: [], rubric: '' },
+  { id: 'q3', kind: 'answerable', question: 'three', role: 'x', expected: ['c'], rubric: '' },
 ];
 
 function setup(overrides: Partial<RunDeps> = {}) {

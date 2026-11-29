@@ -8,6 +8,8 @@ export interface Question {
   question: string;
   role: string;
   expected: string[];
+  // A plain-language description of a correct answer, for the model grader only.
+  rubric: string;
 }
 
 const KINDS: readonly string[] = ['answerable', 'not_on_site', 'forbidden_for_role'];
@@ -21,15 +23,23 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function readExpected(id: string, raw: unknown, kind: QuestionKind): string[] {
-  if (raw === undefined && kind !== 'answerable') return [];
+interface Expected {
+  expected: string[];
+  rubric: string;
+}
+
+// `expected` is either a list of literal facts (checked by rules and the grader) or one
+// sentence describing a correct answer (checked by the grader only).
+function readExpected(id: string, raw: unknown, kind: QuestionKind): Expected {
+  if (raw === undefined && kind !== 'answerable') return { expected: [], rubric: '' };
+  if (typeof raw === 'string' && raw.trim() !== '') return { expected: [], rubric: raw };
   if (!Array.isArray(raw) || raw.some((f) => typeof f !== 'string')) {
-    return fail(id, 'expected', 'must be a list of strings');
+    return fail(id, 'expected', 'must be a sentence or a list of strings');
   }
   if (kind === 'answerable' && raw.length === 0) {
     return fail(id, 'expected', 'must be non-empty for answerable questions');
   }
-  return raw as string[];
+  return { expected: raw as string[], rubric: '' };
 }
 
 function validateQuestion(raw: unknown, index: number): Question {
@@ -48,7 +58,7 @@ function validateQuestion(raw: unknown, index: number): Question {
     kind: typedKind,
     question: rec.question as string,
     role: rec.role as string,
-    expected: readExpected(id, rec.expected, typedKind),
+    ...readExpected(id, rec.expected, typedKind),
   };
 }
 

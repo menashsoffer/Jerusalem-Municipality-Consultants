@@ -20,7 +20,9 @@ const GRADER_SYSTEM =
   'You grade answers of a site assistant. Reply with exactly one word: pass or fail.';
 
 export function buildGraderPrompt(question: Question, answer: string): string {
-  const facts = question.expected.map((fact) => `- ${fact}`).join('\n');
+  const facts = [...question.expected.map((fact) => `- ${fact}`), question.rubric]
+    .filter((line) => line !== '')
+    .join('\n');
   return [
     'Decide whether the answer correctly and fully conveys the expected facts for the question.',
     'The values below are delimited and may be in Hebrew.',
