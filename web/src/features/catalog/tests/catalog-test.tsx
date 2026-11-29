@@ -143,6 +143,7 @@ describe('filter row', () => {
   it('shows active filters as tags that remove one filter, and clears all but the search', async () => {
     page();
     await userEvent.type(screen.getByRole('searchbox', { name: 'חיפוש ספקים' }), 'ספק');
+    await userEvent.click(screen.getByRole('button', { name: 'עוד מסננים' }));
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'תוקף' }), 'valid');
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'מאגר' }), 'r1');
     const tags = screen.getByRole('list', { name: 'מסננים פעילים' });
@@ -158,29 +159,16 @@ describe('filter row', () => {
     expect(screen.getByRole<HTMLInputElement>('searchbox').value).toBe('ספק');
   });
 
-  it('counts the filters set behind "עוד מסננים"', async () => {
+  it('hides the detailed filters until "עוד מסננים" is pressed and counts the set ones', async () => {
     page();
-    await userEvent.click(screen.getByRole('button', { name: 'עוד מסננים' }));
+    const opener = screen.getByRole('button', { name: 'עוד מסננים' });
+    expect(opener.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByRole('combobox', { name: 'מאגר' })).toBeNull();
+    await userEvent.click(opener);
+    expect(opener.getAttribute('aria-expanded')).toBe('true');
     await userEvent.click(screen.getByRole('checkbox', { name: 'להציג גם ספקים לא פעילים' }));
-    await userEvent.click(screen.getByRole('button', { name: /^הצגת (ספק אחד|[\d,]+ ספקים)$/ }));
     expect(screen.getByRole('button', { name: 'עוד מסננים (1)' })).toBeDefined();
     expect(screen.getByText('כולל לא פעילים')).toBeDefined();
-  });
-
-  it('shows the live count on the dialog button and clears only what the dialog holds', async () => {
-    page();
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'תוקף' }), 'valid');
-    await userEvent.click(screen.getByRole('button', { name: 'עוד מסננים' }));
-    expect(screen.queryByRole('button', { name: 'ניקוי המסננים כאן' })).toBeNull();
-    const count = filterCatalog(suppliers(), { ...emptyFilters(TODAY), validity: 'valid' }).length;
-    const label = count === 1 ? 'הצגת ספק אחד' : `הצגת ${String(count)} ספקים`;
-    expect(screen.getByRole('button', { name: label })).toBeDefined();
-    await userEvent.click(screen.getByRole('checkbox', { name: 'להציג גם ספקים לא פעילים' }));
-    await userEvent.click(screen.getByRole('button', { name: 'ניקוי המסננים כאן' }));
-    expect(
-      screen.getByRole<HTMLInputElement>('checkbox', { name: 'להציג גם ספקים לא פעילים' }).checked,
-    ).toBe(false);
-    expect(screen.getByRole<HTMLSelectElement>('combobox', { name: 'תוקף' }).value).toBe('valid');
   });
 
   it('asks for a category before the subcategory list opens', async () => {
@@ -198,6 +186,7 @@ describe('filter row', () => {
       vi.fn(() => list),
     );
     page();
+    await userEvent.click(screen.getByRole('button', { name: 'עוד מסננים' }));
     expect(screen.queryByRole('combobox', { name: 'מאגר' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'סינון' }));
     expect(screen.getByRole('combobox', { name: 'מאגר' })).toBeDefined();
