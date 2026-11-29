@@ -5,7 +5,7 @@ import { LogoDots } from '../../../ui/logo-dots.tsx';
 import { StatusMessage } from '../../../ui/status-message.tsx';
 import { filterCatalog } from '../../../catalog-filter.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
-import { emptyFilters, reconcile, changeFilter } from '../model/filters.ts';
+import { emptyFilters, reconcile, changeFilter, optionsFor } from '../model/filters.ts';
 import {
   addressQuery,
   linkedFilters,
@@ -16,6 +16,9 @@ import { clearFilters, withoutTag } from '../model/filter-groups.ts';
 import { FilterControls } from './filter-controls.tsx';
 import { ActiveFilters } from './active-filters.tsx';
 import { Results } from './results.tsx';
+import type { FallbackContext } from './no-results.tsx';
+import type { Supplier } from '../../../catalog-model.ts';
+import type { Filters } from '../../../catalog-filter.ts';
 import styles from './catalog.module.css';
 import { usage } from '../../../lib/usage-signal.ts';
 interface Props {
@@ -68,6 +71,25 @@ function RefreshStatus({ refreshing }: { refreshing: boolean }) {
   );
 }
 
+/** The search as the guided-search model sees it, and how a new one changes the filters. */
+function fallbackFor(
+  suppliers: Supplier[],
+  current: Filters,
+  setFilters: (filters: Filters) => void,
+): FallbackContext {
+  return {
+    search: { q: current.query, cat: current.category, unit: current.unit, all: false },
+    all: suppliers,
+    categories: optionsFor(suppliers, current).category.map((c) => ({
+      id: c.value,
+      name: c.label,
+    })),
+    apply: (next) => {
+      setFilters({ ...current, query: next.q, category: next.cat, unit: next.unit });
+    },
+  };
+}
+
 export function CatalogBrowser({ state, today }: Props) {
   const [filters, setFilters] = useSavedFilters(today);
   const current = reconcile(filters, state.suppliers),
@@ -111,6 +133,7 @@ export function CatalogBrowser({ state, today }: Props) {
           reset={() => {
             setFilters(emptyFilters(today));
           }}
+          fallback={fallbackFor(state.suppliers, { ...current, query }, setFilters)}
         />
       </div>
     </>
