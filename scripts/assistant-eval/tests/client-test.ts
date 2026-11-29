@@ -92,6 +92,16 @@ describe('sendQuestion errors', () => {
     });
   }
 
+  it('keeps the API error message of an http error', async () => {
+    const body = { type: 'error', error: { type: 'invalid_request_error', message: 'low credit' } };
+    const { fetchImpl } = mockFetch(() => jsonResponse(body, 400));
+    const result = await sendQuestion(options, fetchImpl);
+    assert.deepEqual(result, {
+      ok: false,
+      error: { kind: 'http', status: 400, message: 'invalid_request_error: low credit' },
+    });
+  });
+
   it('returns a network error when fetch rejects', async () => {
     const { fetchImpl } = mockFetch(() => Promise.reject(new Error('offline')));
     const result = await sendQuestion(options, fetchImpl);

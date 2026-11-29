@@ -101,6 +101,15 @@ describe('runEval', () => {
     }
   });
 
+  it('shows the API message and fails when every question fails', async () => {
+    const error = { kind: 'http', status: 400, message: 'invalid_request_error: low credit' };
+    const { deps, out } = setup({
+      send: () => Promise.resolve({ ok: false, error } as ClientResult),
+    });
+    assert.equal(await runEval(haiku, deps), 1);
+    assert.match(out.join('\n'), /q1: http 400 invalid_request_error: low credit/);
+  });
+
   it('labels non-http errors by kind', async () => {
     const { deps, out } = setup({
       send: () => Promise.resolve({ ok: false, error: { kind: 'network', message: 'x' } }),
