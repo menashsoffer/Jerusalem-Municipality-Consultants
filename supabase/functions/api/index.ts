@@ -20,7 +20,9 @@ const MAX_CONNECTIONS = 3;
 function start(): (request: Request) => Response | Promise<Response> {
   const env = apiEnv((name) => Deno.env.get(name));
   if (!env) return () => Response.json({ code: 'unavailable', message: 'system' }, { status: 503 });
-  const client = postgres(env.dbUrl, { prepare: false, max: MAX_CONNECTIONS, idle_timeout: 20 });
+  // onread: the local Edge Runtime's node:net lacks the shared read buffer it needs.
+  const options = { prepare: false, max: MAX_CONNECTIONS, idle_timeout: 20, onread: false };
+  const client = postgres(env.dbUrl, options);
   const app = createApp({
     db: new Kysely<Database>({ dialect: postgresDialect(client) }),
     verify: verifier({ keys: projectKeys(env.url), issuer: env.issuer }),

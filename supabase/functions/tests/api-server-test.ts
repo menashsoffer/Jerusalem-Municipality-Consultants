@@ -73,16 +73,17 @@ describe('api settings', () => {
     assert.equal(apiEnv(read({ SUPABASE_DB_URL: 'pg' })), null);
   });
 
-  it('expects the host address as issuer only in the local stack', () => {
+  it('adapts the issuer and database host only in the local stack', () => {
     const read = (values: Record<string, string>) => (name: string) => values[name];
-    const local = { SUPABASE_URL: 'http://kong:8000', SUPABASE_DB_URL: 'pg' };
-    const port = { SUPABASE_INTERNAL_HOST_PORT: '54321' };
-    assert.equal(apiEnv(read({ ...local, ...port }))?.issuer, 'http://127.0.0.1:54321/auth/v1');
-    assert.equal(apiEnv(read(local))?.issuer, 'http://kong:8000/auth/v1');
-    const hosted = { SUPABASE_URL: 'https://p.test', SUPABASE_DB_URL: 'pg', ...port };
-    assert.equal(apiEnv(read(hosted))?.issuer, 'https://p.test/auth/v1');
-    const odd = { ...local, SUPABASE_INTERNAL_HOST_PORT: '1/x' };
-    assert.equal(apiEnv(read(odd))?.issuer, 'http://kong:8000/auth/v1');
+    const db = 'postgresql://postgres:pw@supabase_db_my-project:5432/postgres';
+    const local = apiEnv(read({ SUPABASE_URL: 'http://kong:8000', SUPABASE_DB_URL: db }));
+    assert.ok(local);
+    assert.equal(local.issuer, 'http://127.0.0.1:54321/auth/v1');
+    assert.equal(local.dbUrl, 'postgresql://postgres:pw@db:5432/postgres');
+    const hosted = apiEnv(read({ SUPABASE_URL: 'https://kong:8000', SUPABASE_DB_URL: db }));
+    assert.ok(hosted);
+    assert.equal(hosted.issuer, 'https://kong:8000/auth/v1');
+    assert.equal(hosted.dbUrl, db);
   });
 });
 
