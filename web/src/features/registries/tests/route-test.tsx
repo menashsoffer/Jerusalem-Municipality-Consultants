@@ -30,7 +30,6 @@ function open(path: string) {
   render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
 }
 beforeEach(() => {
-  vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
   vi.spyOn(rpc, 'rpc').mockImplementation((name, _args, schema) =>
     Promise.resolve(schema.parse(name === 'registry_review' ? DETAIL : [REVIEW])),
   );

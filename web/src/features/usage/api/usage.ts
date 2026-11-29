@@ -1,5 +1,5 @@
 // The admin usage dashboard reads one summary function (usage-analytics-spec-he.md 4.3).
-import { requireRoles, rpc } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { israelToday } from '../../../lib/dates.ts';
 import { rangeOf, type Range } from '../model/range.ts';
@@ -21,7 +21,6 @@ export interface UsageData {
 }
 
 export async function loadUsage({ request }: { request: Request }): Promise<UsageData> {
-  await requireRoles(['admin']);
   const range = rangeOf(new URL(request.url).searchParams, israelToday());
   const summary = await rpc(
     'usage_summary',

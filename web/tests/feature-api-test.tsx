@@ -22,7 +22,6 @@ import { decideChange } from '../src/features/users/api/changes.ts';
 vi.mock('../src/data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   identity: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
-  requireRoles: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
   rows: vi.fn(() => Promise.resolve([])),
   rpc: vi.fn(() => Promise.resolve(null)),
 }));
@@ -44,7 +43,7 @@ afterEach(() => {
 describe('loaders check the role and read the right rows', () => {
   it('users', async () => {
     const value = await loadUsers();
-    expect(rpc.requireRoles).toHaveBeenCalledWith(['admin', 'unit_manager']);
+    expect(rpc.identity).toHaveBeenCalled();
     expect(vi.mocked(rpc.rows).mock.calls.map((call) => call.slice(0, 2))).toEqual([
       ['profiles', {}],
       ['role_grants', { revoked_at: 'is.null' }],
@@ -108,7 +107,6 @@ describe('loaders check the role and read the right rows', () => {
 
   it('threshold proposals', async () => {
     expect(await loadProposals()).toEqual({ proposals: [], thresholds: [] });
-    expect(rpc.requireRoles).toHaveBeenCalledWith(['admin']);
   });
 
   it('load control', async () => {

@@ -1,5 +1,5 @@
 // The admin's queue of supplier documents (supplier-portal-spec-he.md 6.5, decision 3).
-import { rpc, requireRoles } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
@@ -19,7 +19,6 @@ const queuedSchema = z.object({
 export type QueuedDocument = z.infer<typeof queuedSchema>;
 
 export async function loadDocumentQueue(): Promise<QueuedDocument[]> {
-  await requireRoles(['admin']);
   return rpc('supplier_document_queue', {}, z.array(queuedSchema));
 }
 

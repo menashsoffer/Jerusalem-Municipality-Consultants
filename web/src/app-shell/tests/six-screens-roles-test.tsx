@@ -9,6 +9,12 @@ const FILES = [
   'excel-import/api/import.ts',
   'identifiers/api/candidates.ts',
   'load-control/api/control.ts',
+  'registries/api/registries.ts',
+  'supplier-links/api/documents.ts',
+  'supplier-links/api/links.ts',
+  'thresholds/api/proposals.ts',
+  'usage/api/usage.ts',
+  'users/api/users.ts',
 ];
 
 describe('role checks live in the middleware only', () => {
