@@ -35,7 +35,9 @@ function parseModel(argv: string[]): string | undefined {
 
 function describeError(result: Extract<ClientResult, { ok: false }>): string {
   const { error } = result;
-  return error.kind === 'http' ? `http ${String(error.status)}` : error.kind;
+  if (error.kind !== 'http') return error.kind;
+  const status = `http ${String(error.status)}`;
+  return error.message === undefined ? status : `${status} ${error.message}`;
 }
 
 function errorEntry(model: string): ReportEntry {
@@ -100,7 +102,7 @@ export async function runEval(argv: string[], deps: RunDeps): Promise<number> {
       ['', 'שאלות שנכשלו בשליחה:', ...failures.map((f) => `${f.id}: ${f.error}`)].join('\n'),
     );
   }
-  return 0;
+  return failures.length === loaded.questions.length ? 1 : 0;
 }
 
 /* node:coverage disable */

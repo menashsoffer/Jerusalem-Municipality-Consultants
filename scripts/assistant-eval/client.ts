@@ -9,7 +9,7 @@ export interface ClientOptions {
 }
 
 export type ClientError =
-  | { kind: 'http'; status: number }
+  | { kind: 'http'; status: number; message?: string }
   | { kind: 'network'; message: string }
   | { kind: 'bad_response'; message: string };
 
@@ -56,6 +56,24 @@ function parseBody(body: unknown): ClientResult {
   };
 }
 
+const MAX_ERROR_LENGTH = 200;
+
+async function httpError(response: Response): Promise<ClientResult> {
+  const status = response.status;
+  try {
+    const body: unknown = await response.json();
+    const detail = isRecord(body) && isRecord(body.error) ? body.error : undefined;
+    if (detail && typeof detail.message === 'string') {
+      const type = typeof detail.type === 'string' ? `${detail.type}: ` : '';
+      const message = `${type}${detail.message}`.slice(0, MAX_ERROR_LENGTH);
+      return { ok: false, error: { kind: 'http', status, message } };
+    }
+  } catch {
+    // The body is not JSON; the status alone is reported.
+  }
+  return { ok: false, error: { kind: 'http', status } };
+}
+
 function buildRequest(options: ClientOptions): RequestInit {
   return {
     method: 'POST',
@@ -83,7 +101,7 @@ export async function sendQuestion(
   } catch (error) {
     return { ok: false, error: { kind: 'network', message: String(error) } };
   }
-  if (!response.ok) return { ok: false, error: { kind: 'http', status: response.status } };
+  if (!response.ok) return httpError(response);
   try {
     return parseBody(await response.json());
   } catch {
