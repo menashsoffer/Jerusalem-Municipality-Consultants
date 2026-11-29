@@ -64,3 +64,18 @@ export function output<T>(schema: ZodType<T>, value: unknown): T {
   if (!result.success) throw new ApiError(SERVER);
   return result.data;
 }
+
+/** A refused content or state rule, answered like the same refusal raised in SQL. */
+export function invalid(key: string): ApiError {
+  return new ApiError({ status: 400, code: '22023', message: `invalid:${key}` });
+}
+
+/** The caller may not do this; RLS or a role check said no. */
+export function forbidden(): ApiError {
+  return new ApiError({ status: 403, code: '42501', message: 'Not authorized' });
+}
+
+/** Missing, or hidden from the caller by RLS; the two look the same on purpose. */
+export function notFound(): ApiError {
+  return new ApiError({ status: 404, code: 'P0002', message: 'Request refused' });
+}
