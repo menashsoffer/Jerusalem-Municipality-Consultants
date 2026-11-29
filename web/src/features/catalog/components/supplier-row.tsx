@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { supplierPath } from '../../../lib/paths.ts';
 import type { Supplier } from '../../../catalog-model.ts';
 import { parentCategoryNames, registeredAt, validityText } from '../model/row-labels.ts';
+import { PickButton } from './pick-button.tsx';
 import { VenueFacts } from './venue-facts.tsx';
 import styles from './supplier-row.module.css';
 
@@ -34,7 +35,7 @@ function Registration({ supplier, today }: Pick<Props, 'supplier' | 'today'>) {
   );
 }
 
-/** One compact result: name, parent categories, where registered, and venue facts if any. */
+/** One compact result: name, a request toggle, categories, where registered, venue facts. */
 export function SupplierRow({ supplier, today, deferred }: Props) {
   const parents = parentCategoryNames(supplier.memberships);
   return (
@@ -49,6 +50,7 @@ export function SupplierRow({ supplier, today, deferred }: Props) {
           <bdi>{supplier.name}</bdi>
         </Link>
         {supplier.inactive && <span className={styles.badge}>לא פעיל</span>}
+        <PickButton id={supplier.id} name={supplier.name} />
       </div>
       <div className={styles.line}>
         {parents.length > 0 && (
