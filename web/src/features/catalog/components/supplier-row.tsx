@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { supplierPath } from '../../../lib/paths.ts';
 import type { Supplier } from '../../../catalog-model.ts';
 import { parentCategoryNames, registeredAt, validityText } from '../model/row-labels.ts';
 import { VenueFacts } from './venue-facts.tsx';
@@ -41,7 +42,7 @@ export function SupplierRow({ supplier, today, deferred }: Props) {
       <div className={styles.line}>
         <Link
           className={styles.name}
-          to={`/supplier/${encodeURIComponent(supplier.id)}`}
+          to={supplierPath(supplier.id)}
           state={{ fromCatalog: true }}
           aria-label={`פרטי ספק: ${supplier.name}`}
         >
