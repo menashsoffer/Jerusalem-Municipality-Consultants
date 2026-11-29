@@ -23,7 +23,7 @@ function start(): (request: Request) => Response | Promise<Response> {
   const client = postgres(env.dbUrl, { prepare: false, max: MAX_CONNECTIONS, idle_timeout: 20 });
   const app = createApp({
     db: new Kysely<Database>({ dialect: postgresDialect(client) }),
-    verify: verifier({ keys: projectKeys(env.url), issuer: `${env.url}/auth/v1` }),
+    verify: verifier({ keys: projectKeys(env.url), issuer: env.issuer }),
     now: () => new Date().toISOString(),
     log: (entry) => {
       console.error(JSON.stringify(entry));
