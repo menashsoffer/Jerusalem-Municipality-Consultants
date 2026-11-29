@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { userEvent } from '@testing-library/user-event';
+import { replaceShortlist, shortlistIds } from '../../../lib/shortlist.ts';
 import { cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import type { Supplier } from '../../../catalog-model.ts';
@@ -6,7 +8,11 @@ import { SupplierRow } from '../components/supplier-row.tsx';
 import { suppliers } from './fixture.ts';
 
 const TODAY = '2026-11-16';
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  replaceShortlist([]);
+});
+const ID = '10000000-0000-4000-8000-0000000000aa';
 
 function Probe() {
   return <output data-testid="state">{JSON.stringify(useLocation().state)}</output>;
@@ -115,5 +121,20 @@ describe('SupplierRow', () => {
       },
     }));
     expect(screen.getByText(/קיבולת: 300/u)).toBeDefined();
+  });
+
+  it('adds the supplier to the request and takes it out again, without opening the page', async () => {
+    const s = row((x) => ({ ...x, id: ID }));
+    const add = screen.getByRole('button', { name: `הוספת ${s.name} לבקשה` });
+    expect(add.getAttribute('aria-pressed')).toBe('false');
+    expect(add.textContent).toBe('+ לבקשה');
+    await userEvent.click(add);
+    expect(shortlistIds()).toEqual([ID]);
+    const added = screen.getByRole('button', { name: new RegExp(s.name, 'u') });
+    expect(added.getAttribute('aria-pressed')).toBe('true');
+    expect(added.textContent).toBe('נוסף ✓');
+    expect(screen.getByTestId('state').textContent).toBe('null');
+    await userEvent.click(added);
+    expect(shortlistIds()).toEqual([]);
   });
 });

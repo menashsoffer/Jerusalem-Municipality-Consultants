@@ -11,7 +11,6 @@ import controls from '../../ui/control.module.css';
 import { israelToday } from './model/filters.ts';
 import { CatalogBrowser } from './components/catalog-browser.tsx';
 import styles from './components/catalog.module.css';
-import { useRecentAdd } from './components/use-recent-add.ts';
 /** Start the catalog request in the loader, before mounting React content. */
 export function loader() {
   const verified = identity();
@@ -23,22 +22,14 @@ function AccessCheck({ who }: { who: Identity }) {
   return null;
 }
 /**
- * Pinned to the bottom for a few seconds after a supplier is added, so the request is one step
- * away (spec 1.7); later the request stays under the "בקשות התקשרות" tab.
+ * Pinned to the bottom while the request has suppliers, so the request is one step away
+ * (guided search spec, section 3.6).
  */
 function ShortlistBar() {
   const picked = useShortlist();
-  const tray = useRecentAdd();
-  if (!picked.length || !tray.open) return null;
+  if (!picked.length) return null;
   return (
-    <section
-      className={styles.shortlist}
-      aria-label="בקשת התקשרות"
-      onPointerEnter={tray.hold}
-      onPointerLeave={tray.release}
-      onFocus={tray.hold}
-      onBlur={tray.release}
-    >
+    <section className={styles.shortlist} aria-label="בקשת התקשרות">
       <p>
         {picked.length === 1 ? (
           'ספק אחד בבקשה'
@@ -59,7 +50,7 @@ function ShortlistBar() {
           ניקוי
         </Button>
         <Link to="/engagement" className={controls.button}>
-          מעבר לבקשה
+          המשך לבקשת התקשרות
         </Link>
       </div>
     </section>

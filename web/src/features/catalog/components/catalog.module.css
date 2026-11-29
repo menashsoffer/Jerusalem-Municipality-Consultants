@@ -209,6 +209,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
+    min-inline-size: 0;
     & a {
       text-decoration: none;
     }

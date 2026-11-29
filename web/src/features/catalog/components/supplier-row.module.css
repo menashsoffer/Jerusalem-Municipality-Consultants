@@ -53,6 +53,16 @@
       outline: none;
     }
   }
+  /* Above the name link's row overlay, so pressing it toggles instead of opening the page. */
+  .pick {
+    position: relative;
+    z-index: 1;
+    margin-inline-start: auto;
+    min-block-size: 2.75rem;
+    padding: 0 var(--space-md);
+    font-size: var(--font-small);
+    white-space: nowrap;
+  }
   .categories,
   .unit {
     color: var(--color-muted);
