@@ -107,6 +107,22 @@ export interface PublicSchema {
       "checked_at"?: string;
     };
   };
+  "approach_answers": {
+    Row: {
+      "id": string | null;
+      "approach_id": string | null;
+      "answer": string | null;
+      "offer_amount": number | null;
+      "offer_includes_vat": boolean | null;
+      "decline_reason": string | null;
+      "note": string | null;
+      "file_path": string | null;
+      "source": string | null;
+      "received_on": string | null;
+      "created_at": string | null;
+      "sealed": boolean | null;
+    };
+  };
   "approach_responses": {
     Row: {
       "id": string;
