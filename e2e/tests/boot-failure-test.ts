@@ -1,0 +1,13 @@
+import { expect, test } from '@playwright/test';
+
+const MAIN_SCRIPT = /\/src\/main\.tsx|\/assets\/index-.*\.js/;
+
+test('the boot screen shows when the main script fails to load', async ({ page }) => {
+  await page.route(MAIN_SCRIPT, (route) => route.abort());
+  await page.goto('/');
+  await expect(page.getByRole('alert').filter({ hasText: 'האתר לא נפתח' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'טעינה מחדש' })).toBeVisible();
+  await page.unroute(MAIN_SCRIPT);
+  await page.getByRole('link', { name: 'פתיחה מהקטלוג' }).click();
+  await expect(page).toHaveURL(/#\/catalog/);
+});
