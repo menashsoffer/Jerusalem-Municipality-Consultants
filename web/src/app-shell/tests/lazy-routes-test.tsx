@@ -6,7 +6,10 @@ import { routes, type RouteHandle } from '../routes.tsx';
 
 afterEach(cleanup);
 
-const screens = routes[0]?.children ?? [];
+// The staff screens sit under one pathless parent that carries the roles middleware.
+const screens = (routes[0]?.children ?? []).flatMap((r) =>
+  r.middleware ? (r.children ?? []) : [r],
+);
 
 describe('route table', () => {
   it('gives every screen a title', () => {

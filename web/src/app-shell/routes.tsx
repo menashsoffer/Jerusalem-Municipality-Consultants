@@ -4,6 +4,7 @@ import { Navigate, type LoaderFunction, type RouteObject } from 'react-router';
 import { Layout } from './layout.tsx';
 import { ScreenError } from './screen-error.tsx';
 import { PageLoader } from '../ui/logo-dots.tsx';
+import { requireRouteRoles } from './roles-middleware.ts';
 import { RouteError } from './route-error.tsx';
 import { REDIRECTS, SCREEN_ROUTES, type RouteHandle, type ScreenRoute } from './route-table.ts';
 import { getAdminSession, identity } from '../data/rpc.ts';
@@ -51,9 +52,6 @@ export const routes: RouteObject[] = [
     path: '/',
     element: <Layout />,
     errorElement: <RouteError />,
-    // Starts loading who the user is on any first screen, so the top bar shows the right tabs.
-    loader: prefetchAccess,
-    shouldRevalidate: () => false,
     // Shown while the first lazily loaded screen arrives.
     hydrateFallbackElement: <PageLoader />,
     children: [
@@ -67,7 +65,16 @@ export const routes: RouteObject[] = [
           return { Component: m.HomePage, loader: m.loader };
         },
       },
-      ...SCREEN_ROUTES.map(screenRoute),
+      // One role check before the loader of any staff screen (router spec 4.2).
+      {
+        middleware: [requireRouteRoles],
+        errorElement: <ScreenError />,
+        // Starts loading who the user is on a first screen, so the top bar shows the right tabs.
+        // Lives here, not on "/": a root loader would pull a middleware 403 up to RouteError.
+        loader: prefetchAccess,
+        shouldRevalidate: () => false,
+        children: SCREEN_ROUTES.map(screenRoute),
+      },
       ...REDIRECTS.map(redirectRoute),
       {
         path: '*',
