@@ -1,5 +1,5 @@
 // error-details-spec-he.md section 4: every error people saw, administrators only.
-import { requireRoles, rpc } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { groupCases, type ErrorGroup } from '../model/groups.ts';
 import { viewOf, type ErrorView } from '../model/period.ts';
@@ -26,7 +26,6 @@ export interface ErrorsData {
 }
 
 export async function loadErrors({ request }: { request: Request }): Promise<ErrorsData> {
-  await requireRoles(['admin']);
   const view = viewOf(new URL(request.url).searchParams);
   const cases = await rpc('error_cases', { days: view.period.days }, z.array(caseSchema));
   const groups = groupCases(cases);

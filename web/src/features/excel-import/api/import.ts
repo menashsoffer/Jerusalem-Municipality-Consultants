@@ -1,6 +1,6 @@
 // Calls behind the import screen (supplier-excel-import-spec-he.md, sections 4 and 6). Every call
 // is checked again in the database: admin only, sizes, field rules.
-import { rpc, requireRoles, rows, freshToken } from '../../../data/rpc.ts';
+import { rpc, rows, freshToken } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { failedResponse } from '../../../data/client.ts';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../../../data/environment.ts';
@@ -34,7 +34,6 @@ export interface ImportContext {
 }
 
 export async function loadContext(): Promise<ImportContext> {
-  await requireRoles(['admin']);
   const [registries, versions, drafts] = await Promise.all([
     rows('registries', { status: 'neq.closed', order: 'name.asc' }, z.array(registrySchema)),
     rows('registry_versions', { order: 'created_at.desc' }, z.array(versionSchema)),

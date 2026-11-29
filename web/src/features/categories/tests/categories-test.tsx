@@ -4,7 +4,7 @@ import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { CategoriesPage } from '../categories-page.tsx';
 import * as rpc from '../../../data/rpc.ts';
-import type { loadRequests } from '../api/requests.ts';
+import { loadRequests } from '../api/requests.ts';
 import { DataError } from '../../../data/client.ts';
 function data(): Awaited<ReturnType<typeof loadRequests>> {
   return {
@@ -137,5 +137,13 @@ describe('category review', () => {
     await userEvent.type(within(form).getByRole('textbox', { name: /נימוק/ }), 'לא נדרש');
     await userEvent.click(within(form).getByRole('button', { name: 'דחייה' }));
     expect(await screen.findByRole('heading', { name: 'אין בקשות קטגוריה ממתינות' })).toBeDefined();
+  });
+});
+
+describe('loadRequests', () => {
+  it('takes the user id from identity()', async () => {
+    vi.spyOn(rpc, 'identity').mockResolvedValue({ userId: 'me' } as rpc.Identity);
+    vi.spyOn(rpc, 'rows').mockResolvedValue([]);
+    expect((await loadRequests()).userId).toBe('me');
   });
 });

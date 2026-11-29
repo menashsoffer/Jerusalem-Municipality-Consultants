@@ -1,4 +1,4 @@
-import { requireRoles, rpc } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 
 const count = z.number().int().nonnegative();
@@ -39,6 +39,5 @@ export type LoadControl = z.infer<typeof controlSchema>;
 
 /** Errors people saw moved to their own screen (error-details-spec-he.md, decision 1). */
 export async function loadControl(): Promise<LoadControl> {
-  await requireRoles(['admin', 'auditor']);
   return rpc('load_control', {}, controlSchema);
 }

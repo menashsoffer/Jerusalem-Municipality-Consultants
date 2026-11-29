@@ -84,7 +84,6 @@ afterEach(cleanup);
 
 describe('excel import page', () => {
   it('loads registries, versions and open drafts for an admin', async () => {
-    vi.spyOn(rpc, 'requireRoles').mockResolvedValue({} as rpc.Identity);
     const read = tables({ registries: CONTEXT.registries });
     expect((await loader()).registries).toHaveLength(1);
     expect(read).toHaveBeenCalledTimes(3);

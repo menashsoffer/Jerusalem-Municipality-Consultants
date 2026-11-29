@@ -99,10 +99,8 @@ describe('errors screen', () => {
   });
 
   it('asks the database for the period in the address, and can keep only urgent groups', async () => {
-    const roles = vi.spyOn(rpc, 'requireRoles').mockResolvedValue(undefined as never);
     const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(CASES);
     const loaded = await loader({ request: new Request('https://x.test/errors?days=30&urgent=1') });
-    expect(roles).toHaveBeenCalledWith(['admin']);
     expect(call.mock.calls[0]?.slice(0, 2)).toEqual(['error_cases', { days: 30 }]);
     expect(loaded.total).toBe(5);
     expect(loaded.groups.map((g) => g.screen)).toEqual(['supplier-links']);
