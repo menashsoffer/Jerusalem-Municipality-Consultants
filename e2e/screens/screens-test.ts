@@ -72,6 +72,24 @@ test('the account menu opens from the card with its links and sign-out', async (
   await expect(page.getByRole('button', { name: /admin/ })).toBeFocused();
 });
 
+test('the admin menu opens from its tab with the screens and closes back to it', async ({
+  page,
+}) => {
+  await page.goto('/#/engagement');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const tab = page.getByRole('button', { name: /^ניהול/ });
+  await tab.click();
+  const menu = page.getByRole('navigation', { name: 'מסכי ניהול' });
+  await expect(menu.getByRole('link', { name: /משתמשים ותפקידים/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'כל מסכי הניהול' })).toBeVisible();
+  // On a phone the tap lands where the sheet opens; move away so no row shows a hover.
+  await page.mouse.move(0, 0);
+  await checkScreen(page, 'admin-menu-open', '#admin-menu');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(tab).toBeFocused();
+});
+
 test('the quick search opens the catalog with the query', async ({ page, isMobile }) => {
   await page.goto('/#/engagement');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

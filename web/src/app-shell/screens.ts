@@ -3,6 +3,7 @@
 import type { Access, Role } from '../data/access.ts';
 import { permitted } from '../data/rpc.ts';
 import { ROLE_LABELS } from '../features/auth/model/access-policy.ts';
+import type { IconName } from '../ui/icon.tsx';
 
 export interface AdminScreen {
   to: string;
@@ -10,6 +11,8 @@ export interface AdminScreen {
   description: string;
   roles: readonly Role[];
   group: 'work' | 'tools';
+  /** The row's icon in the admin menu (navigation-spec-he.md 3.2). */
+  icon: IconName;
   /** The admin_overview counter for this card, with its singular and plural wording. */
   waiting?: { key: OverviewKey; one: string; many: string };
 }
@@ -32,6 +35,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'מי נכנס לאתר ובאיזו הרשאה',
     roles: ['unit_manager'],
     group: 'work',
+    icon: 'person',
     waiting: { key: 'users_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
   },
   {
@@ -40,6 +44,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'כל ספק מול מסמך המאגר',
     roles: ['unit_manager'],
     group: 'work',
+    icon: 'verified',
   },
   {
     to: '/identifiers',
@@ -47,6 +52,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'אישור ח.פ. שנמצא לספק',
     roles: [],
     group: 'work',
+    icon: 'shield',
     waiting: { key: 'identifiers_pending', one: 'מועמד ממתין אחד', many: 'מועמדים ממתינים' },
   },
   {
@@ -55,6 +61,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'אישור תחומים ששויכו לספקים',
     roles: [],
     group: 'work',
+    icon: 'check',
     waiting: { key: 'categories_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
   },
   {
@@ -63,6 +70,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'ספי ההתקשרות לפי מדד החודש',
     roles: [],
     group: 'work',
+    icon: 'calendar',
     waiting: { key: 'thresholds_pending', one: 'הצעה ממתינה אחת', many: 'הצעות ממתינות' },
   },
   {
@@ -71,6 +79,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'כתובות שלא אותרו במפה',
     roles: [],
     group: 'work',
+    icon: 'pin',
     waiting: { key: 'addresses_not_found', one: 'כתובת אחת לבדיקה', many: 'כתובות לבדיקה' },
   },
   {
@@ -79,6 +88,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'ספקים שביקשו להיכנס, ומסמכים שהעלו',
     roles: [],
     group: 'work',
+    icon: 'mail',
     waiting: { key: 'supplier_links_pending', one: 'פריט אחד לבדיקה', many: 'פריטים לבדיקה' },
   },
   {
@@ -87,6 +97,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'רישום ספק חדש באחד המאגרים',
     roles: EDITORS,
     group: 'tools',
+    icon: 'personPlus',
   },
   {
     to: '/import',
@@ -94,6 +105,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'קובץ ספקים, בדיקה ואישור לפני קליטה',
     roles: [],
     group: 'tools',
+    icon: 'sheet',
   },
   {
     to: '/usage',
@@ -101,6 +113,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'כמה נכנסו, איפה לוחצים ואיפה עוזבים',
     roles: [],
     group: 'tools',
+    icon: 'info',
   },
   {
     to: '/errors',
@@ -108,6 +121,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'איזו שגיאה ראו, איפה ולמה',
     roles: [],
     group: 'tools',
+    icon: 'error',
   },
   {
     to: '/load-control',
@@ -115,6 +129,7 @@ export const ADMIN_SCREENS: readonly AdminScreen[] = [
     description: 'מה נטען מהמאגרים ומה חסר',
     roles: ['auditor'],
     group: 'tools',
+    icon: 'refresh',
   },
 ];
 
@@ -153,4 +168,17 @@ export function waitingText(
   if (!waiting || count === undefined) return null;
   if (count === 0) return 'אין ממתינים';
   return count === 1 ? waiting.one : `${count.toLocaleString('he-IL')} ${waiting.many}`;
+}
+
+/** The waiting count of each screen this user may open, and their sum for the tab badge. */
+export function waitingTotal(
+  screens: readonly AdminScreen[],
+  counts: Partial<Record<OverviewKey, number | undefined>>,
+): number {
+  return screens.reduce((sum, s) => sum + (s.waiting ? (counts[s.waiting.key] ?? 0) : 0), 0);
+}
+
+/** A badge shows at most "99+", so a long queue does not widen the tab. */
+export function badgeText(count: number): string {
+  return count > 99 ? '99+' : count.toLocaleString('he-IL');
 }

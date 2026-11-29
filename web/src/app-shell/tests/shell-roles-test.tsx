@@ -81,7 +81,9 @@ describe('top bar', () => {
     at('/', <SiteHeader />);
     const nav = await screen.findByRole('navigation', { name: 'ניווט ראשי' });
     expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe('בית');
-    expect(screen.getByRole('link', { name: 'ניהול' }).getAttribute('href')).toBe('/admin');
+    expect(screen.getByRole('button', { name: 'ניהול' }).getAttribute('popovertarget')).toBe(
+      'admin-menu',
+    );
     expect(screen.getByRole('link', { name: 'שווה לעבוד בירושלים' }).getAttribute('href')).toBe(
       '/',
     );
@@ -106,13 +108,13 @@ describe('top bar', () => {
   it('shows the admin tab to an editor', async () => {
     signedIn(['editor']);
     at('/x', <SiteHeader />);
-    expect(await screen.findByRole('link', { name: 'ניהול' })).toBeDefined();
+    expect(await screen.findByRole('button', { name: 'ניהול' })).toBeDefined();
   });
 
   it('offers sign-in when nobody is signed in', async () => {
     at('/x', <SiteHeader />);
     expect(await screen.findByRole('link', { name: 'כניסה למערכת' })).toBeDefined();
-    expect(screen.queryByRole('link', { name: 'ניהול' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'ניהול' })).toBeNull();
   });
 });
 

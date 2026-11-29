@@ -136,7 +136,8 @@
     display: flex;
     justify-content: center;
     gap: var(--space-2xl);
-    & a {
+    & > a,
+    & > .tab {
       display: inline-flex;
       align-items: center;
       gap: var(--space-sm);
@@ -264,7 +265,8 @@
       padding-block-end: env(safe-area-inset-bottom, 0px);
       background: var(--color-surface);
       border-block-start: var(--border-width) solid var(--color-border);
-      & a {
+      & > a,
+      & > .tab {
         min-block-size: 3.5rem;
         flex-direction: column;
         justify-content: center;

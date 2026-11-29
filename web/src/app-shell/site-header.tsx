@@ -4,6 +4,7 @@ import { useCatalogSnapshot } from '../data/react-catalog.ts';
 import styles from './nav/nav.module.css';
 import { AccountMenu } from './account-menu.tsx';
 import { QuickSearch } from './nav/quick-search.tsx';
+import { AdminMenu } from './nav/admin-menu.tsx';
 import { BrandLogo } from './brand-logo.tsx';
 import { allowedScreens } from './screens.ts';
 import { sectionOf, visibleSections, type Section } from './sections.ts';
@@ -56,16 +57,25 @@ export function SiteHeader({ busy = false }: { busy?: boolean }) {
       <div className={styles.lowerBand}>
         <div className={styles.lower}>
           <nav aria-label="ניווט ראשי" className={styles.tabs}>
-            {sections.map((section) => (
-              <Link
-                key={section.key}
-                to={section.to}
-                aria-current={section.key === current ? 'page' : undefined}
-              >
-                <Icon path={ICONS[section.key]} />
-                {section.label}
-              </Link>
-            ))}
+            {sections.map((section) =>
+              section.key === 'admin' ? (
+                <AdminMenu
+                  key={section.key}
+                  access={access}
+                  current={current === 'admin'}
+                  icon={<Icon path={ICONS.admin} />}
+                />
+              ) : (
+                <Link
+                  key={section.key}
+                  to={section.to}
+                  aria-current={section.key === current ? 'page' : undefined}
+                >
+                  <Icon path={ICONS[section.key]} />
+                  {section.label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
       </div>
