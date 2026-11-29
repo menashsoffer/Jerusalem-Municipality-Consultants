@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const MAIN_SCRIPT = /\/src\/main\.tsx|\/assets\/index-.*\.js/;
+// The dev server serves src/main.tsx; the build names the entry assets/main-<hash>.js.
+const MAIN_SCRIPT = /\/src\/main\.tsx|\/assets\/main-[^/]*\.js$/;
 
 test('the boot screen shows when the main script fails to load', async ({ page }) => {
   await page.route(MAIN_SCRIPT, (route) => route.abort());

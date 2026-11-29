@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { it } from 'node:test';
 
-import { JSDOM } from 'jsdom';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
 import { signalBootFailed, signalBootReady } from '../src/lib/boot-signal.ts';
 
@@ -10,9 +10,14 @@ const html = await readFile('web/index.html', 'utf8');
 const script = await readFile('web/public/boot.js', 'utf8');
 const main = await readFile('web/src/main.tsx', 'utf8');
 
-function load() {
+// jsdom cannot reload a page; it reports the attempt as "not implemented", which proves the call.
+function load(reloads: string[] = []) {
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on('jsdomError', (error) => reloads.push(error.message));
   const dom = new JSDOM(html.replace(/<script[^>]*><\/script>/g, ''), {
     runScripts: 'outside-only',
+    url: 'https://example.test/',
+    virtualConsole,
   });
   dom.window.eval(script);
   const el = dom.window.document.getElementById('boot-failed');
@@ -58,4 +63,21 @@ it('shows on the failed event and hides again on ready', () => {
 it('main.tsx no longer renders the bare error line', () => {
   assert.ok(!main.includes('<p role="alert">'));
   assert.ok(main.includes('signalBootFailed()'));
+});
+
+it('reloads the page from the reload button', () => {
+  const reloads: string[] = [];
+  const { win, el } = load(reloads);
+  el.querySelector<HTMLElement>('[data-boot=reload]')?.click();
+  assert.equal(win.location.hash, '');
+  assert.equal(reloads.length, 1);
+  assert.match(reloads[0] ?? '', /navigation/i);
+});
+
+it('opens the catalog and reloads from the catalog action', () => {
+  const reloads: string[] = [];
+  const { win, el } = load(reloads);
+  el.querySelector<HTMLElement>('[data-boot=catalog]')?.click();
+  assert.equal(win.location.hash, '#/catalog');
+  assert.equal(reloads.length, 1);
 });
