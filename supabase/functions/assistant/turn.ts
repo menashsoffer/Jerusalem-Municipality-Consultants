@@ -6,9 +6,10 @@ import {
   QUOTA_STATUS,
   SIGN_IN,
   SYSTEM_FAULT,
+  TOOL_RULES,
   UNAVAILABLE,
 } from '../_shared/assistant/messages.ts';
-import { askModel } from '../_shared/assistant/model.ts';
+import { runLoop } from '../_shared/assistant/loop.ts';
 import type { ServerEnv } from '../_shared/http/env.ts';
 import { failure, json } from '../_shared/http/respond.ts';
 import { failedStatus, rest } from '../_shared/http/rest.ts';
@@ -56,9 +57,15 @@ export function subject(token: string): string | null {
 export async function answer(turn: Turn): Promise<Response> {
   const refused = await checkQuota(turn);
   if (refused) return refused;
-  const model = await askModel(
-    { apiKey: turn.apiKey, system: HELP_PACK, question: turn.question },
-    turn.fetcher,
+  const { env, token, fetcher } = turn;
+  const model = await runLoop(
+    {
+      apiKey: turn.apiKey,
+      system: `${HELP_PACK}\n\n${TOOL_RULES}`,
+      question: turn.question,
+      tools: { env, token, fetcher },
+    },
+    fetcher,
   );
   if (!model.ok) return failure(UNAVAILABLE, 502);
   const row = {
@@ -70,6 +77,7 @@ export async function answer(turn: Turn): Promise<Response> {
     cached_input_tokens: model.usage.cachedInput,
     output_tokens: model.usage.output,
     cost_usd: costOf(model.usage),
+    tools: model.tools,
   };
   const call = { path: 'assistant_turns', body: row, as: 'service' } as const;
   const saved = await rest(turn.env, call, turn.fetcher);

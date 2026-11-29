@@ -5,7 +5,12 @@ import { costOf } from '../_shared/assistant/cost.ts';
 import { ROLE_LINE } from '../_shared/assistant/messages.ts';
 import { askModel } from '../_shared/assistant/model.ts';
 
-const OPTIONS = { apiKey: 'key-1', system: 'PACK', question: 'שאלה?' };
+const OPTIONS = {
+  apiKey: 'key-1',
+  system: 'PACK',
+  messages: [{ role: 'user' as const, content: `${ROLE_LINE}\n\nשאלה?` }],
+  tools: [],
+};
 
 function reply(body: unknown, status = 200): typeof fetch {
   return () => Promise.resolve(Response.json(body, { status }));
@@ -39,6 +44,7 @@ describe('askModel', () => {
       max_tokens: 1024,
       system: [{ type: 'text', text: 'PACK', cache_control: { type: 'ephemeral' } }],
       messages: [{ role: 'user', content: `${ROLE_LINE}\n\nשאלה?` }],
+      tools: [],
     });
   });
 
@@ -59,11 +65,24 @@ describe('askModel', () => {
         },
       }),
     );
-    assert.deepEqual(result, {
-      ok: true,
-      answer: 'שלום עולם',
-      usage: { input: 15, cachedInput: 7, output: 3 },
-    });
+    assert.ok(result.ok);
+    assert.equal(result.answer, 'שלום עולם');
+    assert.deepEqual(result.usage, { input: 15, cachedInput: 7, output: 3 });
+    assert.deepEqual(result.toolUses, []);
+  });
+
+  it('parses tool_use blocks and the stop reason', async () => {
+    const result = await askModel(
+      OPTIONS,
+      reply({
+        content: [{ type: 'tool_use', id: 't1', name: 'home_overview', input: {} }],
+        stop_reason: 'tool_use',
+        usage: {},
+      }),
+    );
+    assert.ok(result.ok);
+    assert.equal(result.stopReason, 'tool_use');
+    assert.deepEqual(result.toolUses, [{ id: 't1', name: 'home_overview', input: {} }]);
   });
 
   it('treats bad numbers in usage as zero', async () => {

@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
 
 import { HELP_PACK } from '../_shared/assistant/help-pack.ts';
-import { QUOTA_MESSAGES } from '../_shared/assistant/messages.ts';
+import { QUOTA_MESSAGES, TOOL_RULES } from '../_shared/assistant/messages.ts';
 import { handle, type Context } from '../assistant/index.ts';
 import { subject } from '../assistant/turn.ts';
 
@@ -179,6 +179,7 @@ describe('assistant: answer', () => {
       cached_input_tokens: 2000,
       output_tokens: 500,
       cost_usd: 0.00037,
+      tools: [],
     });
   });
 
@@ -189,7 +190,7 @@ describe('assistant: answer', () => {
     assert.equal(call?.body.model, 'claude-haiku-5-5');
     assert.equal(call.body.max_tokens, 1024);
     assert.deepEqual(call.body.system, [
-      { type: 'text', text: HELP_PACK, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: `${HELP_PACK}\n\n${TOOL_RULES}`, cache_control: { type: 'ephemeral' } },
     ]);
     assert.deepEqual(call.body.messages, [
       { role: 'user', content: 'תפקיד המשתמש: מנהל מערכת (admin)\n\nמה זה?' },
