@@ -75,8 +75,31 @@ describe('runEval', () => {
       { ...entry, kind: 'not_on_site', usage: u },
       { ...entry, kind: 'answerable', usage: u },
     ]);
-    assert.equal(out.join('\n'), expected);
+    assert.equal(out[0], expected);
     assert.equal(sent[0]?.system, 'help pack');
+  });
+
+  it('sends the role with the question', async () => {
+    const { deps, sent } = setup();
+    await runEval(haiku, deps);
+    assert.equal(sent[0]?.question, 'תפקיד המשתמש: x\n\none');
+  });
+
+  it('names a known role in Hebrew', async () => {
+    const viewer: Question = { ...questions[0], role: 'viewer' } as Question;
+    const { deps, sent } = setup({ loadQuestions: () => [viewer] });
+    await runEval(haiku, deps);
+    assert.match(sent[0]?.question ?? '', /^תפקיד המשתמש: צופה \(viewer\)/);
+  });
+
+  it('prints a detail line for each question', async () => {
+    const { deps, out } = setup({
+      send: () => Promise.resolve({ ok: true, answer: 'line one\nline two', usage }),
+    });
+    await runEval(haiku, deps);
+    const text = out.join('\n');
+    assert.match(text, /q1 answerable pass \(ok\): line one line two/);
+    assert.match(text, /q3 answerable pass/);
   });
 
   it('marks 429 and 500 as errors and continues', async () => {

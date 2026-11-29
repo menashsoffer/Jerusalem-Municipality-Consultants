@@ -78,6 +78,18 @@ describe('finalResult', () => {
     assert.match(out.reason, /grader error/);
   });
 
+  it('reads the first pass or fail word in a longer grader reply', async () => {
+    for (const [text, result] of [
+      ['**Pass**', 'pass'],
+      ['Verdict: fail.', 'fail'],
+    ]) {
+      const { grader } = graderWith(() => jsonResponse(okBody(text ?? '')));
+      const out = await finalResult(answerable, answers.allFacts, grader);
+      assert.equal(out.result, result);
+      assert.doesNotMatch(out.reason, /grader error/);
+    }
+  });
+
   it('fails on an empty grader reply', async () => {
     const { grader } = graderWith(() => jsonResponse(okBody('')));
     const out = await finalResult(answerable, answers.allFacts, grader);

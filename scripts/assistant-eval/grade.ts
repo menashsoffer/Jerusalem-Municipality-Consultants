@@ -47,11 +47,7 @@ export async function gradeAnswer(
   };
   const reply = await sendQuestion(options, grader.fetchImpl);
   if (!reply.ok) return { result: 'fail', reason: `grader error: ${reply.error.kind}` };
-  const word = reply.answer
-    .trim()
-    .split(/\s+/)[0]
-    ?.toLowerCase()
-    .replace(/[^a-z]/g, '');
+  const word = /\b(pass|fail)\b/i.exec(reply.answer)?.[1]?.toLowerCase();
   if (word === 'pass') return { result: 'pass', reason: 'grader passed', usage: reply.usage };
   const reason = word === 'fail' ? 'grader failed' : 'grader error: unparseable reply';
   return { result: 'fail', reason, usage: reply.usage };
