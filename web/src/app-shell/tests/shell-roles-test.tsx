@@ -1,6 +1,6 @@
 // The frame by role (screens-spec-he.md 11 and 12): tabs, account menu, admin home, errors.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
 import * as catalog from '../../data/react-catalog.ts';
@@ -49,7 +49,7 @@ function at(path: string, element: React.ReactNode, loader: () => unknown = () =
 }
 
 describe('top bar', () => {
-  it('hides the admin tab from a viewer and links the circle to the personal area', async () => {
+  it('hides the admin tab from a viewer and opens the account menu from the card', async () => {
     signedIn(['viewer']);
     at('/x', <SiteHeader />);
     const nav = await screen.findByRole('navigation', { name: 'ניווט ראשי' });
@@ -58,11 +58,22 @@ describe('top bar', () => {
       'איתור ספקים',
       'בקשות',
     ]);
-    const personal = screen.getByRole('link', { name: /dana/ });
-    expect(personal.textContent).toContain('D');
-    expect(personal.textContent).toContain('dana');
-    expect(personal.textContent).toContain('צופה');
-    expect(personal.getAttribute('href')).toBe('/auth');
+    const card = screen.getByRole('button', { name: /dana/ });
+    expect(card.textContent).toContain('D');
+    expect(card.textContent).toContain('צופה');
+    expect(card.getAttribute('popovertarget')).toBe('account-menu');
+    expect(card.getAttribute('aria-haspopup')).toBe('true');
+    const menu = document.getElementById('account-menu');
+    expect(menu?.getAttribute('popover')).toBe('auto');
+    const links = screen.getByRole('navigation', { name: 'החשבון שלי', hidden: true });
+    expect([...links.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
+      '/auth',
+      '/engagement',
+    ]);
+    expect(menu?.textContent).toContain('dana@example.test');
+    expect(
+      screen.getByRole('button', { name: 'יציאה מהמערכת', hidden: true }).getAttribute('type'),
+    ).toBe('submit');
   });
 
   it('marks the current tab, links the logo home and reserves a hidden search slot', async () => {
@@ -76,6 +87,21 @@ describe('top bar', () => {
     );
     const slot = document.querySelector('[data-slot="quick-search"]');
     expect(slot?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('closes the account menu when one of its links is followed', async () => {
+    signedIn(['viewer']);
+    const hide = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', {
+      value: hide,
+      configurable: true,
+    });
+    at('/x', <SiteHeader />);
+    const links = await screen.findByRole('navigation', { name: 'החשבון שלי', hidden: true });
+    // A modified click keeps the router from navigating to a screen this test does not have.
+    fireEvent.click(links.querySelector('a') ?? links, { ctrlKey: true });
+    expect(hide).toHaveBeenCalledOnce();
+    Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
   });
 
   it('shows the admin tab to an editor', async () => {

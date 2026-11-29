@@ -59,6 +59,19 @@ for (const screen of SCREENS) {
   });
 }
 
+test('the account menu opens from the card with its links and sign-out', async ({ page }) => {
+  await page.goto('/#/catalog');
+  await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
+  await page.getByRole('button', { name: /admin/ }).click();
+  const links = page.getByRole('navigation', { name: 'החשבון שלי' });
+  await expect(links.getByRole('link', { name: 'האזור האישי' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'יציאה מהמערכת' })).toBeVisible();
+  await checkScreen(page, 'account-menu-open', '#account-menu');
+  await page.keyboard.press('Escape');
+  await expect(links).toBeHidden();
+  await expect(page.getByRole('button', { name: /admin/ })).toBeFocused();
+});
+
 test('an identifier candidate opens with its two decision buttons, neither saving', async ({
   page,
 }) => {
