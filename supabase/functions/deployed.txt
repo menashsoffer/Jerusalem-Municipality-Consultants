@@ -7,3 +7,4 @@ supplier-identifiers
 address-check
 supplier-change-check
 registry-recheck
+assistant

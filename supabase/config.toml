@@ -456,3 +456,8 @@ verify_jwt = false
 # the browser's CORS preflight, which carries no token.
 [functions.api]
 verify_jwt = false
+
+# The site assistant "מנש". It checks the caller itself through public.assistant_quota, and every
+# tool runs with the caller's token; the gateway check would also refuse the CORS preflight.
+[functions.assistant]
+verify_jwt = false

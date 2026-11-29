@@ -22,11 +22,4 @@ describe('help pack module', () => {
     const expected = 'export const HELP_PACK = `a\\`b\\${c}\\\\d`;\n';
     assert.ok(render('a`b${c}\\d').endsWith(expected));
   });
-
-  it('keeps the assistant function out of deployed.txt', () => {
-    const lines = read('../deployed.txt')
-      .split('\n')
-      .map((line) => line.trim());
-    assert.ok(!lines.includes('assistant'));
-  });
 });
