@@ -97,7 +97,15 @@ describe('runTool validation', () => {
   it('describes each tool in one line', () => {
     assert.deepEqual(
       TOOLS.map((t) => t.name),
-      ['search_suppliers', 'supplier_detail', 'home_overview'],
+      [
+        'search_suppliers',
+        'supplier_detail',
+        'home_overview',
+        'admin_overview',
+        'last_approaches',
+        'load_control',
+        'addresses_to_check',
+      ],
     );
     for (const tool of TOOLS)
       assert.ok(tool.description.length > 0 && !tool.description.includes('\n'));
@@ -122,6 +130,8 @@ describe('runTool validation', () => {
       ['search_suppliers', { query: 5 }],
       ['home_overview', 'x'],
       ['home_overview', null],
+      ['admin_overview', 'x'],
+      ['last_approaches', {}],
     ];
     for (const [name, input] of bad) {
       assert.equal((await runTool(name, input, ctx)).isError, true, name);

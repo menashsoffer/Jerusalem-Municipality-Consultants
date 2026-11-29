@@ -1,6 +1,7 @@
 import type { ServerEnv } from '../http/env.ts';
 import { rest } from '../http/rest.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
+import { planRead, TOOLS_READ } from './tools-read.ts';
 import { searchSuppliers } from './supplier-search.ts';
 
 export interface ToolDefinition {
@@ -49,6 +50,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     description: 'Returns the home page overview numbers and popular searches.',
     input_schema: { type: 'object', properties: {} },
   },
+  ...TOOLS_READ,
 ];
 
 const fail = (content: string): ToolOutput => ({ content, isError: true });
@@ -61,6 +63,10 @@ export function capped(value: unknown): string {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isPermissionError(body: unknown): boolean {
+  return isRecord(body) && body.code === '42501';
 }
 
 interface Request {
@@ -80,7 +86,8 @@ function plan(name: string, input: unknown): Request | null {
   if (name === 'supplier_detail' && typeof id === 'string' && UUID.test(id)) {
     return { path: 'rpc/supplier_detail', body: { supplier_id: id }, shape: (d) => d };
   }
-  return null;
+  const read = planRead(name, input);
+  return read ? { ...read, shape: (d) => d } : null;
 }
 
 /** Run one tool as the caller. Unknown tools and bad input never reach the database. */
@@ -89,7 +96,9 @@ export async function runTool(name: string, input: unknown, ctx: ToolContext): P
   if (!request) return fail(BAD_INPUT);
   const call = { path: request.path, body: request.body, as: { token: ctx.token } };
   const result = await rest(ctx.env, call, ctx.fetcher);
-  if (result.status === 401 || result.status === 403) return fail(NO_DATA);
+  if (result.status === 401 || result.status === 403 || isPermissionError(result.body)) {
+    return fail(NO_DATA);
+  }
   if (result.status !== 200) return fail(FAILED);
   return { content: capped(request.shape(result.body)), isError: false };
 }
