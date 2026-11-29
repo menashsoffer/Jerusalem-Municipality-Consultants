@@ -76,7 +76,7 @@ describe('top bar', () => {
     ).toBe('submit');
   });
 
-  it('marks the current tab, links the logo home and reserves a hidden search slot', async () => {
+  it('marks the current tab, links the logo home and shows the quick search', async () => {
     signedIn(['editor']);
     at('/', <SiteHeader />);
     const nav = await screen.findByRole('navigation', { name: 'ניווט ראשי' });
@@ -85,8 +85,7 @@ describe('top bar', () => {
     expect(screen.getByRole('link', { name: 'שווה לעבוד בירושלים' }).getAttribute('href')).toBe(
       '/',
     );
-    const slot = document.querySelector('[data-slot="quick-search"]');
-    expect(slot?.getAttribute('aria-hidden')).toBe('true');
+    expect(screen.getByRole('searchbox', { name: 'חיפוש מהיר של ספק' })).toBeDefined();
   });
 
   it('closes the account menu when one of its links is followed', async () => {

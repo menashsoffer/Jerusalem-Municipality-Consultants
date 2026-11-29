@@ -62,3 +62,9 @@ export function linkedFilters(state: unknown, fresh: Filters): Filters | null {
   if (!query && !registry && !validity) return null;
   return { ...fresh, query, registry, validity };
 }
+
+/** The query in the address (/catalog?q=...), as the top bar's quick search sends it. */
+export function addressQuery(search: string): { query: string } | null {
+  const query = new URLSearchParams(search).get('q');
+  return query ? { query } : null;
+}

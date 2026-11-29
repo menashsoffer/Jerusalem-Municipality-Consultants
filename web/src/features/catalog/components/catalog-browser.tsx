@@ -6,7 +6,12 @@ import { StatusMessage } from '../../../ui/status-message.tsx';
 import { filterCatalog } from '../../../catalog-filter.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
 import { emptyFilters, reconcile, changeFilter } from '../model/filters.ts';
-import { linkedFilters, restoreFilters, saveFilters } from '../model/saved-filters.ts';
+import {
+  addressQuery,
+  linkedFilters,
+  restoreFilters,
+  saveFilters,
+} from '../model/saved-filters.ts';
 import { clearFilters, withoutTag } from '../model/filter-groups.ts';
 import { FilterControls } from './filter-controls.tsx';
 import { ActiveFilters } from './active-filters.tsx';
@@ -21,7 +26,7 @@ interface Props {
 function useSavedFilters(today: string) {
   const location = useLocation();
   const key = location.key;
-  const linked: unknown = location.state;
+  const linked: unknown = location.state ?? addressQuery(location.search);
   const state = useState(() => {
     const fresh = emptyFilters(today);
     return restoreFilters(key, fresh) ?? linkedFilters(linked, fresh) ?? fresh;
