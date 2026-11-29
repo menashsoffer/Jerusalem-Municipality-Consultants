@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import type { ClientOptions, ClientResult } from '../client.ts';
+import type { Question } from '../questions.ts';
+import { formatReport } from '../report.ts';
+import { runEval } from '../run.ts';
+import type { RunDeps } from '../run.ts';
+
+const usage = { input: 10, cachedInput: 0, output: 5 };
+const questions: Question[] = [
+  { id: 'q1', kind: 'answerable', question: 'one', role: 'x', expected: ['a'] },
+  { id: 'q2', kind: 'not_on_site', question: 'two', role: 'x', expected: [] },
+  { id: 'q3', kind: 'answerable', question: 'three', role: 'x', expected: ['c'] },
+];
+
+function setup(overrides: Partial<RunDeps> = {}) {
+  const out: string[] = [];
+  const err: string[] = [];
+  const sent: ClientOptions[] = [];
+  const deps: RunDeps = {
+    env: { ANTHROPIC_API_KEY: 'k' },
+    loadQuestions: () => questions,
+    readText: () => 'help pack',
+    send: (options) => {
+      sent.push(options);
+      return Promise.resolve<ClientResult>({ ok: true, answer: 'ans', usage });
+    },
+    grade: () => Promise.resolve({ result: 'pass', reason: 'ok' }),
+    stdout: (t) => out.push(t),
+    stderr: (t) => err.push(t),
+    ...overrides,
+  };
+  return { deps, out, err, sent };
+}
+
+const haiku = ['--model', 'claude-haiku-5-5'];
+
+describe('runEval', () => {
+  it('exits 1 without key, before any request', async () => {
+    for (const env of [{}, { ANTHROPIC_API_KEY: '' }]) {
+      const { deps, err, sent } = setup({ env });
+      assert.equal(await runEval(haiku, deps), 1);
+      assert.match(err[0] ?? '', /ANTHROPIC_API_KEY חסר/);
+      assert.equal(sent.length, 0);
+    }
+  });
+
+  it('exits 1 for an invalid or missing model', async () => {
+    for (const argv of [['--model', 'gpt'], ['--model'], []]) {
+      const { deps, err, sent } = setup();
+      assert.equal(await runEval(argv, deps), 1);
+      assert.equal(err.length, 1);
+      assert.equal(sent.length, 0);
+    }
+  });
+
+  it('exits 1 when files cannot be read', async () => {
+    const { deps, err, sent } = setup({
+      readText: () => {
+        throw new Error('nope');
+      },
+    });
+    assert.equal(await runEval(haiku, deps), 1);
+    assert.match(err[0] ?? '', /לא ניתן לקרוא/);
+    assert.equal(sent.length, 0);
+  });
+
+  it('prints the full report', async () => {
+    const { deps, out, sent } = setup();
+    assert.equal(await runEval(haiku, deps), 0);
+    const entry = { model: 'claude-haiku-5-5', result: 'pass' as const, missing: [] };
+    const u = { input: 10, cachedInput: 0, output: 5 };
+    const expected = formatReport([
+      { ...entry, kind: 'answerable', usage: u },
+      { ...entry, kind: 'not_on_site', usage: u },
+      { ...entry, kind: 'answerable', usage: u },
+    ]);
+    assert.equal(out.join('\n'), expected);
+    assert.equal(sent[0]?.system, 'help pack');
+  });
+
+  it('marks 429 and 500 as errors and continues', async () => {
+    for (const status of [429, 500]) {
+      let calls = 0;
+      const { deps, out } = setup({
+        send: () => {
+          calls += 1;
+          const result: ClientResult =
+            calls === 2
+              ? { ok: false, error: { kind: 'http', status } }
+              : { ok: true, answer: 'a', usage };
+          return Promise.resolve(result);
+        },
+        grade: (_q, _a, _m) => Promise.resolve({ result: 'pass', reason: 'ok', usage }),
+      });
+      assert.equal(await runEval(haiku, deps), 0);
+      assert.equal(calls, 3);
+      const text = out.join('\n');
+      assert.match(text, /error\s+0\s+1/);
+      assert.match(text, new RegExp(`q2: http ${String(status)}`));
+    }
+  });
+
+  it('labels non-http errors by kind', async () => {
+    const { deps, out } = setup({
+      send: () => Promise.resolve({ ok: false, error: { kind: 'network', message: 'x' } }),
+    });
+    await runEval(haiku, deps);
+    assert.match(out.join('\n'), /q1: network/);
+  });
+});
