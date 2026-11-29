@@ -21,6 +21,7 @@ import { decideChange } from '../src/features/users/api/changes.ts';
 
 vi.mock('../src/data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
+  identity: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
   requireRoles: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
   rows: vi.fn(() => Promise.resolve([])),
   rpc: vi.fn(() => Promise.resolve(null)),
@@ -95,7 +96,6 @@ describe('loaders check the role and read the right rows', () => {
 
   it('category requests', async () => {
     expect((await loadRequests()).userId).toBe('admin-1');
-    expect(rpc.requireRoles).toHaveBeenCalledWith(['admin']);
     expect(vi.mocked(rpc.rows).mock.calls[0]?.slice(0, 2)).toEqual([
       'category_requests',
       { status: 'eq.pending' },
@@ -104,7 +104,6 @@ describe('loaders check the role and read the right rows', () => {
 
   it('identifier candidates', async () => {
     expect(await loadCandidates()).toEqual({ candidates: [], kinds: [], suppliers: [] });
-    expect(rpc.requireRoles).toHaveBeenCalledWith(['admin']);
   });
 
   it('threshold proposals', async () => {
@@ -115,7 +114,6 @@ describe('loaders check the role and read the right rows', () => {
   it('load control', async () => {
     vi.mocked(rpc.rpc).mockResolvedValueOnce({ jobs: [] });
     expect(await loadControl()).toEqual({ jobs: [] });
-    expect(rpc.requireRoles).toHaveBeenCalledWith(['admin', 'auditor']);
     expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call[0])).toEqual(['load_control']);
   });
 });

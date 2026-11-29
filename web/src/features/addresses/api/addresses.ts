@@ -1,4 +1,4 @@
-import { requireRoles, rpc } from '../../../data/rpc.ts';
+import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 
 const count = z.number().int().nonnegative();
@@ -20,6 +20,5 @@ export type AddressesToCheck = z.infer<typeof addressesSchema>;
 
 /** Admin only: the database refuses anyone else (public.addresses_to_check). */
 export async function loadAddresses(): Promise<AddressesToCheck> {
-  await requireRoles(['admin']);
   return rpc('addresses_to_check', {}, addressesSchema);
 }

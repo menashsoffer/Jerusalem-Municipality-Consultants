@@ -1,4 +1,4 @@
-import { rows, rpc, requireRoles } from '../../../data/rpc.ts';
+import { identity, rows, rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { requestSchema, parseDecision, type DecisionField } from '../model/decision.ts';
 import { errorText } from '../../../data/errors.ts';
@@ -8,7 +8,7 @@ import { refreshScreen } from '../../../data/screen-data.ts';
 export const CATEGORY_REQUESTS_KEY = ['category-requests'] as const;
 const refresh = () => refreshScreen(CATEGORY_REQUESTS_KEY);
 export async function loadRequests() {
-  const who = await requireRoles(['admin']);
+  const who = await identity();
   const [requests, categories] = await Promise.all([
     rows('category_requests', { status: 'eq.pending' }, z.array(requestSchema)),
     rows(

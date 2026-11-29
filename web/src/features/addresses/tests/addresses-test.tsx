@@ -60,10 +60,8 @@ describe('addresses to check', () => {
     expect(screen.getByText('אין כתובות לבדיקה')).toBeDefined();
   });
 
-  it('loads for an admin only', async () => {
-    const roles = vi.spyOn(rpc, 'requireRoles').mockResolvedValue(undefined as never);
+  it('loads the addresses to check', async () => {
     vi.spyOn(rpc, 'rpc').mockResolvedValue(value);
     expect(await loader()).toEqual(value);
-    expect(roles).toHaveBeenCalledWith(['admin']);
   });
 });
