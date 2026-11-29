@@ -4,7 +4,7 @@ import { signIn } from '../support/accounts.ts';
 test('an editor finds a supplier from the home search and adds a phone', async ({ page }) => {
   await signIn(page, 'editor');
   await page.goto('/');
-  await page.getByRole('searchbox').fill('חברת דמה');
+  await page.getByRole('searchbox', { name: 'חיפוש ספק', exact: true }).fill('חברת דמה');
   await page.getByRole('button', { name: 'חיפוש' }).click();
   await expect(page).toHaveURL(/#\/catalog/);
   await page

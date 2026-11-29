@@ -72,6 +72,21 @@ test('the account menu opens from the card with its links and sign-out', async (
   await expect(page.getByRole('button', { name: /admin/ })).toBeFocused();
 });
 
+test('the quick search opens the catalog with the query', async ({ page, isMobile }) => {
+  await page.goto('/#/engagement');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  if (isMobile) {
+    await page.getByRole('button', { name: 'חיפוש מהיר' }).click();
+    await expect(page.locator('#quick-search-panel')).toBeVisible();
+    await checkScreen(page, 'quick-search-open', '#quick-search-panel');
+  }
+  const box = page.getByRole('searchbox', { name: 'חיפוש מהיר של ספק' }).filter({ visible: true });
+  await box.fill('חברת דמה');
+  await box.press('Enter');
+  await expect(page).toHaveURL(/#\/catalog\?q=/);
+  await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
+});
+
 test('an identifier candidate opens with its two decision buttons, neither saving', async ({
   page,
 }) => {

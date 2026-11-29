@@ -2,7 +2,12 @@ import { suppliers } from './fixture.ts';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { optionsFor, emptyFilters, changeFilter, reconcile } from '../model/filters.ts';
-import { linkedFilters, restoreFilters, saveFilters } from '../model/saved-filters.ts';
+import {
+  addressQuery,
+  linkedFilters,
+  restoreFilters,
+  saveFilters,
+} from '../model/saved-filters.ts';
 import { clearKeys } from '../model/filter-groups.ts';
 describe('catalog filter choices', () => {
   it('deduplicates roots and offers children only under the selected root', () => {
@@ -96,5 +101,20 @@ describe('clearing the filters dialog', () => {
     assert.equal(next.subcategory, '');
     assert.equal(next.showInactive, false);
     assert.equal(next.showClosed, false);
+  });
+});
+
+describe('a search in the address', () => {
+  const fresh = emptyFilters('2026-11-29');
+  it('fills the search from ?q= as the quick search sends it', () => {
+    const search = `?${new URLSearchParams({ q: 'ניקיון גנים' }).toString()}`;
+    assert.deepEqual(linkedFilters(addressQuery(search), fresh), {
+      ...fresh,
+      query: 'ניקיון גנים',
+    });
+  });
+  it('gives nothing without a query', () => {
+    assert.equal(addressQuery(''), null);
+    assert.equal(addressQuery('?q='), null);
   });
 });

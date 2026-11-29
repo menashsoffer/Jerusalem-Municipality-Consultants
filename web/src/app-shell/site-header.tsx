@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router';
 import { useCatalogSnapshot } from '../data/react-catalog.ts';
 import styles from './nav/nav.module.css';
 import { AccountMenu } from './account-menu.tsx';
+import { QuickSearch } from './nav/quick-search.tsx';
 import { BrandLogo } from './brand-logo.tsx';
 import { allowedScreens } from './screens.ts';
 import { sectionOf, visibleSections, type Section } from './sections.ts';
@@ -38,7 +39,8 @@ function Brand() {
  * tabs move to a bar fixed at the bottom of the screen (nav/nav.module.css).
  */
 export function SiteHeader({ busy = false }: { busy?: boolean }) {
-  const current = sectionOf(useLocation().pathname);
+  const { pathname } = useLocation();
+  const current = sectionOf(pathname);
   // The admin tab appears only for someone who may open at least one admin screen (spec 8.1).
   const access = useCatalogSnapshot()?.access;
   const sections = visibleSections(access, allowedScreens(access).length > 0);
@@ -46,7 +48,9 @@ export function SiteHeader({ busy = false }: { busy?: boolean }) {
     <header className="shell-header">
       <div className={styles.upper}>
         <Brand />
-        <div className={styles.search} aria-hidden="true" data-slot="quick-search" />
+        <QuickSearch
+          hidden={!sections.some((s) => s.key === 'catalog') || pathname === '/catalog'}
+        />
         <AccountMenu />
       </div>
       <div className={styles.lowerBand}>
