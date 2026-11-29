@@ -3,15 +3,15 @@ import styles from './loading.module.css';
 interface Props {
   /** `small` sits inside a button and takes the label's color. */
   size?: 'regular' | 'small';
+  /** A still row with the last dot dropped out of line, for "not found". No motion. */
+  dropped?: boolean;
 }
 
 /** The five logo colors hopping in turn. Decoration only: the text beside it says what loads. */
-export function LogoDots({ size = 'regular' }: Props) {
+export function LogoDots({ size = 'regular', dropped = false }: Props) {
+  const classes = [styles.dots, size === 'small' && styles.small, dropped && styles.dropped];
   return (
-    <span
-      className={size === 'small' ? [styles.dots, styles.small].join(' ') : styles.dots}
-      aria-hidden
-    >
+    <span className={classes.filter(Boolean).join(' ')} aria-hidden>
       <i />
       <i />
       <i />

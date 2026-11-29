@@ -12,7 +12,7 @@ import {
   type UsageEvent,
 } from '../lib/usage-model.ts';
 import type { Device, UsageKind } from '../lib/usage-model.ts';
-import { USAGE_STEP } from '../lib/usage-signal.ts';
+import { USAGE_ACTION, USAGE_STEP } from '../lib/usage-signal.ts';
 
 interface RouterState {
   matches: readonly { route: { path?: string } }[];
@@ -65,6 +65,11 @@ export class UsageSession {
     win.addEventListener(USAGE_STEP, (event) => {
       const step = stepNumber((event as CustomEvent<unknown>).detail);
       if (step !== null) this.emit('step', { step });
+    });
+    win.addEventListener(USAGE_ACTION, (event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      const action = actionName(typeof detail === 'string' ? detail : null);
+      if (action) this.emit('action', { action });
     });
     if (win.document.visibilityState === 'visible') this.begin();
   }

@@ -69,7 +69,7 @@ describe('admin routes', () => {
 
   it('shows a not-found screen for an unknown path, inside the shared frame', async () => {
     renderAt('/no-such-screen');
-    expect(await screen.findByRole('heading', { level: 1, name: 'הדף לא נמצא' })).toBeDefined();
+    expect(await screen.findByRole('heading', { level: 1, name: 'שגיאה 404' })).toBeDefined();
     expect(screen.getByRole('link', { name: 'דילוג לתוכן' })).toBeDefined();
     expect(screen.getAllByRole('main')).toHaveLength(1);
   });

@@ -9,6 +9,14 @@ export function reportStep(step: number): void {
     dispatchEvent(new CustomEvent(USAGE_STEP, { detail: step }));
 }
 
+/** The event a screen dispatches on window to record a named action; the detail is the slug. */
+export const USAGE_ACTION = 'usage-action';
+
+export function reportAction(name: string): void {
+  if (typeof dispatchEvent === 'function')
+    dispatchEvent(new CustomEvent(USAGE_ACTION, { detail: name }));
+}
+
 /**
  * Names a control for the usage dashboard, for spreading into a props object. In JSX, write
  * `data-usage="name"` directly. Names are fixed slugs, such as "catalog.search".
