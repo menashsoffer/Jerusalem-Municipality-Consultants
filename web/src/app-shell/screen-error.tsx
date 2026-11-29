@@ -10,6 +10,9 @@ import {
 import { getAdminSession } from '../data/rpc.ts';
 import { getAccess } from '../data/site.ts';
 import { signInPath } from './session-watch.ts';
+import { rowFor } from './route-match.ts';
+import { SCREEN_ROUTES } from './route-table.ts';
+import { SupplierNotFound } from './supplier-not-found.tsx';
 import { audienceOf, mainRole } from './screens.ts';
 import { DataError } from '../data/client.ts';
 import { describeError } from '../data/errors.ts';
@@ -48,6 +51,9 @@ export function ScreenError() {
   // Signed out or never signed in: show the sign-in screen, never an empty page.
   if (status === 401 && !getAdminSession()) return <Navigate to={signInPath(location)} replace />;
   if (status === 403) return <Forbidden pathname={location.pathname} />;
+  if (status === 404 && rowFor(location.pathname, SCREEN_ROUTES)?.id === 'supplier-detail') {
+    return <SupplierNotFound />;
+  }
   return <Failed renewed={status === 401} error={error} />;
 }
 
