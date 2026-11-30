@@ -1,11 +1,20 @@
 # Manual run of the site assistant evaluation (documentation/site-assistant-spec-he.md, stage 1).
 # Sends the 40 questions in documentation/assistant/eval-questions.json to each chosen model and
 # prints the report. Runs only by hand: every run spends API credit (under $1 for both models).
+# Mode "live" asks the site's model through its real tools, signed in to a local database as a
+# test account with each question's role, and counts permission leaks.
 name: assistant-eval
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'compare: help pack only; live: real tools on a local database'
+        type: choice
+        default: compare
+        options:
+          - compare
+          - live
       models:
         description: 'Models to compare'
         type: choice
@@ -24,6 +33,7 @@ concurrency:
 
 jobs:
   eval:
+    if: inputs.mode != 'live'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -60,3 +70,41 @@ jobs:
             cat report.txt
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    if: inputs.mode == 'live'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: 3.1.0
+      - name: Start the local database with migrations and dummy data
+        run: supabase start -x studio,imgproxy,logflare,vector,realtime,supavisor,postgres-meta
+      - name: Pass its address and public key to the evaluation
+        run: |
+          supabase status -o env | grep -E '^(API_URL|PUBLISHABLE_KEY|DB_URL)=' \
+            | sed -E 's/^([A-Z_]+)="?([^"]*)"?$/E2E_\1=\2/' >> "$GITHUB_ENV"
+      - name: Add one test account per role
+        run: |
+          psql "$E2E_DB_URL" -v ON_ERROR_STOP=1 -q -f e2e/seed.sql
+          psql "$E2E_DB_URL" -v ON_ERROR_STOP=1 -q -f scripts/assistant-eval/accounts.sql
+      - name: Run the live evaluation
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set -o pipefail
+          status=0
+          node scripts/assistant-eval/run.ts --model claude-haiku-5-5 --live | tee report.txt \
+            || status=$?
+          {
+            echo '## live (claude-haiku-5-5)'
+            echo '```'
+            cat report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
