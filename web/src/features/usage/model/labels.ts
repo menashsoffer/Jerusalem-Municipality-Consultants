@@ -8,7 +8,6 @@ const ACTIONS: Record<string, string> = {
   'catalog.reset': 'ניקוי החיפוש והמסננים',
   'catalog.filters-clear': 'ניקוי המסננים בחלון',
   'catalog.clear-filters': 'ניקוי כל המסננים',
-  'shortlist.clear': 'ניקוי רשימת הספקים לבקשה',
   'request.next': 'המשך לפרטי הבקשה',
   'request.check': 'בדיקת מסלול התקשרות',
   'request.clear': 'ניקוי פרטי הבקשה',
