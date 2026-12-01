@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import * as data from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import * as screenData from '../../../data/screen-data.ts';
 import type { ChangeRequest } from '../../../data/supplier-changes.ts';
@@ -68,7 +69,7 @@ describe('waiting supplier changes', () => {
   });
 
   it('leaves a name change to an admin and lets its owner cancel it', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockRejectedValue(new Error('כבר הוחלט.'));
+    const call = vi.spyOn(data, 'api').mockRejectedValue(new Error('כבר הוחלט.'));
     vi.spyOn(screenData, 'invalidate').mockResolvedValue();
     const rename = request({ change_kind: 'rename', contact_kind: null, reason: 'כתיב' });
     const { rerender } = render(
@@ -80,7 +81,10 @@ describe('waiting supplier changes', () => {
     expect(screen.getByText(/הבקשה שלך/)).toBeDefined();
     await userEvent.click(screen.getByRole('button', { name: 'ביטול הבקשה' }));
     expect(await screen.findByRole('alert')).toBeDefined();
-    expect(call.mock.calls[0]?.[0]).toBe('cancel_supplier_change');
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'suppliers/cancel-change',
+      body: { request: 'r1' },
+    });
   });
 
   it('loads the waiting changes of one supplier, oldest first', async () => {

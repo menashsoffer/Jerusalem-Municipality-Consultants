@@ -462,17 +462,18 @@
       "dynamicLinks": 1,
       "server": {
         "rpc": [
-          "cancel_supplier_change",
           "check_supplier_change",
           "decide_supplier_change",
           "invite_supplier_account",
           "revoke_supplier_account",
-          "set_supplier_status",
           "submit_supplier_change",
           "supplier_area_accounts",
           "supplier_detail"
         ],
-        "api": []
+        "api": [
+          "suppliers/cancel-change",
+          "suppliers/status"
+        ]
       },
       "tests": {
         "e2e": [
@@ -642,17 +643,18 @@
       "dynamicLinks": 1,
       "server": {
         "rpc": [
-          "cancel_supplier_change",
           "check_supplier_change",
           "decide_supplier_change",
           "invite_supplier_account",
           "revoke_supplier_account",
-          "set_supplier_status",
           "submit_supplier_change",
           "supplier_area_accounts",
           "supplier_detail"
         ],
-        "api": []
+        "api": [
+          "suppliers/cancel-change",
+          "suppliers/status"
+        ]
       },
       "tests": {
         "e2e": [
