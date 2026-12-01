@@ -65,3 +65,11 @@ insert into public.kind_suggestions (id, supplier_id, suggested_kind, strength, 
   ('e2e00000-0000-0000-0000-0000000000d1', 'e2e00000-0000-0000-0000-0000000000b1', 'company',
     'medium', '[{"source": "name", "kind": "company"}]')
 on conflict (id) do nothing;
+
+-- The thresholds in force today, an internal calculation as in production on 1.12.2026: the
+-- history migration ends on 2026-11-15, and the long badge must stay whole on a phone.
+insert into public.thresholds
+  (valid_from, valid_until, no_tender_max, zuta4_max, zuta6_max, index_value, source, is_official)
+select '2026-11-16', null, 170500, 416400, 832800, 1043.1,
+  'CBS CPI 2026-10; e2e seed', false
+where not exists (select 1 from public.thresholds where valid_until is null);
