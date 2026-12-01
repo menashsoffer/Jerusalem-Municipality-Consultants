@@ -23,7 +23,7 @@ jobs:
   implement:
     if: ${{ github.event.label.name == 'stage:planned' && !github.event.issue.pull_request && github.event.issue.state == 'open' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     concurrency:
       group: pipeline-issue-${{ github.event.issue.number }}-develop
       cancel-in-progress: false
@@ -91,7 +91,7 @@ jobs:
           allowed_bots: ${{ vars.PIPELINE_BOT_LOGIN }}
           prompt: ${{ steps.prompt.outputs.prompt }}
           claude_args: >-
-            --max-turns 150
+            --max-turns 250
             --allowedTools "Read,Glob,Grep,Edit,MultiEdit,Write,TodoWrite,Bash(npm:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*)"
             --disallowedTools "WebFetch,WebSearch,Bash(git push:*),Bash(gh:*),Bash(curl:*),Bash(wget:*)"
             --json-schema '{"type":"object","additionalProperties":false,"required":["status","pr_title","pr_body","blocked_reason","problem"],"properties":{"status":{"type":"string","enum":["done","blocked"]},"pr_title":{"type":"string","maxLength":100},"pr_body":{"type":"string"},"blocked_reason":{"type":"string"},"problem":{"type":"string","enum":["none","verify_failed","plan_gap","protected_surface","needs_secrets_ci_infra","agent_error"]}}}'
