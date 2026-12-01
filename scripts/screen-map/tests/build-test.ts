@@ -90,6 +90,20 @@ describe('buildMap', () => {
     assert.deepEqual(supplier.redirectsFrom, ['/old-supplier']);
   });
 
+  it('has no runtime layer without trees', () => {
+    assert.equal(home.runtime, null);
+  });
+
+  it('puts a screen tree on its screen and any other tree in the states', () => {
+    const trees = new Map([
+      ['home', { desktop: [{ role: 'button' as const, name: 'חיפוש' }] }],
+      ['account-menu-open', { phone: [] }],
+    ]);
+    const result = buildMap(ROUTES, repo, trees);
+    assert.deepEqual(result.screens[0]?.runtime, trees.get('home'));
+    assert.deepEqual(result.states, { 'account-menu-open': { phone: [] } });
+  });
+
   it('reports no problem when every screen has a product map row', () => {
     assert.deepEqual(problems, []);
   });

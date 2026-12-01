@@ -1,0 +1,31 @@
+- navigation "מסכי ניהול":
+    - region "מחכה לך":
+        - heading "מחכה לך" [level=2]
+        - link "משתמשים ותפקידים":
+            - /url: '#/users'
+        - link "אימות מאגרים":
+            - /url: '#/registries'
+        - link "מועמדי מזהה ספק 2":
+            - /url: '#/identifiers'
+        - link "בקשות קטגוריה":
+            - /url: '#/categories'
+        - link "אישור הסף החודשי":
+            - /url: '#/thresholds'
+        - link "כתובות לבדיקה":
+            - /url: '#/addresses'
+        - link "שיוכים ומסמכים":
+            - /url: '#/supplier-links'
+    - region "כלים":
+        - heading "כלים" [level=2]
+        - link "הוספת ספק למאגר":
+            - /url: '#/supplier/new'
+        - link "קליטת ספקים מאקסל":
+            - /url: '#/import'
+        - link "שימוש באתר":
+            - /url: '#/usage'
+        - link "שגיאות באתר":
+            - /url: '#/errors'
+        - link "בקרת טעינה":
+            - /url: '#/load-control'
+- link "כל מסכי הניהול":
+    - /url: '#/admin'

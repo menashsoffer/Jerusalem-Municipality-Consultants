@@ -1,0 +1,63 @@
+- main:
+    - region "בוקר טוב":
+        - heading "בוקר טוב" [level=1]
+        - paragraph: יש 2 נושאים פתוחים. שום דבר לא דחוף.
+        - search:
+            - searchbox "חיפוש ספק"
+            - button "חיפוש"
+        - text: 'הכי הרבה ספקים:'
+        - link "מאגר יועצים לדוגמה, 2 ספקים":
+            - /url: '#/catalog'
+            - text: ''
+        - link "רשימת ספקים לדוגמה, 1 ספקים":
+            - /url: '#/catalog'
+            - text: ''
+    - region "פעולות מהירות":
+        - heading "פעולות מהירות" [level=2]
+        - link "בקשת התקשרות חדשה":
+            - /url: '#/engagement'
+        - link "איזה הליך מתאים לסכום?":
+            - /url: '#/route-check'
+        - link "הוספת ספק למאגר":
+            - /url: '#/supplier/new'
+        - link "איך מתחילים":
+            - /url: '#/start'
+        - link "קליטת ספקים מאקסל":
+            - /url: '#/import'
+    - region "מחכה לך":
+        - heading "מחכה לך" [level=2]
+        - text: 2 נושאים פתוחים
+        - 'region "דחוף: 0"':
+            - 'heading "דחוף: 0" [level=3]'
+        - 'region "מחכה לאישור שלך: 2"':
+            - 'heading "מחכה לאישור שלך: 2" [level=3]'
+            - list:
+                - listitem:
+                    - strong: 'מועמדי מזהה ספק: 2 מועמדים ממתינים'
+                    - text: אישור ח.פ. שנמצא לספק
+                    - 'button "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"'
+                - listitem:
+                    - strong: 1 הצעות לסוג ישות
+                    - text: חברה, עמותה או עוסק. נדרש כדי לבדוק את הספק ברשם הנכון.
+                    - 'button "לבדיקה: 1 הצעות לסוג ישות"'
+        - 'region "להשלים: 0"':
+            - 'heading "להשלים: 0" [level=3]'
+    - region "מצב המאגרים":
+        - heading "מצב המאגרים" [level=2]
+        - list:
+            - listitem:
+                - text: ספקים פעילים
+                - strong: '4'
+                - text: ב-2 מאגרים
+            - listitem:
+                - text: שיוכים שנבדקו
+                - strong: 0 מתוך 3
+                - meter "0% מהשיוכים נבדקו"
+            - listitem:
+                - text: ספקים עם מזהה מאושר
+                - strong: '0'
+                - text: חסר ל-4
+            - listitem:
+                - text: בקשות התקשרות פתוחות
+                - strong: '0'
+                - text: ביחידות שלך

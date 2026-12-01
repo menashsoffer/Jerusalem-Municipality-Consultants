@@ -1,0 +1,29 @@
+- dialog "עריכת פרטי הספק":
+    - heading "עריכת פרטי הספק" [level=2]
+    - button "סגירה"
+    - form "עריכת פרטי הספק":
+        - text: שם הספק
+        - textbox "שם הספק": יועץ דמה
+        - text: סוג ישות
+        - combobox "סוג ישות":
+            - option "לא ידוע"
+            - option "חברה"
+            - option "עוסק" [selected]
+            - option "עמותה"
+            - option "שותפות"
+            - option "גוף ציבורי"
+            - option "אגודה שיתופית"
+        - group "פרטי קשר":
+            - text: פרטי קשר פרט קשר חדש
+            - combobox "פרט קשר חדש":
+                - option "בחירת סוג" [selected]
+                - option "טלפון"
+                - option "דוא״ל"
+                - option "כתובת"
+                - option "אתר"
+                - option "איש קשר"
+            - text: ערך
+            - textbox "ערך"
+        - button "שמירה" [disabled]
+        - status
+    - button "סימון כלא פעיל"
