@@ -30,6 +30,7 @@ interface World {
   model: () => Promise<Response>;
   log: number;
   calls: Call[];
+  roles: { status: number; body: unknown };
 }
 
 const GOOD_REPLY = { content: [{ type: 'text', text: 'תשובה' }], usage: USAGE };
@@ -44,6 +45,7 @@ function world(
     model: model ?? (() => Promise.resolve(Response.json(GOOD_REPLY))),
     log,
     calls: [],
+    roles: { status: 200, body: [{ role: 'admin' }] },
   };
   const fetcher: typeof fetch = (input, init) => {
     const url = input instanceof Request ? input.url : input.toString();
@@ -54,9 +56,12 @@ function world(
     if (url.endsWith('rpc/assistant_quota')) {
       return Promise.resolve(Response.json(w.quota.body, { status: w.quota.status }));
     }
+    if (url.includes('/role_grants?')) {
+      return Promise.resolve(Response.json(w.roles.body, { status: w.roles.status }));
+    }
     return Promise.resolve(Response.json([{ id: 'r1' }], { status: w.log }));
   };
-  return { ...w, fetcher, calls: w.calls };
+  return Object.assign(w, { fetcher });
 }
 
 const ALLOWED = { status: 200, body: [{ allowed: true, reason: null }] };
@@ -163,9 +168,10 @@ describe('assistant: answer', () => {
     const response = await handle(post({ question: 'מה זה?' }), ctx(w.fetcher));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { answer: 'תשובה' });
-    const [quota, model, log, ...rest] = w.calls;
+    const [quota, roles, model, log, ...rest] = w.calls;
     assert.equal(rest.length, 0);
     assert.equal(quota?.url, 'https://project.test/rest/v1/rpc/assistant_quota');
+    assert.ok(roles?.url.includes('/role_grants?'));
     assert.equal(model?.apikey, null);
     assert.equal(log?.url, 'https://project.test/rest/v1/assistant_turns');
     assert.equal(log.auth, 'Bearer sk');
@@ -226,5 +232,53 @@ describe('subject', () => {
     assert.equal(subject(TOKEN), USER);
     assert.equal(subject('garbage'), null);
     assert.equal(subject(`a.${segment({})}.c`), null);
+  });
+});
+
+describe('assistant: roles', () => {
+  const ask = (w: ReturnType<typeof world>) => handle(post({ question: 'שאלה' }), ctx(w.fetcher));
+  const sent = (w: ReturnType<typeof world>) => JSON.stringify(modelCalls(w.calls)[0]?.body);
+
+  it('sends the admin line, and all roles in one line', async () => {
+    const w = world(ALLOWED);
+    assert.equal((await ask(w)).status, 200);
+    assert.ok(sent(w).includes('תפקיד המשתמש: מנהל מערכת (admin)\\n\\nשאלה'));
+    const many = world(ALLOWED);
+    many.roles.body = [{ role: 'admin' }, { role: 'editor' }, { role: 'unit_manager' }];
+    await ask(many);
+    const line = 'מנהל מערכת (admin), עורך (editor), מנהל יחידה (unit_manager)';
+    assert.ok(sent(many).includes(`תפקיד המשתמש: ${line}`));
+  });
+
+  it('reads with the caller token and the public key, never the secret key', async () => {
+    const w = world(ALLOWED);
+    await ask(w);
+    const read = w.calls.find((c) => c.url.includes('/role_grants?'));
+    assert.equal(read?.auth, `Bearer ${TOKEN}`);
+    assert.equal(read.apikey, 'pk');
+    assert.ok(read.url.includes(`user_id=eq.${USER}`));
+  });
+
+  it('answers 502 with no model call and no log on a failed read', async () => {
+    const bad = [
+      { status: 500, body: null },
+      { status: 200, body: { not: 'a list' } },
+      { status: 200, body: [{ role: 5 }] },
+      { status: 200, body: [] },
+    ];
+    for (const roles of bad) {
+      const w = world(ALLOWED);
+      w.roles = roles;
+      assert.equal((await ask(w)).status, 502);
+      assert.equal(modelCalls(w.calls).length, 0);
+      assert.ok(!w.calls.some((c) => c.url.includes('assistant_turns')));
+    }
+  });
+
+  it('refuses a non-admin before reading roles', async () => {
+    const w = world(denied('role'));
+    assert.equal((await ask(w)).status, 403);
+    assert.ok(!w.calls.some((c) => c.url.includes('role_grants')));
+    assert.equal(modelCalls(w.calls).length, 0);
   });
 });

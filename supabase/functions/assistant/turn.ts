@@ -13,6 +13,7 @@ import { runLoop } from '../_shared/assistant/loop.ts';
 import type { ServerEnv } from '../_shared/http/env.ts';
 import { failure, json } from '../_shared/http/respond.ts';
 import { failedStatus, rest } from '../_shared/http/rest.ts';
+import { readRoleLine, subject } from './roles.ts';
 
 export interface Turn {
   readonly env: ServerEnv;
@@ -43,26 +44,20 @@ function failureOf(status: number): Response {
   return status === 401 ? failure(SIGN_IN, 401) : failure(UNAVAILABLE, status === 403 ? 403 : 502);
 }
 
-/** The caller's id from the token's `sub` claim; the database already verified the token. */
-export function subject(token: string): string | null {
-  try {
-    const payload = (token.split('.')[1] ?? '').replaceAll('-', '+').replaceAll('_', '/');
-    const claims = JSON.parse(atob(payload)) as { sub?: unknown };
-    return typeof claims.sub === 'string' && claims.sub !== '' ? claims.sub : null;
-  } catch {
-    return null;
-  }
-}
+export { subject };
 
 export async function answer(turn: Turn): Promise<Response> {
   const refused = await checkQuota(turn);
   if (refused) return refused;
+  const roleLine = await readRoleLine(turn);
+  if (roleLine === null) return failure(SYSTEM_FAULT, 502);
   const { env, token, fetcher } = turn;
   const model = await runLoop(
     {
       apiKey: turn.apiKey,
       system: `${HELP_PACK}\n\n${TOOL_RULES}`,
       question: turn.question,
+      roleLine,
       tools: { env, token, fetcher },
     },
     fetcher,
