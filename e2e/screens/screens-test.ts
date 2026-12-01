@@ -4,7 +4,12 @@
 // in the pull request. documentation/e2e-tests-he.md explains it in Hebrew.
 import { expect, test, type Page } from '@playwright/test';
 import { signIn } from '../support/accounts.ts';
-import { checkScreen } from '../support/screen-checks.ts';
+import {
+  checkScreen,
+  expectAccessible,
+  expectNoBrokenBadges,
+  expectNoSidewaysScroll,
+} from '../support/screen-checks.ts';
 
 interface Screen {
   name: string;
@@ -140,4 +145,17 @@ test('the supplier edit dialog keeps save off until a change, and status apart',
   await expect(dialog.getByRole('button', { name: 'שמירה' })).toBeDisabled();
   await expect(dialog.getByRole('button', { name: 'סימון כלא פעיל' })).toBeVisible();
   await checkScreen(page, 'supplier-edit', '#supplier-edit-dialog');
+});
+
+// Menash's phone, 1.12.2026: the badge broke in two and read as two badges. The thresholds
+// change every month, so this screen is checked without an approved picture.
+test('the thresholds in force show their badge whole', async ({ page }) => {
+  await page.goto('/#/thresholds');
+  const current = page.getByRole('region', { name: 'הספים בתוקף היום' });
+  const badge = current.getByText('חישוב פנימי, לא פורסם רשמית');
+  await expect(badge).toBeVisible();
+  await page.evaluate('document.fonts.ready.then(() => true)');
+  await expectNoBrokenBadges(page);
+  await expectNoSidewaysScroll(page);
+  await expectAccessible(page);
 });

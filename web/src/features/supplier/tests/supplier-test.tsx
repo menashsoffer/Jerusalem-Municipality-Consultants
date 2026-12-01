@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { compactCatalog } from '../../../data/compact-catalog.ts';
 import { supplierDetail, type SupplierDetail } from '../../../data/supplier-detail.ts';
 import { writableVersions, type WriteContext } from '../../../data/write-context.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import * as site from '../../../data/site.ts';
 import { DataError } from '../../../data/client.ts';
@@ -282,7 +283,7 @@ describe('supplier edit dialog', () => {
 describe('supplier status', () => {
   it('asks an admin for a reason and a past date before deactivating', async () => {
     mockWrites();
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+    const call = vi.spyOn(apiModule, 'api').mockResolvedValue(null);
     await openDialog(await detail(), true);
     const mark = await screen.findByRole('button', { name: 'סימון כלא פעיל' });
     expect(mark.className).toMatch(/danger/);
@@ -293,9 +294,9 @@ describe('supplier status', () => {
     await userEvent.type(screen.getByRole('textbox', { name: /סיבה/ }), 'מונתה לשופטת');
     await userEvent.click(screen.getByRole('button', { name: 'אישור סימון כלא פעיל' }));
     expect(await screen.findByText('הספק סומן כלא פעיל.')).toBeDefined();
-    expect(call.mock.calls[0]?.[1]).toEqual({
-      target: SUPPLIER,
-      change: { active: false, reason: 'מונתה לשופטת', changedOn: '2026-11-17' },
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'suppliers/status',
+      body: { supplier: SUPPLIER, active: false, reason: 'מונתה לשופטת', changedOn: '2026-11-17' },
     });
     expect(screen.getByRole('button', { name: 'סגירה' })).toBeDefined();
   });
@@ -304,7 +305,7 @@ describe('supplier status', () => {
 describe('status panel and verification mark', () => {
   it('reactivates an inactive supplier after confirming, or cancels', async () => {
     mockWrites();
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+    const call = vi.spyOn(apiModule, 'api').mockResolvedValue(null);
     const data = await detail();
     data.supplier = { ...data.supplier, status: 'inactive' };
     await openDialog(data, true);
@@ -314,12 +315,15 @@ describe('status panel and verification mark', () => {
     await userEvent.click(screen.getByRole('button', { name: 'סימון כפעיל' }));
     await userEvent.click(screen.getByRole('button', { name: 'אישור סימון כפעיל' }));
     expect(await screen.findByText('הספק סומן כפעיל.')).toBeDefined();
-    expect(call.mock.calls[0]?.[1]).toEqual({ target: SUPPLIER, change: { active: true } });
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'suppliers/status',
+      body: { supplier: SUPPLIER, active: true },
+    });
   });
 
   it('keeps what was typed when the database refuses a status change', async () => {
     mockWrites();
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new Error('נדחה.'));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new Error('נדחה.'));
     show(<EditDialog data={await detail()} editor={false} admin today="2026-11-17" />);
     const dialog = await waitFor(() => {
       const found = document.querySelector('dialog');
