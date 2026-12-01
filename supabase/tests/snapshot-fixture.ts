@@ -186,5 +186,15 @@ export async function directCatalog(db: PGlite): Promise<Records> {
       : null,
     venueRow(tables, row.id),
   ]);
+  result.identifiers = numberRows(tables);
   return result;
+}
+
+/** `[supplierAt, value]` for each stored number but a private person's, by position then value. */
+function numberRows(tables: Record<string, Records[]>): [number, unknown][] {
+  const at = new Map((tables.suppliers ?? []).map((row, index) => [row.id, index]));
+  return (tables.identifiers ?? [])
+    .filter((row) => row.scheme !== 'personal_id' && at.has(row.supplier_id))
+    .map((row): [number, unknown] => [at.get(row.supplier_id) ?? -1, row.value])
+    .sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1])));
 }

@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { describe, it } from 'node:test';
 
 import { normalize } from '../_shared/assistant/normalize.ts';
-import { searchSuppliers } from '../_shared/assistant/supplier-search.ts';
+import { numberQuery, searchSuppliers } from '../_shared/assistant/supplier-search.ts';
 import { runTool, TOOLS, type ToolContext } from '../_shared/assistant/tools.ts';
 
 const ID = '20000000-0000-0000-0000-000000000001';
@@ -50,6 +50,30 @@ const SNAPSHOT = {
 describe('normalize', () => {
   it('drops niqqud and punctuation', () => {
     assert.equal(normalize('אֲרִיאֵל, בע"מ!'), 'אריאל בעמ');
+  });
+});
+
+describe('searchSuppliers by number', () => {
+  const withNumbers = {
+    catalog: { ...SNAPSHOT.catalog, identifiers: [[1, '512345678']] },
+  };
+
+  it('reads a whole, formatted, labelled or partial number', () => {
+    assert.equal(numberQuery('ח.פ. 51-234567-8'), '512345678');
+    assert.equal(numberQuery('0512345678'), '512345678');
+    assert.equal(numberQuery('512'), null);
+    assert.equal(numberQuery('אריאל 2000'), null);
+  });
+
+  it('finds the supplier at the number row position', () => {
+    for (const query of ['512345678', '51-234567-8', 'ח"פ 2345']) {
+      assert.deepEqual(
+        searchSuppliers(withNumbers, query).map((h) => h.id),
+        ['s2'],
+      );
+    }
+    assert.deepEqual(searchSuppliers(withNumbers, '9999'), []);
+    assert.deepEqual(searchSuppliers(SNAPSHOT, '512345678'), []);
   });
 });
 

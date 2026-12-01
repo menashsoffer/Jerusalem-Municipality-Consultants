@@ -82,5 +82,7 @@ describe('name match', () => {
     );
     assert.equal(listCandidates(rows, { source: 'guidestar', query: '' }).length, 1);
     assert.equal(listCandidates(rows, { source: '', query: 'ב' }).length, 1);
+    assert.equal(listCandidates(rows, { source: '', query: '51-234567-8' }).length, 2);
+    assert.equal(listCandidates(rows, { source: '', query: '9999' }).length, 0);
   });
 });

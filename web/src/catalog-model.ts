@@ -30,6 +30,8 @@ export interface Supplier {
   name: string;
   aliases: string[];
   searchNames: string[];
+  /** Stored company, nonprofit and VAT dealer numbers, as digits, for search. */
+  identifiers: string[];
   verified: boolean;
   identifier: IdentifierState;
   /** Set only for an inactive supplier: why, according to whom and since when. */
@@ -151,6 +153,7 @@ export function buildCatalog(data: CatalogData): Supplier[] {
     (row) => row.supplier_id,
   );
   const contactKinds = groupBy(data.contactKinds, (row) => row.supplier_id);
+  const identifiers = groupBy(data.identifiers, (row) => row.supplier_id);
   return (
     data.suppliers
       .filter((row) => row.status !== 'merged')
@@ -170,6 +173,7 @@ export function buildCatalog(data: CatalogData): Supplier[] {
           .map((item) => member(item, refs))
           .filter((item): item is Membership => item !== null),
         contactKinds: (contactKinds.get(row.id) ?? []).map((item) => item.kind),
+        identifiers: (identifiers.get(row.id) ?? []).map((item) => item.value),
         venue: row.venue,
       }))
       // A supplier whose memberships are hidden by access rules must not be

@@ -17,12 +17,13 @@ function m(cat: string, parent: string | null, unit = ''): Membership {
 function s(
   id: string,
   memberships: Membership[] = [],
-  opts: { aliases?: string[]; off?: true } = {},
+  opts: { aliases?: string[]; off?: true; numbers?: string[] } = {},
 ) {
   return {
     id,
     name: id,
     aliases: opts.aliases ?? [],
+    identifiers: opts.numbers ?? [],
     inactive: opts.off ? { reason: 'x', source: null, changedOn: null } : null,
     memberships,
   } as unknown as Supplier;
@@ -98,5 +99,35 @@ describe('suggest', () => {
     assert.equal(suggest('acme', list, []).suppliers.length, 1);
     assert.equal(suggest('שלום', list, []).suppliers.length, 1);
     assert.equal(suggest('חֶבְרַת', list, []).suppliers.length, 1);
+  });
+});
+
+describe('suggest by number', () => {
+  const list = [
+    s('ספק ב', [m('p1', 'p', 'u')], { numbers: ['580012345'] }),
+    s('ספק א', [], { numbers: ['512345678'] }),
+    s('ספק ג', [], { numbers: ['300001234'] }),
+    s('ספק ד', [], { numbers: ['234500000'] }),
+    s('אחר'),
+  ];
+
+  it('suggests the suppliers whose number holds the digits, start matches first', () => {
+    const result = suggest('ח.פ. 51-2345', list, cats);
+    assert.deepEqual(result.suppliers, [{ id: 'ספק א', name: 'ספק א', unit: '' }]);
+    assert.deepEqual(
+      suggest('2345', list, cats).suppliers.map((x) => x.id),
+      ['ספק ד', 'ספק א', 'ספק ב'],
+    );
+    assert.deepEqual(suggest('058-0012', list, cats).suppliers[0], {
+      id: 'ספק ב',
+      name: 'ספק ב',
+      unit: 'u',
+    });
+  });
+
+  it('offers no categories or units for a number, and none for too few digits', () => {
+    const result = suggest('5800', list, cats);
+    assert.deepEqual([result.categories, result.units], [[], []]);
+    assert.deepEqual(suggest('580', list, cats).suppliers, []);
   });
 });

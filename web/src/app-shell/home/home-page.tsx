@@ -64,7 +64,7 @@ function SupplierSearch() {
           type="search"
           dir="auto"
           aria-label="חיפוש ספק"
-          placeholder="שם ספק, שם קודם או תחום, למשל: הדרכה"
+          placeholder="שם ספק, תחום או ח.פ., למשל: הדרכה"
           value={query}
           onChange={(e) => {
             setQuery(e.currentTarget.value);

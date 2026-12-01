@@ -34,6 +34,7 @@ function supplier(id: string, memberships: Membership[], inactive = false): Supp
     inactive: inactive ? { reason: 'closed', source: null, changedOn: null } : null,
     memberships,
     contactKinds: [],
+    identifiers: [],
     venue: null,
   };
 }

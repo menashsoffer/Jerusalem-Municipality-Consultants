@@ -65,17 +65,46 @@ function describe(row: Row, look: Lookups): { value: SupplierHit; text: string }
   return { value, text: normalize([name, ...former, ...categories, ...registries].join(' | ')) };
 }
 
-/** Filter the compact catalog rows in one pass; at most MAX_RESULTS suppliers. */
+const LABEL = /^(?:ח\W?פ|ע\W?ר|ע\W?מ|עוסק\s+מורשה|מספר)\W*/u;
+const MIN_DIGITS = 4;
+const digitsOf = (value: string) => value.replace(/\D/g, '').replace(/^0+/, '');
+
+/** The digits of a company, nonprofit or VAT dealer number, whole or partial; else null. */
+export function numberQuery(query: string): string | null {
+  const text = query.trim().replace(LABEL, '');
+  if (!/^[\d\s\-–./]+$/u.test(text)) return null;
+  const digits = digitsOf(text);
+  return digits.length >= MIN_DIGITS ? digits : null;
+}
+
+/** Each supplier's stored numbers by its position; `identifiers` rows are [supplierAt, value]. */
+function numbersByRow(catalog: Record<string, unknown>): Map<number, string[]> {
+  const numbers = new Map<number, string[]>();
+  for (const [at, value] of rows(catalog.identifiers)) {
+    if (typeof at !== 'number' || typeof value !== 'string') continue;
+    numbers.set(at, [...(numbers.get(at) ?? []), digitsOf(value)]);
+  }
+  return numbers;
+}
+
+function holds(numbers: string[] | undefined, digits: string | null): boolean {
+  return digits !== null && (numbers ?? []).some((n) => n.includes(digits));
+}
+
+/** Filter the compact catalog rows in one pass, by name or number; at most MAX_RESULTS. */
 export function searchSuppliers(snapshot: unknown, query: string): SupplierHit[] {
   const needle = normalize(query);
+  const digits = numberQuery(query);
   const catalog = (snapshot as { catalog?: unknown } | null)?.catalog;
   if (needle === '' || typeof catalog !== 'object' || catalog === null) return [];
   const record = catalog as Record<string, unknown>;
   const look = lookups(record);
+  const numbers = numbersByRow(record);
   const hits: SupplierHit[] = [];
-  for (const row of rows(record.suppliers)) {
+  for (const [at, row] of rows(record.suppliers).entries()) {
     const found = describe(row, look);
-    if (found.text.includes(needle)) hits.push(found.value);
+    const byNumber = holds(numbers.get(at), digits);
+    if (byNumber || found.text.includes(needle)) hits.push(found.value);
     if (hits.length >= MAX_RESULTS) break;
   }
   return hits;

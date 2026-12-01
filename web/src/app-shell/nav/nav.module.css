@@ -8,9 +8,10 @@
   }
   .upper {
     min-block-size: 3.75rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    gap: var(--space-md);
   }
   .brand {
     justify-self: start;
@@ -33,65 +34,6 @@
     color: var(--color-brand);
     font-weight: var(--font-weight-title);
     white-space: nowrap;
-  }
-  /* Quick search (spec 3.1): centred, up to 460px. On the catalog the slot stays empty. */
-  .search {
-    min-inline-size: 0;
-    justify-self: center;
-    inline-size: min(100%, 28.75rem);
-  }
-  .searchForm {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding-inline: var(--space-md);
-    min-block-size: var(--control-min-size);
-    border: var(--border-width) solid var(--color-input-border);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-muted);
-    &:focus-within {
-      outline: var(--focus-width) solid var(--color-focus);
-      outline-offset: 0.125rem;
-    }
-    & > input {
-      flex: 1 1 auto;
-      min-inline-size: 0;
-      border: 0;
-      background: transparent;
-      font: inherit;
-      color: var(--color-text);
-      outline: none;
-    }
-    /* An empty dir="auto" field counts as left to right; keep the Hebrew hint on the right. */
-    & > input:placeholder-shown {
-      direction: rtl;
-    }
-  }
-  .phoneSearch {
-    display: none;
-  }
-  .searchPanel {
-    box-sizing: border-box;
-    position: fixed;
-    inset: 0 0 auto;
-    inline-size: 100%;
-    margin: 0;
-    padding: var(--space-sm) var(--space-lg);
-    border: 0;
-    border-block-end: var(--border-width) solid var(--color-border);
-    background: var(--color-surface);
-    &:popover-open {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    & > form {
-      flex: 1 1 auto;
-    }
-    &::backdrop {
-      background: var(--color-backdrop);
-    }
   }
   .account {
     justify-self: end;
@@ -221,19 +163,9 @@
     .upper {
       min-block-size: 3.5rem;
       padding-inline: var(--space-lg);
-      display: flex;
-      justify-content: space-between;
     }
     .logo {
       block-size: 2.5rem;
-    }
-    .search {
-      display: none;
-    }
-    .phoneSearch {
-      display: block;
-      margin-inline-start: auto;
-      margin-inline-end: var(--space-sm);
     }
     .menu {
       inset: auto 0 0;

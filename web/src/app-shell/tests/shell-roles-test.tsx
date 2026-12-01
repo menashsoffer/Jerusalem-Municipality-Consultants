@@ -65,7 +65,7 @@ describe('top bar', () => {
     expect(document.getElementById('account-menu')).toBeNull();
   });
 
-  it('marks the current tab, links the logo home and shows the quick search', async () => {
+  it('marks the current tab, links the logo home and has no search in the bar', async () => {
     signedIn(['editor']);
     at('/', <SiteHeader />);
     const nav = await screen.findByRole('navigation', { name: 'ניווט ראשי' });
@@ -76,7 +76,9 @@ describe('top bar', () => {
     expect(screen.getByRole('link', { name: 'שווה לעבוד בירושלים' }).getAttribute('href')).toBe(
       '/',
     );
-    expect(screen.getByRole('searchbox', { name: 'חיפוש מהיר של ספק' })).toBeDefined();
+    // Searching starts on the home screen or the catalog (Menash, 1.12.2026).
+    expect(screen.queryByRole('searchbox', { hidden: true })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'חיפוש מהיר', hidden: true })).toBeNull();
   });
 
   it('shows the admin tab to an editor', async () => {
