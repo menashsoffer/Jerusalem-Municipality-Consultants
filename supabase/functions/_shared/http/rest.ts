@@ -5,7 +5,8 @@ import type { ServerEnv } from './env.ts';
 
 export interface RestCall {
   readonly path: string;
-  readonly body: unknown;
+  readonly body?: unknown;
+  readonly method?: 'GET';
   readonly as: { readonly token: string } | 'service';
 }
 
@@ -33,9 +34,9 @@ export async function rest(
 ): Promise<RestResult> {
   try {
     const response = await fetcher(`${env.url}/rest/v1/${call.path}`, {
-      method: 'POST',
+      method: call.method ?? 'POST',
       headers: headers(env, call.as),
-      body: JSON.stringify(call.body),
+      ...(call.method === 'GET' ? {} : { body: JSON.stringify(call.body) }),
       redirect: 'error',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

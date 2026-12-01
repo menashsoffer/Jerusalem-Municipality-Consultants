@@ -12,6 +12,7 @@ import { formatReport } from './report.ts';
 import type { ReportEntry } from './report.ts';
 import type { TokenUsage } from './cost.ts';
 import { MODEL, TOOL_RULES } from '../../supabase/functions/_shared/assistant/messages.ts';
+import { roleLine } from '../../supabase/functions/_shared/assistant/role-line.ts';
 
 export const ALLOWED_MODELS: readonly string[] = ['claude-haiku-5-5', 'claude-sonnet-5-5'];
 // One fixed grader, so both models are judged by the same standard.
@@ -31,13 +32,6 @@ export interface RunDeps {
   live?: (question: LiveQuestion) => Promise<LiveReply>;
 }
 
-const ROLE_NAMES: Readonly<Record<string, string>> = {
-  viewer: 'צופה',
-  editor: 'עורך',
-  unit_manager: 'מנהל יחידה',
-  admin: 'מנהל מערכת',
-  auditor: 'מבקר',
-};
 const DETAIL_LENGTH = 300;
 
 interface Graded {
@@ -78,19 +72,17 @@ function errorEntry(model: string): ReportEntry {
   return { kind: 'error', model, result: 'fail', missing: [], usage };
 }
 
-function roleLine(question: Question): string {
-  const name = ROLE_NAMES[question.role];
-  const role = name === undefined ? question.role : `${name} (${question.role})`;
-  return `תפקיד המשתמש: ${role}`;
+function lineOf(question: Question): string {
+  return roleLine([question.role]);
 }
 
 async function ask(question: Question, model: string, context: Context): Promise<Reply> {
   const { deps, apiKey, system } = context;
   if (context.live && deps.live) {
-    const reply = await deps.live({ ...question, roleLine: roleLine(question), system });
+    const reply = await deps.live({ ...question, roleLine: lineOf(question), system });
     return reply.ok ? { ...reply, usage: { ...reply.usage } } : reply;
   }
-  const text = `${roleLine(question)}\n\n${question.question}`;
+  const text = `${lineOf(question)}\n\n${question.question}`;
   const reply = await deps.send({ apiKey, model, system, question: text });
   return reply.ok ? { ...reply, leaks: [] } : { ok: false, error: describeError(reply) };
 }
