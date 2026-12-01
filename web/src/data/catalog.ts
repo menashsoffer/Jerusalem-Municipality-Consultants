@@ -57,6 +57,8 @@ export interface CatalogData {
   /** Kinds of current contact details per supplier; the values come from supplier_detail. */
   contactKinds: { supplier_id: string; kind: string }[];
   documents: Pick<Row<'source_documents'>, 'id' | 'url'>[];
+  /** Stored company, nonprofit and VAT dealer numbers the caller may see, for search. */
+  identifiers: Pick<Row<'supplier_identifiers'>, 'supplier_id' | 'value'>[];
 }
 export type ContactRow = Pick<
   Row<'supplier_contacts'>,

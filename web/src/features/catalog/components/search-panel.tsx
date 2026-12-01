@@ -24,7 +24,10 @@ interface Props {
 function SearchBox({ value, change }: { value: string; change: (query: string) => void }) {
   return (
     <FormField
-      field={{ label: 'חיפוש ספקים', hint: 'אפשר לחפש בשם ספק, בשם קודם או בתחום.' }}
+      field={{
+        label: 'חיפוש ספקים',
+        hint: 'אפשר לחפש בשם ספק, בשם קודם, בתחום או במספר ח.פ. / ע.ר.',
+      }}
       input={{
         ...usage('catalog.search'),
         type: 'search',

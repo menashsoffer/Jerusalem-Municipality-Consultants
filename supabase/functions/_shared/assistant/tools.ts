@@ -29,7 +29,9 @@ const BAD_INPUT = 'כלי לא מוכר או קלט לא תקין';
 export const TOOLS: readonly ToolDefinition[] = [
   {
     name: 'search_suppliers',
-    description: 'Returns up to 10 suppliers {id, name, categories, registries, page} by name.',
+    description:
+      'Returns up to 10 suppliers {id, name, categories, registries, page} by name, or by ' +
+      'company or nonprofit number (ח.פ. / ע.ר.), whole or partial, with or without dashes.',
     input_schema: {
       type: 'object',
       properties: { query: { type: 'string' } },

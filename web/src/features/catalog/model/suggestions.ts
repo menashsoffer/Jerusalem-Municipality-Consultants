@@ -1,5 +1,10 @@
 import type { Supplier } from '../../../catalog-model.ts';
-import { normalize } from '../../../catalog-search.ts';
+import {
+  identifierDigits,
+  identifierMatches,
+  identifierStartsWith,
+  normalize,
+} from '../../../catalog-search.ts';
 
 export const SUGGESTION_LIMIT = 4;
 
@@ -96,6 +101,17 @@ function suggestSuppliers(query: string, suppliers: Supplier[]): SupplierSuggest
   return pick(candidates, query);
 }
 
+/** A typed number suggests the suppliers whose stored number holds it, start matches first. */
+function suppliersByNumber(digits: string, suppliers: Supplier[]): SupplierSuggestion[] {
+  const ranked = suppliers
+    .filter((s) => identifierMatches(s.identifiers, digits))
+    .map((s) => ({ s, rank: identifierStartsWith(s.identifiers, digits) ? 0 : 1 }));
+  ranked.sort((a, b) => a.rank - b.rank || a.s.name.localeCompare(b.s.name, 'he'));
+  return ranked
+    .slice(0, SUGGESTION_LIMIT)
+    .map(({ s }) => ({ id: s.id, name: s.name, unit: unitNameOf(s) }));
+}
+
 function suggestUnits(query: string, suppliers: Supplier[]): UnitSuggestion[] {
   const units = new Map<string, UnitSuggestion>();
   for (const supplier of suppliers) {
@@ -117,6 +133,9 @@ export function suggest(
 ): Suggestions {
   const query = normalize(text);
   if (query === '') return { categories: [], suppliers: [], units: [] };
+  const digits = identifierDigits(text);
+  if (digits !== null)
+    return { categories: [], suppliers: suppliersByNumber(digits, suppliers), units: [] };
   return {
     categories: suggestCategories(query, suppliers, categories),
     suppliers: suggestSuppliers(query, suppliers),

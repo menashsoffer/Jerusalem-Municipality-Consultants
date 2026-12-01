@@ -1,3 +1,4 @@
+import { identifierDigits, identifierMatches } from '../../../catalog-search.ts';
 import type { Candidate } from './candidate.ts';
 
 /** How close the registry's name is to ours (screens-spec 7). A hint only, never proof. */
@@ -52,12 +53,14 @@ export interface ListFilter {
   source: Candidate['source'] | '';
   query: string;
 }
-/** Filtered by source and supplier name, closest names first. */
+/** Filtered by source and by supplier name or the candidate's number, closest names first. */
 export function listCandidates(rows: Listed[], { source, query }: ListFilter): Listed[] {
   const wanted = words(query);
+  const digits = identifierDigits(query);
   return rows
     .filter((row) => !source || row.candidate.source === source)
     .filter((row) => {
+      if (identifierMatches([row.candidate.value], digits)) return true;
       const name = words(row.supplier).join(' ');
       return wanted.every((word) => name.includes(word));
     })

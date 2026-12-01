@@ -132,6 +132,15 @@ function references(raw: Record<string, unknown>) {
   return { registries, documents, versions, fields };
 }
 
+/** `identifiers` rows are `[supplierAt, value]`; a database before #364 sends none. */
+function identifiers(value: unknown, suppliers: { id: string }[]): CatalogData['identifiers'] {
+  if (value === undefined) return [];
+  return rows(value, { at: number, value: text }).map((row) => ({
+    supplier_id: idAt(suppliers, row.at) ?? '',
+    value: row.value,
+  }));
+}
+
 /** See documentation/catalog-snapshot-contract-he.md for the ordered wire columns. */
 export function compactCatalog(value: unknown): CatalogData {
   const raw = object(value);
@@ -144,7 +153,9 @@ export function compactCatalog(value: unknown): CatalogData {
     categories: rows(raw.categories, { id: text, name: text, parent_id: optionalText }),
     fieldCategories: rows(raw.fieldCategories, { registry_field_id: text, category_id: text }),
     units: rows(raw.units, { id: text, name: text }),
+    identifiers: [],
   };
   for (const value of array(raw.suppliers)) supplier(value, result);
+  result.identifiers = identifiers(raw.identifiers, result.suppliers);
   return result;
 }

@@ -13,7 +13,6 @@ vi.mock('../../data/supabase-client.ts', () => ({
   getSupabase: () => ({ rpc, from: rpc }),
 }));
 vi.mock('../account-menu.tsx', () => ({ AccountMenu: () => null }));
-vi.mock('../nav/quick-search.tsx', () => ({ QuickSearch: () => null }));
 vi.mock('../nav/admin-menu.tsx', () => ({ AdminMenu: () => null }));
 vi.mock('../../data/react-catalog.ts', () => ({
   useCatalogSnapshot: () => ({

@@ -42,7 +42,7 @@ function Filters({ filter, change }: { filter: ListFilter; change: (next: ListFi
         }}
       />
       <FormField
-        field={{ label: 'חיפוש לפי שם ספק' }}
+        field={{ label: 'חיפוש לפי שם ספק או ח.פ.' }}
         input={{
           type: 'search',
           value: filter.query,

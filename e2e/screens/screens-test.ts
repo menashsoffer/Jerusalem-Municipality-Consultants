@@ -117,19 +117,12 @@ test('on an admin screen "ניהול" in the back row opens the admin menu', asy
   await expect(menu).toBeHidden();
 });
 
-test('the quick search opens the catalog with the query', async ({ page, isMobile }) => {
+test('the top bar has no search; searching starts on home or the catalog', async ({ page }) => {
   await page.goto('/#/engagement');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  if (isMobile) {
-    await page.getByRole('button', { name: 'חיפוש מהיר' }).click();
-    await expect(page.locator('#quick-search-panel')).toBeVisible();
-    await checkScreen(page, 'quick-search-open', '#quick-search-panel');
-  }
-  const box = page.getByRole('searchbox', { name: 'חיפוש מהיר של ספק' }).filter({ visible: true });
-  await box.fill('חברת דמה');
-  await box.press('Enter');
-  await expect(page).toHaveURL(/#\/catalog\?q=/);
-  await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
+  const banner = page.getByRole('banner');
+  await expect(banner.getByRole('searchbox')).toHaveCount(0);
+  await expect(banner.getByRole('button', { name: 'חיפוש מהיר' })).toHaveCount(0);
 });
 
 test('an identifier candidate opens with its two decision buttons, neither saving', async ({

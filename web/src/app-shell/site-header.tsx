@@ -4,7 +4,6 @@ import { useCatalogSnapshot } from '../data/react-catalog.ts';
 import styles from './nav/nav.module.css';
 import { preloadHandlers } from './nav/preload.ts';
 import { AccountMenu } from './account-menu.tsx';
-import { QuickSearch } from './nav/quick-search.tsx';
 import { AdminMenu } from './nav/admin-menu.tsx';
 import { BrandLogo } from './brand-logo.tsx';
 import { allowedScreens } from './screens.ts';
@@ -50,9 +49,6 @@ export function SiteHeader({ busy = false }: { busy?: boolean }) {
     <header className="shell-header">
       <div className={styles.upper}>
         <Brand />
-        <QuickSearch
-          hidden={!sections.some((s) => s.key === 'catalog') || pathname === '/catalog'}
-        />
         <AccountMenu />
       </div>
       <div className={styles.lowerBand}>

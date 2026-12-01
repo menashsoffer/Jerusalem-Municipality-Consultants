@@ -106,7 +106,7 @@ export function GuidedBox(props: Props) {
         type="text"
         role="combobox"
         className={styles.input}
-        aria-label="חיפוש ספק, תחום או יחידה"
+        aria-label="חיפוש ספק, תחום, יחידה או ח.פ."
         aria-expanded={box.shown}
         aria-controls={`${listId}-list`}
         aria-autocomplete="list"

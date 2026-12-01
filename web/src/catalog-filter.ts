@@ -1,5 +1,5 @@
 import { validity, type Membership, type Supplier, type Validity } from './catalog-model.ts';
-import { normalize } from './catalog-search.ts';
+import { identifierDigits, identifierMatches, normalize } from './catalog-search.ts';
 
 export interface Filters {
   query: string;
@@ -27,7 +27,7 @@ function venueMatches(supplier: Supplier, wanted: VenueFilter): boolean {
   return wanted === 'venue' || (supplier.venue.capacity ?? 0) >= Number(wanted);
 }
 
-function identifierMatches(supplier: Supplier, wanted: IdentifierFilter): boolean {
+function identifierStateMatches(supplier: Supplier, wanted: IdentifierFilter): boolean {
   if (!wanted) return true;
   return wanted === 'none' ? supplier.identifier === null : supplier.identifier === wanted;
 }
@@ -58,13 +58,20 @@ function membershipMatches(member: Membership, filters: Filters): boolean {
   );
 }
 
+/** The supplier's own name or number, which finds it even when it is inactive. */
+function ownMatch(supplier: Supplier, query: string, digits: string | null): boolean {
+  if (query && supplier.searchNames.some((name) => name.includes(query))) return true;
+  return identifierMatches(supplier.identifiers, digits);
+}
+
 export function filterCatalog(suppliers: Supplier[], filters: Filters): Supplier[] {
   const query = normalize(filters.query);
+  const digits = identifierDigits(filters.query);
   return suppliers.filter((supplier) => {
     const members = supplier.memberships.filter((member) => membershipMatches(member, filters));
-    if (members.length === 0 || !identifierMatches(supplier, filters.identifier)) return false;
+    if (members.length === 0 || !identifierStateMatches(supplier, filters.identifier)) return false;
     if (!venueMatches(supplier, filters.venue)) return false;
-    const byName = !!query && supplier.searchNames.some((name) => name.includes(query));
+    const byName = ownMatch(supplier, query, digits);
     if (supplier.inactive && !filters.showInactive && !byName) return false;
     if (!query) return true;
     return byName || members.some((member) => member.searchText.includes(query));
