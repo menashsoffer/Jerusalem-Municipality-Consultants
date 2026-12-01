@@ -1,0 +1,7 @@
+- text: admin admin@e2e.test מנהל מערכת
+- navigation "החשבון שלי":
+    - link "האזור האישי":
+        - /url: '#/auth'
+    - link "הבקשות שלי":
+        - /url: '#/engagement'
+- button "יציאה מהמערכת"

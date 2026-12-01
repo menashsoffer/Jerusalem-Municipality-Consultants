@@ -5,12 +5,14 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, normalize } from 'node:path/posix';
 
 import { buildMap, type Repo, type RouteSource } from './build.ts';
+import { runtimeLayer } from './aria.ts';
 import { routeTable } from './sources.ts';
 
 const OUT = 'documentation/screen-map/screen-map.json';
 const SHELL = 'web/src/app-shell';
 const ROUTES_FILE = `${SHELL}/routes.tsx`;
 const TABLE_FILE = `${SHELL}/route-table.ts`;
+const TREES = 'e2e/screens/baseline';
 
 /** Screens routes.tsx defines outside SCREEN_ROUTES; each import is checked to still be there. */
 const EXTRA: readonly (Omit<RouteSource, 'file' | 'redirectsFrom'> & { import: string })[] = [
@@ -82,9 +84,14 @@ function extraRoutes(problems: string[]): RouteSource[] {
 
 const problems: string[] = [];
 const routes = [...extraRoutes(problems), ...staffRoutes(problems)];
-const map = buildMap(routes, repo);
+const trees = repo
+  .list(TREES)
+  .filter((path) => path.endsWith('.aria.yml'))
+  .map((path) => ({ path, text: repo.read(path) }));
+const map = buildMap(routes, repo, runtimeLayer(trees));
 problems.push(...map.problems);
-const text = `${JSON.stringify({ about: 'documentation/screen-map-spec-he.md', screens: map.screens }, null, 2)}\n`;
+const about = 'documentation/screen-map-spec-he.md';
+const text = `${JSON.stringify({ about, screens: map.screens, states: map.states }, null, 2)}\n`;
 
 if (process.argv.includes('--check')) {
   const current = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';

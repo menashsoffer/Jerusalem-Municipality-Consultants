@@ -1,0 +1,57 @@
+- main:
+    - heading "ניהול" [level=1]
+    - paragraph: המסכים שמותרים לך, ועבודה שממתינה לטיפול.
+    - region "ממתין לטיפול":
+        - heading "ממתין לטיפול" [level=2]
+        - list:
+            - listitem:
+                - link "משתמשים ותפקידים":
+                    - /url: '#/users'
+                - text: מי נכנס לאתר ובאיזו הרשאה אין ממתינים
+            - listitem:
+                - link "אימות מאגרים":
+                    - /url: '#/registries'
+                - text: כל ספק מול מסמך המאגר
+            - listitem:
+                - link "מועמדי מזהה ספק":
+                    - /url: '#/identifiers'
+                - text: אישור ח.פ. שנמצא לספק 2 מועמדים ממתינים
+            - listitem:
+                - link "בקשות קטגוריה":
+                    - /url: '#/categories'
+                - text: אישור תחומים ששויכו לספקים אין ממתינים
+            - listitem:
+                - link "אישור הסף החודשי":
+                    - /url: '#/thresholds'
+                - text: ספי ההתקשרות לפי מדד החודש אין ממתינים
+            - listitem:
+                - link "כתובות לבדיקה":
+                    - /url: '#/addresses'
+                - text: כתובות שלא אותרו במפה אין ממתינים
+            - listitem:
+                - link "שיוכים ומסמכים":
+                    - /url: '#/supplier-links'
+                - text: ספקים שביקשו להיכנס, ומסמכים שהעלו אין ממתינים
+    - region "כלים":
+        - heading "כלים" [level=2]
+        - list:
+            - listitem:
+                - link "הוספת ספק למאגר":
+                    - /url: '#/supplier/new'
+                - text: רישום ספק חדש באחד המאגרים
+            - listitem:
+                - link "קליטת ספקים מאקסל":
+                    - /url: '#/import'
+                - text: קובץ ספקים, בדיקה ואישור לפני קליטה
+            - listitem:
+                - link "שימוש באתר":
+                    - /url: '#/usage'
+                - text: כמה נכנסו, איפה לוחצים ואיפה עוזבים
+            - listitem:
+                - link "שגיאות באתר":
+                    - /url: '#/errors'
+                - text: איזו שגיאה ראו, איפה ולמה
+            - listitem:
+                - link "בקרת טעינה":
+                    - /url: '#/load-control'
+                - text: מה נטען מהמאגרים ומה חסר

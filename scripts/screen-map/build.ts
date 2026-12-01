@@ -10,6 +10,7 @@ import {
   serverCalls,
   visitedPaths,
 } from './sources.ts';
+import type { Runtime } from './aria.ts';
 
 /** Reads the repository; paths are relative to its root, with forward slashes. */
 export interface Repo {
@@ -39,10 +40,14 @@ export interface Screen extends Omit<RouteSource, 'roles' | 'redirectsFrom'> {
   server: { rpc: string[]; api: string[] };
   tests: { e2e: string[]; unit: string[] };
   spec: string[];
+  /** Controls from the screen checks' accessibility trees; null when no check opens it. */
+  runtime: Runtime | null;
 }
 
 export interface ScreenMap {
   screens: Screen[];
+  /** Trees of opened dialogs and menus, which belong to no single screen row. */
+  states: Record<string, Runtime>;
   problems: string[];
 }
 
@@ -107,6 +112,7 @@ interface Context {
   match: Matcher;
   e2e: Map<string, string[]>;
   specs: Map<string, string[]>;
+  trees: ReadonlyMap<string, Runtime>;
 }
 
 function screenFor(route: RouteSource, ctx: Context): Screen {
@@ -127,6 +133,7 @@ function screenFor(route: RouteSource, ctx: Context): Screen {
     server: merge([...sources, ...dataSources].map(serverCalls)),
     tests: { e2e: ctx.e2e.get(route.id) ?? [], unit: [...new Set(unitTests.map(dirname))] },
     spec: ctx.specs.get(route.id) ?? [],
+    runtime: ctx.trees.get(route.id) ?? null,
   };
 }
 
@@ -135,13 +142,21 @@ function isUnitTest(file: string): boolean {
 }
 
 /** One record per screen, plus what is out of step (a screen missing from the product map). */
-export function buildMap(routes: readonly RouteSource[], repo: Repo): ScreenMap {
+export function buildMap(
+  routes: readonly RouteSource[],
+  repo: Repo,
+  trees: ReadonlyMap<string, Runtime> = new Map(),
+): ScreenMap {
   const match = matcherFor(routes);
   const specs = specIndex(repo, match);
-  const ctx: Context = { repo, match, e2e: e2eIndex(repo, match), specs };
+  const ctx: Context = { repo, match, e2e: e2eIndex(repo, match), specs, trees };
+  const ids = new Set(routes.map((r) => r.id));
+  const states = Object.fromEntries(
+    [...trees].filter(([name]) => !ids.has(name)).sort(([a], [b]) => a.localeCompare(b)),
+  );
   const listed = new Set(productMapRows(repo.read(PRODUCT_MAP)).keys());
   const problems = routes
     .filter((r) => ![...listed].some((path) => match(path) === r.id))
     .map((r) => `${r.path} (${r.id}) has no row in ${PRODUCT_MAP}`);
-  return { screens: routes.map((r) => screenFor(r, ctx)), problems };
+  return { screens: routes.map((r) => screenFor(r, ctx)), states, problems };
 }

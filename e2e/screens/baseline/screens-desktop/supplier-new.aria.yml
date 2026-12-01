@@ -1,0 +1,51 @@
+- main:
+    - link "איתור ספקים":
+        - /url: '#/catalog'
+    - heading "הוספת ספק" [level=1]
+    - paragraph: רשומה חדשה ממתינה לאימות של משתמש אחר.
+    - paragraph: שדות עם * הם חובה.
+    - form "הוספת ספק למאגר":
+        - group "הספק":
+            - text: הספק שם הספק
+            - textbox "שם הספק"
+            - text: סוג ישות
+            - combobox "סוג ישות":
+                - option "לא ידוע" [selected]
+                - option "חברה"
+                - option "עוסק"
+                - option "עמותה"
+                - option "שותפות"
+                - option "גוף ציבורי"
+                - option "אגודה שיתופית"
+            - text: סוג מזהה
+            - combobox "סוג מזהה":
+                - option "ללא מזהה" [selected]
+                - option "מספר חברה"
+                - option "מספר עמותה"
+                - option "עוסק מורשה"
+            - text: מזהה רשמי
+            - button "הסבר על השדה מזהה רשמי"
+            - text: 5 עד 9 ספרות, בלי מקפים. ממלאים יחד עם סוג המזהה.
+            - textbox "מזהה רשמי"
+        - group "רישום במאגר":
+            - text: רישום במאגר מאגר וגרסה
+            - combobox "מאגר וגרסה":
+                - option "בחרו מאגר" [selected]
+            - text: תחום
+            - combobox "תחום" [disabled]:
+                - option "בחרו תחילה מאגר" [selected]
+            - text: תחילת רישום
+            - textbox "תחילת רישום"
+            - text: סיום רישום
+            - textbox "סיום רישום"
+            - text: תחילת התקשרות
+            - textbox "תחילת התקשרות"
+        - group "פרטי קשר":
+            - text: פרטי קשר טלפון
+            - textbox "טלפון"
+            - text: דוא״ל
+            - textbox "דוא״ל"
+        - button "הוספת הספק"
+        - link "ביטול":
+            - /url: '#/catalog'
+        - status

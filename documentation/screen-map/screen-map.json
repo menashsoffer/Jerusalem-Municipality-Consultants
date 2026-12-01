@@ -39,7 +39,185 @@
       },
       "spec": [
         "alignment-review-2026-11-25-he.md"
-      ]
+      ],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "בוקר טוב",
+            "level": 1
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש ספק"
+          },
+          {
+            "role": "button",
+            "name": "חיפוש"
+          },
+          {
+            "role": "link",
+            "name": "מאגר יועצים לדוגמה, 2 ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "link",
+            "name": "רשימת ספקים לדוגמה, 1 ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "פעולות מהירות",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "בקשת התקשרות חדשה",
+            "url": "#/engagement"
+          },
+          {
+            "role": "link",
+            "name": "איזה הליך מתאים לסכום?",
+            "url": "#/route-check"
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק למאגר",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "link",
+            "name": "איך מתחילים",
+            "url": "#/start"
+          },
+          {
+            "role": "link",
+            "name": "קליטת ספקים מאקסל",
+            "url": "#/import"
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לך",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "דחוף: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לאישור שלך: 2",
+            "level": 3
+          },
+          {
+            "role": "button",
+            "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+          },
+          {
+            "role": "button",
+            "name": "לבדיקה: 1 הצעות לסוג ישות"
+          },
+          {
+            "role": "heading",
+            "name": "להשלים: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מצב המאגרים",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "בוקר טוב",
+            "level": 1
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש ספק"
+          },
+          {
+            "role": "button",
+            "name": "חיפוש"
+          },
+          {
+            "role": "link",
+            "name": "מאגר יועצים לדוגמה, 2 ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "link",
+            "name": "רשימת ספקים לדוגמה, 1 ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "פעולות מהירות",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "בקשת התקשרות חדשה",
+            "url": "#/engagement"
+          },
+          {
+            "role": "link",
+            "name": "איזה הליך מתאים לסכום?",
+            "url": "#/route-check"
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק למאגר",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "link",
+            "name": "איך מתחילים",
+            "url": "#/start"
+          },
+          {
+            "role": "link",
+            "name": "קליטת ספקים מאקסל",
+            "url": "#/import"
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לך",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "דחוף: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לאישור שלך: 2",
+            "level": 3
+          },
+          {
+            "role": "button",
+            "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+          },
+          {
+            "role": "button",
+            "name": "לבדיקה: 1 הצעות לסוג ישות"
+          },
+          {
+            "role": "heading",
+            "name": "להשלים: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מצב המאגרים",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "supplier-area",
@@ -86,7 +264,8 @@
       },
       "spec": [
         "supplier-portal-spec-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "supplier-area-login",
@@ -112,7 +291,47 @@
       },
       "spec": [
         "supplier-portal-spec-he.md"
-      ]
+      ],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "האזור האישי לספקי עיריית ירושלים",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "כניסה באמצעות Google"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "שליחת קישור כניסה"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "האזור האישי לספקי עיריית ירושלים",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "כניסה באמצעות Google"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "שליחת קישור כניסה"
+          }
+        ]
+      }
     },
     {
       "id": "catalog",
@@ -152,7 +371,75 @@
       "spec": [
         "catalog-portal-spec-he.md",
         "catalog-snapshot-contract-he.md"
-      ]
+      ],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "איתור ספקים",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "heading",
+            "name": "מה אתה מחפש?",
+            "level": 2
+          },
+          {
+            "role": "combobox",
+            "name": "חיפוש ספק, תחום או יחידה"
+          },
+          {
+            "role": "button",
+            "name": "הנדסה לדוגמה, 1 ספקים"
+          },
+          {
+            "role": "button",
+            "name": "ייעוץ ארגוני לדוגמה, 1 ספקים"
+          },
+          {
+            "role": "button",
+            "name": "לכל 3 הספקים"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "איתור ספקים",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "heading",
+            "name": "מה אתה מחפש?",
+            "level": 2
+          },
+          {
+            "role": "combobox",
+            "name": "חיפוש ספק, תחום או יחידה"
+          },
+          {
+            "role": "button",
+            "name": "הנדסה לדוגמה, 1 ספקים"
+          },
+          {
+            "role": "button",
+            "name": "ייעוץ ארגוני לדוגמה, 1 ספקים"
+          },
+          {
+            "role": "button",
+            "name": "לכל 3 הספקים"
+          }
+        ]
+      }
     },
     {
       "id": "supplier-new",
@@ -197,7 +484,147 @@
       },
       "spec": [
         "supplier-page-spec-he.md"
-      ]
+      ],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "link",
+            "name": "איתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "הוספת ספק",
+            "level": 1
+          },
+          {
+            "role": "textbox",
+            "name": "שם הספק"
+          },
+          {
+            "role": "combobox",
+            "name": "סוג ישות"
+          },
+          {
+            "role": "combobox",
+            "name": "סוג מזהה"
+          },
+          {
+            "role": "button",
+            "name": "הסבר על השדה מזהה רשמי"
+          },
+          {
+            "role": "textbox",
+            "name": "מזהה רשמי"
+          },
+          {
+            "role": "combobox",
+            "name": "מאגר וגרסה"
+          },
+          {
+            "role": "combobox",
+            "name": "תחום"
+          },
+          {
+            "role": "textbox",
+            "name": "תחילת רישום"
+          },
+          {
+            "role": "textbox",
+            "name": "סיום רישום"
+          },
+          {
+            "role": "textbox",
+            "name": "תחילת התקשרות"
+          },
+          {
+            "role": "textbox",
+            "name": "טלפון"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "הוספת הספק"
+          },
+          {
+            "role": "link",
+            "name": "ביטול",
+            "url": "#/catalog"
+          }
+        ],
+        "phone": [
+          {
+            "role": "link",
+            "name": "איתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "הוספת ספק",
+            "level": 1
+          },
+          {
+            "role": "textbox",
+            "name": "שם הספק"
+          },
+          {
+            "role": "combobox",
+            "name": "סוג ישות"
+          },
+          {
+            "role": "combobox",
+            "name": "סוג מזהה"
+          },
+          {
+            "role": "button",
+            "name": "הסבר על השדה מזהה רשמי"
+          },
+          {
+            "role": "textbox",
+            "name": "מזהה רשמי"
+          },
+          {
+            "role": "combobox",
+            "name": "מאגר וגרסה"
+          },
+          {
+            "role": "combobox",
+            "name": "תחום"
+          },
+          {
+            "role": "textbox",
+            "name": "תחילת רישום"
+          },
+          {
+            "role": "textbox",
+            "name": "סיום רישום"
+          },
+          {
+            "role": "textbox",
+            "name": "תחילת התקשרות"
+          },
+          {
+            "role": "textbox",
+            "name": "טלפון"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "הוספת הספק"
+          },
+          {
+            "role": "link",
+            "name": "ביטול",
+            "url": "#/catalog"
+          }
+        ]
+      }
     },
     {
       "id": "supplier-detail",
@@ -237,7 +664,8 @@
       },
       "spec": [
         "supplier-page-spec-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "categories",
@@ -265,7 +693,8 @@
           "web/src/features/categories/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "identifiers",
@@ -297,7 +726,67 @@
           "web/src/features/identifiers/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "link",
+            "name": "ניהול",
+            "url": "#/admin"
+          },
+          {
+            "role": "heading",
+            "name": "מועמדי מזהה ספק (2)",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "מקור"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש לפי שם ספק"
+          },
+          {
+            "role": "heading",
+            "name": "הצעות סוג ישות (1)",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "הצעת סוג לספקים שהסוג שלהם לא ידוע"
+          }
+        ],
+        "phone": [
+          {
+            "role": "link",
+            "name": "ניהול",
+            "url": "#/admin"
+          },
+          {
+            "role": "heading",
+            "name": "מועמדי מזהה ספק (2)",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "מקור"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש לפי שם ספק"
+          },
+          {
+            "role": "heading",
+            "name": "הצעות סוג ישות (1)",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "הצעת סוג לספקים שהסוג שלהם לא ידוע"
+          }
+        ]
+      }
     },
     {
       "id": "admin",
@@ -323,7 +812,163 @@
         ],
         "unit": []
       },
-      "spec": []
+      "spec": [],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "ניהול",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "ממתין לטיפול",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "משתמשים ותפקידים",
+            "url": "#/users"
+          },
+          {
+            "role": "link",
+            "name": "אימות מאגרים",
+            "url": "#/registries"
+          },
+          {
+            "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "בקשות קטגוריה",
+            "url": "#/categories"
+          },
+          {
+            "role": "link",
+            "name": "אישור הסף החודשי",
+            "url": "#/thresholds"
+          },
+          {
+            "role": "link",
+            "name": "כתובות לבדיקה",
+            "url": "#/addresses"
+          },
+          {
+            "role": "link",
+            "name": "שיוכים ומסמכים",
+            "url": "#/supplier-links"
+          },
+          {
+            "role": "heading",
+            "name": "כלים",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק למאגר",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "link",
+            "name": "קליטת ספקים מאקסל",
+            "url": "#/import"
+          },
+          {
+            "role": "link",
+            "name": "שימוש באתר",
+            "url": "#/usage"
+          },
+          {
+            "role": "link",
+            "name": "שגיאות באתר",
+            "url": "#/errors"
+          },
+          {
+            "role": "link",
+            "name": "בקרת טעינה",
+            "url": "#/load-control"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "ניהול",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "ממתין לטיפול",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "משתמשים ותפקידים",
+            "url": "#/users"
+          },
+          {
+            "role": "link",
+            "name": "אימות מאגרים",
+            "url": "#/registries"
+          },
+          {
+            "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "בקשות קטגוריה",
+            "url": "#/categories"
+          },
+          {
+            "role": "link",
+            "name": "אישור הסף החודשי",
+            "url": "#/thresholds"
+          },
+          {
+            "role": "link",
+            "name": "כתובות לבדיקה",
+            "url": "#/addresses"
+          },
+          {
+            "role": "link",
+            "name": "שיוכים ומסמכים",
+            "url": "#/supplier-links"
+          },
+          {
+            "role": "heading",
+            "name": "כלים",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "הוספת ספק למאגר",
+            "url": "#/supplier/new"
+          },
+          {
+            "role": "link",
+            "name": "קליטת ספקים מאקסל",
+            "url": "#/import"
+          },
+          {
+            "role": "link",
+            "name": "שימוש באתר",
+            "url": "#/usage"
+          },
+          {
+            "role": "link",
+            "name": "שגיאות באתר",
+            "url": "#/errors"
+          },
+          {
+            "role": "link",
+            "name": "בקרת טעינה",
+            "url": "#/load-control"
+          }
+        ]
+      }
     },
     {
       "id": "engagement",
@@ -369,7 +1014,63 @@
       "spec": [
         "procurement-engine-he.md",
         "supplier-approaches-spec-he.md"
-      ]
+      ],
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "בקשות התקשרות",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "לא נבחרו ספקים לבקשה חדשה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "איתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "בקשות שמורות",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "אין בקשות שמורות",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "בקשות התקשרות",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "לא נבחרו ספקים לבקשה חדשה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "איתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "בקשות שמורות",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "אין בקשות שמורות",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "addresses",
@@ -399,7 +1100,8 @@
           "web/src/features/addresses/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "start",
@@ -427,7 +1129,8 @@
       },
       "spec": [
         "alignment-review-2026-11-25-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "registries",
@@ -461,7 +1164,8 @@
           "web/src/features/registries/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "load-control",
@@ -490,7 +1194,8 @@
           "web/src/features/load-control/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "users",
@@ -525,7 +1230,8 @@
           "web/src/features/users/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "supplier-links",
@@ -559,7 +1265,8 @@
           "web/src/features/supplier-links/tests"
         ]
       },
-      "spec": []
+      "spec": [],
+      "runtime": null
     },
     {
       "id": "thresholds",
@@ -589,7 +1296,8 @@
       },
       "spec": [
         "threshold-history-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "import",
@@ -623,7 +1331,8 @@
       },
       "spec": [
         "supplier-excel-import-spec-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "usage",
@@ -653,7 +1362,8 @@
       },
       "spec": [
         "usage-analytics-spec-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "errors",
@@ -683,7 +1393,8 @@
       },
       "spec": [
         "error-details-spec-he.md"
-      ]
+      ],
+      "runtime": null
     },
     {
       "id": "auth",
@@ -715,7 +1426,360 @@
       },
       "spec": [
         "change-approvals-he.md"
+      ],
+      "runtime": null
+    }
+  ],
+  "states": {
+    "account-menu-open": {
+      "desktop": [
+        {
+          "role": "link",
+          "name": "האזור האישי",
+          "url": "#/auth"
+        },
+        {
+          "role": "link",
+          "name": "הבקשות שלי",
+          "url": "#/engagement"
+        },
+        {
+          "role": "button",
+          "name": "יציאה מהמערכת"
+        }
+      ],
+      "phone": [
+        {
+          "role": "link",
+          "name": "האזור האישי",
+          "url": "#/auth"
+        },
+        {
+          "role": "link",
+          "name": "הבקשות שלי",
+          "url": "#/engagement"
+        },
+        {
+          "role": "button",
+          "name": "יציאה מהמערכת"
+        }
+      ]
+    },
+    "admin-menu-open": {
+      "desktop": [
+        {
+          "role": "heading",
+          "name": "מחכה לך",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "משתמשים ותפקידים",
+          "url": "#/users"
+        },
+        {
+          "role": "link",
+          "name": "אימות מאגרים",
+          "url": "#/registries"
+        },
+        {
+          "role": "link",
+          "name": "מועמדי מזהה ספק 2",
+          "url": "#/identifiers"
+        },
+        {
+          "role": "link",
+          "name": "בקשות קטגוריה",
+          "url": "#/categories"
+        },
+        {
+          "role": "link",
+          "name": "אישור הסף החודשי",
+          "url": "#/thresholds"
+        },
+        {
+          "role": "link",
+          "name": "כתובות לבדיקה",
+          "url": "#/addresses"
+        },
+        {
+          "role": "link",
+          "name": "שיוכים ומסמכים",
+          "url": "#/supplier-links"
+        },
+        {
+          "role": "heading",
+          "name": "כלים",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "הוספת ספק למאגר",
+          "url": "#/supplier/new"
+        },
+        {
+          "role": "link",
+          "name": "קליטת ספקים מאקסל",
+          "url": "#/import"
+        },
+        {
+          "role": "link",
+          "name": "שימוש באתר",
+          "url": "#/usage"
+        },
+        {
+          "role": "link",
+          "name": "שגיאות באתר",
+          "url": "#/errors"
+        },
+        {
+          "role": "link",
+          "name": "בקרת טעינה",
+          "url": "#/load-control"
+        },
+        {
+          "role": "link",
+          "name": "כל מסכי הניהול",
+          "url": "#/admin"
+        }
+      ],
+      "phone": [
+        {
+          "role": "heading",
+          "name": "מחכה לך",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "משתמשים ותפקידים",
+          "url": "#/users"
+        },
+        {
+          "role": "link",
+          "name": "אימות מאגרים",
+          "url": "#/registries"
+        },
+        {
+          "role": "link",
+          "name": "מועמדי מזהה ספק 2",
+          "url": "#/identifiers"
+        },
+        {
+          "role": "link",
+          "name": "בקשות קטגוריה",
+          "url": "#/categories"
+        },
+        {
+          "role": "link",
+          "name": "אישור הסף החודשי",
+          "url": "#/thresholds"
+        },
+        {
+          "role": "link",
+          "name": "כתובות לבדיקה",
+          "url": "#/addresses"
+        },
+        {
+          "role": "link",
+          "name": "שיוכים ומסמכים",
+          "url": "#/supplier-links"
+        },
+        {
+          "role": "heading",
+          "name": "כלים",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "הוספת ספק למאגר",
+          "url": "#/supplier/new"
+        },
+        {
+          "role": "link",
+          "name": "קליטת ספקים מאקסל",
+          "url": "#/import"
+        },
+        {
+          "role": "link",
+          "name": "שימוש באתר",
+          "url": "#/usage"
+        },
+        {
+          "role": "link",
+          "name": "שגיאות באתר",
+          "url": "#/errors"
+        },
+        {
+          "role": "link",
+          "name": "בקרת טעינה",
+          "url": "#/load-control"
+        },
+        {
+          "role": "link",
+          "name": "כל מסכי הניהול",
+          "url": "#/admin"
+        }
+      ]
+    },
+    "identifiers-open": {
+      "desktop": [
+        {
+          "role": "link",
+          "name": "ניהול",
+          "url": "#/admin"
+        },
+        {
+          "role": "heading",
+          "name": "מועמדי מזהה ספק (2)",
+          "level": 1
+        },
+        {
+          "role": "combobox",
+          "name": "מקור"
+        },
+        {
+          "role": "searchbox",
+          "name": "חיפוש לפי שם ספק"
+        },
+        {
+          "role": "button",
+          "name": "קבלה לבדיקה נוספת"
+        },
+        {
+          "role": "button",
+          "name": "דחיית המועמד"
+        },
+        {
+          "role": "heading",
+          "name": "הצעות סוג ישות (1)",
+          "level": 2
+        },
+        {
+          "role": "button",
+          "name": "הצעת סוג לספקים שהסוג שלהם לא ידוע"
+        }
+      ],
+      "phone": [
+        {
+          "role": "link",
+          "name": "ניהול",
+          "url": "#/admin"
+        },
+        {
+          "role": "heading",
+          "name": "מועמדי מזהה ספק (2)",
+          "level": 1
+        },
+        {
+          "role": "combobox",
+          "name": "מקור"
+        },
+        {
+          "role": "searchbox",
+          "name": "חיפוש לפי שם ספק"
+        },
+        {
+          "role": "button",
+          "name": "קבלה לבדיקה נוספת"
+        },
+        {
+          "role": "button",
+          "name": "דחיית המועמד"
+        },
+        {
+          "role": "heading",
+          "name": "הצעות סוג ישות (1)",
+          "level": 2
+        },
+        {
+          "role": "button",
+          "name": "הצעת סוג לספקים שהסוג שלהם לא ידוע"
+        }
+      ]
+    },
+    "quick-search-open": {
+      "phone": [
+        {
+          "role": "searchbox",
+          "name": "חיפוש מהיר של ספק"
+        },
+        {
+          "role": "button",
+          "name": "סגירת החיפוש"
+        }
+      ]
+    },
+    "supplier-edit": {
+      "desktop": [
+        {
+          "role": "heading",
+          "name": "עריכת פרטי הספק",
+          "level": 2
+        },
+        {
+          "role": "button",
+          "name": "סגירה"
+        },
+        {
+          "role": "textbox",
+          "name": "שם הספק"
+        },
+        {
+          "role": "combobox",
+          "name": "סוג ישות"
+        },
+        {
+          "role": "combobox",
+          "name": "פרט קשר חדש"
+        },
+        {
+          "role": "textbox",
+          "name": "ערך"
+        },
+        {
+          "role": "button",
+          "name": "שמירה"
+        },
+        {
+          "role": "button",
+          "name": "סימון כלא פעיל"
+        }
+      ],
+      "phone": [
+        {
+          "role": "heading",
+          "name": "עריכת פרטי הספק",
+          "level": 2
+        },
+        {
+          "role": "button",
+          "name": "סגירה"
+        },
+        {
+          "role": "textbox",
+          "name": "שם הספק"
+        },
+        {
+          "role": "combobox",
+          "name": "סוג ישות"
+        },
+        {
+          "role": "combobox",
+          "name": "פרט קשר חדש"
+        },
+        {
+          "role": "textbox",
+          "name": "ערך"
+        },
+        {
+          "role": "button",
+          "name": "שמירה"
+        },
+        {
+          "role": "button",
+          "name": "סימון כלא פעיל"
+        }
       ]
     }
-  ]
+  }
 }
