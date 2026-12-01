@@ -1,0 +1,56 @@
+// Parity helpers: an old SQL function runs in a transaction that is rolled back after its
+// answer and the rows are read; the route then runs from the same state (server-layer guide,
+// section 4). Used by the api-*-parity tests of #339.
+import type { Harness } from './api-support.ts';
+
+const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
+const KEYED = /^(invalid|reason):/u;
+
+export interface Outcome {
+  readonly answer: unknown;
+  readonly left: string[][];
+}
+
+export function parity(h: Harness, tables: string[]) {
+  /** The rows of the given selects, without ids and times, one sorted list per select. */
+  async function rows() {
+    const read = await Promise.all(tables.map((sql) => h.pg.query(sql)));
+    return read.map(({ rows: found }) => found.map((row) => JSON.stringify(row)).sort());
+  }
+
+  async function old(user: string, sql: string, args: unknown[]): Promise<Outcome> {
+    await h.pg.exec('begin');
+    await h.pg.query("select set_config('request.jwt.claims', $1, true)", [
+      JSON.stringify({ sub: user, role: 'authenticated', email: `${user}@example.test` }),
+    ]);
+    await h.pg.exec('savepoint attempt; set local role authenticated');
+    let answer: unknown;
+    try {
+      const { rows: result } = await h.pg.query<{ v: unknown }>(sql, args);
+      answer = result[0]?.v ?? 'ok';
+      await h.pg.exec('reset role');
+    } catch (error) {
+      await h.pg.exec('rollback to savepoint attempt');
+      const { code, message } = error as { code?: string; message: string };
+      answer = KEYED.test(message) ? message : String(code);
+    }
+    const left = await rows();
+    await h.pg.exec('rollback');
+    return { answer, left };
+  }
+
+  async function route(user: string, path: string, body?: unknown): Promise<Outcome> {
+    const init = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
+    const response = await h.request(`/supplier-accounts${path}`, await h.token(user), init);
+    let answer: unknown;
+    if (response.status === 204) answer = 'ok';
+    else if (response.ok) answer = await response.json();
+    else {
+      const { message } = (await response.json()) as { message: string };
+      answer = KEYED.test(message) ? message : STATUS_CODE[response.status];
+    }
+    return { answer, left: await rows() };
+  }
+
+  return { old, route };
+}
