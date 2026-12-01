@@ -80,7 +80,7 @@ describe('supplier status and change cancel written as the user', () => {
 
   it('lets the sender cancel only their own waiting staff change', async () => {
     const own = await staffChange(USERS.editor);
-    assert.equal((await setStatus(USERS.admin, own, 'cancelled')).rows.length, 0);
+    await assert.rejects(setStatus(USERS.admin, own, 'cancelled'), { code: '42501' });
     await assert.rejects(setStatus(USERS.editor, own, 'approved'), { code: '42501' });
     assert.equal((await setStatus(USERS.editor, own, 'cancelled')).rows.length, 1);
     assert.equal((await setStatus(USERS.editor, own, 'cancelled')).rows.length, 0);
