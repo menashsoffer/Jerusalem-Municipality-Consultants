@@ -95,7 +95,7 @@ export function GuidedStart({ state, today }: Props) {
       <h2 id="guided-heading" className={styles.heading}>
         מה אתה מחפש?
       </h2>
-      <p className={styles.hint}>הקלד שם ספק, תחום או יחידה, או בחר תחום מהרשימה.</p>
+      <p className={styles.hint}>הקלד שם ספק, תחום, יחידה או ח.פ., או בחר תחום מהרשימה.</p>
       <GuidedBox
         suppliers={state.suppliers}
         categories={categories}
