@@ -44,7 +44,7 @@
         "desktop": [
           {
             "role": "heading",
-            "name": "בוקר טוב",
+            "name": "בוקר טוב, מנהלת",
             "level": 1
           },
           {
@@ -132,7 +132,7 @@
         "phone": [
           {
             "role": "heading",
-            "name": "בוקר טוב",
+            "name": "בוקר טוב, מנהלת",
             "level": 1
           },
           {
@@ -730,9 +730,8 @@
       "runtime": {
         "desktop": [
           {
-            "role": "link",
-            "name": "ניהול",
-            "url": "#/admin"
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
           },
           {
             "role": "heading",
@@ -759,9 +758,8 @@
         ],
         "phone": [
           {
-            "role": "link",
-            "name": "ניהול",
-            "url": "#/admin"
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
           },
           {
             "role": "heading",
@@ -1289,7 +1287,9 @@
         "api": []
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
         "unit": [
           "web/src/features/thresholds/tests"
         ]
@@ -1431,40 +1431,6 @@
     }
   ],
   "states": {
-    "account-menu-open": {
-      "desktop": [
-        {
-          "role": "link",
-          "name": "האזור האישי",
-          "url": "#/auth"
-        },
-        {
-          "role": "link",
-          "name": "הבקשות שלי",
-          "url": "#/engagement"
-        },
-        {
-          "role": "button",
-          "name": "יציאה מהמערכת"
-        }
-      ],
-      "phone": [
-        {
-          "role": "link",
-          "name": "האזור האישי",
-          "url": "#/auth"
-        },
-        {
-          "role": "link",
-          "name": "הבקשות שלי",
-          "url": "#/engagement"
-        },
-        {
-          "role": "button",
-          "name": "יציאה מהמערכת"
-        }
-      ]
-    },
     "admin-menu-open": {
       "desktop": [
         {
@@ -1624,9 +1590,8 @@
     "identifiers-open": {
       "desktop": [
         {
-          "role": "link",
-          "name": "ניהול",
-          "url": "#/admin"
+          "role": "button",
+          "name": "ניהול, פתיחת תפריט הניהול"
         },
         {
           "role": "heading",
@@ -1661,9 +1626,8 @@
       ],
       "phone": [
         {
-          "role": "link",
-          "name": "ניהול",
-          "url": "#/admin"
+          "role": "button",
+          "name": "ניהול, פתיחת תפריט הניהול"
         },
         {
           "role": "heading",

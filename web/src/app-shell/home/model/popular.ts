@@ -30,8 +30,13 @@ export function busiestRegistries(suppliers: readonly Supplier[], limit = 3): Po
     .slice(0, limit);
 }
 
-/** "בוקר טוב" and so on, by the hour in Jerusalem. */
-export function greeting(now: Date): string {
+/** "בוקר טוב, מנשה" and so on, by the hour in Jerusalem; the name only when one is stored. */
+export function greeting(now: Date, firstName = ''): string {
+  const name = firstName.trim();
+  return name ? `${timeGreeting(now)}, ${name}` : timeGreeting(now);
+}
+
+function timeGreeting(now: Date): string {
   const hour = Number(
     new Intl.DateTimeFormat('en-GB', {
       hour: 'numeric',
