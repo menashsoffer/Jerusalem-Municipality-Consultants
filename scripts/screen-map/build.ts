@@ -4,6 +4,7 @@ import { matchRoutes } from 'react-router';
 
 import {
   dynamicLinkCount,
+  helpPackPaths,
   linkPaths,
   productMapRows,
   relativeImports,
@@ -54,6 +55,7 @@ export interface ScreenMap {
 const FEATURES = 'web/src/features/';
 const DATA = 'web/src/data/';
 const PRODUCT_MAP = 'documentation/product-map-he.md';
+const HELP_PACK = 'documentation/assistant/help-pack-he.md';
 const E2E = 'e2e';
 
 type Matcher = (path: string) => string | undefined;
@@ -158,5 +160,7 @@ export function buildMap(
   const problems = routes
     .filter((r) => ![...listed].some((path) => match(path) === r.id))
     .map((r) => `${r.path} (${r.id}) has no row in ${PRODUCT_MAP}`);
+  const deadHelp = helpPackPaths(repo.read(HELP_PACK)).filter((path) => !match(path));
+  problems.push(...deadHelp.map((path) => `${HELP_PACK} sends people to #${path}, no screen`));
   return { screens: routes.map((r) => screenFor(r, ctx)), states, problems };
 }

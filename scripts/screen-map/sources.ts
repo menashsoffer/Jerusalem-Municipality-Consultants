@@ -58,6 +58,11 @@ export function productMapRows(markdown: string): Map<string, string[]> {
   return rows;
 }
 
+/** The site pages the assistant's help pack sends people to (its "עמוד: #/..." lines). */
+export function helpPackPaths(markdown: string): string[] {
+  return unique(captures(markdown, /^עמוד: #(\/\S*)$/gm));
+}
+
 /** A row of SCREEN_ROUTES in route-table.ts, read as text so the script needs no JSX. */
 export interface RouteRow {
   id: string;

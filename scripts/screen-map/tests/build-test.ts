@@ -22,6 +22,7 @@ const FILES: Record<string, string> = {
   ].join('\n'),
   'web/src/features/supplier/api/load.ts': "api({ path: 'suppliers/get' }, schema)",
   'web/src/features/supplier/tests/page-test.tsx': "rpc('only_in_tests')",
+  'documentation/assistant/help-pack-he.md': 'עמוד: #/supplier/:id\nעמוד: #/',
   'e2e/tests/supplier-test.ts': "await page.goto('/#/supplier/d6');",
   'e2e/support/accounts.ts': "await page.goto('/');",
 };
@@ -113,6 +114,17 @@ describe('buildMap', () => {
     const result = buildMap([...ROUTES, extra], repo);
     assert.deepEqual(result.problems, [
       '/usage (usage) has no row in documentation/product-map-he.md',
+    ]);
+  });
+
+  it('reports a help pack page that is no screen', () => {
+    const files: Record<string, string> = {
+      ...FILES,
+      'documentation/assistant/help-pack-he.md': 'עמוד: #/gone',
+    };
+    const result = buildMap(ROUTES, { ...repo, read: (p) => files[p] ?? '' });
+    assert.deepEqual(result.problems, [
+      'documentation/assistant/help-pack-he.md sends people to #/gone, no screen',
     ]);
   });
 
