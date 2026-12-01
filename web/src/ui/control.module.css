@@ -171,8 +171,12 @@
   .field label {
     font-weight: var(--font-weight-label);
   }
-  /* The label and its info icon on one line; the icon does not make the row taller. */
+  /*
+   * The label and its info icon on one line; the icon does not make the row taller. The row is
+   * positioned so the info bubble spans the field's width instead of the icon's.
+   */
   .labelRow {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-xs);
