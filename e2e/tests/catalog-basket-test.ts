@@ -2,23 +2,16 @@ import { expect, test } from '@playwright/test';
 import { signIn } from '../support/accounts.ts';
 import { expectNoSidewaysScroll } from '../support/screen-checks.ts';
 
-test('a member adds a supplier from a row and the request bar fits a phone', async ({ page }) => {
+test('"+ לבקשה" opens the request with the supplier, on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await signIn(page, 'editor');
   await page.goto('/#/catalog?all=1');
   const add = page.getByRole('button', { name: /^הוספת .+ לבקשה$/ }).first();
+  const label = (await add.getAttribute('aria-label')) ?? '';
+  const name = label.replace(/^הוספת /u, '').replace(/ לבקשה$/u, '');
   await add.click();
-  await expect(page.getByRole('button', { name: /בבקשה, להוצאה$/ }).first()).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  const bar = page.getByRole('region', { name: 'בקשת התקשרות' });
-  await expect(bar.getByRole('link', { name: 'המשך לבקשת התקשרות' })).toBeInViewport();
-  const amount = bar.getByLabel('סכום משוער בש״ח');
-  await amount.fill('250000');
-  await expect(amount).toHaveValue('250,000');
-  await expect(amount).toBeInViewport();
+  await expect(page).toHaveURL(/#\/engagement/u);
+  await expect(page.getByRole('list', { name: 'ספקים בבקשה' })).toContainText(name);
+  await expect(page.getByRole('region', { name: 'בקשת התקשרות' })).toHaveCount(0);
   await expectNoSidewaysScroll(page);
-  await bar.getByRole('button', { name: 'ניקוי' }).click();
-  await expect(bar).toBeHidden();
 });
