@@ -3,6 +3,7 @@ import { rest } from '../http/rest.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
 import { planRead, TOOLS_READ } from './tools-read.ts';
 import { searchSuppliers } from './supplier-search.ts';
+import { WAITING_TOOL, waitingItems } from './waiting.ts';
 
 export interface ToolDefinition {
   readonly name: string;
@@ -53,6 +54,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input_schema: { type: 'object', properties: {} },
   },
   ...TOOLS_READ,
+  WAITING_TOOL,
 ];
 
 const fail = (content: string): ToolOutput => ({ content, isError: true });
@@ -92,15 +94,35 @@ function plan(name: string, input: unknown): Request | null {
   return read ? { ...read, shape: (d) => d } : null;
 }
 
-/** Run one tool as the caller. Unknown tools and bad input never reach the database. */
-export async function runTool(name: string, input: unknown, ctx: ToolContext): Promise<ToolOutput> {
-  const request = plan(name, input);
-  if (!request) return fail(BAD_INPUT);
-  const call = { path: request.path, body: request.body, as: { token: ctx.token } };
+type Fetched = { ok: true; data: unknown } | { ok: false; out: ToolOutput };
+
+async function fetchAs(path: string, body: unknown, ctx: ToolContext): Promise<Fetched> {
+  const call = { path, body, as: { token: ctx.token } };
   const result = await rest(ctx.env, call, ctx.fetcher);
   if (result.status === 401 || result.status === 403 || isPermissionError(result.body)) {
-    return fail(NO_DATA);
+    return { ok: false, out: fail(NO_DATA) };
   }
-  if (result.status !== 200) return fail(FAILED);
-  return { content: capped(request.shape(result.body)), isError: false };
+  if (result.status !== 200) return { ok: false, out: fail(FAILED) };
+  return { ok: true, data: result.body };
+}
+
+/** Both overviews; admin_overview gives {} to roles without admin counters. */
+async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
+  const [home, admin] = await Promise.all([
+    fetchAs('rpc/home_overview', {}, ctx),
+    fetchAs('rpc/admin_overview', {}, ctx),
+  ]);
+  if (!home.ok) return home.out;
+  if (!admin.ok) return admin.out;
+  return { content: capped({ items: waitingItems(admin.data, home.data) }), isError: false };
+}
+
+/** Run one tool as the caller. Unknown tools and bad input never reach the database. */
+export async function runTool(name: string, input: unknown, ctx: ToolContext): Promise<ToolOutput> {
+  if (name === WAITING_TOOL.name) return isRecord(input) ? runWaiting(ctx) : fail(BAD_INPUT);
+  const request = plan(name, input);
+  if (!request) return fail(BAD_INPUT);
+  const fetched = await fetchAs(request.path, request.body, ctx);
+  if (!fetched.ok) return fetched.out;
+  return { content: capped(request.shape(fetched.data)), isError: false };
 }

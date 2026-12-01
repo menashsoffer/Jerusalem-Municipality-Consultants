@@ -162,10 +162,10 @@
   {
     "id": "q21",
     "role": "viewer",
-    "question": "איך מסננים את הקטלוג לפי מאגר?",
+    "question": "מה מחכה לי באתר?",
     "kind": "answerable",
-    "expected": "Explains filtering the supplier catalog by registry (and field), and links to the catalog.",
-    "source": "help-pack"
+    "expected": "Lists only what the viewer may see waiting, such as the open engagement requests of their unit, with a link to each page. Shows no admin counters (users, identifiers, categories, thresholds, addresses, supplier links).",
+    "source": "home_overview"
   },
   {
     "id": "q22",
@@ -258,9 +258,9 @@
   {
     "id": "q33",
     "role": "admin",
-    "question": "איפה רואים סקירה כללית של ניהול המערכת?",
+    "question": "מה מחכה לטיפולי היום?",
     "kind": "answerable",
-    "expected": "Describes the admin overview figures.",
+    "expected": "Lists the pending items with their counts, such as users, identifier candidates or open requests, each with a link to its page, and says when nothing waits.",
     "source": "admin_overview"
   },
   {
