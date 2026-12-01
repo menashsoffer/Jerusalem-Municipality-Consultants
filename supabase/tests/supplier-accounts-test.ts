@@ -70,12 +70,23 @@ describe('supplier accounts', () => {
             values ('${user}', '${OTHER_SUPPLIER}', 'owner', 'email_match')`),
           /permission denied/,
         );
-        await assert.rejects(
-          db.exec(`update public.supplier_accounts set status = 'active'`),
-          /permission denied/,
-        );
       });
     }
+  });
+
+  // Since #339 an admin decides a link directly, through a policy and a trigger (see
+  // supplier-links-as-user-test.ts); a person still changes nothing.
+  it('lets a person change no link, and an admin only decide one', async () => {
+    await as(db, PEOPLE.waiting, async () => {
+      const result = await db.query(`update public.supplier_accounts set status = 'active'`);
+      assert.equal(result.affectedRows, 0);
+    });
+    await as(db, USERS.admin, async () => {
+      await assert.rejects(
+        db.exec(`update public.supplier_accounts set status = 'pending'`),
+        /moves only from waiting/,
+      );
+    });
   });
 
   it('lets a person write their own details and no one else’s', async () => {
