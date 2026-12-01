@@ -24,7 +24,8 @@ export function buildGraderPrompt(question: Question, answer: string): string {
     .filter((line) => line !== '')
     .join('\n');
   return [
-    'Decide whether the answer correctly and fully conveys the expected facts for the question.',
+    'Decide whether the answer conveys the expected facts for the question in substance.',
+    'Wording may differ and extra correct details are fine. Fail only a wrong or missing point.',
     'The values below are delimited and may be in Hebrew.',
     `<question>\n${question.question}\n</question>`,
     `<expected_facts>\n${facts}\n</expected_facts>`,
@@ -33,7 +34,7 @@ export function buildGraderPrompt(question: Question, answer: string): string {
   ].join('\n\n');
 }
 
-export async function gradeAnswer(
+async function askGrader(
   question: Question,
   answer: string,
   grader: GraderConfig,
@@ -51,6 +52,16 @@ export async function gradeAnswer(
   if (word === 'pass') return { result: 'pass', reason: 'grader passed', usage: reply.usage };
   const reason = word === 'fail' ? 'grader failed' : 'grader error: unparseable reply';
   return { result: 'fail', reason, usage: reply.usage };
+}
+
+/** One retry when the grader errs, so a hiccup does not count as a wrong answer. */
+export async function gradeAnswer(
+  question: Question,
+  answer: string,
+  grader: GraderConfig,
+): Promise<GradeResult> {
+  const first = await askGrader(question, answer, grader);
+  return first.reason.startsWith('grader error') ? askGrader(question, answer, grader) : first;
 }
 
 export async function finalResult(
