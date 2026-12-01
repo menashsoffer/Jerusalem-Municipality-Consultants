@@ -1,10 +1,11 @@
-// The "מנש" button and chat: shown to administrators only, answers shown as text.
+// The "מנש" button and chat: administrators only; answers with named links and supplier cards.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import * as catalog from '../../../data/react-catalog.ts';
 import type { Access, Role } from '../../../data/access.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
+import type { Supplier } from '../../../catalog-model.ts';
 import type { Reply } from '../api/ask.ts';
 import { AssistantChat, AssistantLauncher } from '../assistant-chat.tsx';
 
@@ -27,6 +28,27 @@ function signedInAs(role: Role | null): void {
       }
     : null;
   vi.spyOn(catalog, 'useCatalogSnapshot').mockReturnValue({ access } as unknown as CatalogState);
+}
+
+const A = '10000000-0000-4000-8000-00000000000a';
+const B = '10000000-0000-4000-8000-00000000000b';
+
+function supplier(id: string, name: string, registries: string[]): Supplier {
+  const memberships = registries.map((registry) => ({ registry }));
+  return { id, name, inactive: null, memberships } as unknown as Supplier;
+}
+
+function withSuppliers(suppliers: Supplier[]): void {
+  vi.spyOn(catalog, 'useCatalogSnapshot').mockReturnValue({ suppliers } as unknown as CatalogState);
+}
+
+async function answered(text: string) {
+  const asker = replying({ ok: true, text });
+  render(<AssistantChat asker={asker} />);
+  fireEvent.change(screen.getByLabelText('השאלה שלך'), { target: { value: 'ש' } });
+  fireEvent.click(screen.getByRole('button', { name: 'שליחה' }));
+  await screen.findByText(text.split('\n')[0] ?? '');
+  return asker;
 }
 
 function replying(reply: Reply) {
@@ -66,7 +88,7 @@ describe('the chat', () => {
     fireEvent.change(box, { target: { value: 'איפה מחפשים ספק?' } });
     fireEvent.keyDown(box, { key: 'Enter' });
     expect(asker).toHaveBeenCalledWith('איפה מחפשים ספק?');
-    const link = await screen.findByRole('link', { name: '#/catalog' });
+    const link = await screen.findByRole('link', { name: 'איתור ספקים' });
     expect(link.getAttribute('href')).toBe('#/catalog');
     expect(screen.getAllByRole('link')).toHaveLength(1);
     expect(document.querySelector('script')).toBeNull();
@@ -76,6 +98,33 @@ describe('the chat', () => {
       block: 'start',
       behavior: 'smooth',
     });
+  });
+
+  it('shows one supplier as a card with its registries and a button to its page', async () => {
+    withSuppliers([supplier(A, 'אדריכלות נוף בע"מ', [])]);
+    await answered(`נמצא ספק אחד\n[אדריכלות](#/supplier/${A})`);
+    const button = screen.getByRole('link', { name: 'פתיחת דף הספק' });
+    expect(button.getAttribute('href')).toBe(`#/supplier/${A}`);
+    expect(screen.getByText('אדריכלות נוף בע"מ')).toBeTruthy();
+    expect(screen.getByText('אין מאגר רשום')).toBeTruthy();
+  });
+
+  it('shows several suppliers as rows that open their pages', async () => {
+    withSuppliers([supplier(A, 'אלף', ['מאגר אדריכלות']), supplier(B, 'בית', [])]);
+    await answered(`נמצאו 2 ספקים\n[אלף](#/supplier/${A})\n[בית](#/supplier/${B})`);
+    const rows = screen.getAllByRole('link');
+    expect(rows.map((row) => row.getAttribute('href'))).toEqual([
+      `#/supplier/${A}`,
+      `#/supplier/${B}`,
+    ]);
+    expect(rows[0]?.textContent).toContain('מאגר אדריכלות');
+    expect(screen.queryByRole('link', { name: 'פתיחת דף הספק' })).toBeNull();
+  });
+
+  it('asks a follow-up question with one click', async () => {
+    const asker = await answered('תשובה\n» מי עוד?');
+    fireEvent.click(screen.getByRole('button', { name: 'מי עוד?' }));
+    expect(asker).toHaveBeenLastCalledWith('מי עוד?');
   });
 
   it('shows a refusal as a line in the conversation', async () => {
