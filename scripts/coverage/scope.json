@@ -5,7 +5,8 @@
     "scripts/bundle/**/*.ts",
     "scripts/coverage/**/*.ts",
     "scripts/thresholds/**/*.ts",
-    "scripts/assistant-eval/**/*.ts"
+    "scripts/assistant-eval/**/*.ts",
+    "scripts/screen-map/**/*.ts"
   ],
   "exclude": [
     "**/tests/**",
@@ -15,7 +16,8 @@
     "scripts/bundle/check-bundle-size.ts",
     "scripts/coverage/check-coverage.ts",
     "scripts/thresholds/calculate.ts",
-    "scripts/coverage/run.ts"
+    "scripts/coverage/run.ts",
+    "scripts/screen-map/generate.ts"
   ],
   "thresholds": {
     "lines": 90,

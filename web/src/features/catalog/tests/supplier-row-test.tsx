@@ -15,7 +15,13 @@ afterEach(() => {
 const ID = '10000000-0000-4000-8000-0000000000aa';
 
 function Probe() {
-  return <output data-testid="state">{JSON.stringify(useLocation().state)}</output>;
+  const location = useLocation();
+  return (
+    <>
+      <output>{JSON.stringify(location.state)}</output>
+      <output data-testid="path">{location.pathname}</output>
+    </>
+  );
 }
 function row(over: (s: Supplier) => Supplier = (s) => s) {
   const [first] = suppliers();
@@ -123,18 +129,24 @@ describe('SupplierRow', () => {
     expect(screen.getByText(/קיבולת: 300/u)).toBeDefined();
   });
 
-  it('adds the supplier to the request and takes it out again, without opening the page', async () => {
+  it('adds the supplier and goes straight to the request, with no amount step', async () => {
     const s = row((x) => ({ ...x, id: ID }));
     const add = screen.getByRole('button', { name: `הוספת ${s.name} לבקשה` });
     expect(add.getAttribute('aria-pressed')).toBe('false');
     expect(add.textContent).toBe('+ לבקשה');
     await userEvent.click(add);
     expect(shortlistIds()).toEqual([ID]);
+    expect(screen.getByTestId('path').textContent).toBe('/engagement');
+  });
+
+  it('takes a supplier that is already in out of the request and stays on the catalog', async () => {
+    replaceShortlist([ID]);
+    const s = row((x) => ({ ...x, id: ID }));
     const added = screen.getByRole('button', { name: new RegExp(s.name, 'u') });
     expect(added.getAttribute('aria-pressed')).toBe('true');
     expect(added.textContent).toBe('נוסף ✓');
-    expect(screen.getByTestId('state').textContent).toBe('null');
     await userEvent.click(added);
     expect(shortlistIds()).toEqual([]);
+    expect(screen.getByTestId('path').textContent).toBe('/');
   });
 });

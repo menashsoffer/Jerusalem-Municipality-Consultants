@@ -11,6 +11,15 @@ interface Screen {
   path: string;
   /** What shows once the screen has loaded its data. */
   ready: (page: Page) => Promise<void>;
+  /** The screen greets by the hour: pin the clock to 09:00 today so its tree stays the same. */
+  morning?: true;
+}
+
+/** 09:00 today in Jerusalem (07:00 UTC in winter, 06:00 in summer; both are morning). */
+function morningToday(): Date {
+  const at = new Date();
+  at.setUTCHours(7, 0, 0, 0);
+  return at;
 }
 
 const heading = (name: RegExp | string) => async (page: Page) => {
@@ -21,6 +30,7 @@ const SCREENS: Screen[] = [
   {
     name: 'home',
     path: '/',
+    morning: true,
     ready: async (page) => {
       await heading(/טוב/)(page);
       await expect(page.getByRole('heading', { name: 'מחכה לך' })).toBeVisible();
@@ -58,6 +68,7 @@ for (const screen of SCREENS) {
   test(`${screen.name} fits, names its buttons, is accessible and looks as approved`, async ({
     page,
   }) => {
+    if (screen.morning) await page.clock.setFixedTime(morningToday());
     await page.goto(`/#${screen.path}`);
     await screen.ready(page);
     await checkScreen(page, screen.name);
@@ -88,6 +99,17 @@ test('the admin menu opens from its tab with the screens and closes back to it',
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
   await expect(tab).toBeFocused();
+});
+
+test('on an admin screen "ניהול" in the back row opens the admin menu', async ({ page }) => {
+  await page.goto('/#/thresholds');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const opener = page.getByRole('button', { name: 'ניהול, פתיחת תפריט הניהול' });
+  await opener.click();
+  const menu = page.getByRole('navigation', { name: 'מסכי ניהול' });
+  await menu.getByRole('link', { name: /משתמשים ותפקידים/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'משתמשים ותפקידים' })).toBeVisible();
+  await expect(menu).toBeHidden();
 });
 
 test('the quick search opens the catalog with the query', async ({ page, isMobile }) => {

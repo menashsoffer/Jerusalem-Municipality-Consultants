@@ -30,14 +30,18 @@ export async function expectAccessible(page: Page, within?: string): Promise<voi
 }
 
 /**
- * All the checks, then the picture compared with the approved one in e2e/screens/baseline.
- * `within` is the CSS selector of an open dialog, to check and photograph only that.
+ * All the checks, then the accessibility tree and the picture compared with the approved ones in
+ * e2e/screens/baseline. The tree (`*.aria.yml`) feeds the screen map's buttons and fields
+ * (documentation/screen-map-spec-he.md). `within` is the CSS selector of an open dialog, to
+ * check and photograph only that.
  */
 export async function checkScreen(page: Page, name: string, within?: string): Promise<void> {
   await page.evaluate('document.fonts.ready.then(() => true)');
   await expectNoSidewaysScroll(page);
   await expectNothingSaving(page);
   await expectAccessible(page, within);
+  const tree = within ? page.locator(within) : page.getByRole('main');
+  await expect(tree).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
   const options = { mask: [page.locator('[data-volatile]')] };
   if (within) await expect(page.locator(within)).toHaveScreenshot(`${name}.png`, options);
   else await expect(page).toHaveScreenshot(`${name}.png`, { ...options, fullPage: true });

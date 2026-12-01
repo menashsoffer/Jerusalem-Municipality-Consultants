@@ -1,6 +1,6 @@
 // The frame by role (screens-spec-he.md 11 and 12): tabs, account menu, admin home, errors.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
 import * as catalog from '../../data/react-catalog.ts';
@@ -169,7 +169,10 @@ describe('errors', () => {
     window.addEventListener('usage-action', listen);
     at('/nowhere/secret-id', <NotFoundPage />);
     await screen.findByRole('heading', { name: 'שגיאה 404' });
+    // The action is sent from a passive effect, which may run after the heading is on screen.
+    await waitFor(() => {
+      expect(events.map((e) => String(e.detail))).toEqual(['not_found']);
+    });
     window.removeEventListener('usage-action', listen);
-    expect(events.map((e) => String(e.detail))).toEqual(['not_found']);
   });
 });

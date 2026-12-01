@@ -244,15 +244,16 @@
       background: var(--actions-surface, var(--color-surface));
       border-block-start: var(--border-width) solid var(--color-border);
     }
-    /* The primary button takes the row; a secondary one such as "ביטול" sits beside it. */
+    /* The primary button fills the row; a short secondary one such as "ביטול" sits beside it, and
+       buttons that do not fit wrap to the next row instead of squeezing the primary label into one
+       letter per line (1.12.2026). */
     .actionGroup {
       flex: 1 1 100%;
-      flex-wrap: nowrap;
       & > :first-child {
-        flex: 1 1 auto;
+        flex: 1 1 12rem;
       }
       & > :not(:first-child) {
-        flex: none;
+        flex: 0 1 auto;
       }
     }
   }

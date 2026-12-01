@@ -1,0 +1,15 @@
+- main:
+    - heading "איתור ספקים" [level=1]
+    - link "הוספת ספק":
+        - /url: '#/supplier/new'
+    - region "מה אתה מחפש?":
+        - heading "מה אתה מחפש?" [level=2]
+        - paragraph: הקלד שם ספק, תחום או יחידה, או בחר תחום מהרשימה.
+        - combobox "חיפוש ספק, תחום או יחידה"
+        - status
+        - list:
+            - listitem:
+                - button "הנדסה לדוגמה, 1 ספקים"
+            - listitem:
+                - button "ייעוץ ארגוני לדוגמה, 1 ספקים"
+        - button "לכל 3 הספקים"

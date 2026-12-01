@@ -12,6 +12,7 @@ const NODE_TESTS = [
   'scripts/coverage/tests/*-test.ts',
   'scripts/lint/tests/*-test.ts',
   'scripts/assistant-eval/tests/*-test.ts',
+  'scripts/screen-map/tests/*-test.ts',
 ];
 
 const scope = JSON.parse(readFileSync('scripts/coverage/scope.json', 'utf8')) as {

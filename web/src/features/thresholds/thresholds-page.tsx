@@ -1,6 +1,6 @@
 import { useLoaderData, useNavigation } from 'react-router';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { Skeleton } from '../../ui/skeleton.tsx';
 import { israelToday } from '../../lib/dates.ts';
 import { loadProposals, PROPOSALS_KEY } from './api/proposals.ts';
@@ -19,7 +19,7 @@ export function ThresholdsPage() {
       <PageHeader
         title="אישור הסף החודשי"
         lead="הצעה אינה משנה את הספים עד שמנהל מאשר אותה."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       <CurrentCard current={thresholdOn(israelToday(), data.thresholds)} />
       {navigation.state === 'loading' ? (

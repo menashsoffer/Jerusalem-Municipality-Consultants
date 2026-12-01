@@ -71,11 +71,20 @@ describe('finalResult', () => {
     assert.match(out.reason, /grader error/);
   });
 
-  it('fails on an unparseable grader reply', async () => {
-    const { grader } = graderWith(() => jsonResponse(okBody('maybe')));
+  it('fails on an unparseable grader reply after one retry', async () => {
+    const { grader, calls } = graderWith(() => jsonResponse(okBody('maybe')));
     const out = await finalResult(answerable, answers.allFacts, grader);
     assert.equal(out.result, 'fail');
     assert.match(out.reason, /grader error/);
+    assert.equal(calls.length, 2);
+  });
+
+  it('asks the grader again once after an error', async () => {
+    const replies = ['maybe', 'pass'];
+    const { grader, calls } = graderWith(() => jsonResponse(okBody(replies.shift() ?? '')));
+    const out = await finalResult(answerable, answers.allFacts, grader);
+    assert.equal(out.result, 'pass');
+    assert.equal(calls.length, 2);
   });
 
   it('reads the first pass or fail word in a longer grader reply', async () => {

@@ -20,3 +20,6 @@ supabase/functions/api/server/database.types.ts
 
 # Pipeline working files written during a run (issue snapshot, notes)
 .pipeline/
+
+# Generated screen map (npm run screen-map)
+documentation/screen-map/screen-map.json
