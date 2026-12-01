@@ -1,0 +1,721 @@
+{
+  "about": "documentation/screen-map-spec-he.md",
+  "screens": [
+    {
+      "id": "home",
+      "path": "/",
+      "title": "בית",
+      "area": "staff",
+      "section": null,
+      "roles": "any",
+      "file": "web/src/app-shell/home/home-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/app-shell/home",
+      "links": [
+        "catalog",
+        "engagement",
+        "import",
+        "start",
+        "supplier-new"
+      ],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [
+          "home_overview",
+          "record_search"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts",
+          "e2e/tests/access-test.ts",
+          "e2e/tests/boot-failure-test.ts",
+          "e2e/tests/supplier-test.ts"
+        ],
+        "unit": [
+          "web/src/app-shell/home/tests"
+        ]
+      },
+      "spec": [
+        "alignment-review-2026-11-25-he.md"
+      ]
+    },
+    {
+      "id": "supplier-area",
+      "path": "/supplier-area",
+      "title": "האזור האישי לספקים",
+      "area": "supplier",
+      "section": null,
+      "roles": "any",
+      "file": "web/src/features/supplier-area/supplier-area-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/supplier-area",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "cancel_supplier_change",
+          "catalog_snapshot",
+          "portal_accept_invite",
+          "portal_answer_approach",
+          "portal_approaches",
+          "portal_cancel_invite",
+          "portal_changes",
+          "portal_documents",
+          "portal_find_supplier",
+          "portal_invite_member",
+          "portal_me",
+          "portal_members",
+          "portal_propose_change",
+          "portal_remove_member",
+          "portal_request_link",
+          "portal_save_document",
+          "portal_supplier",
+          "portal_withdraw_answer"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/tests/approach-test.ts"
+        ],
+        "unit": [
+          "web/src/features/supplier-area/tests"
+        ]
+      },
+      "spec": [
+        "supplier-portal-spec-he.md"
+      ]
+    },
+    {
+      "id": "supplier-area-login",
+      "path": "/supplier-area/login",
+      "title": "כניסה לספקים",
+      "area": "supplier",
+      "section": null,
+      "roles": "any",
+      "file": "web/src/app-shell/supplier-area-login.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/app-shell/supplier-area-login.tsx",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
+        "unit": []
+      },
+      "spec": [
+        "supplier-portal-spec-he.md"
+      ]
+    },
+    {
+      "id": "catalog",
+      "path": "/catalog",
+      "title": "איתור ספקים",
+      "area": "staff",
+      "section": "catalog",
+      "roles": "any",
+      "file": "web/src/features/catalog/catalog-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/catalog",
+      "links": [
+        "engagement",
+        "supplier-new"
+      ],
+      "dynamicLinks": 3,
+      "server": {
+        "rpc": [
+          "catalog_snapshot",
+          "home_overview",
+          "record_search"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts",
+          "e2e/tests/approach-test.ts",
+          "e2e/tests/catalog-basket-test.ts",
+          "e2e/tests/catalog-guided-test.ts",
+          "e2e/tests/scroll-back-test.ts"
+        ],
+        "unit": [
+          "web/src/features/catalog/tests"
+        ]
+      },
+      "spec": [
+        "catalog-portal-spec-he.md",
+        "catalog-snapshot-contract-he.md"
+      ]
+    },
+    {
+      "id": "supplier-new",
+      "path": "/supplier/new",
+      "title": "הוספת ספק",
+      "area": "staff",
+      "section": "catalog",
+      "roles": [
+        "admin",
+        "editor",
+        "unit_manager"
+      ],
+      "file": "web/src/features/supplier/add-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/supplier",
+      "links": [
+        "catalog",
+        "supplier-detail"
+      ],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [
+          "cancel_supplier_change",
+          "check_supplier_change",
+          "decide_supplier_change",
+          "invite_supplier_account",
+          "revoke_supplier_account",
+          "set_supplier_status",
+          "submit_supplier_change",
+          "supplier_area_accounts",
+          "supplier_detail"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
+        "unit": [
+          "web/src/features/supplier/tests"
+        ]
+      },
+      "spec": [
+        "supplier-page-spec-he.md"
+      ]
+    },
+    {
+      "id": "supplier-detail",
+      "path": "/supplier/:id",
+      "title": "פרטי ספק",
+      "area": "staff",
+      "section": "catalog",
+      "roles": "any",
+      "file": "web/src/features/supplier/supplier-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/supplier",
+      "links": [
+        "catalog"
+      ],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [
+          "cancel_supplier_change",
+          "check_supplier_change",
+          "decide_supplier_change",
+          "invite_supplier_account",
+          "revoke_supplier_account",
+          "set_supplier_status",
+          "submit_supplier_change",
+          "supplier_area_accounts",
+          "supplier_detail"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
+        "unit": [
+          "web/src/features/supplier/tests"
+        ]
+      },
+      "spec": [
+        "supplier-page-spec-he.md"
+      ]
+    },
+    {
+      "id": "categories",
+      "path": "/categories",
+      "title": "בקשות קטגוריה",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/categories/categories-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/categories",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "decide_category_request"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/categories/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "identifiers",
+      "path": "/identifiers",
+      "title": "מועמדי מזהה ספק",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/identifiers/identifiers-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/identifiers",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "decide_identifier_candidate",
+          "decide_kind_suggestion",
+          "suggest_supplier_kinds"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
+        "unit": [
+          "web/src/features/identifiers/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "admin",
+      "path": "/admin",
+      "title": "ניהול",
+      "area": "staff",
+      "section": "admin",
+      "roles": "any",
+      "file": "web/src/app-shell/home-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/app-shell/home-page.tsx",
+      "links": [],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [
+          "admin_overview"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
+        "unit": []
+      },
+      "spec": []
+    },
+    {
+      "id": "engagement",
+      "path": "/engagement",
+      "title": "בקשות התקשרות",
+      "area": "staff",
+      "section": "requests",
+      "roles": "any",
+      "file": "web/src/features/route-check/engagement-page.tsx",
+      "redirectsFrom": [
+        "/route-check"
+      ],
+      "scanned": "web/src/features/route-check",
+      "links": [
+        "catalog"
+      ],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "supplier_detail"
+        ],
+        "api": [
+          "approaches/answer",
+          "approaches/award",
+          "approaches/extend",
+          "approaches/last",
+          "approaches/list",
+          "approaches/record",
+          "engagements/cancel",
+          "engagements/create",
+          "engagements/update"
+        ]
+      },
+      "tests": {
+        "e2e": [
+          "e2e/screens/screens-test.ts",
+          "e2e/tests/approach-test.ts"
+        ],
+        "unit": [
+          "web/src/features/route-check/tests"
+        ]
+      },
+      "spec": [
+        "procurement-engine-he.md",
+        "supplier-approaches-spec-he.md"
+      ]
+    },
+    {
+      "id": "addresses",
+      "path": "/addresses",
+      "title": "כתובות לבדיקה",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/addresses/addresses-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/addresses",
+      "links": [
+        "supplier-detail"
+      ],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "addresses_to_check"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/addresses/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "start",
+      "path": "/start",
+      "title": "איך מתחילים",
+      "area": "staff",
+      "section": null,
+      "roles": "any",
+      "file": "web/src/features/start/start-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/start",
+      "links": [
+        "registries"
+      ],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/start/tests"
+        ]
+      },
+      "spec": [
+        "alignment-review-2026-11-25-he.md"
+      ]
+    },
+    {
+      "id": "registries",
+      "path": "/registries/:version?",
+      "title": "אימות מאגרים",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin",
+        "unit_manager"
+      ],
+      "file": "web/src/features/registries/registries-route.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/registries",
+      "links": [
+        "supplier-detail"
+      ],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "decide_membership",
+          "registry_review",
+          "registry_reviews",
+          "set_registry_validity"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/registries/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "load-control",
+      "path": "/load-control",
+      "title": "בקרת טעינה",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin",
+        "auditor"
+      ],
+      "file": "web/src/features/load-control/load-control-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/load-control",
+      "links": [],
+      "dynamicLinks": 1,
+      "server": {
+        "rpc": [
+          "load_control"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/load-control/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "users",
+      "path": "/users",
+      "title": "משתמשים ותפקידים",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin",
+        "unit_manager"
+      ],
+      "file": "web/src/features/users/users-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/users",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "approve_profile",
+          "decide_access_change",
+          "decide_profile",
+          "grant_role",
+          "revoke_role"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/tests/access-test.ts"
+        ],
+        "unit": [
+          "web/src/features/users/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "supplier-links",
+      "path": "/supplier-links",
+      "title": "שיוכים לאזור האישי",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/supplier-links/links-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/supplier-links",
+      "links": [
+        "supplier-detail"
+      ],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "decide_supplier_account",
+          "decide_supplier_document",
+          "revoke_supplier_account",
+          "supplier_document_queue",
+          "supplier_link_queue"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/supplier-links/tests"
+        ]
+      },
+      "spec": []
+    },
+    {
+      "id": "thresholds",
+      "path": "/thresholds",
+      "title": "אישור הסף החודשי",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/thresholds/thresholds-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/thresholds",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "decide_threshold_proposal"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/thresholds/tests"
+        ]
+      },
+      "spec": [
+        "threshold-history-he.md"
+      ]
+    },
+    {
+      "id": "import",
+      "path": "/import",
+      "title": "קליטת ספקים מאקסל",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/excel-import/import-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/excel-import",
+      "links": [
+        "supplier-detail"
+      ],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "apply_import_batch",
+          "decide_import_rows",
+          "stage_excel_import"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/excel-import/tests"
+        ]
+      },
+      "spec": [
+        "supplier-excel-import-spec-he.md"
+      ]
+    },
+    {
+      "id": "usage",
+      "path": "/usage",
+      "title": "שימוש באתר",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/usage/usage-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/usage",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "usage_summary"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/usage/tests"
+        ]
+      },
+      "spec": [
+        "usage-analytics-spec-he.md"
+      ]
+    },
+    {
+      "id": "errors",
+      "path": "/errors",
+      "title": "שגיאות באתר",
+      "area": "staff",
+      "section": "admin",
+      "roles": [
+        "admin"
+      ],
+      "file": "web/src/features/errors/errors-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/errors",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "error_cases"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/errors/tests"
+        ]
+      },
+      "spec": [
+        "error-details-spec-he.md"
+      ]
+    },
+    {
+      "id": "auth",
+      "path": "/auth",
+      "title": "כניסה והרשאות",
+      "area": "staff",
+      "section": null,
+      "roles": "any",
+      "file": "web/src/features/auth/auth-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/auth",
+      "links": [],
+      "dynamicLinks": 0,
+      "server": {
+        "rpc": [
+          "cancel_access_change",
+          "catalog_snapshot",
+          "request_access_change"
+        ],
+        "api": []
+      },
+      "tests": {
+        "e2e": [
+          "e2e/tests/access-test.ts"
+        ],
+        "unit": [
+          "web/src/features/auth/tests"
+        ]
+      },
+      "spec": [
+        "change-approvals-he.md"
+      ]
+    }
+  ]
+}
