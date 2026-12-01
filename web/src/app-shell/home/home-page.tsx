@@ -19,6 +19,7 @@ import {
   type PopularSearch,
 } from './model/overview.ts';
 import { busiestRegistries, greeting } from './model/popular.ts';
+import { useMyName } from '../account-name.ts';
 import styles from './home.module.css';
 
 interface HomeData {
@@ -114,10 +115,11 @@ function PopularChips({ popular }: { popular: readonly PopularSearch[] }) {
 }
 
 function Hero({ lead, popular }: { lead: string; popular: readonly PopularSearch[] }) {
+  const firstName = useMyName()?.first;
   return (
     <section className={[styles.panel, styles.hero].join(' ')} aria-labelledby="home-title">
       <h1 id="home-title" tabIndex={-1} data-volatile>
-        {greeting(new Date())}
+        {greeting(new Date(), firstName)}
       </h1>
       <p className={styles.lead}>{lead}</p>
       <SupplierSearch />

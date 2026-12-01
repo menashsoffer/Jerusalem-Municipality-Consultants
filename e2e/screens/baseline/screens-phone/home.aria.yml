@@ -1,6 +1,6 @@
 - main:
-    - region "בוקר טוב":
-        - heading "בוקר טוב" [level=1]
+    - region "בוקר טוב, מנהלת":
+        - heading "בוקר טוב, מנהלת" [level=1]
         - paragraph: יש 2 נושאים פתוחים. שום דבר לא דחוף.
         - search:
             - searchbox "חיפוש ספק"
