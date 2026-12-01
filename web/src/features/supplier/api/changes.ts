@@ -1,3 +1,4 @@
+import { api } from '../../../data/api.ts';
 import { rows, rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { invalidate } from '../../../data/screen-data.ts';
@@ -76,6 +77,6 @@ export async function decideChange(
 }
 
 export async function cancelChange(request: ChangeRequest): Promise<void> {
-  await rpc('cancel_supplier_change', { request_id: request.id }, z.null());
+  await api({ path: 'suppliers/cancel-change', body: { request: request.id } }, z.null());
   await invalidate(changesKey(request.supplier_id));
 }

@@ -1,4 +1,5 @@
-import { rpc, freshToken } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { freshToken } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { loadSnapshot, saveMembership, writeContext } from '../../../data/site.ts';
 import type { WriteContext } from '../../../data/write-context.ts';
@@ -47,7 +48,7 @@ export interface StatusChange {
 }
 /** Admin only; the database refuses anyone else and requires a reason and date to deactivate. */
 export const status = (supplierId: string, change: StatusChange) => async () => {
-  await rpc('set_supplier_status', { target: supplierId, change }, z.null());
+  await api({ path: 'suppliers/status', body: { supplier: supplierId, ...change } }, z.null());
   return '';
 };
 
