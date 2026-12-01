@@ -1,7 +1,7 @@
 // usage-analytics-spec-he.md 4.3: how many came in, what they used, where they clicked and
 // where visits ended. Admins only; the numbers come from the database already summed.
 import { useLoaderData } from 'react-router';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { loadUsage } from './api/usage.ts';
 import { Filters } from './components/filters.tsx';
 import { Stats } from './components/stats.tsx';
@@ -18,7 +18,7 @@ export function UsagePage() {
       <PageHeader
         title="שימוש באתר"
         lead="כמה נכנסו, מה עושים ואיפה עוזבים. בלי שמות: רק תפקיד, מסך ופעולה."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       <Filters range={range} />
       <Stats totals={totals(summary, range)} />

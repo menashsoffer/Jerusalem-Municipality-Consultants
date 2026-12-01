@@ -1,7 +1,7 @@
 // error-details-spec-he.md section 4: what each error people saw was. Administrators only.
 import { useLoaderData } from 'react-router';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { loadErrors, type ErrorsData } from './api/errors.ts';
 import { ErrorGroups } from './components/error-groups.tsx';
 import { Filters } from './components/filters.tsx';
@@ -35,7 +35,7 @@ export function ErrorsPage() {
       <PageHeader
         title="שגיאות באתר"
         lead="כל שגיאה שמישהו ראה באתר: איפה, מה נכשל ומתי. בלי שמות ובלי תוכן: רק תפקיד ומכשיר."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       <Filters view={data.view} />
       <Stats data={data} />

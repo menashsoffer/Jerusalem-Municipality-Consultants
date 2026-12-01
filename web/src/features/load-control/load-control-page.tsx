@@ -1,5 +1,5 @@
 import { useLoaderData } from 'react-router';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { loadControl } from './api/control.ts';
 import { RegistryTable, TechnicalDetails } from './components/control-tables.tsx';
 import { StatCards } from './components/stat-cards.tsx';
@@ -14,7 +14,7 @@ export function LoadControlPage() {
       <PageHeader
         title="בקרת טעינה"
         lead="מה נטען למסד ומה עוד ממתין לבדיקה, לפי רישומי הטעינה במסד."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       <StatCards data={data} />
       <RegistryTable registries={data.registries} />

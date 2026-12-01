@@ -1,6 +1,6 @@
 import { useLoaderData } from 'react-router';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { getScreenData } from '../../data/screen-data.ts';
 import { useScreenData } from '../../data/react-screen-data.ts';
 import { loadLinks, SUPPLIER_LINKS_KEY, type SupplierLink } from './api/links.ts';
@@ -55,7 +55,7 @@ export function SupplierLinksPage() {
       <PageHeader
         title="שיוכים ומסמכים לבדיקה"
         lead="בקשות להיכנס בשם ספק ומסמכים שספקים העלו. שיוך בהתאמת דוא״ל נכנס מיד ומופיע כאן שבוע."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       {links.length === 0 && documents.length === 0 ? (
         <EmptyState title="אין שיוכים ומסמכים לבדיקה">
