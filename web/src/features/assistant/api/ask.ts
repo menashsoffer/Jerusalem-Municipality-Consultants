@@ -1,5 +1,6 @@
 import { freshToken, recoverSession } from '../../../data/rpc.ts';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '../../../data/environment.ts';
+import { readProposals, type Proposal } from '../model/proposal.ts';
 
 /** The function's own limit (supabase/functions/_shared/assistant/messages.ts). */
 export const MAX_QUESTION_LENGTH = 1000;
@@ -9,7 +10,8 @@ const ASK_TIMEOUT_MS = 90_000;
 export const NOT_YET = 'העוזר עדיין לא זמין';
 export const NO_ANSWER = 'לא התקבלה תשובה מהעוזר, נסו שוב בעוד רגע';
 
-export type Reply = { ok: true; text: string } | { ok: false; text: string };
+export type Reply =
+  { ok: true; text: string; proposals?: readonly Proposal[] } | { ok: false; text: string };
 
 /** The function's Hebrew `error`, or nothing when the body is empty or not ours. */
 async function errorText(response: Response): Promise<string> {
@@ -23,9 +25,12 @@ async function errorText(response: Response): Promise<string> {
 
 async function answerOf(response: Response): Promise<Reply> {
   try {
-    const body = (await response.json()) as { answer?: unknown };
+    const body = (await response.json()) as { answer?: unknown; proposals?: unknown };
     if (typeof body.answer === 'string' && body.answer !== '') {
-      return { ok: true, text: body.answer };
+      const proposals = readProposals(body.proposals);
+      return proposals.length
+        ? { ok: true, text: body.answer, proposals }
+        : { ok: true, text: body.answer };
     }
   } catch {
     /* A broken body is the same as no answer. */

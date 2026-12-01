@@ -77,5 +77,5 @@ export async function answer(turn: Turn): Promise<Response> {
   const call = { path: 'assistant_turns', body: row, as: 'service' } as const;
   const saved = await rest(turn.env, call, turn.fetcher);
   if (saved.status !== 201) return failure(SYSTEM_FAULT, 502);
-  return json({ answer: model.answer });
+  return json({ answer: model.answer, proposals: model.proposals });
 }

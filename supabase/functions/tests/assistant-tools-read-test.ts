@@ -83,7 +83,7 @@ describe('read tools', () => {
   });
 
   it('are listed with refusal notes', () => {
-    assert.equal(TOOLS.length, 8);
+    assert.equal(TOOLS.length, 9);
     for (const tool of TOOLS.slice(3, 7)) assert.ok(tool.description.includes('refused'));
   });
 });
