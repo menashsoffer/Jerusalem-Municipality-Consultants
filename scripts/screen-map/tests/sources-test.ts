@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import {
   dynamicLinkCount,
+  helpPackPaths,
   linkPaths,
   productMapRows,
   relativeImports,
@@ -155,5 +156,12 @@ describe('routeTable', () => {
 
   it('reads the redirects', () => {
     assert.deepEqual(redirects, [{ from: 'route-check', to: '/engagement' }]);
+  });
+});
+
+describe('helpPackPaths', () => {
+  it('reads each page line once', () => {
+    const markdown = ['## חיפוש', 'עמוד: #/catalog', 'טקסט #/start', 'עמוד: #/catalog', 'עמוד: #/'];
+    assert.deepEqual(helpPackPaths(markdown.join('\n')), ['/', '/catalog']);
   });
 });

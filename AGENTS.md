@@ -12,6 +12,18 @@ Humans: see `README.md` and `documentation/`.
 - **Stack:** Supabase (SQL migrations, RLS, Edge Functions), React + Vite site in `web/`, TypeScript,
   Python extraction scripts in `scripts/`, npm, Node 22, Playwright.
 
+## Screen map (read before touching a screen)
+
+`documentation/screen-map/screen-map.json` has one record per screen: path, title, who may open it,
+page file and folder, fixed links to other screens, `rpc(...)` and `api` calls, browser and unit
+tests, governing spec, and (for screens the screen checks open) every heading, button, link and
+field by role and accessible name, per device. Use it to find the files and the `getByRole`
+locators instead of guessing. It is generated; never edit it by hand. Spec:
+`documentation/screen-map-spec-he.md`.
+
+- Changed a route, link, server call or test: `npm run screen-map` (`npm run check` fails if stale).
+- Changed what a checked screen shows: `npm run e2e:screens:update`, then `npm run screen-map`.
+
 ## Commands
 
 | Task | Command |
@@ -20,6 +32,7 @@ Humans: see `README.md` and `documentation/`.
 | Format | `npm run format` |
 | Site dev server | `npm run dev:web` |
 | Browser tests (needs local Supabase) | `npm run e2e` |
+| Rebuild the screen map | `npm run screen-map` |
 | Pipeline script tests | `npm run test:pipeline` |
 | Python | `ruff format --check . && ruff check .` |
 
