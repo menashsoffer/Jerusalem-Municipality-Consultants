@@ -42,6 +42,14 @@ const SCREENS: Screen[] = [
     },
   },
   { name: 'admin', path: '/admin', ready: heading('ניהול') },
+  {
+    name: 'thresholds',
+    path: '/thresholds',
+    ready: async (page) => {
+      await expect(page.getByRole('heading', { name: 'הספים בתוקף היום' })).toBeVisible();
+      await expect(page.getByText(/^בתוקף מ-/)).toBeVisible();
+    },
+  },
   { name: 'engagement', path: '/engagement', ready: heading(/בקשות/) },
   {
     name: 'supplier-area-login',

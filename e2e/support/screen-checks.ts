@@ -10,6 +10,24 @@ export async function expectNoSidewaysScroll(page: Page): Promise<void> {
   expect(width, 'the page is wider than the screen').toBeLessThanOrEqual(screen);
 }
 
+// Inline elements with a border, such as status badges, that the line breaks in two.
+const BROKEN_BADGES = `[...document.querySelectorAll('body *')]
+  .filter((el) => {
+    const style = getComputedStyle(el);
+    return style.display === 'inline' && parseFloat(style.borderTopWidth) > 0
+      && el.getClientRects().length > 1;
+  })
+  .map((el) => el.textContent.trim())`;
+
+/**
+ * No badge is split across two lines, cut at its edge (the threshold badge, 1.12.2026).
+ * A badge needs `display: inline-block` or a flex parent so that it moves down whole.
+ */
+export async function expectNoBrokenBadges(page: Page): Promise<void> {
+  const broken = await page.evaluate<string[]>(BROKEN_BADGES);
+  expect(broken, 'a badge is split across two lines').toEqual([]);
+}
+
 /**
  * No button shows a saving state that nobody started (the stuck "שומר…" of 25.11.2026).
  * Buttons and links without a name are axe's button-name and link-name rules.
@@ -36,6 +54,7 @@ export async function expectAccessible(page: Page, within?: string): Promise<voi
 export async function checkScreen(page: Page, name: string, within?: string): Promise<void> {
   await page.evaluate('document.fonts.ready.then(() => true)');
   await expectNoSidewaysScroll(page);
+  await expectNoBrokenBadges(page);
   await expectNothingSaving(page);
   await expectAccessible(page, within);
   const options = { mask: [page.locator('[data-volatile]')] };

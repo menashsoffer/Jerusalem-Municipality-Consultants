@@ -10,8 +10,8 @@ export function CurrentCard({ current }: { current: Threshold | null }) {
       <h2 id="current-thresholds">הספים בתוקף היום</h2>
       {current ? (
         <>
-          <p>
-            בתוקף מ-{dayOf(current.valid_from)}{' '}
+          <p className={styles.validity}>
+            <span>בתוקף מ-{dayOf(current.valid_from)}</span>
             <span className={current.is_official ? styles.official : styles.internal}>
               {current.is_official ? 'רשמי' : 'חישוב פנימי, לא פורסם רשמית'}
             </span>
