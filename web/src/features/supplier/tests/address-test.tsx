@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import { requestAddressCheck } from '../api/address-check.ts';
 import { submitChanges } from '../api/changes.ts';
 import { ContactCard } from '../components/contact-card.tsx';
@@ -48,7 +48,7 @@ describe('address check after a save', () => {
 
   it('asks for a check only when a saved change is an address', async () => {
     const answer = { request_id: 'r', status: 'applied', outcome: 'green', checks: [] };
-    vi.spyOn(rpc, 'rpc').mockResolvedValue(answer);
+    vi.spyOn(apiModule, 'api').mockResolvedValue(answer);
     const fetcher = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
     const contact = { supplier_id: 's', kind: 'contact' as const, contact_kind: 'email' };
     await submitChanges([{ ...contact, value: 'a@b.co.il' }], '');

@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { compactCatalog } from '../../../data/compact-catalog.ts';
 import { supplierDetail, type SupplierDetail } from '../../../data/supplier-detail.ts';
 import type { ChangeRequest } from '../../../data/supplier-changes.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import * as site from '../../../data/site.ts';
 import { client, SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
@@ -45,9 +46,9 @@ function mockDatabase() {
   vi.spyOn(site, 'loadSnapshot').mockResolvedValue(
     {} as Awaited<ReturnType<typeof site.loadSnapshot>>,
   );
-  return vi.spyOn(rpc, 'rpc').mockImplementation((name: string) => {
+  return vi.spyOn(apiModule, 'api').mockImplementation(({ path }) => {
     const checks = [{ check: 'contact_removal', outcome: 'green', name: '054-2244973' }];
-    if (name === 'check_supplier_change') return Promise.resolve({ outcome: 'green', checks });
+    if (path === 'suppliers/check-change') return Promise.resolve({ outcome: 'green', checks });
     return Promise.resolve({ request_id: 'r1', status: 'applied', outcome: 'green', checks });
   });
 }
@@ -75,9 +76,9 @@ describe('deleting a contact in the edit dialog', () => {
       contact_id: 'p1',
       value: '',
     };
-    const sent = spy.mock.calls.map((call) => [call[0], call[1]]);
-    expect(sent).toContainEqual(['check_supplier_change', { change }]);
-    expect(sent).toContainEqual(['submit_supplier_change', { change }]);
+    const sent = spy.mock.calls.map((call) => call[0]);
+    expect(sent).toContainEqual({ path: 'suppliers/check-change', body: { change } });
+    expect(sent).toContainEqual({ path: 'suppliers/submit-change', body: { change } });
   });
 
   it('takes a deletion back with a second press, so nothing is saved', async () => {

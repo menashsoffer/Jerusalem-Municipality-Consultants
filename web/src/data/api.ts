@@ -23,7 +23,10 @@ export type ApiPath =
   | 'approaches/last'
   | 'approaches/award'
   | 'suppliers/status'
-  | 'suppliers/cancel-change';
+  | 'suppliers/cancel-change'
+  | 'suppliers/check-change'
+  | 'suppliers/submit-change'
+  | 'suppliers/decide-change';
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
 const READS: ReadonlySet<ApiPath> = new Set(['approaches/list', 'approaches/last']);

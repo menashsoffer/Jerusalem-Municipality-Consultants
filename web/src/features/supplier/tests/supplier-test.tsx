@@ -121,17 +121,17 @@ async function openDialog(data: SupplierDetail, admin = false) {
 type Outcome = 'green' | 'yellow' | 'red';
 /** The database's answers: each change kind gets the outcome given, green by default. */
 function mockChanges(outcomes: Partial<Record<string, Outcome>> = {}, admin = false) {
-  return vi.spyOn(rpc, 'rpc').mockImplementation((name: string, args: unknown) => {
-    const { change } = args as { change: { kind: string } };
+  return vi.spyOn(apiModule, 'api').mockImplementation(({ path, body }) => {
+    const { change } = body as { change: { kind: string } };
     const outcome = outcomes[change.kind] ?? 'green';
     const checks = [{ check: 'change_size', outcome }];
-    if (name === 'check_supplier_change') return Promise.resolve({ outcome, checks });
+    if (path === 'suppliers/check-change') return Promise.resolve({ outcome, checks });
     const status = outcome === 'yellow' && !admin ? 'pending' : 'applied';
     return Promise.resolve({ request_id: 'r1', status, outcome, checks });
   });
 }
 const calls = (spy: ReturnType<typeof mockChanges>, name: string) =>
-  spy.mock.calls.filter((call) => call[0] === name).map((call) => call[1]);
+  spy.mock.calls.filter(([call]) => call.path === name).map(([call]) => call.body);
 
 describe('supplier edit dialog', () => {
   it('saves a green contact change at once with one button', async () => {
@@ -152,8 +152,8 @@ describe('supplier edit dialog', () => {
       value: 'office@example.co.il',
       contact_id: 'contact1',
     };
-    expect(calls(spy, 'check_supplier_change')).toEqual([{ change }]);
-    expect(calls(spy, 'submit_supplier_change')).toEqual([{ change }]);
+    expect(calls(spy, 'suppliers/check-change')).toEqual([{ change }]);
+    expect(calls(spy, 'suppliers/submit-change')).toEqual([{ change }]);
     expect(site.loadSnapshot).toHaveBeenCalledWith('token');
   });
 
@@ -161,8 +161,8 @@ describe('supplier edit dialog', () => {
     mockWrites();
     const spy = mockChanges();
     let finish: (value: unknown) => void = () => undefined;
-    spy.mockImplementation((name: string) => {
-      if (name === 'check_supplier_change') {
+    spy.mockImplementation(({ path }) => {
+      if (path === 'suppliers/check-change') {
         return Promise.resolve({
           outcome: 'green',
           checks: [{ check: 'change_size', outcome: 'green' }],
@@ -203,14 +203,14 @@ describe('supplier edit dialog', () => {
     expect(screen.getByText('שינוי כתיב קטן.')).toBeDefined();
     await userEvent.click(screen.getByRole('button', { name: 'שמירה' }));
     expect(await screen.findByText(/צריך לכתוב סיבה לשינוי/)).toBeDefined();
-    expect(calls(spy, 'submit_supplier_change')).toEqual([]);
+    expect(calls(spy, 'suppliers/submit-change')).toEqual([]);
     await userEvent.type(screen.getByRole('textbox', { name: /סיבת השינוי/ }), 'לפי חשבונית');
     await userEvent.click(screen.getByRole('button', { name: 'שמירה' }));
     expect(await screen.findByText('השינויים נשמרו.')).toBeDefined();
-    expect(calls(spy, 'submit_supplier_change')).toEqual([
+    expect(calls(spy, 'suppliers/submit-change')).toEqual([
       { change: { supplier_id: SUPPLIER, kind: 'rename', value: 'שם חדש', reason: 'לפי חשבונית' } },
     ]);
-    expect(calls(spy, 'check_supplier_change')).toHaveLength(1);
+    expect(calls(spy, 'suppliers/check-change')).toHaveLength(1);
   });
 
   it('sends a yellow kind change for a decision and refuses a red one', async () => {
@@ -230,7 +230,7 @@ describe('supplier edit dialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'שמירה' }));
     expect(await screen.findByText(/לא עבר את הבדיקה ולא יישמר/)).toBeDefined();
     expect(screen.getByText(/: לא יישמר$/)).toBeDefined();
-    expect(calls(spy, 'submit_supplier_change')).toHaveLength(1);
+    expect(calls(spy, 'suppliers/submit-change')).toHaveLength(1);
   });
 
   it('saves a yellow change of an admin at once', async () => {
@@ -269,7 +269,7 @@ describe('supplier edit dialog', () => {
 
   it('shows a refusal of the database in plain Hebrew', async () => {
     mockWrites();
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new DataError(400, RULE_MESSAGES.bad_check_digit));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new DataError(400, RULE_MESSAGES.bad_check_digit));
     const data = await detail();
     data.contacts = [];
     await openDialog(data);
@@ -344,7 +344,7 @@ describe('status panel and verification mark', () => {
 
   it('keeps save off until something changes, and keeps typed values after a refused save', async () => {
     mockWrites();
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new Error('נדחה.'));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new Error('נדחה.'));
     const data = await detail();
     data.contacts = [];
     await openDialog(data);

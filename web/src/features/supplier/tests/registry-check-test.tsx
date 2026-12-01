@@ -3,6 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { SupplierDetail } from '../../../data/supplier-detail.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { START, runEdit } from '../api/edit-flow.ts';
 import { refreshRegistry } from '../api/registry-check.ts';
@@ -43,22 +44,21 @@ describe('registry check before an edit is checked', () => {
       order.push('registry');
       return Promise.resolve(new Response('{}'));
     });
-    vi.spyOn(rpc, 'rpc').mockImplementation((name) => {
-      order.push(name);
+    vi.spyOn(apiModule, 'api').mockImplementation(({ path }) => {
+      order.push(path);
       return Promise.resolve({ outcome: 'yellow', checks: [] });
     });
     const state = await runEdit(START, form('ספק חדש'), { data, admin: false });
-    expect(order).toEqual(['registry', 'check_supplier_change']);
+    expect(order).toEqual(['registry', 'suppliers/check-change']);
     expect(state.checked).toHaveLength(1);
   });
 
   it('checks a kind change too, even when the registry is down', async () => {
     vi.spyOn(rpc, 'freshToken').mockRejectedValue(new Error('signed out'));
-    const check = vi.spyOn(rpc, 'rpc').mockResolvedValue({ outcome: 'green', checks: [] });
+    const check = vi.spyOn(apiModule, 'api').mockResolvedValue({ outcome: 'green', checks: [] });
     await runEdit(START, form('ספק', 'company'), { data, admin: false });
     expect(check).toHaveBeenCalledWith(
-      'check_supplier_change',
-      expect.anything(),
+      expect.objectContaining({ path: 'suppliers/check-change' }),
       expect.anything(),
     );
   });

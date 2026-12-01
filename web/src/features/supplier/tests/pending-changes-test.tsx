@@ -49,7 +49,7 @@ describe('waiting supplier changes', () => {
   });
 
   it('lets another editor approve a contact change, and asks for a reason to reject', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+    const call = vi.spyOn(data, 'api').mockResolvedValue(null);
     vi.spyOn(screenData, 'invalidate').mockResolvedValue();
     render(<PendingChanges changes={[request()]} userId={ME} admin={false} editor />);
     expect(screen.getByRole('heading', { name: /טלפון: 026291111 ← 026291112/ })).toBeDefined();
@@ -60,8 +60,7 @@ describe('waiting supplier changes', () => {
     await userEvent.click(screen.getByRole('button', { name: 'אישור' }));
     await vi.waitFor(() => {
       expect(call).toHaveBeenCalledWith(
-        'decide_supplier_change',
-        { request_id: 'r1', approve: true, note: null },
+        { path: 'suppliers/decide-change', body: { request: 'r1', approve: true, note: null } },
         expect.anything(),
       );
     });
