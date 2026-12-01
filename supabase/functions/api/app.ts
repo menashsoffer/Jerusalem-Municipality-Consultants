@@ -5,6 +5,7 @@ import { cors } from 'hono/cors';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
+import { supplierRoutes } from './domains/suppliers/routes.ts';
 import { bearer } from './server/auth.ts';
 import type { ApiEnv, AppDeps } from './server/context.ts';
 import { toFailure } from './server/errors.ts';
@@ -49,6 +50,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/me', meRoutes(deps));
   app.route('/engagements', engagementRoutes(deps));
   app.route('/approaches', approachRoutes(deps));
+  app.route('/suppliers', supplierRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
