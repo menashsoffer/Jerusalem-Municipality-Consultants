@@ -1,6 +1,6 @@
 import { useLoaderData, useNavigation } from 'react-router';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { Skeleton } from '../../ui/skeleton.tsx';
 import { CATEGORY_REQUESTS_KEY, loadRequests } from './api/requests.ts';
 import { getScreenData } from '../../data/screen-data.ts';
@@ -20,7 +20,7 @@ export function CategoriesPage() {
       <PageHeader
         title={`בקשות קטגוריה (${String(data.requests.length)})`}
         lead="כל בקשה מאושרת כקטגוריה חדשה, מקושרת לקטגוריה קיימת או נדחית, ותמיד עם נימוק."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       {navigation.state === 'loading' ? (
         <Skeleton />

@@ -8,7 +8,7 @@ import { Button } from '../button.tsx';
 import { Notice } from '../notice.tsx';
 import { FormField } from '../form-field.tsx';
 import { ErrorSummary, RequiredNote } from '../field-parts.tsx';
-import { PageHeader } from '../page-header.tsx';
+import { ADMIN_BACK, ADMIN_MENU_ID, PageHeader } from '../page-header.tsx';
 import { FormActions } from '../form-actions.tsx';
 import { Dialog } from '../dialog.tsx';
 import { ConfirmDialog } from '../confirm-dialog.tsx';
@@ -171,6 +171,15 @@ describe('screen header', () => {
     expect(screen.getByRole('button', { name: 'הזמנת משתמש' })).toBeDefined();
     await userEvent.click(screen.getByRole('link', { name: 'לכל מסכי הניהול' }));
     expect(await screen.findByRole('heading', { name: 'ניהול' })).toBeDefined();
+  });
+
+  it('on an admin screen shows "ניהול › title", where ניהול opens the admin menu', () => {
+    render(<PageHeader title="ספי מכרז" back={ADMIN_BACK} />);
+    const trail = screen.getByRole('navigation', { name: 'מיקום במערכת' });
+    expect(trail.textContent).toBe('ניהול›ספי מכרז');
+    const opener = screen.getByRole('button', { name: 'ניהול, פתיחת תפריט הניהול' });
+    expect(opener.getAttribute('popovertarget')).toBe(ADMIN_MENU_ID);
+    expect(screen.queryByRole('link')).toBeNull();
   });
 
   it('has no back row on an area home screen', () => {

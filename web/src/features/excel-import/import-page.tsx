@@ -1,7 +1,7 @@
 import { useLoaderData } from 'react-router';
 import { Button } from '../../ui/button.tsx';
 import { Notice } from '../../ui/notice.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import './model/row-error.ts';
 import { loadContext } from './api/import.ts';
 import { Drafts } from './components/drafts.tsx';
@@ -88,7 +88,7 @@ export function ImportPage() {
       <PageHeader
         title="קליטת ספקים מאקסל"
         lead="קובץ ספקים נבדק כאן לפני שהוא נקלט. שום שורה לא נקלטת בלי אישור שלך."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
         action={
           <Button variant="secondary" onClick={() => void downloadTemplate()}>
             הורדת תבנית
