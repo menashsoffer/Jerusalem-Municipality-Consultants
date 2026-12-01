@@ -159,3 +159,28 @@ test('the thresholds in force show their badge whole', async ({ page }) => {
   await expectNoSidewaysScroll(page);
   await expectAccessible(page);
 });
+
+// Menash's phone, 1.12.2026: the info bubble beside "מזהה רשמי" ran past the screen's left edge
+// and pushed the whole page sideways. The bubble must stay on the screen and wrap instead.
+// Checked on a narrow phone (360px, as many Android phones are), where the old bubble ran out.
+test('a field info bubble stays on the screen and does not push the page sideways', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'a phone check');
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/#/supplier/new');
+  await heading(/הוספת ספק/)(page);
+  await page.getByRole('button', { name: 'הסבר על השדה מזהה רשמי' }).click();
+  // The bubble repeats the field's description, so it is hidden from readers; find it by that.
+  const bubble = page.locator('[aria-hidden="true"]', { hasText: '5 עד 9 ספרות' });
+  await expect(bubble).toBeVisible();
+  const box = await bubble.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+  expect(box, 'the bubble has no box').not.toBeNull();
+  expect(box?.x, 'the bubble starts before the screen').toBeGreaterThanOrEqual(0);
+  expect((box?.x ?? 0) + (box?.width ?? 0), 'the bubble ends after the screen').toBeLessThanOrEqual(
+    width,
+  );
+  await expectNoSidewaysScroll(page);
+});
