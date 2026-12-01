@@ -177,7 +177,7 @@
     stroke-linejoin: round;
   }
 
-  /* The account menu (spec 3.3): a panel under the card; on phones a sheet from the bottom. */
+  /* The supplier area's account panel (spec 6): under the card; on phones a sheet from the bottom. */
   .menu {
     box-sizing: border-box;
     position: fixed;
@@ -199,9 +199,6 @@
     padding: var(--space-sm) var(--space-sm) var(--space-md);
     border-block-end: var(--border-width) solid var(--color-border);
     margin-block-end: var(--space-sm);
-  }
-  .menuLinks {
-    display: grid;
   }
   .menuRow {
     inline-size: 100%;
