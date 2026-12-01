@@ -167,7 +167,7 @@ describe('assistant: answer', () => {
     const w = world(ALLOWED);
     const response = await handle(post({ question: 'מה זה?' }), ctx(w.fetcher));
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { answer: 'תשובה' });
+    assert.deepEqual(await response.json(), { answer: 'תשובה', proposals: [] });
     const [quota, roles, model, log, ...rest] = w.calls;
     assert.equal(rest.length, 0);
     assert.equal(quota?.url, 'https://project.test/rest/v1/rpc/assistant_quota');

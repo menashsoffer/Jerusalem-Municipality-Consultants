@@ -130,6 +130,7 @@ describe('runTool validation', () => {
         'load_control',
         'addresses_to_check',
         'waiting_for_me',
+        'propose_supplier_status',
       ],
     );
     for (const tool of TOOLS)

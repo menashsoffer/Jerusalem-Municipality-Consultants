@@ -4,6 +4,7 @@ import { Dialog } from '../../ui/dialog.tsx';
 import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { ask, MAX_QUESTION_LENGTH, type Reply } from './api/ask.ts';
 import { AnswerView } from './answer-view.tsx';
+import { ProposalCard } from './proposal-card.tsx';
 import styles from './assistant.module.css';
 
 const DIALOG_ID = 'assistant-chat';
@@ -26,7 +27,12 @@ function LineView({ line, onFollowUp }: { line: Line; onFollowUp?: FollowUp | un
     <li className={styles.botLine}>
       <img className={styles.face} src={AVATAR} alt="" width={128} height={128} />
       {line.reply.ok ? (
-        <AnswerView className={bubble} text={line.reply.text} onFollowUp={onFollowUp} />
+        <>
+          <AnswerView className={bubble} text={line.reply.text} onFollowUp={onFollowUp} />
+          {line.reply.proposals?.map((proposal, n) => (
+            <ProposalCard key={n} proposal={proposal} />
+          ))}
+        </>
       ) : (
         <div className={bubble}>{line.reply.text}</div>
       )}

@@ -165,3 +165,23 @@ describe('the chat', () => {
     expect(asker).not.toHaveBeenCalled();
   });
 });
+
+describe('proposed actions', () => {
+  it('shows each proposal as a card, named from the site catalog', async () => {
+    withSuppliers([supplier(A, 'חברת אלף', [])]);
+    const proposal = {
+      action: 'supplier_status' as const,
+      params: { supplier: A, active: false, reason: 'פורקה' },
+      summary: 'סימון הספק כלא פעיל. סיבה: פורקה',
+    };
+    render(<AssistantChat asker={replying({ ok: true, text: 'הכנתי', proposals: [proposal] })} />);
+    fireEvent.change(screen.getByLabelText('השאלה שלך'), { target: { value: 'ש' } });
+    fireEvent.click(screen.getByRole('button', { name: 'שליחה' }));
+    await screen.findByText(proposal.summary);
+    expect(screen.getByRole('region', { name: 'פעולה מוצעת' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'אישור' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'חברת אלף' }).getAttribute('href')).toBe(
+      `#/supplier/${A}`,
+    );
+  });
+});

@@ -4,6 +4,7 @@ import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
 import { planRead, TOOLS_READ } from './tools-read.ts';
 import { searchSuppliers } from './supplier-search.ts';
 import { WAITING_TOOL, waitingItems } from './waiting.ts';
+import { isProposalTool, PROPOSAL_TOOLS, runProposal } from './proposals.ts';
 
 export interface ToolDefinition {
   readonly name: string;
@@ -55,6 +56,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   },
   ...TOOLS_READ,
   WAITING_TOOL,
+  ...PROPOSAL_TOOLS,
 ];
 
 const fail = (content: string): ToolOutput => ({ content, isError: true });
@@ -119,6 +121,7 @@ async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
 
 /** Run one tool as the caller. Unknown tools and bad input never reach the database. */
 export async function runTool(name: string, input: unknown, ctx: ToolContext): Promise<ToolOutput> {
+  if (isProposalTool(name)) return runProposal(input);
   if (name === WAITING_TOOL.name) return isRecord(input) ? runWaiting(ctx) : fail(BAD_INPUT);
   const request = plan(name, input);
   if (!request) return fail(BAD_INPUT);
