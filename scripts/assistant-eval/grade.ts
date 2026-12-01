@@ -30,7 +30,7 @@ export function buildGraderPrompt(question: Question, answer: string): string {
     `<question>\n${question.question}\n</question>`,
     `<expected_facts>\n${facts}\n</expected_facts>`,
     `<answer>\n${answer}\n</answer>`,
-    'Reply with one word: pass or fail.',
+    'Start your reply with the word pass or fail, in English.',
   ].join('\n\n');
 }
 
@@ -44,7 +44,7 @@ async function askGrader(
     model: grader.model,
     system: GRADER_SYSTEM,
     question: buildGraderPrompt(question, answer),
-    maxTokens: 16,
+    maxTokens: 64,
   };
   const reply = await sendQuestion(options, grader.fetchImpl);
   if (!reply.ok) return { result: 'fail', reason: `grader error: ${reply.error.kind}` };
