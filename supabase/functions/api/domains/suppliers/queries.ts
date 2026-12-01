@@ -60,10 +60,14 @@ export async function mayDecideChanges(db: Db): Promise<boolean> {
   return result.rows[0]?.may === true;
 }
 
-/** The SQL checks of a change, saving nothing; the caller's role is checked there too. */
+/**
+ * The SQL checks of a change, saving nothing; the caller's role is checked there too. The JSON
+ * goes as text first: postgres.js would send a string typed as jsonb as a JSON string, not the
+ * object (PGlite does not, so only the e2e journey caught it).
+ */
 export async function changeChecks(db: Db, change: unknown): Promise<unknown> {
   const result = await sql<{ result: unknown }>`select private.staff_change_checks(
-    ${JSON.stringify(change)}::jsonb) as result`.execute(db);
+    ${JSON.stringify(change)}::text::jsonb) as result`.execute(db);
   return result.rows[0]?.result;
 }
 
