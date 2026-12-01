@@ -730,9 +730,8 @@
       "runtime": {
         "desktop": [
           {
-            "role": "link",
-            "name": "ניהול",
-            "url": "#/admin"
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
           },
           {
             "role": "heading",
@@ -759,9 +758,8 @@
         ],
         "phone": [
           {
-            "role": "link",
-            "name": "ניהול",
-            "url": "#/admin"
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
           },
           {
             "role": "heading",
@@ -1592,9 +1590,8 @@
     "identifiers-open": {
       "desktop": [
         {
-          "role": "link",
-          "name": "ניהול",
-          "url": "#/admin"
+          "role": "button",
+          "name": "ניהול, פתיחת תפריט הניהול"
         },
         {
           "role": "heading",
@@ -1629,9 +1626,8 @@
       ],
       "phone": [
         {
-          "role": "link",
-          "name": "ניהול",
-          "url": "#/admin"
+          "role": "button",
+          "name": "ניהול, פתיחת תפריט הניהול"
         },
         {
           "role": "heading",

@@ -1,5 +1,5 @@
 - main:
-    - region "בוקר טוב":
+    - region "בוקר טוב, מנהלת":
         - heading "בוקר טוב, מנהלת" [level=1]
         - paragraph: יש 2 נושאים פתוחים. שום דבר לא דחוף.
         - search:
