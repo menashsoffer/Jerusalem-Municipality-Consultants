@@ -1,5 +1,5 @@
 import { api } from '../../../data/api.ts';
-import { rows, rpc } from '../../../data/rpc.ts';
+import { rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { invalidate } from '../../../data/screen-data.ts';
 import {
@@ -20,7 +20,7 @@ export async function checkChanges(changes: readonly SupplierChange[]): Promise<
   return Promise.all(
     changes.map(async (change) => ({
       change,
-      result: await rpc('check_supplier_change', { change }, checkResultSchema),
+      result: await api({ path: 'suppliers/check-change', body: { change } }, checkResultSchema),
     })),
   );
 }
@@ -36,9 +36,11 @@ export async function submitChanges(
   let saved = 0;
   let waiting = 0;
   for (const change of changes) {
-    const answer = await rpc(
-      'submit_supplier_change',
-      { change: reason ? { ...change, reason } : change },
+    const answer = await api(
+      {
+        path: 'suppliers/submit-change',
+        body: { change: reason ? { ...change, reason } : change },
+      },
       submittedSchema,
     );
     if (answer.status === 'pending') waiting += 1;
@@ -68,9 +70,8 @@ export async function decideChange(
   approve: boolean,
   note: string,
 ): Promise<void> {
-  await rpc(
-    'decide_supplier_change',
-    { request_id: request.id, approve, note: note || null },
+  await api(
+    { path: 'suppliers/decide-change', body: { request: request.id, approve, note: note || null } },
     z.null(),
   );
   await invalidate(['supplier', request.supplier_id]);
