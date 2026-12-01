@@ -106,6 +106,17 @@ test('the admin menu opens from its tab with the screens and closes back to it',
   await expect(tab).toBeFocused();
 });
 
+test('on an admin screen "ניהול" in the back row opens the admin menu', async ({ page }) => {
+  await page.goto('/#/thresholds');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const opener = page.getByRole('button', { name: 'ניהול, פתיחת תפריט הניהול' });
+  await opener.click();
+  const menu = page.getByRole('navigation', { name: 'מסכי ניהול' });
+  await menu.getByRole('link', { name: /משתמשים ותפקידים/ }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'משתמשים ותפקידים' })).toBeVisible();
+  await expect(menu).toBeHidden();
+});
+
 test('the quick search opens the catalog with the query', async ({ page, isMobile }) => {
   await page.goto('/#/engagement');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

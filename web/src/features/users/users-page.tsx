@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLoaderData, useNavigation, useSearchParams } from 'react-router';
 import { Button } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { Skeleton } from '../../ui/skeleton.tsx';
 import { loadUsers, USERS_KEY } from './api/users.ts';
 import { getScreenData } from '../../data/screen-data.ts';
@@ -90,7 +90,7 @@ export function UsersPage() {
       <PageHeader
         title={TITLE}
         lead="אישור בקשות גישה ושינוי, ומתן או הסרה של תפקידים."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
         action={
           <Button
             command={{ target: GRANT_DIALOG, action: 'show-modal' }}

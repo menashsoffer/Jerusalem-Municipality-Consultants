@@ -1,7 +1,7 @@
 import { Link, useLoaderData } from 'react-router';
 import { DataTable } from '../../ui/data-table.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { getScreenData } from '../../data/screen-data.ts';
 import { useScreenData } from '../../data/react-screen-data.ts';
 import { loadReviews, REVIEWS_KEY, type RegistryReview } from './api/registries.ts';
@@ -42,7 +42,7 @@ export function RegistriesPage() {
       <PageHeader
         title="אימות מאגרים"
         lead="בודקים כל ספק מול מסמך המאגר, וקובעים עד מתי המאגר בתוקף. ספק שלא אומת מוצג לעובדים כ'לבדוק'."
-        back={{ to: '/admin', label: 'ניהול' }}
+        back={ADMIN_BACK}
       />
       {reviews.length === 0 ? (
         <EmptyState title="אין מאגרים לבדיקה">

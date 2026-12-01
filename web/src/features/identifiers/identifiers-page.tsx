@@ -4,7 +4,7 @@ import { Button } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
 import { FormField } from '../../ui/form-field.tsx';
 import { Notice } from '../../ui/notice.tsx';
-import { PageHeader } from '../../ui/page-header.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { SelectField } from '../../ui/select-field.tsx';
 import { Skeleton } from '../../ui/skeleton.tsx';
 import { CANDIDATES_KEY, loadCandidates } from './api/candidates.ts';
@@ -109,10 +109,7 @@ export function IdentifiersPage() {
   const shown = listCandidates(all, useDeferredValue(filter));
   return (
     <div className={styles.page}>
-      <PageHeader
-        title={`מועמדי מזהה ספק (${String(all.length)})`}
-        back={{ to: '/admin', label: 'ניהול' }}
-      />
+      <PageHeader title={`מועמדי מזהה ספק (${String(all.length)})`} back={ADMIN_BACK} />
       <Notice tone="info" title="מועמד הוא הצעה בלבד. קבלה שולחת אותו לאימות של אדם נוסף." />
       {navigation.state === 'loading' ? (
         <Skeleton />

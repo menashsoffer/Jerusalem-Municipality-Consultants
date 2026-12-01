@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router';
 import type { Access } from '../../data/access.ts';
 import { Button } from '../../ui/button.tsx';
 import { Icon } from '../../ui/icon.tsx';
+import { ADMIN_MENU_ID } from '../../ui/page-header.tsx';
 import {
   allowedScreens,
   badgeText,
@@ -16,7 +17,7 @@ import {
 import nav from './nav.module.css';
 import styles from './admin-menu.module.css';
 
-const MENU_ID = 'admin-menu';
+const MENU_ID = ADMIN_MENU_ID;
 type Counts = Partial<Record<OverviewKey, number | undefined>>;
 
 /**
