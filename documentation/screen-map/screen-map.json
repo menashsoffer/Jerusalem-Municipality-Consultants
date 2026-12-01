@@ -1289,7 +1289,9 @@
         "api": []
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/screens-test.ts"
+        ],
         "unit": [
           "web/src/features/thresholds/tests"
         ]
