@@ -80,17 +80,12 @@ for (const screen of SCREENS) {
   });
 }
 
-test('the account menu opens from the card with its links and sign-out', async ({ page }) => {
+test('the account card shows the stored name and opens the personal area', async ({ page }) => {
   await page.goto('/#/catalog?all=1');
   await expect(page.getByRole('link', { name: /חברת דמה הנדסה/ }).first()).toBeVisible();
-  await page.getByRole('button', { name: /admin/ }).click();
-  const links = page.getByRole('navigation', { name: 'החשבון שלי' });
-  await expect(links.getByRole('link', { name: 'האזור האישי' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'יציאה מהמערכת' })).toBeVisible();
-  await checkScreen(page, 'account-menu-open', '#account-menu');
-  await page.keyboard.press('Escape');
-  await expect(links).toBeHidden();
-  await expect(page.getByRole('button', { name: /admin/ })).toBeFocused();
+  const card = page.getByRole('link', { name: 'מנהלת בדיקות, האזור האישי' });
+  await card.click();
+  await expect(page.getByRole('button', { name: 'יציאה מהמערכת' }).first()).toBeVisible();
 });
 
 test('the admin menu opens from its tab with the screens and closes back to it', async ({

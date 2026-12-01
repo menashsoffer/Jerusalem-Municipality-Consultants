@@ -65,4 +65,9 @@ describe('the greeting', () => {
     assert.equal(greeting(new Date('2026-11-26T16:00:00Z')), 'ערב טוב');
     assert.equal(greeting(new Date('2026-11-26T21:00:00Z')), 'לילה טוב');
   });
+
+  it('adds the stored first name, and nothing when there is none', () => {
+    assert.equal(greeting(new Date('2026-11-26T16:00:00Z'), 'מנשה'), 'ערב טוב, מנשה');
+    assert.equal(greeting(new Date('2026-11-26T16:00:00Z'), '  '), 'ערב טוב');
+  });
 });
