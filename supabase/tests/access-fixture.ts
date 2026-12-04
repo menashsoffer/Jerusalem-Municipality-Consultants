@@ -6,6 +6,16 @@ export const REGISTRY = '30000000-0000-0000-0000-000000000001';
 export const VERSION = '30000000-0000-0000-0000-000000000002';
 export const SUPPLIER = '40000000-0000-0000-0000-000000000001';
 
+/** A company number with a valid check digit, so the identifier rules accept it. */
+export function companyNumber(n: number): string {
+  const head = `5${String(n).padStart(7, '0')}`;
+  const sum = Array.from(head, Number).reduce((total, digit, i) => {
+    const product = digit * (2 - ((i + 1) % 2));
+    return total + (product > 9 ? product - 9 : product);
+  }, 0);
+  return `${head}${String((10 - (sum % 10)) % 10)}`;
+}
+
 export const USERS = {
   admin: '10000000-0000-0000-0000-00000000000a',
   manager: '10000000-0000-0000-0000-00000000000b',
