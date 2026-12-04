@@ -59,9 +59,12 @@ function readEngagement(value: unknown): EngagementParams | null {
   return { unitId, subject, estimatedValue, valueIncludesVat, requestedExemption };
 }
 
+// An engagement summary holds the whole subject (up to 1000 characters) plus the value text.
+const SUMMARY_MAX = 1200;
+
 function readOne(value: unknown): Proposal | null {
   const item = record(value);
-  if (!item || !text(item.summary, 1, 600)) return null;
+  if (!item || !text(item.summary, 1, SUMMARY_MAX)) return null;
   if (item.action === 'supplier_status') {
     const params = readStatus(item.params);
     return params ? { action: 'supplier_status', params, summary: item.summary } : null;

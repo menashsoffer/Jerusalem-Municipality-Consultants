@@ -96,4 +96,11 @@ describe('reading engagement proposals', () => {
     ];
     expect(readProposals([ENGAGEMENT, ...bad])).toEqual([ENGAGEMENT]);
   });
+
+  it('keeps one whose subject is as long as the api allows', () => {
+    const subject = 'א'.repeat(1000);
+    const summary = `יצירת בקשת התקשרות: ${subject}. שווי משוער 999,999,999,999 ש"ח, לא כולל מע"מ.`;
+    const long = { ...ENGAGEMENT, params: { ...PARAMS, subject }, summary };
+    expect(readProposals([long])).toEqual([long]);
+  });
 });
