@@ -49,6 +49,18 @@ describe('supplier documents decided as the user', () => {
     assert.equal(await statusOf(DOCUMENTS.pending), 'pending');
   });
 
+  it('refuses a direct call of the decision helper by anyone but an admin', async () => {
+    // A forged row: the caller needs no read access to build it.
+    const call = `select private.decide_document(r, r) from jsonb_populate_record(
+      null::public.supplier_documents, jsonb_build_object('id', $1::uuid, 'supplier_id', $2::uuid,
+      'kind', 'insurance', 'status', 'approved')) r`;
+    const others = [USERS.manager, USERS.editor, USERS.viewer, USERS.auditor, PEOPLE.owner];
+    for (const user of others) {
+      await assert.rejects(run(user, call, [DOCUMENTS.pending, SUPPLIER]), { code: '42501' }, user);
+    }
+    assert.equal(await statusOf(DOCUMENTS.approved), 'approved');
+  });
+
   it('needs a reason to reject and refuses a move that is not a decision', async () => {
     await assert.rejects(decide(USERS.admin, DOCUMENTS.other, ['rejected', ' x ']), {
       message: 'reason:reason_required',
