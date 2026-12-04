@@ -14,6 +14,10 @@ set search_path = '' as $$
 declare
   note text := nullif(trim(wanted.review_note), '');
 begin
+  -- Granted to authenticated for the invoker trigger, so a direct call must meet the same rule.
+  if not (select private.is_admin()) then
+    raise exception 'Not authorized' using errcode = '42501';
+  end if;
   if wanted.status = 'rejected' then
     if length(coalesce(note, '')) < 2 then
       raise exception 'reason:reason_required' using errcode = '22023';
