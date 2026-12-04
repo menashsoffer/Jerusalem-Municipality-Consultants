@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 
+import { accessRoutes } from './domains/access/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
@@ -49,6 +50,7 @@ export type { ApiEnv, AppDeps };
 export function createApp(deps: AppDeps): Hono<ApiEnv> {
   const app = guarded(deps);
   app.route('/me', meRoutes(deps));
+  app.route('/access', accessRoutes(deps));
   app.route('/engagements', engagementRoutes(deps));
   app.route('/approaches', approachRoutes(deps));
   app.route('/suppliers', supplierRoutes(deps));
