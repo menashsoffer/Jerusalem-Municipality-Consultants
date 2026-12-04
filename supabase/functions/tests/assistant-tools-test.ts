@@ -131,6 +131,7 @@ describe('runTool validation', () => {
         'addresses_to_check',
         'waiting_for_me',
         'propose_supplier_status',
+        'propose_engagement_request',
       ],
     );
     for (const tool of TOOLS)

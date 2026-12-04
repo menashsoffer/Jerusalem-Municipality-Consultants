@@ -121,7 +121,7 @@ async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
 
 /** Run one tool as the caller. Unknown tools and bad input never reach the database. */
 export async function runTool(name: string, input: unknown, ctx: ToolContext): Promise<ToolOutput> {
-  if (isProposalTool(name)) return runProposal(input);
+  if (isProposalTool(name)) return runProposal(input, name);
   if (name === WAITING_TOOL.name) return isRecord(input) ? runWaiting(ctx) : fail(BAD_INPUT);
   const request = plan(name, input);
   if (!request) return fail(BAD_INPUT);

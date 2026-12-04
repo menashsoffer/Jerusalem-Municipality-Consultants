@@ -1,23 +1,25 @@
 import { useRef, useState } from 'react';
-import { supplierKey, useCatalogSnapshot } from '../../data/react-catalog.ts';
-import { israelToday } from '../../lib/dates.ts';
+import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { Button } from '../../ui/button.tsx';
 import type { SaveResult } from '../../data/save-change.ts';
 import type { Proposal } from './model/proposal.ts';
+import { runProposal } from './proposal-run.ts';
 import styles from './assistant.module.css';
+
+export { runProposal };
 
 type Stage = 'open' | 'running' | 'done' | 'cancelled';
 
-/**
- * Sends the proposal as the user, through the same client code the supplier page uses. Loaded
- * on the click, so the write code stays out of the first screen.
- */
-export async function runProposal(proposal: Proposal, today = israelToday()): Promise<SaveResult> {
-  const { saveAndRefresh, status } = await import('../../data/save-change.ts');
-  const { supplier, active, reason } = proposal.params;
-  const change = active ? { active: true } : { active: false, reason, changedOn: today };
-  const saved = active ? 'הספק סומן כפעיל.' : 'הספק סומן כלא פעיל.';
-  return saveAndRefresh(status(supplier, change), supplierKey(supplier), saved);
+interface LinkProps {
+  proposal: Proposal;
+  name: string | undefined;
+  show: boolean;
+}
+
+function CardLink({ proposal, name, show }: LinkProps) {
+  if (!show) return null;
+  if (proposal.action === 'engagement_request') return <a href="#/engagement">לדף הבקשות</a>;
+  return <a href={`#/supplier/${proposal.params.supplier}`}>{name ?? 'לדף הספק'}</a>;
 }
 
 interface Props {
@@ -67,14 +69,15 @@ export function ProposalCard({ proposal, run = runProposal }: Props) {
     setStage('done');
   }
   // The name from the site's own catalog, never from the model, so the user sees whom it touches.
-  const id = proposal.params.supplier.toLowerCase();
+  const id = proposal.action === 'supplier_status' ? proposal.params.supplier.toLowerCase() : '';
   const name = useCatalogSnapshot()?.suppliers.find((s) => s.id.toLowerCase() === id)?.name;
-  const link = `#/supplier/${proposal.params.supplier}`;
+  const created = stage === 'done' && !result?.error;
+  const showLink = proposal.action === 'supplier_status' || created;
   return (
     <section className={styles.proposal} aria-label="פעולה מוצעת">
       <p className={styles.proposalTitle}>פעולה מוצעת</p>
-      <p>{proposal.summary}</p>
-      <a href={link}>{name ?? 'לדף הספק'}</a>
+      <p dir="auto">{proposal.summary}</p>
+      <CardLink proposal={proposal} name={name} show={showLink} />
       {stage === 'open' || stage === 'running' ? (
         <Actions
           running={stage === 'running'}

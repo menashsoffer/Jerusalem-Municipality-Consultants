@@ -465,6 +465,7 @@
           "supplier_detail"
         ],
         "api": [
+          "engagements/create",
           "supplier-accounts/area",
           "supplier-accounts/invite",
           "supplier-accounts/revoke",
@@ -646,6 +647,7 @@
           "supplier_detail"
         ],
         "api": [
+          "engagements/create",
           "supplier-accounts/area",
           "supplier-accounts/invite",
           "supplier-accounts/revoke",
