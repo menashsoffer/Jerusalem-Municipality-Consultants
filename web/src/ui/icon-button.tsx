@@ -14,7 +14,10 @@ interface Props extends Omit<ButtonProps, 'children' | 'icon' | 'variant' | 'ari
   variant?: 'quiet' | 'secondary';
   /** `small` only inside a dense element such as a filter tag; it keeps a 44px touch area. */
   size?: 'regular' | 'small';
-  /** A sentence rather than a name: the bubble wraps instead of staying on one line. */
+  /**
+   * A sentence rather than a name: the bubble wraps and hangs from the nearest positioned parent,
+   * which must span the field (the label row does), so it stays inside a narrow screen.
+   */
   long?: boolean;
 }
 
@@ -60,6 +63,11 @@ function spokenName(
   return pending ? (pendingLabel ?? 'שומר…') : label;
 }
 
+/** A long tip needs a positioned parent as wide as its field, such as a label row. */
+function wrapClass(long: boolean | undefined): string {
+  return long ? `${styles.wrap ?? ''} ${styles.anchorless ?? ''}` : (styles.wrap ?? '');
+}
+
 function tipClass(long: boolean | undefined): string {
   return long ? `${styles.tip ?? ''} ${styles.long ?? ''}` : (styles.tip ?? '');
 }
@@ -73,7 +81,7 @@ export function IconButton({ label, tip = label, note, size = 'regular', long, .
   const { onClick, variant = 'quiet', className = '', ...props } = rest;
   const bubble = useBubble();
   return (
-    <span className={styles.wrap} {...bubble.wrap}>
+    <span className={wrapClass(long)} {...bubble.wrap}>
       <Button
         {...props}
         {...bubble.button}

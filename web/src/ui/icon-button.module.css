@@ -56,12 +56,18 @@
       display: none;
     }
   }
-  /* A long tip beside a label opens toward the field, so it stays on a narrow screen. */
+  /*
+   * A long tip beside a label hangs from the label's row, not from the small icon: the row is as
+   * wide as the field, so the tip wraps inside it and never runs past the screen's edge.
+   */
+  .wrap.anchorless {
+    position: static;
+  }
   .tip.long {
     inset-inline-end: auto;
     inset-inline-start: 0;
     inline-size: max-content;
-    max-inline-size: min(18rem, 80vw);
+    max-inline-size: 100%;
     white-space: normal;
   }
 }
