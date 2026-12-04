@@ -2,7 +2,14 @@
 // A proposal tool only checks its input and returns the proposal; nothing is read or written.
 // The site shows it as a card, and only the user's click sends it, through the site's own API.
 import type { ToolDefinition, ToolOutput } from './tools.ts';
+import {
+  ENGAGEMENT_TOOL,
+  engagementProposal,
+  PROPOSE_ENGAGEMENT,
+  type EngagementProposal,
+} from './proposals-engagement.ts';
 
+export { PROPOSE_ENGAGEMENT };
 export const PROPOSE_STATUS = 'propose_supplier_status';
 /** The most proposals one answer carries; more are left out. */
 export const MAX_PROPOSALS = 3;
@@ -23,9 +30,12 @@ export const PROPOSAL_TOOLS: readonly ToolDefinition[] = [
       required: ['supplier_id', 'status', 'reason'],
     },
   },
+  ENGAGEMENT_TOOL,
 ];
 
-export interface Proposal {
+export type Proposal = StatusProposal | EngagementProposal;
+
+export interface StatusProposal {
   readonly action: 'supplier_status';
   readonly params: { readonly supplier: string; readonly active: boolean; readonly reason: string };
   readonly summary: string;
@@ -35,12 +45,15 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const BAD_PROPOSAL =
   'הצעה לא תקינה: נדרשים מזהה ספק, מצב active או inactive וסיבה של 2 עד 500 תווים';
 
+const BAD_ENGAGEMENT =
+  'הצעה לא תקינה: נדרשים מזהה יחידה, נושא עד 1000 תווים, שווי מספרי, דגל מע"מ ופטור (או null)';
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** The proposal for valid input, or null. */
-export function statusProposal(input: unknown): Proposal | null {
+export function statusProposal(input: unknown): StatusProposal | null {
   if (!isRecord(input)) return null;
   const { supplier_id: id, status } = input;
   const reason = typeof input.reason === 'string' ? input.reason.trim() : '';
@@ -60,8 +73,11 @@ export const isProposalTool = (name: string): boolean =>
   PROPOSAL_TOOLS.some((tool) => tool.name === name);
 
 /** Runs a proposal tool: no network call, ever. */
-export function runProposal(input: unknown): ToolOutput {
-  const proposal = statusProposal(input);
-  if (!proposal) return { content: BAD_PROPOSAL, isError: true };
+export function runProposal(input: unknown, name = PROPOSE_STATUS): ToolOutput {
+  const proposal = name === PROPOSE_ENGAGEMENT ? engagementProposal(input) : statusProposal(input);
+  if (!proposal) {
+    const bad = name === PROPOSE_ENGAGEMENT ? BAD_ENGAGEMENT : BAD_PROPOSAL;
+    return { content: bad, isError: true };
+  }
   return { content: JSON.stringify(proposal), isError: false };
 }

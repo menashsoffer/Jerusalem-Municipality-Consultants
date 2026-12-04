@@ -41,6 +41,12 @@ export async function saveAndRefresh(
   return { message: typeof saved === 'string' ? saved : saved(answer), error: '' };
 }
 
+/** Creates an engagement request as the caller; the api and the database decide who may. */
+export const createEngagement = (body: Record<string, unknown>) => async () => {
+  await api({ path: 'engagements/create', body }, z.object({ id: z.string() }));
+  return '';
+};
+
 export interface StatusChange {
   active: boolean;
   reason?: string;
