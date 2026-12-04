@@ -8,7 +8,7 @@ import { createApp } from '../api/app.ts';
 import { verifier } from '../api/server/auth.ts';
 import type { Database } from '../api/server/database.ts';
 import { ACCESS_FIXTURE } from '../../tests/access-fixture.ts';
-import { migratedDatabase } from '../../tests/pglite.ts';
+import { as, migratedDatabase } from '../../tests/pglite.ts';
 
 export const ISSUER = 'https://db.test/auth/v1';
 export const NOW = '2026-11-29T12:00:00.000Z';
@@ -76,4 +76,35 @@ export async function harness(fixture = ACCESS_FIXTURE): Promise<Harness> {
     token: (user, extra = {}) => keys.sign({ sub: user, email: `${user}@example.test`, ...extra }),
     close: () => db.destroy(),
   };
+}
+
+const KEYED = /^(invalid|reason):/u;
+
+export interface SqlCall {
+  readonly sql: string;
+  readonly args: unknown[];
+}
+export interface RouteCall {
+  readonly path: string;
+  readonly body: unknown;
+}
+
+/** What an old SQL function did as `user`: 'ok', its `invalid:`/`reason:` key, or its SQL code. */
+export async function sqlOutcome(h: Harness, user: string, call: SqlCall) {
+  try {
+    await as(h.pg, user, () => h.pg.query(call.sql, call.args));
+    return 'ok';
+  } catch (error) {
+    const { code, message } = error as { code?: string; message: string };
+    return KEYED.test(message) ? message : String(code);
+  }
+}
+
+/** What the route did, in the same terms: 'ok', its key, or the SQL code it answered with. */
+export async function routeOutcome(h: Harness, user: string, call: RouteCall) {
+  const init = { method: 'POST', body: JSON.stringify(call.body) };
+  const response = await h.request(call.path, await h.token(user), init);
+  if (response.ok) return 'ok';
+  const { code, message } = (await response.json()) as { code: string; message: string };
+  return KEYED.test(message) ? message : code;
 }

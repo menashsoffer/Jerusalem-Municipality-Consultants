@@ -1,0 +1,36 @@
+import { Hono } from 'hono';
+
+import type { ApiEnv, AppDeps } from '../../server/context.ts';
+import { asUser } from '../../server/db.ts';
+import { output } from '../../server/errors.ts';
+import { input } from '../../server/input.ts';
+import {
+  categoryDecisionSchema,
+  decidedSchema,
+  identifierDecisionSchema,
+  thresholdDecisionSchema,
+} from './schemas.ts';
+import { decideCategory, decideIdentifier, decideThreshold } from './service.ts';
+
+// POST /api/admin-queues/<queue>/decide: an admin decides an identifier candidate, a monthly
+// threshold proposal or a category request. Each answers 200 with the id it made, or null.
+
+export function adminQueueRoutes(deps: AppDeps): Hono<ApiEnv> {
+  const routes = new Hono<ApiEnv>();
+  routes.post('/identifier-candidates/decide', async (c) => {
+    const decision = await input(c.req.raw, identifierDecisionSchema);
+    const id = await asUser(deps.db, c.get('caller'), (db) => decideIdentifier({ db }, decision));
+    return c.json(output(decidedSchema, { id }));
+  });
+  routes.post('/threshold-proposals/decide', async (c) => {
+    const decision = await input(c.req.raw, thresholdDecisionSchema);
+    const id = await asUser(deps.db, c.get('caller'), (db) => decideThreshold({ db }, decision));
+    return c.json(output(decidedSchema, { id }));
+  });
+  routes.post('/category-requests/decide', async (c) => {
+    const decision = await input(c.req.raw, categoryDecisionSchema);
+    const id = await asUser(deps.db, c.get('caller'), (db) => decideCategory({ db }, decision));
+    return c.json(output(decidedSchema, { id }));
+  });
+  return routes;
+}
