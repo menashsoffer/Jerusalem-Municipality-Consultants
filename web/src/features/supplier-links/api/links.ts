@@ -1,5 +1,5 @@
 // The admin's queue of supplier-area links (supplier-portal-spec-he.md 6.10).
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
@@ -23,7 +23,7 @@ const linkSchema = z.object({
 export type SupplierLink = z.infer<typeof linkSchema>;
 
 export async function loadLinks(): Promise<SupplierLink[]> {
-  return rpc('supplier_link_queue', {}, z.array(linkSchema));
+  return api({ path: 'supplier-accounts/link-queue', body: null }, z.array(linkSchema));
 }
 
 /** Runs a decision, refreshes the queue, and returns an error sentence or ''. */
@@ -39,14 +39,19 @@ async function decided(run: () => Promise<unknown>): Promise<string> {
 
 export const approveLink = (id: string) =>
   decided(() =>
-    rpc('decide_supplier_account', { account_id: id, approve: true, note: null }, z.null()),
+    api({ path: 'supplier-accounts/decide', body: { account: id, approve: true } }, z.null()),
   );
 
 export const rejectLink = (id: string, note: string) =>
-  decided(() => rpc('decide_supplier_account', { account_id: id, approve: false, note }, z.null()));
+  decided(() =>
+    api(
+      { path: 'supplier-accounts/decide', body: { account: id, approve: false, note } },
+      z.null(),
+    ),
+  );
 
 export const revokeLink = (id: string, note: string) =>
-  decided(() => rpc('revoke_supplier_account', { account_id: id, note }, z.null()));
+  decided(() => api({ path: 'supplier-accounts/revoke', body: { account: id, note } }, z.null()));
 
 /** A link to the proof file that works for 5 minutes (the bucket is private). */
 export { signedFileUrl as proofUrl } from '../../../data/files.ts';

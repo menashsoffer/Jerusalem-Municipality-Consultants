@@ -26,10 +26,28 @@ export type ApiPath =
   | 'suppliers/cancel-change'
   | 'suppliers/check-change'
   | 'suppliers/submit-change'
-  | 'suppliers/decide-change';
+  | 'suppliers/decide-change'
+  | 'supplier-accounts/invite'
+  | 'supplier-accounts/decide'
+  | 'supplier-accounts/revoke'
+  | 'supplier-accounts/area'
+  | 'supplier-accounts/link-queue'
+  | 'supplier-accounts/documents/queue'
+  | 'supplier-accounts/documents/decide';
+
+/** Routes the api function serves as GET; every other path is a POST with a JSON body. */
+const GETS: ReadonlySet<ApiPath> = new Set([
+  'supplier-accounts/link-queue',
+  'supplier-accounts/documents/queue',
+]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
-const READS: ReadonlySet<ApiPath> = new Set(['approaches/list', 'approaches/last']);
+const READS: ReadonlySet<ApiPath> = new Set([
+  'approaches/list',
+  'approaches/last',
+  'supplier-accounts/area',
+  ...GETS,
+]);
 
 export interface ApiDeps {
   fetcher?: typeof fetch;
@@ -46,16 +64,17 @@ interface Call {
 async function send({ path, body }: Call, token: string, fetcher: typeof fetch) {
   let response: Response;
   try {
-    response = await fetcher(`${SUPABASE_URL}/functions/v1/api/${path}`, {
-      method: 'POST',
-      headers: {
-        apikey: SUPABASE_PUBLISHABLE_KEY,
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    });
+    const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` };
+    const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+    const url = `${SUPABASE_URL}/functions/v1/api/${path}`;
+    response = GETS.has(path)
+      ? await fetcher(url, { method: 'GET', headers, signal })
+      : await fetcher(url, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal,
+        });
   } catch (error) {
     throw unanswered(error);
   }
@@ -80,7 +99,7 @@ async function sendOnce(call: Call, deps: Required<ApiDeps>) {
   }
 }
 
-/** POST /functions/v1/api/<path>; the answer is checked against the schema. */
+/** Calls /functions/v1/api/<path> (GET or POST, see GETS); the answer is checked by the schema. */
 export async function api<T>(call: Call, schema: ZodType<T>, deps: ApiDeps = {}): Promise<T> {
   const full = { fetcher: deps.fetcher ?? fetch, pause: deps.pause ?? wait };
   try {
