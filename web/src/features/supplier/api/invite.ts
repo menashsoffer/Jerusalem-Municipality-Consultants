@@ -1,4 +1,5 @@
-import { rows, rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 
@@ -10,7 +11,10 @@ export function areaLink(location: Pick<Location, 'origin' | 'pathname'> = windo
 /** Invites the person behind one of the supplier's own emails (supplier-portal spec 5.1). */
 export async function inviteToArea(supplierId: string, email: string): Promise<string> {
   try {
-    await rpc('invite_supplier_account', { supplier_id: supplierId, email }, z.string());
+    await api(
+      { path: 'supplier-accounts/invite', body: { supplier: supplierId, email } },
+      z.object({ invite_id: z.string() }),
+    );
     return '';
   } catch (error) {
     return errorText(error);
@@ -34,12 +38,12 @@ export type AreaAccount = z.infer<typeof accountSchema>;
 
 /** Everyone linked to the supplier, newest first (supplier-portal spec 6.10). */
 export const loadAreaAccounts = (supplierId: string) =>
-  rpc('supplier_area_accounts', { target: supplierId }, z.array(accountSchema));
+  api({ path: 'supplier-accounts/area', body: { supplier: supplierId } }, z.array(accountSchema));
 
 /** Ends a link at once; the person sees the reason. Returns an error sentence or ''. */
 export async function revokeAreaAccount(id: string, note: string): Promise<string> {
   try {
-    await rpc('revoke_supplier_account', { account_id: id, note }, z.null());
+    await api({ path: 'supplier-accounts/revoke', body: { account: id, note } }, z.null());
     return '';
   } catch (error) {
     return errorText(error);

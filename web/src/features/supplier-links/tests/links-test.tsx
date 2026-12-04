@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { DataError, refusal } from '../../../data/client.ts';
 import { SupplierLinksPage, loader } from '../links-page.tsx';
@@ -43,10 +44,10 @@ function show(links: SupplierLink[], documents: QueuedDocument[] = []) {
   render(<RouterProvider router={router} />);
   for (const dialog of document.querySelectorAll('dialog')) dialog.setAttribute('open', '');
 }
-function answer(handler: (name: string, args: unknown) => unknown) {
-  return vi.spyOn(rpc, 'rpc').mockImplementation((name, args, schema) => {
+function answer(handler: (path: string, body: unknown) => unknown) {
+  return vi.spyOn(apiModule, 'api').mockImplementation((call, schema) => {
     try {
-      return Promise.resolve(schema.parse(handler(name, args)));
+      return Promise.resolve(schema.parse(handler(call.path, call.body)));
     } catch (error) {
       return Promise.reject(error instanceof Error ? error : new Error(String(error)));
     }
@@ -73,7 +74,7 @@ describe('the supplier links queue', () => {
   });
 
   it('groups waiting links and email matches, and approves a waiting one', async () => {
-    const call = answer((name) => (name === 'supplier_link_queue' ? [] : null));
+    const call = answer((name) => (name === 'supplier-accounts/link-queue' ? [] : null));
     show([LINK, MATCHED]);
     const waiting = screen.getByRole('region', { name: 'ממתינים לאישור' });
     expect(within(waiting).getByText('דנה כהן')).toBeDefined();
@@ -83,8 +84,7 @@ describe('the supplier links queue', () => {
     expect(within(matched).queryByRole('button', { name: 'אישור' })).toBeNull();
     await userEvent.click(within(waiting).getByRole('button', { name: 'אישור' }));
     expect(call).toHaveBeenCalledWith(
-      'decide_supplier_account',
-      { account_id: 'p', approve: true, note: null },
+      { path: 'supplier-accounts/decide', body: { account: 'p', approve: true } },
       expect.anything(),
     );
   });
@@ -101,22 +101,23 @@ describe('the supplier links queue', () => {
     await userEvent.type(within(form).getByLabelText(/סיבה/), 'אין הוכחה');
     await userEvent.click(within(form).getByRole('button', { name: 'דחייה' }));
     expect(call).toHaveBeenCalledWith(
-      'decide_supplier_account',
-      { account_id: 'p', approve: false, note: 'אין הוכחה' },
+      {
+        path: 'supplier-accounts/decide',
+        body: { account: 'p', approve: false, note: 'אין הוכחה' },
+      },
       expect.anything(),
     );
     expect(await within(form).findByRole('alert')).toBeDefined();
   });
 
   it('revokes an active link with its reason', async () => {
-    const call = answer((name) => (name === 'supplier_link_queue' ? [] : null));
+    const call = answer((name) => (name === 'supplier-accounts/link-queue' ? [] : null));
     show([MATCHED]);
     const form = screen.getByRole('form', { name: 'ביטול השיוך לספק' });
     await userEvent.type(within(form).getByLabelText(/סיבה/), 'לא עובד בספק');
     await userEvent.click(within(form).getByRole('button', { name: 'ביטול השיוך' }));
     expect(call).toHaveBeenCalledWith(
-      'revoke_supplier_account',
-      { account_id: 'm', note: 'לא עובד בספק' },
+      { path: 'supplier-accounts/revoke', body: { account: 'm', note: 'לא עובד בספק' } },
       expect.anything(),
     );
   });
@@ -154,7 +155,7 @@ const DOC: QueuedDocument = {
 
 describe('the documents queue', () => {
   it('approves a document with a corrected date', async () => {
-    const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
+    const call = answer((name) => (name === 'supplier-accounts/documents/queue' ? [] : null));
     show([], [DOC]);
     const queue = screen.getByRole('region', { name: 'מסמכים לבדיקה' });
     expect(within(queue).getByText('אישור קיום ביטוחים')).toBeDefined();
@@ -163,14 +164,16 @@ describe('the documents queue', () => {
     fireEvent.change(until, { target: { value: '2027-05-31' } });
     await userEvent.click(within(form).getByRole('button', { name: 'אישור' }));
     expect(call).toHaveBeenCalledWith(
-      'decide_supplier_document',
-      { document_id: 'd1', approve: true, note: null, corrected_until: '2027-05-31' },
+      {
+        path: 'supplier-accounts/documents/decide',
+        body: { document: 'd1', approve: true, correctedUntil: '2027-05-31' },
+      },
       expect.anything(),
     );
   });
 
   it('asks a reason to reject', async () => {
-    const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
+    const call = answer((name) => (name === 'supplier-accounts/documents/queue' ? [] : null));
     show([], [DOC]);
     const form = screen.getByRole('form', { name: 'בדיקת אישור קיום ביטוחים של ספק' });
     await userEvent.click(within(form).getByRole('button', { name: 'דחייה' }));
@@ -178,26 +181,30 @@ describe('the documents queue', () => {
     await userEvent.type(within(form).getByLabelText(/סיבה לדחייה/), 'לא קריא');
     await userEvent.click(within(form).getByRole('button', { name: 'דחייה' }));
     expect(call).toHaveBeenCalledWith(
-      'decide_supplier_document',
-      { document_id: 'd1', approve: false, note: 'לא קריא', corrected_until: null },
+      {
+        path: 'supplier-accounts/documents/decide',
+        body: { document: 'd1', approve: false, note: 'לא קריא' },
+      },
       expect.anything(),
     );
   });
 
   it('keeps the date as uploaded when it is not changed', async () => {
-    const call = answer((name) => (name === 'supplier_document_queue' ? [] : null));
+    const call = answer((name) => (name === 'supplier-accounts/documents/queue' ? [] : null));
     show([], [DOC]);
     const form = screen.getByRole('form', { name: 'בדיקת אישור קיום ביטוחים של ספק' });
     await userEvent.click(within(form).getByRole('button', { name: 'אישור' }));
     expect(call).toHaveBeenCalledWith(
-      'decide_supplier_document',
-      { document_id: 'd1', approve: true, note: null, corrected_until: null },
+      {
+        path: 'supplier-accounts/documents/decide',
+        body: { document: 'd1', approve: true, correctedUntil: null },
+      },
       expect.anything(),
     );
   });
 
   it('opens the file and loads both queues for the screen', async () => {
-    answer((name) => (name === 'supplier_document_queue' ? [DOC] : [LINK]));
+    answer((name) => (name === 'supplier-accounts/documents/queue' ? [DOC] : [LINK]));
     const result = await loader();
     expect(result).toEqual({ links: [LINK], documents: [DOC] });
     vi.spyOn(rpc, 'freshToken').mockRejectedValue(new DataError(401));

@@ -1,5 +1,5 @@
 // The admin's queue of supplier documents (supplier-portal-spec-he.md 6.5, decision 3).
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
@@ -19,7 +19,7 @@ const queuedSchema = z.object({
 export type QueuedDocument = z.infer<typeof queuedSchema>;
 
 export async function loadDocumentQueue(): Promise<QueuedDocument[]> {
-  return rpc('supplier_document_queue', {}, z.array(queuedSchema));
+  return api({ path: 'supplier-accounts/documents/queue', body: null }, z.array(queuedSchema));
 }
 
 async function decided(run: () => Promise<unknown>): Promise<string> {
@@ -35,18 +35,19 @@ async function decided(run: () => Promise<unknown>): Promise<string> {
 /** Approves a document; `until` corrects its valid-until date when it differs. */
 export const approveDocument = (id: string, until: string | null) =>
   decided(() =>
-    rpc(
-      'decide_supplier_document',
-      { document_id: id, approve: true, note: null, corrected_until: until },
+    api(
+      {
+        path: 'supplier-accounts/documents/decide',
+        body: { document: id, approve: true, correctedUntil: until },
+      },
       z.null(),
     ),
   );
 
 export const rejectDocument = (id: string, note: string) =>
   decided(() =>
-    rpc(
-      'decide_supplier_document',
-      { document_id: id, approve: false, note, corrected_until: null },
+    api(
+      { path: 'supplier-accounts/documents/decide', body: { document: id, approve: false, note } },
       z.null(),
     ),
   );

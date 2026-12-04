@@ -462,12 +462,12 @@
       "dynamicLinks": 1,
       "server": {
         "rpc": [
-          "invite_supplier_account",
-          "revoke_supplier_account",
-          "supplier_area_accounts",
           "supplier_detail"
         ],
         "api": [
+          "supplier-accounts/area",
+          "supplier-accounts/invite",
+          "supplier-accounts/revoke",
           "suppliers/cancel-change",
           "suppliers/check-change",
           "suppliers/decide-change",
@@ -643,12 +643,12 @@
       "dynamicLinks": 1,
       "server": {
         "rpc": [
-          "invite_supplier_account",
-          "revoke_supplier_account",
-          "supplier_area_accounts",
           "supplier_detail"
         ],
         "api": [
+          "supplier-accounts/area",
+          "supplier-accounts/invite",
+          "supplier-accounts/revoke",
           "suppliers/cancel-change",
           "suppliers/check-change",
           "suppliers/decide-change",
@@ -1250,14 +1250,14 @@
       ],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "decide_supplier_account",
-          "decide_supplier_document",
-          "revoke_supplier_account",
-          "supplier_document_queue",
-          "supplier_link_queue"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "supplier-accounts/decide",
+          "supplier-accounts/documents/decide",
+          "supplier-accounts/documents/queue",
+          "supplier-accounts/link-queue",
+          "supplier-accounts/revoke"
+        ]
       },
       "tests": {
         "e2e": [],

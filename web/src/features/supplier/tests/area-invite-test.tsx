@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { compactCatalog } from '../../../data/compact-catalog.ts';
 import { supplierDetail, type SupplierDetail } from '../../../data/supplier-detail.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { DataError, refusal } from '../../../data/client.ts';
 import { client, SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
@@ -23,10 +24,10 @@ const ACCOUNT = {
   job_title: null,
 };
 
-function answer(handler: (name: string) => unknown) {
-  return vi.spyOn(rpc, 'rpc').mockImplementation((name, _args, schema) => {
+function answer(handler: (path: string) => unknown) {
+  return vi.spyOn(apiModule, 'api').mockImplementation((call, schema) => {
     try {
-      return Promise.resolve(schema.parse(handler(name)));
+      return Promise.resolve(schema.parse(handler(call.path)));
     } catch (error) {
       return Promise.reject(error instanceof Error ? error : new Error(String(error)));
     }
@@ -77,7 +78,7 @@ describe('the supplier area invite', () => {
   });
 
   it('lists who is linked, and lets an admin end a link with a reason', async () => {
-    const call = answer((name) => (name === 'supplier_area_accounts' ? [ACCOUNT] : null));
+    const call = answer((name) => (name === 'supplier-accounts/area' ? [ACCOUNT] : null));
     render(<AreaInvite data={await detail([])} admin />);
     expect(await screen.findByText('דנה כהן')).toBeDefined();
     expect(screen.getByText(/פעיל · בעלים · התאמת דוא"ל/)).toBeDefined();
@@ -89,8 +90,7 @@ describe('the supplier area invite', () => {
     await userEvent.type(within(form).getByLabelText(/סיבה/), 'עזב את הספק');
     await userEvent.click(within(form).getByRole('button', { name: 'ביטול השיוך' }));
     expect(call).toHaveBeenCalledWith(
-      'revoke_supplier_account',
-      { account_id: 'a1', note: 'עזב את הספק' },
+      { path: 'supplier-accounts/revoke', body: { account: 'a1', note: 'עזב את הספק' } },
       expect.anything(),
     );
   });
@@ -102,41 +102,42 @@ describe('the supplier area invite', () => {
     expect(screen.getByText(/הסיבה: עזב/)).toBeDefined();
     expect(screen.queryByRole('button', { name: 'ביטול השיוך' })).toBeNull();
     cleanup();
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new DataError(500));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new DataError(500));
     render(<AreaInvite data={await detail([])} />);
     expect(await screen.findByRole('alert')).toBeDefined();
   });
 
   it('shows the only email without a list, and invites it', async () => {
-    const call = answer((name) => (name === 'supplier_area_accounts' ? [] : 'i1'));
+    const call = answer((name) => (name === 'supplier-accounts/area' ? [] : { invite_id: 'i1' }));
     render(<AreaInvite data={await detail(['office@example.co.il'])} />);
     expect(screen.queryByRole('combobox')).toBeNull();
     expect(screen.getByText(/ההזמנה תישמר לדוא"ל/).textContent).toContain('office@example.co.il');
     await userEvent.click(screen.getByRole('button', { name: 'הזמנה לאזור האישי' }));
     expect(call).toHaveBeenCalledWith(
-      'invite_supplier_account',
-      { supplier_id: SUPPLIER, email: 'office@example.co.il' },
+      {
+        path: 'supplier-accounts/invite',
+        body: { supplier: SUPPLIER, email: 'office@example.co.il' },
+      },
       expect.anything(),
     );
     expect(await screen.findByText(/המערכת לא שולחת דוא"ל/)).toBeDefined();
   });
 
   it('lets the user choose when the supplier has several emails', async () => {
-    const call = answer((name) => (name === 'supplier_area_accounts' ? [] : 'i1'));
+    const call = answer((name) => (name === 'supplier-accounts/area' ? [] : { invite_id: 'i1' }));
     render(<AreaInvite data={await detail(['a@example.co.il', 'b@example.co.il'])} />);
     const list = screen.getByRole('combobox', { name: /דוא"ל להזמנה/ });
     await userEvent.selectOptions(list, 'b@example.co.il');
     await userEvent.click(screen.getByRole('button', { name: 'הזמנה לאזור האישי' }));
     expect(call).toHaveBeenCalledWith(
-      'invite_supplier_account',
-      { supplier_id: SUPPLIER, email: 'b@example.co.il' },
+      { path: 'supplier-accounts/invite', body: { supplier: SUPPLIER, email: 'b@example.co.il' } },
       expect.anything(),
     );
   });
 
   it('shows the refusal when the invite fails', async () => {
     answer((name) => {
-      if (name === 'supplier_area_accounts') return [];
+      if (name === 'supplier-accounts/area') return [];
       throw refusal(400, 'reason:invite_email_unknown', 'rule');
     });
     render(<AreaInvite data={await detail(['office@example.co.il'])} />);
