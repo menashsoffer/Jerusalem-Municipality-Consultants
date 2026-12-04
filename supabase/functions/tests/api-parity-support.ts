@@ -4,6 +4,7 @@
 import type { Harness } from './api-support.ts';
 
 const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
+const SQL_CODE = /^[0-9A-Z]{5}$/u;
 const KEYED = /^(invalid|reason):/u;
 
 export interface Outcome {
@@ -11,7 +12,7 @@ export interface Outcome {
   readonly left: string[][];
 }
 
-export function parity(h: Harness, tables: string[]) {
+export function parity(h: Harness, tables: string[], prefix = '/supplier-accounts') {
   /** The rows of the given selects, without ids and times, one sorted list per select. */
   async function rows() {
     const read = await Promise.all(tables.map((sql) => h.pg.query(sql)));
@@ -41,13 +42,14 @@ export function parity(h: Harness, tables: string[]) {
 
   async function route(user: string, path: string, body?: unknown): Promise<Outcome> {
     const init = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
-    const response = await h.request(`/supplier-accounts${path}`, await h.token(user), init);
+    const response = await h.request(`${prefix}${path}`, await h.token(user), init);
     let answer: unknown;
     if (response.status === 204) answer = 'ok';
     else if (response.ok) answer = await response.json();
     else {
-      const { message } = (await response.json()) as { message: string };
-      answer = KEYED.test(message) ? message : STATUS_CODE[response.status];
+      const { message, code } = (await response.json()) as { message: string; code: string };
+      const sqlCode = SQL_CODE.test(code) ? code : STATUS_CODE[response.status];
+      answer = KEYED.test(message) ? message : sqlCode;
     }
     return { answer, left: await rows() };
   }
