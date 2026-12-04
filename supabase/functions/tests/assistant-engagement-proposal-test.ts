@@ -4,6 +4,8 @@ import { describe, it } from 'node:test';
 import { runLoop } from '../_shared/assistant/loop.ts';
 import { HELP_PACK } from '../_shared/assistant/help-pack.ts';
 import { MAX_PROPOSALS } from '../_shared/assistant/proposals.ts';
+import { readEngagement } from '../_shared/assistant/proposals-engagement.ts';
+import { createSchema } from '../api/domains/engagements/schemas.ts';
 
 const ENV = { url: 'https://project.test', publicKey: 'pk', secretKey: 'sk' };
 const USAGE = { input_tokens: 10, cache_read_input_tokens: 0, output_tokens: 5 };
@@ -77,6 +79,28 @@ describe('propose_engagement_request', () => {
     const result = await setup([...many, text]).run();
     assert.ok(result.ok);
     assert.equal(result.proposals.length, MAX_PROPOSALS);
+  });
+
+  it('accepts exactly what the api create schema accepts', () => {
+    const cases: unknown[] = [
+      VALID,
+      { ...VALID, requestedExemption: 'א'.repeat(20) },
+      { ...VALID, requestedExemption: 'א'.repeat(21) },
+      { ...VALID, unitId: 'x' },
+      { ...VALID, extra: 1 },
+      { ...VALID, subject: 'א'.repeat(1000) },
+      { ...VALID, subject: 'א'.repeat(1001) },
+      { ...VALID, estimatedValue: '5' },
+      { ...VALID, estimatedValue: 1e12 + 1 },
+      { ...VALID, estimatedValue: Number.NaN },
+      { ...VALID, valueIncludesVat: 'yes' },
+      { unitId: VALID.unitId, subject: 'x' },
+      null,
+      [],
+    ];
+    for (const input of cases) {
+      assert.equal(readEngagement(input) !== null, createSchema.safeParse(input).success);
+    }
   });
 
   it('is described in the help pack', () => {

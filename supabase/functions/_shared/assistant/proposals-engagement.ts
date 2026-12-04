@@ -1,6 +1,7 @@
-// The engagement request proposal: checked with the same schema the api create route uses.
-// Nothing is written here; the site sends it as the user after the click on "אישור".
-import { createSchema } from '../../api/domains/engagements/schemas.ts';
+// The engagement request proposal, checked by hand to the same shape as the api create route's
+// createSchema (a test keeps the two in step): the assistant code has no npm dependencies, so
+// the eval scripts run it with plain node. Nothing is written here; the site sends it as the
+// user after the click on "אישור".
 import type { ToolDefinition } from './tools.ts';
 
 export const PROPOSE_ENGAGEMENT = 'propose_engagement_request';
@@ -35,11 +36,36 @@ export interface EngagementProposal {
   readonly summary: string;
 }
 
-/** The proposal for input the create schema accepts, or null. */
+type Params = EngagementProposal['params'];
+
+const KEYS = ['unitId', 'subject', 'estimatedValue', 'valueIncludesVat', 'requestedExemption'];
+const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+const isValue = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value) && value <= 1e12;
+
+const isExemption = (value: unknown): value is string | null =>
+  value === null || (typeof value === 'string' && value.length <= 20);
+
+/** The params when the input has exactly createSchema's keys and shapes, or null. */
+export function readEngagement(input: unknown): Params | null {
+  if (!isRecord(input) || Object.keys(input).some((key) => !KEYS.includes(key))) return null;
+  const { unitId, subject, estimatedValue, valueIncludesVat, requestedExemption } = input;
+  if (typeof unitId !== 'string' || !GUID.test(unitId)) return null;
+  if (typeof subject !== 'string' || subject.length > 1000) return null;
+  if (!isValue(estimatedValue) || typeof valueIncludesVat !== 'boolean') return null;
+  if (!isExemption(requestedExemption)) return null;
+  return { unitId, subject, estimatedValue, valueIncludesVat, requestedExemption };
+}
+
+/** The proposal for input the create route accepts, or null. */
 export function engagementProposal(input: unknown): EngagementProposal | null {
-  const parsed = createSchema.safeParse(input);
-  if (!parsed.success) return null;
-  const params = parsed.data;
+  const params = readEngagement(input);
+  if (!params) return null;
   const vat = params.valueIncludesVat ? 'כולל מע"מ' : 'לא כולל מע"מ';
   const value = params.estimatedValue.toLocaleString('en-US');
   return {
