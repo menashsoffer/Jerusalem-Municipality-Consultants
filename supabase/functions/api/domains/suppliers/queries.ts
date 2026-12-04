@@ -100,3 +100,168 @@ export async function markChangeDecided(db: Db, decision: ChangeDecision) {
     .executeTakeFirst();
   return Number(result.numUpdatedRows);
 }
+
+// The supplier page and a new pool membership. Times go out in JSON's form, as the old
+// supplier_detail gave them, so the page shows the same text.
+
+export function identifiersOf(db: Db, supplier: string) {
+  return db
+    .selectFrom('supplier_identifiers')
+    .select(['id', 'scheme', 'value', 'review_status', 'source', 'registrar_status'])
+    .select([
+      'registry_details',
+      sql<string | null>`to_jsonb(checked_at) #>> '{}'`.as('checked_at'),
+    ])
+    .where('supplier_id', '=', supplier)
+    .orderBy('id')
+    .execute();
+}
+
+/** Current contacts, each with its map answer when one was given for the value it has now. */
+export function contactsOf(db: Db, supplier: string) {
+  return db
+    .selectFrom('supplier_contacts as c')
+    .leftJoin('address_checks as a', (join) =>
+      join.onRef('a.contact_id', '=', 'c.id').onRef('a.checked_value', '=', 'c.value'),
+    )
+    .select(['c.id', 'c.kind', 'c.value', 'c.is_valid', 'c.source_document_id', 'c.status'])
+    .select(['a.result as map_result', 'a.map_label'])
+    .where('c.supplier_id', '=', supplier)
+    .where('c.status', '=', 'current')
+    .orderBy('c.id')
+    .execute();
+}
+
+/** The history of the supplier's rows, and of rows that once pointed at it. Admins only. */
+export async function auditOf(db: Db, supplier: string) {
+  const result = await sql<{
+    id: number;
+    table_name: string;
+    row_id: string;
+    operation: string;
+    changes: unknown;
+    created_at: string;
+  }>`
+    with related as (
+      select 'suppliers'::text as table_name, s.id::text as row_id
+        from public.suppliers s where s.id = ${supplier}
+      union all select 'supplier_names', n.id::text
+        from public.supplier_names n where n.supplier_id = ${supplier}
+      union all select 'supplier_identifiers', i.id::text
+        from public.supplier_identifiers i where i.supplier_id = ${supplier}
+      union all select 'supplier_contacts', c.id::text
+        from public.supplier_contacts c where c.supplier_id = ${supplier}
+      union all select 'memberships', m.id::text
+        from public.memberships m where m.supplier_id = ${supplier}
+    ), discovered as (
+      select a.table_name, a.row_id from public.audit_log a
+      where a.table_name in ('suppliers', 'supplier_names', 'supplier_identifiers',
+          'supplier_contacts', 'memberships')
+        and (a.changes -> 'supplier_id' ->> 'old' = ${supplier}
+          or a.changes -> 'supplier_id' ->> 'new' = ${supplier})
+    ), ids as (select * from related union select * from discovered)
+    select a.id::float8 as id, a.table_name, a.row_id, a.operation, a.changes,
+      to_jsonb(a.created_at) #>> '{}' as created_at
+    from public.audit_log a
+    where exists (select 1 from ids where ids.table_name = a.table_name and ids.row_id = a.row_id)
+    order by a.created_at desc, a.id desc`.execute(db);
+  return result.rows;
+}
+
+/** The registry and owning unit of a pool version, when the field belongs to that registry. */
+export function placeOf(db: Db, version: string, field: string) {
+  return db
+    .selectFrom('registry_versions as v')
+    .innerJoin('registries as r', 'r.id', 'v.registry_id')
+    .innerJoin('registry_fields as f', 'f.registry_id', 'v.registry_id')
+    .select(['r.owner_unit_id as unit'])
+    .where('v.id', '=', version)
+    .where('f.id', '=', field)
+    .executeTakeFirst();
+}
+
+/** Admin, or editor or unit manager of the unit that owns the registry. */
+export async function mayWriteIn(db: Db, unit: string | null): Promise<boolean> {
+  const result = await sql<{ may: boolean }>`select private.is_admin()
+    or coalesce(private.has_role(array['editor', 'unit_manager'], ${unit}::uuid)
+      and ${unit}::uuid is not null, false) as may`.execute(db);
+  return result.rows[0]?.may === true;
+}
+
+export async function isActiveSupplier(db: Db, supplier: string): Promise<boolean> {
+  const row = await db
+    .selectFrom('suppliers')
+    .select('id')
+    .where('id', '=', supplier)
+    .where('status', '=', 'active')
+    .executeTakeFirst();
+  return row !== undefined;
+}
+
+/**
+ * Who holds an official number (not a personal id, not rejected). The lock keeps two saves of
+ * the same number from both finding it free.
+ */
+export async function holdersOf(db: Db, number: string): Promise<string[]> {
+  await sql`select pg_catalog.pg_advisory_xact_lock(
+    pg_catalog.hashtextextended(${number}, 0))`.execute(db);
+  const rows = await db
+    .selectFrom('supplier_identifiers')
+    .select('supplier_id')
+    .where('value', '=', number)
+    .where('scheme', '<>', 'personal_id')
+    .where('review_status', '<>', 'rejected')
+    .execute();
+  return rows.map((row) => row.supplier_id);
+}
+
+export async function insertSupplier(db: Db, name: string, kind: string): Promise<string> {
+  const row = await db
+    .insertInto('suppliers')
+    .values({ display_name: name, entity_kind: kind })
+    .returning('id')
+    .executeTakeFirstOrThrow();
+  return row.id;
+}
+
+export interface IdentifierRow {
+  readonly supplier_id: string;
+  readonly scheme: string;
+  readonly value: string;
+}
+
+export async function insertIdentifier(db: Db, row: IdentifierRow) {
+  await db.insertInto('supplier_identifiers').values(row).execute();
+}
+
+export interface MembershipRow {
+  readonly supplier_id: string;
+  readonly registry_version_id: string;
+  readonly registry_field_id: string;
+  readonly registered_from: string | null;
+  readonly registered_until: string | null;
+  readonly engagement_started_on: string | null;
+}
+
+export async function insertMembership(db: Db, row: MembershipRow) {
+  await db
+    .insertInto('memberships')
+    .values({ ...row, dates_source: 'internal_registry' })
+    .execute();
+}
+
+/** A phone or email the supplier has already is left as it is. */
+export interface ContactRow {
+  readonly supplier_id: string;
+  readonly kind: 'phone' | 'email';
+  readonly value: string;
+}
+
+/** A phone or email the supplier has already is left as it is. */
+export async function addContact(db: Db, row: ContactRow) {
+  await db
+    .insertInto('supplier_contacts')
+    .values(row)
+    .onConflict((conflict) => conflict.doNothing())
+    .execute();
+}
