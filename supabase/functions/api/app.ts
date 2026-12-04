@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
 
+import { adminQueueRoutes } from './domains/admin-queues/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
@@ -53,6 +54,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/approaches', approachRoutes(deps));
   app.route('/suppliers', supplierRoutes(deps));
   app.route('/supplier-accounts', supplierAccountRoutes(deps));
+  app.route('/admin-queues', adminQueueRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
