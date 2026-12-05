@@ -115,7 +115,6 @@ const READ_RPCS: ReadonlySet<string> = new Set([
   'last_approaches',
   'load_control',
   'addresses_to_check',
-  'admin_overview',
   'catalog_snapshot',
 ]);
 

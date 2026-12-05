@@ -2,7 +2,8 @@ import { useState, type SyntheticEvent } from 'react';
 import { Link, redirect, useLoaderData, useNavigate } from 'react-router';
 import { overview as adminOverview } from '../home-page.tsx';
 import { allowedScreens } from '../screens.ts';
-import { getAdminSession, identity, rpc, type Identity } from '../../data/rpc.ts';
+import { api } from '../../data/api.ts';
+import { getAdminSession, identity, type Identity } from '../../data/rpc.ts';
 import { z } from '../../data/zod.ts';
 import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { IconButton } from '../../ui/icon-button.tsx';
@@ -31,7 +32,7 @@ interface HomeData {
 /** The overview is a convenience: if it cannot be read, the screen shows without it. */
 async function homeOverview(): Promise<HomeOverview | null> {
   try {
-    return await rpc('home_overview', {}, homeSchema);
+    return await api({ path: 'overview/home', body: null }, homeSchema);
   } catch {
     return null;
   }
@@ -53,7 +54,9 @@ function SupplierSearch() {
   const submit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
     // Counted anonymously for the popular searches; a failure must never stop the search.
-    if (query.trim()) rpc('record_search', { query }, z.null()).catch(() => undefined);
+    if (query.trim()) {
+      api({ path: 'overview/search', body: { query } }, z.null()).catch(() => undefined);
+    }
     void navigate('/catalog', { state: { query } });
   };
   return (

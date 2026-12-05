@@ -1,7 +1,8 @@
 import { Link, useLoaderData } from 'react-router';
 
 import { useCatalogSnapshot } from '../data/react-catalog.ts';
-import { identity, rpc } from '../data/rpc.ts';
+import { api } from '../data/api.ts';
+import { identity } from '../data/rpc.ts';
 import { z } from '../data/zod.ts';
 import { Notice } from '../ui/notice.tsx';
 import { PageHeader } from '../ui/page-header.tsx';
@@ -54,7 +55,7 @@ function Waiting({ text }: { text: string | null }) {
 /** Counters are a convenience: if they cannot be read, the cards show without them. */
 export async function overview(): Promise<Counts> {
   try {
-    return await rpc('admin_overview', {}, overviewSchema);
+    return await api({ path: 'overview/admin', body: null }, overviewSchema);
   } catch {
     return {};
   }

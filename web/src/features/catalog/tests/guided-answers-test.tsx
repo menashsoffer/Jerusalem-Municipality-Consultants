@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider, useLocation } from 'react-router';
+import * as apiData from '../../../data/api.ts';
 import * as data from '../../../data/rpc.ts';
 import { AnswerPills } from '../components/answer-pills.tsx';
 import { CatalogBrowser } from '../components/catalog-browser.tsx';
@@ -98,11 +99,11 @@ describe('GuidedUnit my unit', () => {
   });
 
   it('records the results search once on Enter', async () => {
-    const spy = vi.spyOn(data, 'rpc').mockResolvedValue(null);
+    const spy = vi.spyOn(apiData, 'api').mockResolvedValue(null);
     vi.spyOn(data, 'identity').mockRejectedValue(new Error('x'));
     open('/catalog?all=1');
     await userEvent.type(screen.getByRole('searchbox', { name: 'חיפוש ספקים' }), 'תאום{Enter}');
-    expect(spy.mock.calls.filter(([name]) => name === 'record_search')).toHaveLength(1);
+    expect(spy.mock.calls.filter(([call]) => call.path === 'overview/search')).toHaveLength(1);
     vi.restoreAllMocks();
   });
 });

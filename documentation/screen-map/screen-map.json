@@ -20,27 +20,23 @@
       ],
       "dynamicLinks": 1,
       "server": {
-        "rpc": [
-          "home_overview",
-          "record_search"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "overview/home",
+          "overview/search"
+        ]
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "home_overview": [
-              "home_overview",
-              "waiting_for_me"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "record_search"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "overview/home",
+            "overview/search"
+          ]
         }
       },
       "tests": {
@@ -409,30 +405,28 @@
       "dynamicLinks": 3,
       "server": {
         "rpc": [
-          "catalog_snapshot",
-          "home_overview",
-          "record_search"
+          "catalog_snapshot"
         ],
-        "api": []
+        "api": [
+          "overview/home",
+          "overview/search"
+        ]
       },
       "assistant": {
         "covered": {
           "rpc": {
             "catalog_snapshot": [
               "search_suppliers"
-            ],
-            "home_overview": [
-              "home_overview",
-              "waiting_for_me"
             ]
           },
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "record_search"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "overview/home",
+            "overview/search"
+          ]
         }
       },
       "tests": {
@@ -963,24 +957,21 @@
       "links": [],
       "dynamicLinks": 1,
       "server": {
-        "rpc": [
-          "admin_overview"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "overview/admin"
+        ]
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "admin_overview": [
-              "admin_overview",
-              "waiting_for_me"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
           "rpc": [],
-          "api": []
+          "api": [
+            "overview/admin"
+          ]
         }
       },
       "tests": {
