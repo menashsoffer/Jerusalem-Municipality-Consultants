@@ -3,6 +3,7 @@ import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { Button } from '../../ui/button.tsx';
 import type { SaveResult } from '../../data/save-change.ts';
 import type { Proposal } from './model/proposal.ts';
+import { CandidateFactsView, factsReady, useCandidateFacts } from './proposal-candidate.tsx';
 import { runProposal } from './proposal-run.ts';
 import styles from './assistant.module.css';
 
@@ -19,6 +20,7 @@ interface LinkProps {
 function CardLink({ proposal, name, show }: LinkProps) {
   if (!show) return null;
   if (proposal.action === 'engagement_request') return <a href="#/engagement">לדף הבקשות</a>;
+  if (proposal.action === 'identifier_decision') return <a href="#/identifiers">למועמדי המזהה</a>;
   return <a href={`#/supplier/${proposal.params.supplier}`}>{name ?? 'לדף הספק'}</a>;
 }
 
@@ -29,14 +31,15 @@ interface Props {
 
 interface ActionsProps {
   running: boolean;
+  blocked: boolean;
   confirm: () => void;
   cancel: () => void;
 }
 
-function Actions({ running, confirm, cancel }: ActionsProps) {
+function Actions({ running, blocked, confirm, cancel }: ActionsProps) {
   return (
     <div className={styles.proposalActions}>
-      <Button onClick={confirm} pending={running} pendingLabel="מבצע…">
+      <Button onClick={confirm} pending={running} disabled={blocked} pendingLabel="מבצע…">
         אישור
       </Button>
       <Button variant="secondary" disabled={running} onClick={cancel}>
@@ -71,16 +74,19 @@ export function ProposalCard({ proposal, run = runProposal }: Props) {
   // The name from the site's own catalog, never from the model, so the user sees whom it touches.
   const id = proposal.action === 'supplier_status' ? proposal.params.supplier.toLowerCase() : '';
   const name = useCatalogSnapshot()?.suppliers.find((s) => s.id.toLowerCase() === id)?.name;
+  const facts = useCandidateFacts(proposal);
   const created = stage === 'done' && !result?.error;
   const showLink = proposal.action === 'supplier_status' || created;
   return (
     <section className={styles.proposal} aria-label="פעולה מוצעת">
       <p className={styles.proposalTitle}>פעולה מוצעת</p>
       <p dir="auto">{proposal.summary}</p>
+      <CandidateFactsView facts={facts} />
       <CardLink proposal={proposal} name={name} show={showLink} />
       {stage === 'open' || stage === 'running' ? (
         <Actions
           running={stage === 'running'}
+          blocked={!factsReady(facts)}
           confirm={() => void confirm()}
           cancel={() => {
             setStage('cancelled');

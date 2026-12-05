@@ -22,7 +22,13 @@ export interface EngagementProposal {
   summary: string;
 }
 
-export type Proposal = StatusProposal | EngagementProposal;
+export interface IdentifierProposal {
+  action: 'identifier_decision';
+  params: { candidate: string; accept: boolean };
+  summary: string;
+}
+
+export type Proposal = StatusProposal | EngagementProposal | IdentifierProposal;
 
 // Any 8-4-4-4-12 hex id, as the function checks it; seed ids are not version-4 uuids.
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -59,6 +65,14 @@ function readEngagement(value: unknown): EngagementParams | null {
   return { unitId, subject, estimatedValue, valueIncludesVat, requestedExemption };
 }
 
+function readIdentifier(value: unknown): IdentifierProposal['params'] | null {
+  const params = record(value);
+  if (!params) return null;
+  const { candidate, accept } = params;
+  if (typeof candidate !== 'string' || !ID.test(candidate)) return null;
+  return typeof accept === 'boolean' ? { candidate, accept } : null;
+}
+
 // An engagement summary holds the whole subject (up to 1000 characters) plus the value text.
 const SUMMARY_MAX = 1200;
 
@@ -72,6 +86,10 @@ function readOne(value: unknown): Proposal | null {
   if (item.action === 'engagement_request') {
     const params = readEngagement(item.params);
     return params ? { action: 'engagement_request', params, summary: item.summary } : null;
+  }
+  if (item.action === 'identifier_decision') {
+    const params = readIdentifier(item.params);
+    return params ? { action: 'identifier_decision', params, summary: item.summary } : null;
   }
   return null;
 }
