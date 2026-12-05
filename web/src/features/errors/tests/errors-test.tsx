@@ -4,7 +4,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import type { ErrorsData } from '../api/errors.ts';
 import { ErrorsPage, loader } from '../errors-page.tsx';
 import { groupCases, type ErrorCase } from '../model/groups.ts';
@@ -98,14 +98,17 @@ describe('errors screen', () => {
     expect(screen.getByRole('heading', { name: 'אין שגיאות בתקופה הזו' })).toBeDefined();
   });
 
-  it('asks the database for the period in the address, and can keep only urgent groups', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(CASES);
+  it('asks the server for the period in the address, and can keep only urgent groups', async () => {
+    const call = vi.spyOn(apiModule, 'api').mockResolvedValue(CASES);
     const loaded = await loader({ request: new Request('https://x.test/errors?days=30&urgent=1') });
-    expect(call.mock.calls[0]?.slice(0, 2)).toEqual(['error_cases', { days: 30 }]);
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'admin-queues/error-cases',
+      body: { days: 30 },
+    });
     expect(loaded.total).toBe(5);
     expect(loaded.groups.map((g) => g.screen)).toEqual(['supplier-links']);
     await loader({ request: new Request('https://x.test/errors?days=all') });
-    expect(call.mock.calls[1]?.[1]).toEqual({ days: null });
+    expect(call.mock.calls[1]?.[0]).toMatchObject({ body: { days: 'all' } });
     expect(viewOf(new URLSearchParams('days=999')).period.days).toBe(7);
   });
 });

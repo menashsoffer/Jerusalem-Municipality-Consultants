@@ -40,6 +40,20 @@ describe('api client', () => {
     assert.equal(calls[0]?.init?.body, JSON.stringify(body));
   });
 
+  it('sends a read as GET with its fields in the query string', async () => {
+    const { calls, deps } = replies(
+      () => Response.json([]),
+      () => Response.json([]),
+    );
+    const cases = z.array(z.never());
+    await api({ path: 'admin-queues/error-cases', body: { days: 30 } }, cases, deps);
+    await api({ path: 'admin-queues/error-cases', body: { days: null } }, cases, deps);
+    assert.match(calls[0]?.url ?? '', /\/api\/admin-queues\/error-cases\?days=30$/u);
+    assert.equal(calls[0]?.init?.method, 'GET');
+    assert.equal(calls[0].init.body, undefined);
+    assert.match(calls[1]?.url ?? '', /\/api\/admin-queues\/error-cases$/u);
+  });
+
   it('reads 204 as null and refuses an answer of the wrong shape', async () => {
     const { deps } = replies(
       () => new Response(null, { status: 204 }),

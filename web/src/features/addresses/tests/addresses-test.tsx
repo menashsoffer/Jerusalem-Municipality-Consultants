@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import { AddressesPage, loader } from '../addresses-page.tsx';
 import type { AddressesToCheck } from '../api/addresses.ts';
 
@@ -61,7 +61,7 @@ describe('addresses to check', () => {
   });
 
   it('loads the addresses to check', async () => {
-    vi.spyOn(rpc, 'rpc').mockResolvedValue(value);
+    vi.spyOn(apiModule, 'api').mockResolvedValue(value);
     expect(await loader()).toEqual(value);
   });
 });

@@ -112,9 +112,11 @@ describe('loaders check the role and read the right rows', () => {
   });
 
   it('load control', async () => {
-    vi.mocked(rpc.rpc).mockResolvedValueOnce({ jobs: [] });
+    vi.mocked(apiModule.api).mockResolvedValueOnce({ jobs: [] });
     expect(await loadControl()).toEqual({ jobs: [] });
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call[0])).toEqual(['load_control']);
+    expect(vi.mocked(apiModule.api).mock.calls.map((call) => call[0])).toEqual([
+      { path: 'admin-queues/load-control', body: null },
+    ]);
   });
 });
 

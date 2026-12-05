@@ -43,12 +43,18 @@ export type ApiPath =
   | 'access/grants'
   | 'access/grants/revoke'
   | 'access/changes/decide'
-  | 'access/changes/cancel';
+  | 'access/changes/cancel'
+  | 'admin-queues/addresses'
+  | 'admin-queues/load-control'
+  | 'admin-queues/error-cases';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
   'supplier-accounts/link-queue',
   'supplier-accounts/documents/queue',
+  'admin-queues/addresses',
+  'admin-queues/load-control',
+  'admin-queues/error-cases',
 ]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
@@ -72,12 +78,23 @@ interface Call {
   body: unknown;
 }
 
-async function send({ path, body }: Call, token: string, fetcher: typeof fetch) {
+/** A GET sends its body's fields as the query string (`?days=30`); `null` fields are left out. */
+function urlOf({ path, body }: Call): string {
+  const url = new URL(`${SUPABASE_URL}/functions/v1/api/${path}`);
+  if (!GETS.has(path) || typeof body !== 'object' || body === null) return url.toString();
+  for (const [key, value] of Object.entries(body)) {
+    if (value !== null && value !== undefined) url.searchParams.set(key, String(value));
+  }
+  return url.toString();
+}
+
+async function send(call: Call, token: string, fetcher: typeof fetch) {
+  const { path, body } = call;
   let response: Response;
   try {
     const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` };
     const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
-    const url = `${SUPABASE_URL}/functions/v1/api/${path}`;
+    const url = urlOf(call);
     response = GETS.has(path)
       ? await fetcher(url, { method: 'GET', headers, signal })
       : await fetcher(url, {

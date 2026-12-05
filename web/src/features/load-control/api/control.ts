@@ -1,4 +1,4 @@
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 
 const count = z.number().int().nonnegative();
@@ -39,5 +39,5 @@ export type LoadControl = z.infer<typeof controlSchema>;
 
 /** Errors people saw moved to their own screen (error-details-spec-he.md, decision 1). */
 export async function loadControl(): Promise<LoadControl> {
-  return rpc('load_control', {}, controlSchema);
+  return api({ path: 'admin-queues/load-control', body: null }, controlSchema);
 }

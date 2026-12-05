@@ -1287,23 +1287,21 @@
       ],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "addresses_to_check"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "admin-queues/addresses"
+        ]
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "addresses_to_check": [
-              "addresses_to_check"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
           "rpc": [],
-          "api": []
+          "api": [
+            "admin-queues/addresses"
+          ]
         }
       },
       "tests": {
@@ -1420,23 +1418,21 @@
       "links": [],
       "dynamicLinks": 1,
       "server": {
-        "rpc": [
-          "load_control"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "admin-queues/load-control"
+        ]
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "load_control": [
-              "load_control"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
           "rpc": [],
-          "api": []
+          "api": [
+            "admin-queues/load-control"
+          ]
         }
       },
       "tests": {
@@ -1710,9 +1706,7 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "error_cases"
-        ],
+        "rpc": [],
         "api": []
       },
       "assistant": {
@@ -1721,9 +1715,7 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "error_cases"
-          ],
+          "rpc": [],
           "api": []
         }
       },
