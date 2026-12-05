@@ -24,7 +24,7 @@ export interface Answer {
 }
 
 /** In-site paths only (the hash router's `#/...`); a link to any other host stays plain text. */
-const PATH = String.raw`#\/[\w\-./?=&%]*[\w\-/=&%]`;
+const PATH = String.raw`#\/(?:[\w\-./?=&%]*[\w\-/=&%])?`;
 const INLINE = new RegExp(
   String.raw`\[([^\]\n]+)\]\((${PATH})\)|\*\*([^*\n]+)\*\*|(${PATH})`,
   'gu',
@@ -39,6 +39,7 @@ const FOLLOW_UP = /^(?:»|>>)\s*/u;
 
 /** Names for a bare path the model wrote despite the format; anything else is "the page". */
 const PAGE_NAMES: Readonly<Record<string, string>> = {
+  '#/': 'דף הבית',
   '#/catalog': 'איתור ספקים',
   '#/engagement': 'בקשת התקשרות',
   '#/route-check': 'בדיקת מסלול',

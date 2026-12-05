@@ -26,6 +26,16 @@ describe('answer inlines', () => {
     ]);
   });
 
+  it('links the home page "#/" when it is named', () => {
+    assert.deepEqual(inlines('אפשר לבדוק [מה מחכה לי](#/), או [הקטלוג](#/catalog).'), [
+      { kind: 'text', text: 'אפשר לבדוק ' },
+      { kind: 'link', href: '#/', label: 'מה מחכה לי' },
+      { kind: 'text', text: ', או ' },
+      { kind: 'link', href: '#/catalog', label: 'הקטלוג' },
+      { kind: 'text', text: '.' },
+    ]);
+  });
+
   it('leaves outside links and HTML as plain text', () => {
     const line = '[x](https://example.com) <script>alert(1)</script> <a href="//evil">x</a>';
     assert.deepEqual(inlines(line), [{ kind: 'text', text: line }]);
