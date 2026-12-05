@@ -1,4 +1,5 @@
 import type { Usage } from './cost.ts';
+import { wrapToolResult } from './data-block.ts';
 import { COULD_NOT_FINISH, MAX_ROUNDS, userMessage } from './messages.ts';
 import { askModel, type Message, type ToolUse } from './model.ts';
 import { runTool, TOOLS, type ToolContext, type ToolOutput } from './tools.ts';
@@ -46,7 +47,11 @@ async function results(
       if (isProposalTool(use.name) && !out.isError && proposals.length < MAX_PROPOSALS) {
         proposals.push(JSON.parse(out.content) as Proposal);
       }
-      const block = { type: 'tool_result', tool_use_id: use.id, content: out.content };
+      const block = {
+        type: 'tool_result',
+        tool_use_id: use.id,
+        content: wrapToolResult(out.content),
+      };
       return out.isError ? { ...block, is_error: true } : block;
     }),
   );
