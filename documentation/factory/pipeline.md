@@ -174,8 +174,9 @@ When an item moves to `stage:needs-attention` and carries the
   data with read-only tools and a read-only token, after the PR's agent
   configuration (`.claude/`, `.codex/`, `.mcp.json`) is deleted.
 - **No merge path for bots.** The ruleset needs a code-owner approval after
-  the last push, resolved conversations, and three green, up-to-date status
-  checks: `ci` and `security` (the two jobs of `ci.yml`, from GitHub
+  the last push, resolved conversations, and three green status checks
+  (branches need not be up to date with `main`: CI also runs on every push
+  to `main`, and `main-red.yml` opens a "main אדום" issue when it fails): `ci` and `security` (the two jobs of `ci.yml`, from GitHub
   Actions) and `pipeline/gates` (the sum of every review gate, accepted
   **only from the pipeline App**, so no other token can post a passing
   one). The only bypass actor is the repo owner (`PIPELINE_OWNER_LOGIN`),

@@ -70,7 +70,9 @@ goes into a linked document.
    policy has a test; a fixed bug gets a failing test first. Never delete, weaken or skip a test, or
    disable a lint rule, to make a check pass.
 5. **Done (must).** `npm run check` passes; Python changes also pass the ruff commands above. After
-   three failed fix rounds on the same check, stop and tell a human.
+   three failed fix rounds on the same check, stop and tell a human. An open "main אדום" issue
+   (CI failed on `main`) is fixed before any other work. Do not update a PR branch with `main` just
+   because it is behind; only for a real conflict.
 6. **Report checks truthfully (must).** Say in the PR what ran and what did not. Never report a
    check that did not run as passed, and never present partial or placeholder behavior as done, in
    the PR or on screen.

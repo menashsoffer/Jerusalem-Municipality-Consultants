@@ -3,8 +3,12 @@ name: CI
 # The `ci` job is a required check of the main ruleset, with `pipeline/gates`.
 # Deterministic gate in front of every AI step: nothing an agent writes
 # reaches review or a human until this is green.
+# It also runs on every push to main: PRs no longer have to be up to date with
+# main before merging, so main-red.yml watches main itself.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
   workflow_call:
 
