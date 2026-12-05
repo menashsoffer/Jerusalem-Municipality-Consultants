@@ -49,6 +49,19 @@ locators instead of guessing. It is generated; never edit it by hand. Spec:
 
 Follow `CLAUDE.md` and `documentation/coding-standards-he.md` for all code.
 
+- **Read the pitfalls first.** `documentation/factory/pitfalls-he.md` lists mistakes agents made here and
+  the rule that prevents each. Read it before your first change. When you make a new mistake worth not
+  repeating, add it there in the same PR.
+- **Look before you build.** Before writing code, and again before opening a PR, search open and closed
+  issues and PRs for the same work, and check recent commits on `main` in the files involved. Threads
+  and the pipeline work in parallel. If the work is already done or claimed, say so and stop.
+- **One issue per PR.** A PR covers one issue and changes nothing the work does not need. Moving or
+  renaming code and changing behavior go in separate PRs, so a move reviews as a move. Open an issue
+  for other bugs you find.
+- **Report checks truthfully.** Say in the PR what ran and what did not. Never report a check that did
+  not run as passed, and never present partial or placeholder behavior as done, in the PR or on screen.
+- **Pull request description.** Fill in `.github/pull_request_template.md`.
+
 ### Protected files (the pipeline's trust boundary)
 
 Do not change these unless the user explicitly asks: `.github/`, `.claude/`, `CODEOWNERS`, `.npmrc`,
