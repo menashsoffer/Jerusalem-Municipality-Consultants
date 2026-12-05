@@ -75,6 +75,23 @@ describe('identifier decision card', () => {
     expect(screen.queryByText('המועמד אושר.')).toBeNull();
   });
 
+  it('keeps approval disabled until the supplier and identifier have loaded', async () => {
+    let release: (value: typeof FACTS) => void = () => undefined;
+    vi.mocked(rpcModule.rows).mockReturnValueOnce(
+      new Promise((resolve) => {
+        release = resolve;
+      }),
+    );
+    render(<ProposalCard proposal={make(true)} />);
+    const confirm = screen.getByRole('button', { name: 'אישור' });
+    expect((confirm as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(confirm);
+    expect(rpcModule.rpc).not.toHaveBeenCalled();
+    release(FACTS);
+    await screen.findByText('אלפא בע"מ');
+    expect((confirm as HTMLButtonElement).disabled).toBe(false);
+  });
+
   it('disables approval when the candidate is not found', async () => {
     vi.mocked(rpcModule.rows).mockResolvedValueOnce([]);
     render(<ProposalCard proposal={make(true)} />);

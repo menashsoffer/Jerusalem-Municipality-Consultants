@@ -86,7 +86,7 @@ export function ProposalCard({ proposal, run = runProposal }: Props) {
       {stage === 'open' || stage === 'running' ? (
         <Actions
           running={stage === 'running'}
-          blocked={facts === 'missing'}
+          blocked={facts === 'loading' || facts === 'missing'}
           confirm={() => void confirm()}
           cancel={() => {
             setStage('cancelled');
