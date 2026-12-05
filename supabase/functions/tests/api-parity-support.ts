@@ -19,10 +19,16 @@ export function parity(h: Harness, tables: string[], prefix = '/supplier-account
     return read.map(({ rows: found }) => found.map((row) => JSON.stringify(row)).sort());
   }
 
-  async function old(user: string, sql: string, args: unknown[]): Promise<Outcome> {
+  /** `email` is the sign-in email in the token; it defaults to the harness user's. */
+  async function old(
+    user: string,
+    sql: string,
+    ...rest: [args: unknown[], email?: string]
+  ): Promise<Outcome> {
+    const [args, email = `${user}@example.test`] = rest;
     await h.pg.exec('begin');
     await h.pg.query("select set_config('request.jwt.claims', $1, true)", [
-      JSON.stringify({ sub: user, role: 'authenticated', email: `${user}@example.test` }),
+      JSON.stringify({ sub: user, role: 'authenticated', email }),
     ]);
     await h.pg.exec('savepoint attempt; set local role authenticated');
     let answer: unknown;
@@ -40,9 +46,15 @@ export function parity(h: Harness, tables: string[], prefix = '/supplier-account
     return { answer, left };
   }
 
-  async function route(user: string, path: string, body?: unknown): Promise<Outcome> {
+  /** `claims` are extra token claims, such as another sign-in email. */
+  async function route(
+    user: string,
+    path: string,
+    ...rest: [body?: unknown, claims?: Record<string, unknown>]
+  ): Promise<Outcome> {
+    const [body, claims = {}] = rest;
     const init = body === undefined ? {} : { method: 'POST', body: JSON.stringify(body) };
-    const response = await h.request(`${prefix}${path}`, await h.token(user), init);
+    const response = await h.request(`${prefix}${path}`, await h.token(user, claims), init);
     let answer: unknown;
     if (response.status === 204) answer = 'ok';
     else if (response.ok) answer = await response.json();
