@@ -96,13 +96,18 @@ create policy profiles_decide on public.profiles for update to authenticated
 
 -- 3. Change requests. Applies an approved request for a caller who may decide it. Definer
 -- because it writes grants and profiles the caller has no right to write; it is executable by
--- authenticated, so it reads the stored request itself and checks the caller (a forged row
--- would otherwise stand in for a real request).
+-- authenticated, so it runs only inside the trigger, reads the stored request itself and checks
+-- the caller (a forged row would otherwise stand in for a real request).
 create function private.apply_change_for_caller(request_id uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 declare
   request public.access_change_requests;
 begin
+  -- Only from the stage_access_change trigger: a direct call would apply a change while the
+  -- request stays pending, with no decision, stamp or note rule.
+  if pg_trigger_depth() = 0 then
+    raise exception 'Request not found or not authorized' using errcode = '42501';
+  end if;
   select * into request from public.access_change_requests
   where id = request_id and status = 'pending' for update;
   if not found or not private.may_decide_change(request) then
