@@ -191,8 +191,8 @@ async function submit(previous: Result, form: FormData): Promise<Result> {
   let supplierId: string | null = null;
   const save = membership(parsed.payload);
   const outcome = await saveAndRefresh(
-    async (token) => {
-      supplierId = await save(token);
+    async () => {
+      supplierId = await save();
       return supplierId;
     },
     null,

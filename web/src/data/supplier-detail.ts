@@ -1,6 +1,6 @@
 import type { Json, PublicSchema } from '../database.types.ts';
 import type { CatalogData, ContactRow } from './catalog.ts';
-import { DataError, type DataClient } from './client.ts';
+import { DataError } from './client.ts';
 import { array, boolean, json, nullable, number, object, record, text } from './parse.ts';
 
 type Row<T extends keyof PublicSchema> = PublicSchema[T]['Row'];
@@ -59,14 +59,14 @@ function parseContacts(value: unknown, supplierId: string): DetailContact[] {
 }
 
 export async function supplierDetail(
-  client: DataClient,
   cached: CatalogData,
   supplierId: string,
+  load: (supplierId: string) => Promise<unknown>,
 ): Promise<SupplierDetail> {
   if (!UUID.test(supplierId)) throw new DataError(0);
   const supplier = cached.suppliers.find((row) => row.id === supplierId);
   if (!supplier) throw new DataError(404);
-  const raw = object(await client.rpc('supplier_detail', { supplier_id: supplierId }));
+  const raw = object(await load(supplierId));
   const identifiers = array(raw.identifiers).map((value) =>
     record(value, {
       id: text,

@@ -1,7 +1,7 @@
 import type { RegistryOption, WriteContext } from '../../../data/write-context.ts';
 import { check, membershipForm } from '../../../lib/rules/forms.ts';
 
-/** The form fields that `save_supplier_membership` accepts, in the order the form shows them. */
+/** The form fields that `api/suppliers/save-membership` accepts, in the order shown. */
 const FIELDS = [
   'display_name',
   'entity_kind',

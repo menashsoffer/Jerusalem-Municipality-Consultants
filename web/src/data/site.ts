@@ -153,7 +153,8 @@ export async function catalog(token: string) {
 
 export async function detail(token: string, supplierId: string): Promise<SupplierDetail> {
   const state = await confirmed(token);
-  return supplierDetail(data(token), state.catalog, supplierId);
+  const { fetchDetail } = await import('./supplier-api.ts');
+  return supplierDetail(state.catalog, supplierId, (id) => fetchDetail(id));
 }
 
 export function canAddSupplier(): boolean {
@@ -168,8 +169,9 @@ export async function writeContext(token: string): Promise<WriteContext> {
   return loadWriteContext(data(token), state.catalog, state.access);
 }
 
-export function saveMembership(token: string, payload: Record<string, string>): Promise<string> {
-  return data(token).supplierWrite('save_supplier_membership', payload);
+/** Adds a supplier (chosen or new) to a pool; answers the supplier's id. */
+export async function saveMembership(payload: Record<string, string>): Promise<string> {
+  return (await import('./supplier-api.ts')).saveMembership(payload);
 }
 
 /** A batch of monitoring or usage events, sent to a function that checks every field. */
