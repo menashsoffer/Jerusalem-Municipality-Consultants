@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { TOOLS } from '../../supabase/functions/_shared/assistant/tools.ts';
+
 // Total number of questions in the evaluation set.
 const EXPECTED_COUNT = 40;
 const FIELDS = ['expected', 'id', 'kind', 'question', 'role', 'source'];
@@ -85,10 +87,11 @@ describe('eval questions', () => {
     }
   });
 
-  it('gives answerable items a help-pack or known RPC source', () => {
+  it('gives answerable items a help-pack, bot tool or known RPC source', () => {
     const code = tsFiles(join(WEB, 'src')).map(read).join('\n');
+    const tools = new Set(TOOLS.map((tool) => tool.name));
     for (const item of items.filter((i) => i.kind === 'answerable')) {
-      if (item.source === 'help-pack') continue;
+      if (item.source === 'help-pack' || tools.has(item.source)) continue;
       assert.match(code, new RegExp(`['"]${item.source}['"]`), item.id);
     }
   });

@@ -8,7 +8,7 @@ import type { ChangeRequest } from '../../../data/supplier-changes.ts';
 import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import * as site from '../../../data/site.ts';
-import { client, SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
+import { SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
 import { EditDialog } from '../components/edit-dialog.tsx';
 import { PendingChanges } from '../components/pending-changes.tsx';
 import { checkText } from '../model/change-checks.ts';
@@ -19,8 +19,9 @@ afterEach(() => {
 });
 
 async function dialogWith(contacts: { id: string; kind: string; value: string }[]) {
-  const api = client(() => Response.json(wireDetail({ audit: null })));
-  const data: SupplierDetail = await supplierDetail(api, compactCatalog(wireCatalog()), SUPPLIER);
+  const data: SupplierDetail = await supplierDetail(compactCatalog(wireCatalog()), SUPPLIER, () =>
+    Promise.resolve(wireDetail({ audit: null })),
+  );
   const [base] = data.contacts;
   if (!base) throw new Error('fixture has no contact');
   data.contacts = contacts.map((c) => ({ ...base, ...c, status: 'current' }));

@@ -6,7 +6,7 @@ import { supplierDetail, type SupplierDetail } from '../../../data/supplier-deta
 import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { DataError, refusal } from '../../../data/client.ts';
-import { client, SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
+import { SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
 import { AreaInvite } from '../components/area-invite.tsx';
 import { areaLink } from '../api/invite.ts';
 
@@ -54,8 +54,9 @@ afterEach(() => {
 });
 
 async function detail(emails: string[]): Promise<SupplierDetail> {
-  const api = client(() => Response.json(wireDetail({ audit: null })));
-  const data = await supplierDetail(api, compactCatalog(wireCatalog()), SUPPLIER);
+  const data = await supplierDetail(compactCatalog(wireCatalog()), SUPPLIER, () =>
+    Promise.resolve(wireDetail({ audit: null })),
+  );
   const sample = data.contacts[0];
   if (!sample) throw new Error('fixture has no contact');
   data.contacts = emails.map((value) => ({ ...sample, kind: 'email', value, is_valid: true }));

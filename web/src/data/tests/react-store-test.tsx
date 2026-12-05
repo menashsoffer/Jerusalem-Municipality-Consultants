@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import {
   useCatalogSnapshot,
@@ -11,6 +11,7 @@ import {
 import { createMemoryRouter, RouterProvider, useRouteError } from 'react-router';
 import { DataError } from '../client.ts';
 import { invalidate } from '../screen-data.ts';
+import { setAdminSession } from '../rpc.ts';
 import { loadSnapshot, clearCatalog } from '../site.ts';
 import { response, TOKEN, SUPPLIER, requestUrl } from '../../../tests/catalog-fixture.ts';
 function CatalogProbe() {
@@ -21,7 +22,12 @@ function DetailProbe({ resource }: { resource: SupplierDetailResource }) {
   const detail = useSupplierDetail(resource);
   return <h2>{detail.supplier.display_name}</h2>;
 }
+// The supplier page asks the api function, which sends the signed-in session's token.
+beforeEach(() => {
+  setAdminSession({ token: TOKEN, exp: Date.now() + 3_600_000, refresh: null });
+});
 afterEach(async () => {
+  setAdminSession(null);
   cleanup();
   await clearCatalog();
   vi.unstubAllGlobals();

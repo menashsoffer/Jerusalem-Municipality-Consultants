@@ -540,9 +540,7 @@
       ],
       "dynamicLinks": 1,
       "server": {
-        "rpc": [
-          "supplier_detail"
-        ],
+        "rpc": [],
         "api": [
           "engagements/create",
           "supplier-accounts/area",
@@ -751,9 +749,7 @@
       ],
       "dynamicLinks": 1,
       "server": {
-        "rpc": [
-          "supplier_detail"
-        ],
+        "rpc": [],
         "api": [
           "engagements/create",
           "supplier-accounts/area",
@@ -1176,9 +1172,7 @@
       ],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "supplier_detail"
-        ],
+        "rpc": [],
         "api": [
           "approaches/answer",
           "approaches/award",

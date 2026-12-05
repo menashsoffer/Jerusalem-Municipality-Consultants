@@ -27,6 +27,8 @@ export type ApiPath =
   | 'suppliers/check-change'
   | 'suppliers/submit-change'
   | 'suppliers/decide-change'
+  | 'suppliers/detail'
+  | 'suppliers/save-membership'
   | 'supplier-accounts/invite'
   | 'supplier-accounts/decide'
   | 'supplier-accounts/revoke'
@@ -54,6 +56,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'approaches/list',
   'approaches/last',
   'supplier-accounts/area',
+  'suppliers/detail',
   ...GETS,
 ]);
 

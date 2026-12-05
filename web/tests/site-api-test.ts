@@ -5,6 +5,7 @@ import { afterEach, describe, it, mock } from 'node:test';
 import { DataError } from '../src/data/client.ts';
 import * as rpc from '../src/data/rpc.ts';
 import * as site from '../src/data/site.ts';
+import { fetchDetail } from '../src/data/supplier-api.ts';
 import { z } from '../src/data/zod.ts';
 import { RULE_MESSAGES } from '../src/lib/rules/messages.ts';
 import { access, requestBody, requestUrl, response, SUPPLIER, TOKEN } from './catalog-fixture.ts';
@@ -94,25 +95,35 @@ describe('request builders', () => {
   });
 });
 
+describe('supplier page', () => {
+  it('asks the api function for the page rows', async () => {
+    signIn();
+    const calls = stubFetch(() => Response.json({ identifiers: [] }));
+    assert.deepEqual(await fetchDetail(SUPPLIER), { identifiers: [] });
+    assert.match(calls[0]?.url ?? '', /\/functions\/v1\/api\/suppliers\/detail$/u);
+    assert.deepEqual(requestBody(calls[0]?.init), { supplier: SUPPLIER });
+  });
+});
+
 describe('supplier writes', () => {
-  it('sends each change to its database function', async () => {
-    const calls = stubFetch(() => Response.json('id'));
-    assert.equal(await site.saveMembership(TOKEN, { a: '1' }), 'id');
-    assert.deepEqual(
-      calls.map(({ url }) => url.split('/rpc/')[1]),
-      ['save_supplier_membership'],
-    );
+  it('sends a membership to the api function and answers the supplier id', async () => {
+    signIn();
+    const calls = stubFetch(() => Response.json({ supplier: 'id' }, { status: 201 }));
+    assert.equal(await site.saveMembership({ a: '1' }), 'id');
+    assert.match(calls[0]?.url ?? '', /\/functions\/v1\/api\/suppliers\/save-membership$/u);
+    assert.deepEqual(requestBody(calls[0]?.init), { a: '1' });
   });
 
   it('turns a refused content rule into its Hebrew message', async () => {
+    signIn();
     stubFetch(() =>
       Response.json({ code: '22023', message: 'invalid:bad_phone' }, { status: 400 }),
     );
-    await assert.rejects(site.saveMembership(TOKEN, { supplier_id: 's' }), {
+    await assert.rejects(site.saveMembership({ supplier_id: 's' }), {
       message: RULE_MESSAGES.bad_phone,
     });
     stubFetch(() => Response.json({ message: 'something else' }, { status: 400 }));
-    await assert.rejects(site.saveMembership(TOKEN, { supplier_id: 's' }), {
+    await assert.rejects(site.saveMembership({ supplier_id: 's' }), {
       kind: 'system',
     });
   });
