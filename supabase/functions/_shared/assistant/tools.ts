@@ -1,8 +1,9 @@
 import type { ServerEnv } from '../http/env.ts';
+import { callApi } from '../http/api.ts';
 import { rest } from '../http/rest.ts';
 import type { Covers } from './coverage.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
-import { PENDING_TOOL, planRead, TOOLS_READ } from './tools-read.ts';
+import { PENDING_TOOL, planRead, TOOLS_READ, type ReadRequest } from './tools-read.ts';
 import { shapeCandidates } from './pending-candidates.ts';
 import { searchSuppliers } from './supplier-search.ts';
 import { WAITING_TOOL, waitingItems } from './waiting.ts';
@@ -29,12 +30,13 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const NO_DATA = 'הנתונים אינם זמינים למשתמש הזה';
 const FAILED = 'קריאת הנתונים נכשלה';
 const BAD_INPUT = 'כלי לא מוכר או קלט לא תקין';
+const HOME: ReadRequest = { path: 'overview/home', body: null, method: 'GET', api: true };
 
 /** Server calls of the tools below; kept out of ToolDefinition, which goes to the model. */
 export const BASE_COVERS: Covers = {
   search_suppliers: { rpc: ['catalog_snapshot'], api: [] },
-  supplier_detail: { rpc: ['supplier_detail'], api: [] },
-  home_overview: { rpc: ['home_overview'], api: [] },
+  supplier_detail: { rpc: [], api: ['suppliers/detail'] },
+  home_overview: { rpc: [], api: ['overview/home'] },
 };
 
 export const TOOLS: readonly ToolDefinition[] = [
@@ -84,23 +86,21 @@ function isPermissionError(body: unknown): boolean {
   return isRecord(body) && body.code === '42501';
 }
 
-interface Request {
-  readonly path: string;
-  readonly body: unknown;
-  readonly method?: 'GET';
+interface Request extends ReadRequest {
   readonly shape: (data: unknown) => unknown;
 }
 
 function plan(name: string, input: unknown): Request | null {
   if (!isRecord(input)) return null;
-  if (name === 'home_overview') return { path: 'rpc/home_overview', body: {}, shape: (d) => d };
+  if (name === 'home_overview') return { ...HOME, shape: (d) => d };
   if (name === 'search_suppliers' && typeof input.query === 'string') {
     const query = input.query;
     return { path: 'rpc/catalog_snapshot', body: {}, shape: (d) => searchSuppliers(d, query) };
   }
   const id = input.supplier_id;
   if (name === 'supplier_detail' && typeof id === 'string' && UUID.test(id)) {
-    return { path: 'rpc/supplier_detail', body: { supplier_id: id }, shape: (d) => d };
+    const detail = { path: 'suppliers/detail', body: { supplier: id }, api: true } as const;
+    return { ...detail, shape: (d) => d };
   }
   const read = planRead(name, input);
   if (!read) return null;
@@ -109,12 +109,11 @@ function plan(name: string, input: unknown): Request | null {
 
 type Fetched = { ok: true; data: unknown } | { ok: false; out: ToolOutput };
 
-async function fetchAs(
-  request: { path: string; body: unknown; method?: 'GET' },
-  ctx: ToolContext,
-): Promise<Fetched> {
-  const call = { ...request, as: { token: ctx.token } };
-  const result = await rest(ctx.env, call, ctx.fetcher);
+async function fetchAs(request: ReadRequest, ctx: ToolContext): Promise<Fetched> {
+  const { api, ...call } = request;
+  const result = api
+    ? await callApi(ctx.env, { ...call, token: ctx.token }, ctx.fetcher)
+    : await rest(ctx.env, { ...call, as: { token: ctx.token } }, ctx.fetcher);
   if (result.status === 401 || result.status === 403 || isPermissionError(result.body)) {
     return { ok: false, out: fail(NO_DATA) };
   }
@@ -122,11 +121,11 @@ async function fetchAs(
   return { ok: true, data: result.body };
 }
 
-/** Both overviews; admin_overview gives {} to roles without admin counters. */
+/** Both overviews; overview/admin gives {} to roles without admin counters. */
 async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
   const [home, admin] = await Promise.all([
-    fetchAs({ path: 'rpc/home_overview', body: {} }, ctx),
-    fetchAs({ path: 'rpc/admin_overview', body: {} }, ctx),
+    fetchAs(HOME, ctx),
+    fetchAs({ path: 'overview/admin', body: null, method: 'GET', api: true }, ctx),
   ]);
   if (!home.ok) return home.out;
   if (!admin.ok) return admin.out;

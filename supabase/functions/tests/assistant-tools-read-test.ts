@@ -25,20 +25,25 @@ function setup(status: number, body: unknown): { ctx: ToolContext; seen: Seen } 
   return { ctx: { env, token: 'caller-token', fetcher }, seen };
 }
 
-const CASES: [string, unknown, string][] = [
-  ['admin_overview', {}, '{}'],
-  ['last_approaches', { supplier_ids: [ID] }, JSON.stringify({ suppliers: [ID] })],
-  ['load_control', {}, '{}'],
-  ['addresses_to_check', {}, '{}'],
+const CASES: [string, unknown, string, string][] = [
+  ['admin_overview', {}, 'overview/admin', ''],
+  [
+    'last_approaches',
+    { supplier_ids: [ID] },
+    'approaches/last',
+    JSON.stringify({ suppliers: [ID] }),
+  ],
+  ['load_control', {}, 'admin-queues/load-control', ''],
+  ['addresses_to_check', {}, 'admin-queues/addresses', ''],
 ];
 
 describe('read tools', () => {
-  it('call their RPC with the caller token, never the secret key', async () => {
-    for (const [name, input, body] of CASES) {
+  it('call their api route with the caller token, never the secret key', async () => {
+    for (const [name, input, route, body] of CASES) {
       const { ctx, seen } = setup(200, { ok: 1 });
       const out = await runTool(name, input, ctx);
       assert.equal(out.isError, false, name);
-      const url = `https://p.test/rest/v1/rpc/${name}`;
+      const url = `https://p.test/functions/v1/api/${route}`;
       assert.deepEqual(seen.calls, [{ url, auth: 'Bearer caller-token', body }]);
     }
   });
