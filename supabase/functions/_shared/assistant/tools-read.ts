@@ -1,12 +1,12 @@
 import type { Covers } from './coverage.ts';
 import type { ToolDefinition } from './tools.ts';
 
-/** The server calls each read tool makes (the rpc of the same name). */
+/** The server calls each read tool makes (api routes, as the caller). */
 export const READ_COVERS: Covers = {
-  admin_overview: { rpc: ['admin_overview'], api: [] },
-  last_approaches: { rpc: ['last_approaches'], api: [] },
-  load_control: { rpc: ['load_control'], api: [] },
-  addresses_to_check: { rpc: ['addresses_to_check'], api: [] },
+  admin_overview: { rpc: [], api: ['overview/admin'] },
+  last_approaches: { rpc: [], api: ['approaches/last'] },
+  load_control: { rpc: [], api: ['admin-queues/load-control'] },
+  addresses_to_check: { rpc: [], api: ['admin-queues/addresses'] },
   // Reads the identifier_candidates table directly (RLS), with no rpc or api route.
   pending_identifier_candidates: { rpc: [], api: [] },
 };
@@ -19,7 +19,16 @@ export interface ReadRequest {
   readonly path: string;
   readonly body: unknown;
   readonly method?: 'GET';
+  /** A route of the api function; otherwise a PostgREST path. */
+  readonly api?: true;
 }
+
+/** The api GET route of each read tool without input. */
+const API_GETS: Readonly<Record<string, string>> = {
+  admin_overview: 'overview/admin',
+  load_control: 'admin-queues/load-control',
+  addresses_to_check: 'admin-queues/addresses',
+};
 
 export const PENDING_TOOL = 'pending_identifier_candidates';
 const PENDING_QUERY =
@@ -77,13 +86,12 @@ function validIds(value: unknown): string[] | null {
   return ids.every((id) => typeof id === 'string' && UUID.test(id)) ? (ids as string[]) : null;
 }
 
-/** The RPC request for a read tool, or null for another tool or invalid input. */
+/** The request for a read tool, or null for another tool or invalid input. */
 export function planRead(name: string, input: Record<string, unknown>): ReadRequest | null {
-  if (['admin_overview', 'load_control', 'addresses_to_check'].includes(name)) {
-    return { path: `rpc/${name}`, body: {} };
-  }
+  const get = API_GETS[name];
+  if (get !== undefined) return { path: get, body: null, method: 'GET', api: true };
   if (name === PENDING_TOOL) return planPending(input);
   if (name !== 'last_approaches') return null;
   const ids = validIds(input.supplier_ids);
-  return ids ? { path: 'rpc/last_approaches', body: { suppliers: ids } } : null;
+  return ids ? { path: 'approaches/last', body: { suppliers: ids }, api: true } : null;
 }

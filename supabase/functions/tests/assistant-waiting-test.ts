@@ -20,7 +20,7 @@ function setup(home: Reply, admin: Reply): { ctx: ToolContext; calls: string[]; 
     const path = typeof url === 'string' ? url : '';
     calls.push(path);
     auth.push((init?.headers as Record<string, string>).Authorization ?? '');
-    const reply = path.endsWith('admin_overview') ? admin : home;
+    const reply = path.endsWith('overview/admin') ? admin : home;
     return Promise.resolve(new Response(JSON.stringify(reply.body), { status: reply.status }));
   };
   const env = { url: 'https://p.test', publicKey: 'pk', secretKey: 'sk' };
@@ -36,8 +36,8 @@ describe('waiting_for_me', () => {
     const out = await runTool('waiting_for_me', {}, ctx);
     assert.equal(out.isError, false);
     assert.deepEqual(calls.sort(), [
-      'https://p.test/rest/v1/rpc/admin_overview',
-      'https://p.test/rest/v1/rpc/home_overview',
+      'https://p.test/functions/v1/api/overview/admin',
+      'https://p.test/functions/v1/api/overview/home',
     ]);
     assert.deepEqual(auth, ['Bearer caller-token', 'Bearer caller-token']);
   });

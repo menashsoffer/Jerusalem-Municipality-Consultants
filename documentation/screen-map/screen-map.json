@@ -29,12 +29,16 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "overview/home": [
+              "home_overview",
+              "waiting_for_me"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "overview/home",
             "overview/search"
           ]
         }
@@ -419,12 +423,16 @@
               "search_suppliers"
             ]
           },
-          "api": {}
+          "api": {
+            "overview/home": [
+              "home_overview",
+              "waiting_for_me"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "overview/home",
             "overview/search"
           ]
         }
@@ -965,13 +973,16 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "overview/admin": [
+              "admin_overview",
+              "waiting_for_me"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
-          "api": [
-            "overview/admin"
-          ]
+          "api": []
         }
       },
       "tests": {
@@ -1172,6 +1183,9 @@
         "covered": {
           "rpc": {},
           "api": {
+            "approaches/last": [
+              "last_approaches"
+            ],
             "engagements/create": [
               "propose_engagement_request"
             ]
@@ -1183,7 +1197,6 @@
             "approaches/answer",
             "approaches/award",
             "approaches/extend",
-            "approaches/last",
             "approaches/list",
             "approaches/record",
             "engagements/cancel",
@@ -1286,13 +1299,15 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "admin-queues/addresses": [
+              "addresses_to_check"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
-          "api": [
-            "admin-queues/addresses"
-          ]
+          "api": []
         }
       },
       "tests": {
@@ -1417,13 +1432,15 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "admin-queues/load-control": [
+              "load_control"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
-          "api": [
-            "admin-queues/load-control"
-          ]
+          "api": []
         }
       },
       "tests": {

@@ -88,7 +88,7 @@ describe('liveAsker', () => {
       email: LIVE_ACCOUNTS.viewer,
       password: LIVE_PASSWORD,
     });
-    const rpc = calls.find((c) => c.url.includes('/rest/v1/rpc/home_overview'));
+    const rpc = calls.find((c) => c.url.includes('/functions/v1/api/overview/home'));
     assert.equal(rpc?.auth, `Bearer tok-${String(LIVE_ACCOUNTS.viewer)}`);
     const model = calls.find((c) => c.url.includes('anthropic'));
     const messages = model?.body.messages as { content: unknown }[];
