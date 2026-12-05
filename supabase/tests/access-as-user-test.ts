@@ -295,6 +295,19 @@ describe('access written as the user', () => {
     );
   });
 
+  it('applies a change only through a decision, never by a direct helper call', async () => {
+    const id = await ask(USERS.viewer);
+    const before = await roles(USERS.viewer);
+    // The manager may decide this request, yet a direct call skips the decision and its stamp.
+    for (const user of [USERS.manager, USERS.admin]) {
+      await assert.rejects(run(user, 'select private.apply_change_for_caller($1)', [id]), DENIED);
+    }
+    assert.deepEqual(await roles(USERS.viewer), before);
+    assert.deepEqual(await rows(`select status from public.access_change_requests`), [
+      { status: 'pending' },
+    ]);
+  });
+
   it('keeps the stage triggers for the table writes only', async () => {
     for (const name of ['stage_grant_insert', 'stage_grant_revoke', 'stage_profile_decision']) {
       await assert.rejects(run(USERS.admin, `select private.${name}()`), /trigger/u);
