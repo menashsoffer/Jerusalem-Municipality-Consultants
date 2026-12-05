@@ -1,4 +1,4 @@
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 
 const count = z.number().int().nonnegative();
@@ -18,7 +18,7 @@ const addressesSchema = z.object({
 });
 export type AddressesToCheck = z.infer<typeof addressesSchema>;
 
-/** Admin only: the database refuses anyone else (public.addresses_to_check). */
+/** Admin only: the server refuses anyone else (GET /api/admin-queues/addresses). */
 export async function loadAddresses(): Promise<AddressesToCheck> {
-  return rpc('addresses_to_check', {}, addressesSchema);
+  return api({ path: 'admin-queues/addresses', body: null }, addressesSchema);
 }

@@ -1,5 +1,5 @@
 // error-details-spec-he.md section 4: every error people saw, administrators only.
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { groupCases, type ErrorGroup } from '../model/groups.ts';
 import { viewOf, type ErrorView } from '../model/period.ts';
@@ -27,7 +27,9 @@ export interface ErrorsData {
 
 export async function loadErrors({ request }: { request: Request }): Promise<ErrorsData> {
   const view = viewOf(new URL(request.url).searchParams);
-  const cases = await rpc('error_cases', { days: view.period.days }, z.array(caseSchema));
+  const days = view.period.days ?? 'all';
+  const call = { path: 'admin-queues/error-cases' as const, body: { days } };
+  const cases = await api(call, z.array(caseSchema));
   const groups = groupCases(cases);
   return { view, total: cases.length, groups: groups.filter((g) => g.urgent || !view.urgentOnly) };
 }
