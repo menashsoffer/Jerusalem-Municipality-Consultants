@@ -565,6 +565,9 @@
           "api": {
             "engagements/create": [
               "propose_engagement_request"
+            ],
+            "suppliers/status": [
+              "propose_supplier_status"
             ]
           }
         },
@@ -577,7 +580,6 @@
             "suppliers/cancel-change",
             "suppliers/check-change",
             "suppliers/decide-change",
-            "suppliers/status",
             "suppliers/submit-change"
           ]
         }
@@ -774,6 +776,9 @@
           "api": {
             "engagements/create": [
               "propose_engagement_request"
+            ],
+            "suppliers/status": [
+              "propose_supplier_status"
             ]
           }
         },
@@ -786,7 +791,6 @@
             "suppliers/cancel-change",
             "suppliers/check-change",
             "suppliers/decide-change",
-            "suppliers/status",
             "suppliers/submit-change"
           ]
         }
