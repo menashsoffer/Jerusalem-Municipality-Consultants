@@ -30,6 +30,9 @@ export function useCandidateFacts(proposal: Proposal): Facts {
   return candidate === null ? 'none' : facts;
 }
 
+/** Whether the card may be approved: an identifier card only once its facts have loaded. */
+export const factsReady = (facts: Facts): boolean => facts !== 'loading' && facts !== 'missing';
+
 const SCHEMES: Record<string, string> = {
   company: 'מספר חברה',
   nonprofit: 'מספר עמותה',

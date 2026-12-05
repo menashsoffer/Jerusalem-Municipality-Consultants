@@ -3,7 +3,7 @@ import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { Button } from '../../ui/button.tsx';
 import type { SaveResult } from '../../data/save-change.ts';
 import type { Proposal } from './model/proposal.ts';
-import { CandidateFactsView, useCandidateFacts } from './proposal-candidate.tsx';
+import { CandidateFactsView, factsReady, useCandidateFacts } from './proposal-candidate.tsx';
 import { runProposal } from './proposal-run.ts';
 import styles from './assistant.module.css';
 
@@ -86,7 +86,7 @@ export function ProposalCard({ proposal, run = runProposal }: Props) {
       {stage === 'open' || stage === 'running' ? (
         <Actions
           running={stage === 'running'}
-          blocked={facts === 'loading' || facts === 'missing'}
+          blocked={!factsReady(facts)}
           confirm={() => void confirm()}
           cancel={() => {
             setStage('cancelled');
