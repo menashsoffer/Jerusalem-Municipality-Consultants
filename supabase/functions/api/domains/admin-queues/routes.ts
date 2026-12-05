@@ -5,6 +5,13 @@ import { asUser } from '../../server/db.ts';
 import { output } from '../../server/errors.ts';
 import { input } from '../../server/input.ts';
 import {
+  addressesSchema,
+  daysSchema,
+  errorCasesSchema,
+  loadControlSchema,
+} from './read-schemas.ts';
+import { readAddresses, readErrorCases, readLoadControl } from './read-service.ts';
+import {
   categoryDecisionSchema,
   decidedSchema,
   identifierDecisionSchema,
@@ -31,6 +38,19 @@ export function adminQueueRoutes(deps: AppDeps): Hono<ApiEnv> {
     const decision = await input(c.req.raw, categoryDecisionSchema);
     const id = await asUser(deps.db, c.get('caller'), (db) => decideCategory({ db }, decision));
     return c.json(output(decidedSchema, { id }));
+  });
+  routes.get('/addresses', async (c) => {
+    const found = await asUser(deps.db, c.get('caller'), (db) => readAddresses({ db }));
+    return c.json(output(addressesSchema, found));
+  });
+  routes.get('/load-control', async (c) => {
+    const found = await asUser(deps.db, c.get('caller'), (db) => readLoadControl({ db }));
+    return c.json(output(loadControlSchema, found));
+  });
+  routes.get('/error-cases', async (c) => {
+    const days = daysSchema.parse(c.req.query('days'));
+    const found = await asUser(deps.db, c.get('caller'), (db) => readErrorCases({ db }, days));
+    return c.json(output(errorCasesSchema, found));
   });
   return routes;
 }
