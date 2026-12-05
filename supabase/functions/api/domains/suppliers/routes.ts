@@ -9,13 +9,25 @@ import {
   changeSchema,
   checkResultSchema,
   decisionSchema,
+  detailResultSchema,
+  detailSchema,
+  membershipSchema,
+  savedMembershipSchema,
   statusSchema,
   submittedSchema,
 } from './schemas.ts';
-import { cancelChange, checkChange, decideChange, setStatus, submitChange } from './service.ts';
+import {
+  cancelChange,
+  checkChange,
+  decideChange,
+  saveMembership,
+  setStatus,
+  submitChange,
+  supplierDetail,
+} from './service.ts';
 
 // POST /api/suppliers/...: a supplier's status, and checking, saving, deciding and cancelling
-// a change to its name, kind or contacts.
+// a change to its name, kind or contacts, the supplier page's rows and adding it to a pool.
 
 export function supplierRoutes(deps: AppDeps): Hono<ApiEnv> {
   const routes = new Hono<ApiEnv>();
@@ -43,6 +55,18 @@ export function supplierRoutes(deps: AppDeps): Hono<ApiEnv> {
     const decision = await input(c.req.raw, decisionSchema);
     await asUser(deps.db, c.get('caller'), (db) => decideChange({ db }, decision));
     return c.body(null, 204);
+  });
+  routes.post('/detail', async (c) => {
+    const { supplier } = await input(c.req.raw, detailSchema);
+    const detail = await asUser(deps.db, c.get('caller'), (db) => supplierDetail({ db }, supplier));
+    return c.json(output(detailResultSchema, detail));
+  });
+  routes.post('/save-membership', async (c) => {
+    const membership = await input(c.req.raw, membershipSchema);
+    const supplier = await asUser(deps.db, c.get('caller'), (db) =>
+      saveMembership({ db }, membership),
+    );
+    return c.json(output(savedMembershipSchema, { supplier }), 201);
   });
   return routes;
 }

@@ -11,7 +11,14 @@ import {
   type EngagementProposal,
 } from './proposals-engagement.ts';
 
-export { PROPOSE_ENGAGEMENT };
+import {
+  IDENTIFIER_TOOL,
+  identifierProposal,
+  PROPOSE_IDENTIFIER,
+  type IdentifierProposal,
+} from './proposals-identifier.ts';
+
+export { PROPOSE_ENGAGEMENT, PROPOSE_IDENTIFIER };
 export const PROPOSE_STATUS = 'propose_supplier_status';
 /** The most proposals one answer carries; more are left out. */
 export const MAX_PROPOSALS = 3;
@@ -39,9 +46,10 @@ export const PROPOSAL_TOOLS: readonly ToolDefinition[] = [
     },
   },
   ENGAGEMENT_TOOL,
+  IDENTIFIER_TOOL,
 ];
 
-export type Proposal = StatusProposal | EngagementProposal;
+export type Proposal = StatusProposal | EngagementProposal | IdentifierProposal;
 
 export interface StatusProposal {
   readonly action: 'supplier_status';
@@ -55,6 +63,8 @@ const BAD_PROPOSAL =
 
 const BAD_ENGAGEMENT =
   'הצעה לא תקינה: נדרשים מזהה יחידה, נושא עד 1000 תווים, שווי מספרי, דגל מע"מ ופטור (או null)';
+
+const BAD_IDENTIFIER = 'הצעה לא תקינה: נדרשים מזהה מועמד והחלטה approve או reject';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -82,10 +92,17 @@ export const isProposalTool = (name: string): boolean =>
 
 /** Runs a proposal tool: no network call, ever. */
 export function runProposal(input: unknown, name = PROPOSE_STATUS): ToolOutput {
-  const proposal = name === PROPOSE_ENGAGEMENT ? engagementProposal(input) : statusProposal(input);
-  if (!proposal) {
-    const bad = name === PROPOSE_ENGAGEMENT ? BAD_ENGAGEMENT : BAD_PROPOSAL;
-    return { content: bad, isError: true };
+  let proposal: Proposal | null;
+  let bad = BAD_PROPOSAL;
+  if (name === PROPOSE_ENGAGEMENT) {
+    proposal = engagementProposal(input);
+    bad = BAD_ENGAGEMENT;
+  } else if (name === PROPOSE_IDENTIFIER) {
+    proposal = identifierProposal(input);
+    bad = BAD_IDENTIFIER;
+  } else {
+    proposal = statusProposal(input);
   }
+  if (!proposal) return { content: bad, isError: true };
   return { content: JSON.stringify(proposal), isError: false };
 }

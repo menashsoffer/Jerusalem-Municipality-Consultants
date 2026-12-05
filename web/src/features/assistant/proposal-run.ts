@@ -1,7 +1,12 @@
 import { supplierKey } from '../../data/react-catalog.ts';
 import { israelToday } from '../../lib/dates.ts';
 import type { SaveResult } from '../../data/save-change.ts';
-import type { EngagementParams, Proposal, StatusProposal } from './model/proposal.ts';
+import type {
+  EngagementParams,
+  IdentifierProposal,
+  Proposal,
+  StatusProposal,
+} from './model/proposal.ts';
 
 async function runStatus(proposal: StatusProposal, today: string): Promise<SaveResult> {
   const { saveAndRefresh, status } = await import('../../data/save-change.ts');
@@ -17,12 +22,20 @@ export async function runEngagement(params: EngagementParams): Promise<SaveResul
   return saveAndRefresh(createEngagement({ ...params }), null, 'בקשת ההתקשרות נוצרה.');
 }
 
+/** Decides the candidate as the user; the database refuses a role that may not. */
+export async function runIdentifier(params: IdentifierProposal['params']): Promise<SaveResult> {
+  const { saveAndRefresh } = await import('../../data/save-change.ts');
+  const { decideIdentifierRequest } = await import('../../data/identifier-decision.ts');
+  const saved = params.accept ? 'המועמד אושר.' : 'המועמד נדחה.';
+  return saveAndRefresh(decideIdentifierRequest(params.candidate, params.accept), null, saved);
+}
+
 /**
  * Sends the proposal as the user, through the same client code the site pages use. Loaded
  * on the click, so the write code stays out of the first screen.
  */
 export function runProposal(proposal: Proposal, today = israelToday()): Promise<SaveResult> {
-  return proposal.action === 'engagement_request'
-    ? runEngagement(proposal.params)
-    : runStatus(proposal, today);
+  if (proposal.action === 'engagement_request') return runEngagement(proposal.params);
+  if (proposal.action === 'identifier_decision') return runIdentifier(proposal.params);
+  return runStatus(proposal, today);
 }

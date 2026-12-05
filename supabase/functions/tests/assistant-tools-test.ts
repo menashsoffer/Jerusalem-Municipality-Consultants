@@ -132,6 +132,7 @@ describe('runTool validation', () => {
         'waiting_for_me',
         'propose_supplier_status',
         'propose_engagement_request',
+        'propose_identifier_decision',
       ],
     );
     for (const tool of TOOLS)
