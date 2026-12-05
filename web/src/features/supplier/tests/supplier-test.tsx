@@ -10,13 +10,7 @@ import * as rpc from '../../../data/rpc.ts';
 import * as site from '../../../data/site.ts';
 import { DataError } from '../../../data/client.ts';
 import { RULE_MESSAGES } from '../../../lib/rules/messages.ts';
-import {
-  access,
-  client,
-  SUPPLIER,
-  wireCatalog,
-  wireDetail,
-} from '../../../../tests/catalog-fixture.ts';
+import { access, SUPPLIER, wireCatalog, wireDetail } from '../../../../tests/catalog-fixture.ts';
 import { SupplierDetails } from '../components/supplier-details.tsx';
 import { EditDialog } from '../components/edit-dialog.tsx';
 import { AddForm } from '../components/add-form.tsx';
@@ -28,8 +22,9 @@ afterEach(() => {
 });
 
 async function detail(audit: unknown = null): Promise<SupplierDetail> {
-  const api = client(() => Response.json(wireDetail({ audit })));
-  return supplierDetail(api, compactCatalog(wireCatalog()), SUPPLIER);
+  return supplierDetail(compactCatalog(wireCatalog()), SUPPLIER, () =>
+    Promise.resolve(wireDetail({ audit })),
+  );
 }
 
 function show(element: React.ReactNode) {
@@ -394,7 +389,7 @@ describe('adding a supplier', () => {
     expect(screen.getByRole('link', { name: 'לכרטיס הספק' }).getAttribute('href')).toBe(
       '/supplier/ok',
     );
-    const payload = save.mock.calls[0]?.[1];
+    const payload = save.mock.calls[0]?.[0];
     expect(payload).toMatchObject({
       display_name: 'שם נוכחי',
       supplier_id: SUPPLIER,

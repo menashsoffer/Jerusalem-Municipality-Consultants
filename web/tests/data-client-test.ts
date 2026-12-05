@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
 import { DataClient, DataError } from '../src/data/client.ts';
-import { requestBody } from './catalog-fixture.ts';
 
 function api(fetcher: typeof fetch): DataClient {
   const pause = () => Promise.resolve();
@@ -180,16 +179,6 @@ it('reads every page of a long list and orders profiles by user', async () => {
   });
   assert.equal((await client.list('profiles')).length, 502);
   assert.deepEqual(offsets, ['0', '500']);
-});
-
-it('returns the id of a supplier write and rejects any other answer', async () => {
-  const saved = api((_input, init) => {
-    assert.deepEqual(requestBody(init), { payload: { a: '1' } });
-    return Promise.resolve(Response.json('id-1'));
-  });
-  assert.equal(await saved.supplierWrite('save_supplier_membership', { a: '1' }), 'id-1');
-  const odd = api(() => Promise.resolve(Response.json({ id: 1 })));
-  await assert.rejects(odd.supplierWrite('save_supplier_membership', {}), DataError);
 });
 
 it('confirms an update or a delete only when rows came back', async () => {

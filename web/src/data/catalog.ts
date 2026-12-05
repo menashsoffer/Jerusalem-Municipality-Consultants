@@ -54,7 +54,7 @@ export interface CatalogData {
   fieldCategories: Pick<Row<'registry_field_categories'>, 'registry_field_id' | 'category_id'>[];
   categories: Pick<Row<'categories'>, 'id' | 'name' | 'parent_id'>[];
   units: Pick<Row<'org_units'>, 'id' | 'name'>[];
-  /** Kinds of current contact details per supplier; the values come from supplier_detail. */
+  /** Kinds of current contact details per supplier; the values come from api/suppliers/detail. */
   contactKinds: { supplier_id: string; kind: string }[];
   documents: Pick<Row<'source_documents'>, 'id' | 'url'>[];
   /** Stored company, nonprofit and VAT dealer numbers the caller may see, for search. */

@@ -69,7 +69,9 @@ describe('new catalog respects database visibility', () => {
       // The catalog carries only the kinds; values come with the supplier's details.
       assert.deepEqual(buildCatalog(cached)[0]?.contactKinds, ['phone']);
       assert.equal(JSON.stringify(cached).includes('0502222222'), false);
-      const detail = await supplierDetail(client, cached, SUPPLIER);
+      const detail = await supplierDetail(cached, SUPPLIER, (id) =>
+        client.rpc('supplier_detail', { supplier_id: id }),
+      );
       assert.deepEqual(
         detail.contacts.map((contact) => contact.value),
         ['0502222222'],

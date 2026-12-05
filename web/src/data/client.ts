@@ -116,7 +116,6 @@ const READ_RPCS: ReadonlySet<string> = new Set([
   'load_control',
   'addresses_to_check',
   'admin_overview',
-  'supplier_detail',
   'catalog_snapshot',
 ]);
 
@@ -193,18 +192,6 @@ export class DataClient {
     return this.request(`rpc/${name}`, init, READ_RPCS.has(name)).catch((error: unknown) => {
       throw tagRequest(error, name);
     });
-  }
-
-  async supplierWrite(
-    name: 'save_supplier_membership',
-    payload: Record<string, unknown>,
-  ): Promise<string> {
-    const result = await this.request(`rpc/${name}`, {
-      method: 'POST',
-      body: JSON.stringify({ payload }),
-    });
-    if (typeof result !== 'string') throw new DataError(0);
-    return result;
   }
 
   async list<T extends Resource>(
