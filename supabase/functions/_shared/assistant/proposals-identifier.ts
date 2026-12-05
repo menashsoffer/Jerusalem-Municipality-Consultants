@@ -8,7 +8,7 @@ export const PROPOSE_IDENTIFIER = 'propose_identifier_decision';
 
 /** The call the site makes after the user's click. */
 export const IDENTIFIER_COVERS: Covers = {
-  [PROPOSE_IDENTIFIER]: { rpc: ['decide_identifier_candidate'], api: [] },
+  [PROPOSE_IDENTIFIER]: { rpc: [], api: ['admin-queues/identifier-candidates/decide'] },
 };
 
 export const IDENTIFIER_TOOL: ToolDefinition = {
