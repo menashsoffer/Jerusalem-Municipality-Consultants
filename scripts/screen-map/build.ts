@@ -12,6 +12,7 @@ import {
   visitedPaths,
 } from './sources.ts';
 import type { Runtime } from './aria.ts';
+import { assistantField, type AssistantField, type Covers } from './assistant.ts';
 
 /** Reads the repository; paths are relative to its root, with forward slashes. */
 export interface Repo {
@@ -39,6 +40,8 @@ export interface Screen extends Omit<RouteSource, 'roles' | 'redirectsFrom'> {
   links: string[];
   dynamicLinks: number;
   server: { rpc: string[]; api: string[] };
+  /** Which of the server calls the site assistant also covers (screen-map spec, 2.1). */
+  assistant: AssistantField;
   tests: { e2e: string[]; unit: string[] };
   spec: string[];
   /** Controls from the screen checks' accessibility trees; null when no check opens it. */
@@ -115,6 +118,7 @@ interface Context {
   e2e: Map<string, string[]>;
   specs: Map<string, string[]>;
   trees: ReadonlyMap<string, Runtime>;
+  covers: Covers;
 }
 
 function screenFor(route: RouteSource, ctx: Context): Screen {
@@ -125,6 +129,7 @@ function screenFor(route: RouteSource, ctx: Context): Screen {
   const dataSources = dataImports(files, repo).map((f) => repo.read(f));
   const targets = sources.flatMap(linkPaths).map(match);
   const unitTests = scanned.endsWith('.tsx') ? [] : repo.list(scanned).filter(isUnitTest);
+  const server = merge([...sources, ...dataSources].map(serverCalls));
   return {
     ...route,
     roles: route.roles ? ['admin', ...route.roles] : 'any',
@@ -132,7 +137,8 @@ function screenFor(route: RouteSource, ctx: Context): Screen {
     scanned,
     links: [...new Set(targets.filter((id) => id && id !== route.id) as string[])].sort(),
     dynamicLinks: sources.reduce((n, s) => n + dynamicLinkCount(s), 0),
-    server: merge([...sources, ...dataSources].map(serverCalls)),
+    server,
+    assistant: assistantField(server, ctx.covers),
     tests: { e2e: ctx.e2e.get(route.id) ?? [], unit: [...new Set(unitTests.map(dirname))] },
     spec: ctx.specs.get(route.id) ?? [],
     runtime: ctx.trees.get(route.id) ?? null,
@@ -147,11 +153,12 @@ function isUnitTest(file: string): boolean {
 export function buildMap(
   routes: readonly RouteSource[],
   repo: Repo,
-  trees: ReadonlyMap<string, Runtime> = new Map(),
+  extra: { trees?: ReadonlyMap<string, Runtime>; covers?: Covers } = {},
 ): ScreenMap {
+  const { trees = new Map<string, Runtime>(), covers = {} } = extra;
   const match = matcherFor(routes);
   const specs = specIndex(repo, match);
-  const ctx: Context = { repo, match, e2e: e2eIndex(repo, match), specs, trees };
+  const ctx: Context = { repo, match, e2e: e2eIndex(repo, match), specs, trees, covers };
   const ids = new Set(routes.map((r) => r.id));
   const states = Object.fromEntries(
     [...trees].filter(([name]) => !ids.has(name)).sort(([a], [b]) => a.localeCompare(b)),

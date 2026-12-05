@@ -2,7 +2,13 @@
 // createSchema (a test keeps the two in step): the assistant code has no npm dependencies, so
 // the eval scripts run it with plain node. Nothing is written here; the site sends it as the
 // user after the click on "אישור".
+import type { Covers } from './coverage.ts';
 import type { ToolDefinition } from './tools.ts';
+
+/** The call the site makes after the user's click. */
+export const ENGAGEMENT_COVERS: Covers = {
+  propose_engagement_request: { rpc: [], api: ['engagements/create'] },
+};
 
 export const PROPOSE_ENGAGEMENT = 'propose_engagement_request';
 

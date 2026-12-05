@@ -6,6 +6,7 @@ import { join, normalize } from 'node:path/posix';
 
 import { buildMap, type Repo, type RouteSource } from './build.ts';
 import { runtimeLayer } from './aria.ts';
+import { TOOL_COVERS } from '../../supabase/functions/_shared/assistant/coverage.ts';
 import { routeTable } from './sources.ts';
 
 const OUT = 'documentation/screen-map/screen-map.json';
@@ -88,9 +89,14 @@ const trees = repo
   .list(TREES)
   .filter((path) => path.endsWith('.aria.yml'))
   .map((path) => ({ path, text: repo.read(path) }));
-const map = buildMap(routes, repo, runtimeLayer(trees));
+const map = buildMap(routes, repo, {
+  trees: runtimeLayer(trees),
+  covers: TOOL_COVERS,
+});
 problems.push(...map.problems);
-const about = 'documentation/screen-map-spec-he.md';
+const about =
+  'See documentation/screen-map-spec-he.md. Each screen has an assistant field: the server ' +
+  'calls the site assistant covers (with tool names) and those it does not.';
 const text = `${JSON.stringify({ about, screens: map.screens, states: map.states }, null, 2)}\n`;
 
 if (process.argv.includes('--check')) {

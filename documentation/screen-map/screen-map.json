@@ -1,5 +1,5 @@
 {
-  "about": "documentation/screen-map-spec-he.md",
+  "about": "See documentation/screen-map-spec-he.md. Each screen has an assistant field: the server calls the site assistant covers (with tool names) and those it does not.",
   "screens": [
     {
       "id": "home",
@@ -25,6 +25,23 @@
           "record_search"
         ],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "home_overview": [
+              "home_overview",
+              "waiting_for_me"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "record_search"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -254,6 +271,38 @@
         ],
         "api": []
       },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "catalog_snapshot": [
+              "search_suppliers"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "cancel_supplier_change",
+            "portal_accept_invite",
+            "portal_answer_approach",
+            "portal_approaches",
+            "portal_cancel_invite",
+            "portal_changes",
+            "portal_documents",
+            "portal_find_supplier",
+            "portal_invite_member",
+            "portal_me",
+            "portal_members",
+            "portal_propose_change",
+            "portal_remove_member",
+            "portal_request_link",
+            "portal_save_document",
+            "portal_supplier",
+            "portal_withdraw_answer"
+          ],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [
           "e2e/tests/approach-test.ts"
@@ -282,6 +331,16 @@
       "server": {
         "rpc": [],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -355,6 +414,26 @@
           "record_search"
         ],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "catalog_snapshot": [
+              "search_suppliers"
+            ],
+            "home_overview": [
+              "home_overview",
+              "waiting_for_me"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "record_search"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -473,6 +552,33 @@
           "suppliers/status",
           "suppliers/submit-change"
         ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "supplier_detail": [
+              "supplier_detail"
+            ]
+          },
+          "api": {
+            "engagements/create": [
+              "propose_engagement_request"
+            ]
+          }
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "supplier-accounts/area",
+            "supplier-accounts/invite",
+            "supplier-accounts/revoke",
+            "suppliers/cancel-change",
+            "suppliers/check-change",
+            "suppliers/decide-change",
+            "suppliers/status",
+            "suppliers/submit-change"
+          ]
+        }
       },
       "tests": {
         "e2e": [
@@ -654,6 +760,33 @@
           "suppliers/submit-change"
         ]
       },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "supplier_detail": [
+              "supplier_detail"
+            ]
+          },
+          "api": {
+            "engagements/create": [
+              "propose_engagement_request"
+            ]
+          }
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "supplier-accounts/area",
+            "supplier-accounts/invite",
+            "supplier-accounts/revoke",
+            "suppliers/cancel-change",
+            "suppliers/check-change",
+            "suppliers/decide-change",
+            "suppliers/status",
+            "suppliers/submit-change"
+          ]
+        }
+      },
       "tests": {
         "e2e": [
           "e2e/screens/screens-test.ts"
@@ -688,6 +821,18 @@
           "admin-queues/identifier-candidates/decide"
         ]
       },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "decide_category_request"
+          ],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -719,6 +864,20 @@
         "api": [
           "admin-queues/identifier-candidates/decide"
         ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "decide_identifier_candidate",
+            "decide_kind_suggestion",
+            "suggest_supplier_kinds"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -805,6 +964,21 @@
           "admin_overview"
         ],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "admin_overview": [
+              "admin_overview",
+              "waiting_for_me"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -1000,6 +1174,33 @@
           "engagements/update"
         ]
       },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "supplier_detail": [
+              "supplier_detail"
+            ]
+          },
+          "api": {
+            "engagements/create": [
+              "propose_engagement_request"
+            ]
+          }
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "approaches/answer",
+            "approaches/award",
+            "approaches/extend",
+            "approaches/last",
+            "approaches/list",
+            "approaches/record",
+            "engagements/cancel",
+            "engagements/update"
+          ]
+        }
+      },
       "tests": {
         "e2e": [
           "e2e/screens/screens-test.ts",
@@ -1092,6 +1293,20 @@
         ],
         "api": []
       },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "addresses_to_check": [
+              "addresses_to_check"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -1118,6 +1333,16 @@
       "server": {
         "rpc": [],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [],
@@ -1156,6 +1381,21 @@
         ],
         "api": []
       },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "decide_membership",
+            "registry_review",
+            "registry_reviews",
+            "set_registry_validity"
+          ],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -1185,6 +1425,20 @@
           "load_control"
         ],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "load_control": [
+              "load_control"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [],
@@ -1220,6 +1474,22 @@
           "access/grants/revoke",
           "access/profiles/decide"
         ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "approve_profile",
+            "decide_access_change",
+            "decide_profile",
+            "grant_role",
+            "revoke_role"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -1258,6 +1528,22 @@
           "supplier-accounts/revoke"
         ]
       },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "supplier-accounts/decide",
+            "supplier-accounts/documents/decide",
+            "supplier-accounts/documents/queue",
+            "supplier-accounts/link-queue",
+            "supplier-accounts/revoke"
+          ]
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -1287,6 +1573,18 @@
           "admin-queues/identifier-candidates/decide",
           "admin-queues/threshold-proposals/decide"
         ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "decide_threshold_proposal"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [
@@ -1325,6 +1623,20 @@
         ],
         "api": []
       },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "apply_import_batch",
+            "decide_import_rows",
+            "stage_excel_import"
+          ],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -1355,6 +1667,18 @@
           "usage_summary"
         ],
         "api": []
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "usage_summary"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [],
@@ -1387,6 +1711,18 @@
         ],
         "api": []
       },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "error_cases"
+          ],
+          "api": []
+        }
+      },
       "tests": {
         "e2e": [],
         "unit": [
@@ -1418,6 +1754,23 @@
         "api": [
           "access/changes/cancel"
         ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {
+            "catalog_snapshot": [
+              "search_suppliers"
+            ]
+          },
+          "api": {}
+        },
+        "missing": {
+          "rpc": [
+            "cancel_access_change",
+            "request_access_change"
+          ],
+          "api": []
+        }
       },
       "tests": {
         "e2e": [

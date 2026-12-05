@@ -1,5 +1,6 @@
 import type { ServerEnv } from '../http/env.ts';
 import { rest } from '../http/rest.ts';
+import type { Covers } from './coverage.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
 import { planRead, TOOLS_READ } from './tools-read.ts';
 import { searchSuppliers } from './supplier-search.ts';
@@ -27,6 +28,13 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const NO_DATA = 'הנתונים אינם זמינים למשתמש הזה';
 const FAILED = 'קריאת הנתונים נכשלה';
 const BAD_INPUT = 'כלי לא מוכר או קלט לא תקין';
+
+/** Server calls of the tools below; kept out of ToolDefinition, which goes to the model. */
+export const BASE_COVERS: Covers = {
+  search_suppliers: { rpc: ['catalog_snapshot'], api: [] },
+  supplier_detail: { rpc: ['supplier_detail'], api: [] },
+  home_overview: { rpc: ['home_overview'], api: [] },
+};
 
 export const TOOLS: readonly ToolDefinition[] = [
   {
