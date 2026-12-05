@@ -686,10 +686,11 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "decide_category_request"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "admin-queues/category-requests/decide",
+          "admin-queues/identifier-candidates/decide"
+        ]
       },
       "tests": {
         "e2e": [],
@@ -716,11 +717,12 @@
       "dynamicLinks": 0,
       "server": {
         "rpc": [
-          "decide_identifier_candidate",
           "decide_kind_suggestion",
           "suggest_supplier_kinds"
         ],
-        "api": []
+        "api": [
+          "admin-queues/identifier-candidates/decide"
+        ]
       },
       "tests": {
         "e2e": [
@@ -1216,13 +1218,14 @@
       "dynamicLinks": 0,
       "server": {
         "rpc": [
-          "approve_profile",
-          "decide_access_change",
-          "decide_profile",
-          "grant_role",
-          "revoke_role"
+          "approve_profile"
         ],
-        "api": []
+        "api": [
+          "access/changes/decide",
+          "access/grants",
+          "access/grants/revoke",
+          "access/profiles/decide"
+        ]
       },
       "tests": {
         "e2e": [
@@ -1285,10 +1288,11 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "decide_threshold_proposal"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "admin-queues/identifier-candidates/decide",
+          "admin-queues/threshold-proposals/decide"
+        ]
       },
       "tests": {
         "e2e": [
@@ -1414,11 +1418,12 @@
       "dynamicLinks": 0,
       "server": {
         "rpc": [
-          "cancel_access_change",
           "catalog_snapshot",
           "request_access_change"
         ],
-        "api": []
+        "api": [
+          "access/changes/cancel"
+        ]
       },
       "tests": {
         "e2e": [

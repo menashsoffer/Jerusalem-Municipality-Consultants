@@ -6,7 +6,7 @@ import { ThresholdsPage } from '../thresholds-page.tsx';
 import * as api from '../api/proposals.ts';
 import * as dates from '../../../lib/dates.ts';
 import { DataError } from '../../../data/client.ts';
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 const proposal: api.Proposal = {
   id: 'proposal-1',
   valid_from: '2026-11-16',
@@ -52,7 +52,7 @@ function page(proposals: api.Proposal[] = [proposal], thresholds = [threshold]) 
 }
 /** The real decideProposal runs against a stubbed database that empties the list. */
 function decideInDatabase(data: { proposals: api.Proposal[] }, outcome: unknown = null) {
-  return vi.spyOn(rpc, 'rpc').mockImplementation(() => {
+  return vi.spyOn(apiModule, 'api').mockImplementation(() => {
     data.proposals = [];
     return outcome instanceof Error ? Promise.reject(outcome) : Promise.resolve(outcome);
   });
@@ -63,8 +63,10 @@ function expectSent(
   note: string | null,
 ) {
   expect(decide).toHaveBeenCalledWith(
-    'decide_threshold_proposal',
-    { proposal: 'proposal-1', approve, note },
+    {
+      path: 'admin-queues/threshold-proposals/decide',
+      body: { proposal: 'proposal-1', approve, note },
+    },
     expect.anything(),
   );
 }

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type * as RpcModule from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import * as snapshot from '../../../data/snapshot.ts';
 import * as site from '../../../data/site.ts';
@@ -15,6 +16,7 @@ import {
 } from '../api/account.ts';
 import type { ChangeRequest } from '../api/account.ts';
 
+vi.mock('../../../data/api.ts', () => ({ api: vi.fn(() => Promise.resolve(null)) }));
 vi.mock('../../../data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   rows: vi.fn(() => Promise.resolve([])),
@@ -146,7 +148,7 @@ describe('account writes', () => {
       },
     ]);
   });
-  it('asks for details and cancels through the database functions', async () => {
+  it('asks for details through the database and cancels through the api', async () => {
     await askDetails({ phone: '02-6297777' }, 'מספר חדש');
     await cancelChange('c1');
     expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call.slice(0, 2))).toEqual([
@@ -154,8 +156,11 @@ describe('account writes', () => {
         'request_access_change',
         { change_kind: 'details', why: 'מספר חדש', new_details: { phone: '02-6297777' } },
       ],
-      ['cancel_access_change', { request_id: 'c1' }],
     ]);
+    expect(vi.mocked(apiModule.api).mock.calls[0]?.[0]).toEqual({
+      path: 'access/changes/cancel',
+      body: { request: 'c1' },
+    });
   });
 });
 

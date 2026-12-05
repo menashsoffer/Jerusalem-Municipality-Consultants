@@ -1,4 +1,6 @@
-import { identity, rows, rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { decidedSchema } from '../../../data/identifier-decision.ts';
+import { identity, rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { requestSchema, parseDecision, type DecisionField } from '../model/decision.ts';
 import { errorText } from '../../../data/errors.ts';
@@ -41,7 +43,9 @@ export async function decideRequest(id: string, form: FormData): Promise<Decisio
   if ('error' in decision)
     return { ...INITIAL_DECISION, field: { [decision.field]: decision.error } };
   try {
-    await rpc('decide_category_request', { request_id: id, ...decision }, z.string().nullable());
+    const { decision: choice, note, category_id: category } = decision;
+    const body = { request: id, decision: choice, note, category };
+    await api({ path: 'admin-queues/category-requests/decide', body }, decidedSchema);
   } catch (error) {
     // 404: another administrator already decided the request.
     if (error instanceof DataError && error.status === 404) {
