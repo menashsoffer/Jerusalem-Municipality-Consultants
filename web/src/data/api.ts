@@ -33,7 +33,15 @@ export type ApiPath =
   | 'supplier-accounts/area'
   | 'supplier-accounts/link-queue'
   | 'supplier-accounts/documents/queue'
-  | 'supplier-accounts/documents/decide';
+  | 'supplier-accounts/documents/decide'
+  | 'admin-queues/identifier-candidates/decide'
+  | 'admin-queues/threshold-proposals/decide'
+  | 'admin-queues/category-requests/decide'
+  | 'access/profiles/decide'
+  | 'access/grants'
+  | 'access/grants/revoke'
+  | 'access/changes/decide'
+  | 'access/changes/cancel';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([

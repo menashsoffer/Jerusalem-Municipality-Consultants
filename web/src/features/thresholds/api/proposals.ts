@@ -1,4 +1,6 @@
-import { rows, rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { decidedSchema } from '../../../data/identifier-decision.ts';
+import { rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { DataError } from '../../../data/client.ts';
 import { invalidate } from '../../../data/screen-data.ts';
@@ -35,22 +37,15 @@ export async function loadProposals() {
   ]);
   return { proposals, thresholds };
 }
-const decided = z.string().nullable();
-/** A rejection carries its reason. 404 is either "already decided" or, before migration
- * 20261118040000 reaches the database, a function without the note: one retry without it
- * tells the two apart (the retry fails again with 404 when it was already decided). */
+/** A rejection carries its reason. 404 means another admin decided it already: the list on
+ * screen is out of date then too, so it is refreshed before the error is shown. */
 export async function decideProposal(id: string, approve: boolean, note: string | null = null) {
   try {
-    await rpc('decide_threshold_proposal', { proposal: id, approve, note }, decided);
+    const body = { proposal: id, approve, note };
+    await api({ path: 'admin-queues/threshold-proposals/decide', body }, decidedSchema);
   } catch (error) {
-    if (!(error instanceof DataError && error.status === 404)) throw error;
-    try {
-      await rpc('decide_threshold_proposal', { proposal: id, approve }, decided);
-    } finally {
-      // Decided here or by another admin: either way the list on screen is out of date.
-      await invalidate(PROPOSALS_KEY);
-    }
-    return;
+    if (error instanceof DataError && error.status === 404) await invalidate(PROPOSALS_KEY);
+    throw error;
   }
   await invalidate(PROPOSALS_KEY);
 }

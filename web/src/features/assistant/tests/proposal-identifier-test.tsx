@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
+import * as apiModule from '../../../data/api.ts';
 import * as rpcModule from '../../../data/rpc.ts';
 import type * as RpcModule from '../../../data/rpc.ts';
 import type * as SiteModule from '../../../data/site.ts';
@@ -18,6 +19,7 @@ vi.mock('../../../data/rpc.ts', async (original) => ({
   rows: vi.fn(() => Promise.resolve(FACTS)),
   rpc: vi.fn(() => Promise.resolve(null)),
 }));
+vi.mock('../../../data/api.ts', () => ({ api: vi.fn(() => Promise.resolve({ id: null })) }));
 vi.mock('../../../data/site.ts', async (original) => ({
   ...(await original<typeof SiteModule>()),
   loadSnapshot: vi.fn(() => Promise.resolve(null)),
@@ -35,7 +37,7 @@ const make = (accept: boolean): Proposal => ({
 
 afterEach(cleanup);
 beforeEach(() => {
-  vi.mocked(rpcModule.rpc).mockClear();
+  vi.mocked(apiModule.api).mockClear();
   vi.mocked(rpcModule.rows).mockClear();
 });
 
@@ -44,7 +46,7 @@ describe('identifier decision card', () => {
     render(<ProposalCard proposal={make(true)} />);
     expect(await screen.findByText('אלפא בע"מ')).toBeTruthy();
     expect(screen.getByText('514000001').getAttribute('dir')).toBe('ltr');
-    expect(rpcModule.rpc).not.toHaveBeenCalled();
+    expect(apiModule.api).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -57,16 +59,16 @@ describe('identifier decision card', () => {
     fireEvent.click(confirm);
     fireEvent.click(confirm);
     await screen.findByText(message);
-    expect(rpcModule.rpc).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(rpcModule.rpc).mock.calls[0]?.slice(0, 2)).toEqual([
-      'decide_identifier_candidate',
-      { candidate: ID, accept },
-    ]);
+    expect(apiModule.api).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(apiModule.api).mock.calls[0]?.[0]).toEqual({
+      path: 'admin-queues/identifier-candidates/decide',
+      body: { candidate: ID, accept },
+    });
   });
 
   it('shows the refusal for a role without permission', async () => {
     const refused = new DataError(403);
-    vi.mocked(rpcModule.rpc).mockRejectedValueOnce(refused);
+    vi.mocked(apiModule.api).mockRejectedValueOnce(refused);
     render(<ProposalCard proposal={make(true)} />);
     await screen.findByText('אלפא בע"מ');
     fireEvent.click(screen.getByRole('button', { name: 'אישור' }));
@@ -86,7 +88,7 @@ describe('identifier decision card', () => {
     const confirm = screen.getByRole('button', { name: 'אישור' });
     expect((confirm as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(confirm);
-    expect(rpcModule.rpc).not.toHaveBeenCalled();
+    expect(apiModule.api).not.toHaveBeenCalled();
     release(FACTS);
     await screen.findByText('אלפא בע"מ');
     expect((confirm as HTMLButtonElement).disabled).toBe(false);
