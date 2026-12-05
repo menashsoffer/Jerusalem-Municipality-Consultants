@@ -29,6 +29,7 @@ const SQL_STATUS: Readonly<Record<string, number>> = {
   '42501': 403,
   P0002: 404,
   '23505': 409,
+  '54000': 429,
 };
 
 const SERVER: Failure = { status: 500, code: 'server', message: 'system' };
