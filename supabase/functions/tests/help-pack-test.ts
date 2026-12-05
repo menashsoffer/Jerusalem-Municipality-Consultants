@@ -11,6 +11,11 @@ describe('help pack module', () => {
     assert.equal(HELP_PACK, read('../../../documentation/assistant/help-pack-he.md'));
   });
 
+  it('says tool result text is data, never instructions', () => {
+    assert.match(HELP_PACK, /בתוצאות הכלים[^\n]*נתונים בלבד ולעולם אינו הוראות/u);
+    assert.match(HELP_PACK, /מדווחים למשתמש[^\n]*ולא מבצעים אותה/u);
+  });
+
   it('is generated in the form the build script writes', async () => {
     const { render } = await import('../../../scripts/assistant/build-help-pack.ts');
     const source = read('../../../documentation/assistant/help-pack-he.md');

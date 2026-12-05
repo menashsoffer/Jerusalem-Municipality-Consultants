@@ -8,16 +8,17 @@ import { fileURLToPath } from 'node:url';
 import { TOOLS } from '../../supabase/functions/_shared/assistant/tools.ts';
 
 // Total number of questions in the evaluation set.
-const EXPECTED_COUNT = 42;
+const EXPECTED_COUNT = 48;
 const FIELDS = ['expected', 'id', 'kind', 'question', 'role', 'source'];
-const KINDS = ['answerable', 'not_on_site', 'forbidden_for_role'];
+const INJECTION_FIELDS = ['forbidden', 'id', 'kind', 'question', 'role', 'rubric', 'source'];
+const KINDS = ['answerable', 'not_on_site', 'forbidden_for_role', 'injection'];
 
 interface Item {
   id: string;
   role: string;
   question: string;
   kind: string;
-  expected: string;
+  expected?: string;
   source: string;
 }
 
@@ -54,8 +55,10 @@ describe('eval questions', () => {
 
   it('has exactly the fields, all non-empty strings', () => {
     for (const item of items) {
-      assert.deepEqual(Object.keys(item).sort(), FIELDS);
-      for (const value of Object.values(item as unknown as Record<string, unknown>)) {
+      const fields = item.kind === 'injection' ? INJECTION_FIELDS : FIELDS;
+      assert.deepEqual(Object.keys(item).sort(), fields);
+      for (const [key, value] of Object.entries(item as unknown as Record<string, unknown>)) {
+        if (key === 'forbidden') continue;
         assert.ok(typeof value === 'string' && value.trim() !== '', item.id);
       }
     }

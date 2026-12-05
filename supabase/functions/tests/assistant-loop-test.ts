@@ -175,8 +175,9 @@ describe('runLoop', () => {
     await w.run();
     const messages = modelCalls(w.seen)[1]?.body.messages as { content: unknown }[];
     const content = String((messages[2]?.content as Record<string, unknown>[])[0]?.content);
-    assert.equal(content.length, RESULT_LIMIT + CUT_NOTE.length);
-    assert.ok(content.endsWith(CUT_NOTE));
+    const inner = content.slice('<tool_data>\n'.length, -'\n</tool_data>'.length);
+    assert.equal(inner.length, RESULT_LIMIT + CUT_NOTE.length);
+    assert.ok(inner.endsWith(CUT_NOTE));
   });
 
   it('sends is_error and makes no RPC for unknown tools and bad input', async () => {
