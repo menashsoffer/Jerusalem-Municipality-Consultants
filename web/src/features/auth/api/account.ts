@@ -1,3 +1,4 @@
+import { api } from '../../../data/api.ts';
 import { insertProfile, rows, rpc, sessionToken, type Identity } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { tokenEmail } from '../../../data/snapshot.ts';
@@ -120,5 +121,5 @@ export async function askChange(input: ChangeInput): Promise<void> {
 }
 
 export async function cancelChange(id: string): Promise<void> {
-  await rpc('cancel_access_change', { request_id: id }, z.null());
+  await api({ path: 'access/changes/cancel', body: { request: id } }, z.null());
 }

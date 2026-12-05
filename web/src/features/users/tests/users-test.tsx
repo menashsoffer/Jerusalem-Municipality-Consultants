@@ -6,6 +6,7 @@ import { UsersPage } from '../users-page.tsx';
 import * as api from '../api/users.ts';
 import * as changes from '../api/changes.ts';
 import { DataError } from '../../../data/client.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 const target: api.Profile = {
   user_id: 'target',
@@ -64,6 +65,14 @@ function database(value: ReturnType<typeof data>, change: () => void) {
     return Promise.resolve(null);
   });
 }
+/** The same, for a write that goes through the api function. */
+function apiDatabase(value: ReturnType<typeof data>, change: () => void) {
+  vi.spyOn(api, 'loadUsers').mockImplementation(() => Promise.resolve(value));
+  return vi.spyOn(apiModule, 'api').mockImplementation(() => {
+    change();
+    return Promise.resolve(null);
+  });
+}
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
     this.open = true;
@@ -94,7 +103,7 @@ describe('pending change requests', () => {
   it('shows what changes and why, and approves it', async () => {
     const value = { ...data(), changes: [CHANGE] };
     page(value);
-    const decide = database(value, () => {
+    const decide = apiDatabase(value, () => {
       value.changes = [];
     });
     const card = await screen.findByRole('article', { name: /עדכון פרטים: תפקיד בעירייה/ });
@@ -102,8 +111,7 @@ describe('pending change requests', () => {
     expect(within(card).getByText(/הסיבה: קיבלתי קידום/)).toBeDefined();
     await userEvent.click(within(card).getByRole('button', { name: 'אישור' }));
     expect(decide).toHaveBeenCalledWith(
-      'decide_access_change',
-      { request_id: 'c1', approve: true, note: null },
+      { path: 'access/changes/decide', body: { request: 'c1', approve: true, note: null } },
       expect.anything(),
     );
     expect(await screen.findByRole('heading', { name: 'אין בקשות שינוי ממתינות' })).toBeDefined();
@@ -241,7 +249,7 @@ describe('users and roles', () => {
     const value = data();
     value.grants = [ADMIN_GRANT];
     page(value);
-    const remove = database(value, () => {
+    const remove = apiDatabase(value, () => {
       value.grants = [];
     });
     await userEvent.click(await screen.findByRole('link', { name: /משתמשים/ }));
@@ -251,7 +259,10 @@ describe('users and roles', () => {
     expect(remove).not.toHaveBeenCalled();
     expect(screen.getByText('להסיר את התפקיד צופה · יחידה א ממנהל לדוגמה?')).toBeDefined();
     await userEvent.click(screen.getByRole('button', { name: 'הסרת התפקיד' }));
-    expect(remove).toHaveBeenCalledWith('revoke_role', { grant_id: 'grant' }, expect.anything());
+    expect(remove).toHaveBeenCalledWith(
+      { path: 'access/grants/revoke', body: { grant: 'grant' } },
+      expect.anything(),
+    );
     expect(await screen.findByText('אין תפקיד')).toBeDefined();
   });
 });

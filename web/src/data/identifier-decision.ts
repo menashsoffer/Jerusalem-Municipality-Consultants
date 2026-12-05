@@ -1,11 +1,13 @@
 // Deciding a supplier identifier candidate, shared by the identifiers screen and the assistant's
 // proposal card so both make the same call (the later move behind the api function changes here).
-import { rows, rpc } from './rpc.ts';
+import { api } from './api.ts';
+import { rows } from './rpc.ts';
 import { z } from './zod.ts';
 
-/** Runs the database function as the caller; it refuses anyone who may not decide. */
+/** Decides through the api function as the caller; it refuses anyone who may not decide. */
 export async function decideIdentifier(candidate: string, accept: boolean): Promise<void> {
-  await rpc('decide_identifier_candidate', { candidate, accept }, z.string().nullable());
+  const body = { candidate, accept };
+  await api({ path: 'admin-queues/identifier-candidates/decide', body }, decidedSchema);
 }
 
 /** A request for saveAndRefresh. */
@@ -13,6 +15,9 @@ export const decideIdentifierRequest = (candidate: string, accept: boolean) => a
   await decideIdentifier(candidate, accept);
   return '';
 };
+
+/** The id the decision made, or null. */
+export const decidedSchema = z.object({ id: z.string().nullable() });
 
 const factsSchema = z.array(
   z.object({

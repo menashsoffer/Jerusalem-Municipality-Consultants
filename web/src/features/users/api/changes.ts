@@ -1,6 +1,7 @@
 import { invalidate } from '../../../data/screen-data.ts';
 import { USERS_KEY } from './users.ts';
-import { rows, rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { changeSchema, type ChangeRequest } from '../../../data/access-changes.ts';
 
@@ -22,6 +23,7 @@ export async function loadChanges(me: string): Promise<PendingChange[] | null> {
 }
 
 export async function decideChange(id: string, approve: boolean, note: string): Promise<void> {
-  await rpc('decide_access_change', { request_id: id, approve, note: note || null }, z.null());
+  const body = { request: id, approve, note: note || null };
+  await api({ path: 'access/changes/decide', body }, z.null());
   await invalidate(USERS_KEY);
 }

@@ -1,4 +1,5 @@
 import { DataError } from '../../../data/client.ts';
+import { api } from '../../../data/api.ts';
 import { identity, rows, rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { loadChanges } from './changes.ts';
@@ -46,11 +47,12 @@ export async function reviewProfile(
   decision: 'active' | 'rejected',
   note: string,
 ): Promise<void> {
-  await rpc('decide_profile', { target_user: userId, decision, note: note || null }, z.null());
+  const body = { user: userId, decision, note: note || null };
+  await api({ path: 'access/profiles/decide', body }, z.null());
   await changed();
 }
 export async function removeGrant(id: string): Promise<void> {
-  await rpc('revoke_role', { grant_id: id }, z.null());
+  await api({ path: 'access/grants/revoke', body: { grant: id } }, z.null());
   await changed();
 }
 export const grantInputSchema = z.object({
@@ -60,7 +62,8 @@ export const grantInputSchema = z.object({
 });
 export type GrantInput = z.infer<typeof grantInputSchema>;
 export async function addGrant(input: GrantInput): Promise<void> {
-  await rpc('grant_role', input, z.string());
+  const body = { user: input.target_user, role: input.wanted_role, unit: input.target_unit };
+  await api({ path: 'access/grants', body }, z.object({ grant_id: z.string() }));
   await changed();
 }
 
