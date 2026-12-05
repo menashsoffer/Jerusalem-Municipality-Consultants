@@ -45,19 +45,37 @@ export type Candidate = NonNullable<Awaited<ReturnType<typeof pendingCandidate>>
 export type Proposal = NonNullable<Awaited<ReturnType<typeof pendingProposal>>>;
 export type Request = NonNullable<Awaited<ReturnType<typeof pendingRequest>>>;
 
-/** A duplicate number raises 23505, which the answer maps to 409. */
+/**
+ * A duplicate number raises 23505, which the answer maps to 409. The row is copied inside SQL:
+ * a JavaScript Date keeps milliseconds only, and check_registry needs checked_at to equal the
+ * candidate's found_at to the microsecond.
+ */
 export async function insertIdentifier(db: Db, c: Candidate): Promise<string> {
   const row = await db
     .insertInto('supplier_identifiers')
-    .values({
-      supplier_id: c.supplier_id,
-      scheme: c.scheme,
-      value: c.value,
-      source: c.source,
-      registrar_name: c.registrar_name,
-      registrar_status: c.registrar_status,
-      checked_at: c.found_at,
-    })
+    .columns([
+      'supplier_id',
+      'scheme',
+      'value',
+      'source',
+      'registrar_name',
+      'registrar_status',
+      'checked_at',
+    ])
+    .expression(
+      db
+        .selectFrom('identifier_candidates')
+        .select([
+          'supplier_id',
+          'scheme',
+          'value',
+          'source',
+          'registrar_name',
+          'registrar_status',
+          'found_at',
+        ])
+        .where('id', '=', c.id),
+    )
     .returning('id')
     .executeTakeFirstOrThrow();
   return row.id;
