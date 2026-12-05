@@ -89,6 +89,20 @@ describe('identifier candidate decisions match the SQL function', () => {
     assert.equal((await row(b))?.status, 'pending');
   });
 
+  // Production found_at has microseconds; a copy through a JavaScript Date lost them and the
+  // registry trigger refused the accept with 42501 (5.12.2026).
+  it('accepts a candidate found at a time with microseconds', async () => {
+    const id = await candidate();
+    await h.pg.query(
+      `update public.identifier_candidates set found_at = '2026-12-01 10:00:00.123456+00'
+      where id = $1`,
+      [id],
+    );
+    assert.equal(await route(USERS.admin, id, true), 'ok');
+    const decided = await row(id);
+    assert.deepEqual([decided?.status, decided?.checked_at_kept], ['accepted', true]);
+  });
+
   it('returns the new identifier id, or null for a dismissal', async () => {
     const [accepted, dismissed] = [await candidate(), await candidate()];
     const call = async (id: string, accept: boolean) => {
