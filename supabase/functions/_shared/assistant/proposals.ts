@@ -25,7 +25,7 @@ export const MAX_PROPOSALS = 3;
 
 /** The call the site makes after the user's click, per proposal tool. */
 export const PROPOSAL_COVERS: Covers = {
-  [PROPOSE_STATUS]: { rpc: ['set_supplier_status'], api: [] },
+  [PROPOSE_STATUS]: { rpc: [], api: ['suppliers/status'] },
   ...ENGAGEMENT_COVERS,
 };
 
