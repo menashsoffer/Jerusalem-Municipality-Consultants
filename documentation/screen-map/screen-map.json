@@ -555,11 +555,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "supplier_detail": [
-              "supplier_detail"
-            ]
-          },
+          "rpc": {},
           "api": {
             "engagements/create": [
               "propose_engagement_request"
@@ -764,11 +760,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "supplier_detail": [
-              "supplier_detail"
-            ]
-          },
+          "rpc": {},
           "api": {
             "engagements/create": [
               "propose_engagement_request"
@@ -1187,11 +1179,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "supplier_detail": [
-              "supplier_detail"
-            ]
-          },
+          "rpc": {},
           "api": {
             "engagements/create": [
               "propose_engagement_request"
