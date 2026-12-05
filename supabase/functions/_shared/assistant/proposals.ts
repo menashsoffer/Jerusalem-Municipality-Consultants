@@ -10,8 +10,8 @@ import {
   PROPOSE_ENGAGEMENT,
   type EngagementProposal,
 } from './proposals-engagement.ts';
-
 import {
+  IDENTIFIER_COVERS,
   IDENTIFIER_TOOL,
   identifierProposal,
   PROPOSE_IDENTIFIER,
@@ -27,6 +27,7 @@ export const MAX_PROPOSALS = 3;
 export const PROPOSAL_COVERS: Covers = {
   [PROPOSE_STATUS]: { rpc: [], api: ['suppliers/status'] },
   ...ENGAGEMENT_COVERS,
+  ...IDENTIFIER_COVERS,
 };
 
 export const PROPOSAL_TOOLS: readonly ToolDefinition[] = [
