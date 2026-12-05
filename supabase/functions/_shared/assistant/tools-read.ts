@@ -7,6 +7,19 @@ const REFUSAL = 'May be refused for roles without access.';
 export interface ReadRequest {
   readonly path: string;
   readonly body: unknown;
+  readonly method?: 'GET';
+}
+
+export const PENDING_TOOL = 'pending_identifier_candidates';
+const PENDING_QUERY =
+  'identifier_candidates?select=id,supplier_id,scheme,value&status=eq.pending' +
+  '&order=found_at.desc&limit=20';
+
+function planPending(input: Record<string, unknown>): ReadRequest | null {
+  const id = input.supplier_id;
+  if (id === undefined) return { path: PENDING_QUERY, body: null, method: 'GET' };
+  if (typeof id !== 'string' || !UUID.test(id)) return null;
+  return { path: `${PENDING_QUERY}&supplier_id=eq.${id}`, body: null, method: 'GET' };
 }
 
 const EMPTY = { type: 'object', properties: {} };
@@ -38,6 +51,13 @@ export const TOOLS_READ: readonly ToolDefinition[] = [
     description: `Returns the supplier addresses that need checking. ${REFUSAL}`,
     input_schema: EMPTY,
   },
+  {
+    name: PENDING_TOOL,
+    description:
+      'Returns up to 20 pending supplier identifier candidates {candidate_id, supplier_id, ' +
+      `scheme, value}, newest first, optionally for one supplier_id. ${REFUSAL}`,
+    input_schema: { type: 'object', properties: { supplier_id: { type: 'string' } } },
+  },
 ];
 
 function validIds(value: unknown): string[] | null {
@@ -51,6 +71,7 @@ export function planRead(name: string, input: Record<string, unknown>): ReadRequ
   if (['admin_overview', 'load_control', 'addresses_to_check'].includes(name)) {
     return { path: `rpc/${name}`, body: {} };
   }
+  if (name === PENDING_TOOL) return planPending(input);
   if (name !== 'last_approaches') return null;
   const ids = validIds(input.supplier_ids);
   return ids ? { path: 'rpc/last_approaches', body: { suppliers: ids } } : null;

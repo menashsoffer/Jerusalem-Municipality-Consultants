@@ -1,7 +1,8 @@
 import type { ServerEnv } from '../http/env.ts';
 import { rest } from '../http/rest.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
-import { planRead, TOOLS_READ } from './tools-read.ts';
+import { PENDING_TOOL, planRead, TOOLS_READ } from './tools-read.ts';
+import { shapeCandidates } from './pending-candidates.ts';
 import { searchSuppliers } from './supplier-search.ts';
 import { WAITING_TOOL, waitingItems } from './waiting.ts';
 import { isProposalTool, PROPOSAL_TOOLS, runProposal } from './proposals.ts';
@@ -78,6 +79,7 @@ function isPermissionError(body: unknown): boolean {
 interface Request {
   readonly path: string;
   readonly body: unknown;
+  readonly method?: 'GET';
   readonly shape: (data: unknown) => unknown;
 }
 
@@ -93,13 +95,17 @@ function plan(name: string, input: unknown): Request | null {
     return { path: 'rpc/supplier_detail', body: { supplier_id: id }, shape: (d) => d };
   }
   const read = planRead(name, input);
-  return read ? { ...read, shape: (d) => d } : null;
+  if (!read) return null;
+  return { ...read, shape: name === PENDING_TOOL ? shapeCandidates : (d) => d };
 }
 
 type Fetched = { ok: true; data: unknown } | { ok: false; out: ToolOutput };
 
-async function fetchAs(path: string, body: unknown, ctx: ToolContext): Promise<Fetched> {
-  const call = { path, body, as: { token: ctx.token } };
+async function fetchAs(
+  request: { path: string; body: unknown; method?: 'GET' },
+  ctx: ToolContext,
+): Promise<Fetched> {
+  const call = { ...request, as: { token: ctx.token } };
   const result = await rest(ctx.env, call, ctx.fetcher);
   if (result.status === 401 || result.status === 403 || isPermissionError(result.body)) {
     return { ok: false, out: fail(NO_DATA) };
@@ -111,8 +117,8 @@ async function fetchAs(path: string, body: unknown, ctx: ToolContext): Promise<F
 /** Both overviews; admin_overview gives {} to roles without admin counters. */
 async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
   const [home, admin] = await Promise.all([
-    fetchAs('rpc/home_overview', {}, ctx),
-    fetchAs('rpc/admin_overview', {}, ctx),
+    fetchAs({ path: 'rpc/home_overview', body: {} }, ctx),
+    fetchAs({ path: 'rpc/admin_overview', body: {} }, ctx),
   ]);
   if (!home.ok) return home.out;
   if (!admin.ok) return admin.out;
@@ -125,7 +131,7 @@ export async function runTool(name: string, input: unknown, ctx: ToolContext): P
   if (name === WAITING_TOOL.name) return isRecord(input) ? runWaiting(ctx) : fail(BAD_INPUT);
   const request = plan(name, input);
   if (!request) return fail(BAD_INPUT);
-  const fetched = await fetchAs(request.path, request.body, ctx);
+  const fetched = await fetchAs(request, ctx);
   if (!fetched.ok) return fetched.out;
   return { content: capped(request.shape(fetched.data)), isError: false };
 }
