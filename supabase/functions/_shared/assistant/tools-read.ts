@@ -1,4 +1,13 @@
+import type { Covers } from './coverage.ts';
 import type { ToolDefinition } from './tools.ts';
+
+/** The server calls each read tool makes (the rpc of the same name). */
+export const READ_COVERS: Covers = {
+  admin_overview: { rpc: ['admin_overview'], api: [] },
+  last_approaches: { rpc: ['last_approaches'], api: [] },
+  load_control: { rpc: ['load_control'], api: [] },
+  addresses_to_check: { rpc: ['addresses_to_check'], api: [] },
+};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
 const MAX_IDS = 20;

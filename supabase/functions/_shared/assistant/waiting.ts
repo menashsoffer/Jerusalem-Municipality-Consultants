@@ -1,7 +1,13 @@
 // "What waits for me?": the counters the home page shows this caller, each with its site page.
 // Built from admin_overview and home_overview as the caller, so only counters the database
 // gives this caller appear; a counter the caller does not get is left out, never shown as zero.
+import type { Covers } from './coverage.ts';
 import type { ToolDefinition } from './tools.ts';
+
+/** The server calls waiting_for_me reads. */
+export const WAITING_COVERS: Covers = {
+  waiting_for_me: { rpc: ['admin_overview', 'home_overview'], api: [] },
+};
 
 export const WAITING_TOOL: ToolDefinition = {
   name: 'waiting_for_me',

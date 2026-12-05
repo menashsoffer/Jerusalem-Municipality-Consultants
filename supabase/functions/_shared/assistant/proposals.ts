@@ -1,8 +1,10 @@
 // Actions the assistant may propose but never perform (site-assistant-spec-he.md, sections 3-4).
 // A proposal tool only checks its input and returns the proposal; nothing is read or written.
 // The site shows it as a card, and only the user's click sends it, through the site's own API.
+import type { Covers } from './coverage.ts';
 import type { ToolDefinition, ToolOutput } from './tools.ts';
 import {
+  ENGAGEMENT_COVERS,
   ENGAGEMENT_TOOL,
   engagementProposal,
   PROPOSE_ENGAGEMENT,
@@ -13,6 +15,12 @@ export { PROPOSE_ENGAGEMENT };
 export const PROPOSE_STATUS = 'propose_supplier_status';
 /** The most proposals one answer carries; more are left out. */
 export const MAX_PROPOSALS = 3;
+
+/** The call the site makes after the user's click, per proposal tool. */
+export const PROPOSAL_COVERS: Covers = {
+  [PROPOSE_STATUS]: { rpc: ['set_supplier_status'], api: [] },
+  ...ENGAGEMENT_COVERS,
+};
 
 export const PROPOSAL_TOOLS: readonly ToolDefinition[] = [
   {

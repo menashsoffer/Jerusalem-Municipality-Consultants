@@ -91,6 +91,16 @@ describe('buildMap', () => {
     assert.deepEqual(supplier.redirectsFrom, ['/old-supplier']);
   });
 
+  it('adds the assistant field from the covers', () => {
+    const covers = { home_overview: { rpc: ['home_overview'], api: [] } };
+    const built = buildMap(ROUTES, repo, { covers }).screens;
+    assert.deepEqual(built[0]?.assistant, {
+      covered: { rpc: { home_overview: ['home_overview'] }, api: {} },
+      missing: { rpc: ['identity'], api: [] },
+    });
+    assert.deepEqual(home.assistant.missing.rpc, ['home_overview', 'identity']);
+  });
+
   it('has no runtime layer without trees', () => {
     assert.equal(home.runtime, null);
   });
@@ -100,7 +110,7 @@ describe('buildMap', () => {
       ['home', { desktop: [{ role: 'button' as const, name: 'חיפוש' }] }],
       ['account-menu-open', { phone: [] }],
     ]);
-    const result = buildMap(ROUTES, repo, trees);
+    const result = buildMap(ROUTES, repo, { trees });
     assert.deepEqual(result.screens[0]?.runtime, trees.get('home'));
     assert.deepEqual(result.states, { 'account-menu-open': { phone: [] } });
   });
