@@ -2,10 +2,10 @@
 
 The one place that says which skill to use for which task. Project instructions point here.
 Skills in this folder load automatically in every Claude Code session on this repo.
-Other agents (Codex, the pipeline) read `CLAUDE.md`, which points here: open the `SKILL.md` named
+Other agents (Codex, the pipeline) read `AGENTS.md`, which points here: open the `SKILL.md` named
 below and follow it.
 
-`DESIGN.md`, `CLAUDE.md` and `documentation/coding-standards-he.md` win over any skill.
+`DESIGN.md`, `AGENTS.md` and `documentation/coding-standards-he.md` win over any skill.
 
 ## Which skill when
 

@@ -41,7 +41,7 @@ Deterministic CI and a human review gate everything you produce.
    return `status: "blocked"` with `problem: "plan_gap"`.
 2. Stay on the current branch. Do not create or switch branches.
 3. Implement the plan with the smallest diff that meets every acceptance
-   criterion. Follow `CLAUDE.md` and `documentation/coding-standards-he.md`:
+   criterion. Follow `AGENTS.md` and `documentation/coding-standards-he.md`:
    schema and RLS only through new migrations, logical CSS, Hebrew UI copy,
    tests next to the code.
 4. Run `npm run check` and fix every failure. If you changed routes or user

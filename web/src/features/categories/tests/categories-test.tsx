@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { CategoriesPage } from '../categories-page.tsx';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { loadRequests } from '../api/requests.ts';
 import { DataError } from '../../../data/client.ts';
@@ -38,9 +39,9 @@ async function open(action: string) {
   return screen.getByRole('form', { name: `${action}: ייעוץ אקוסטי` });
 }
 const emptied = (value: ReturnType<typeof data>, result: string | null) =>
-  vi.spyOn(rpc, 'rpc').mockImplementation((_name, _args, schema) => {
+  vi.spyOn(apiModule, 'api').mockImplementation((_call, schema) => {
     value.requests = [];
-    return Promise.resolve(schema.parse(result));
+    return Promise.resolve(schema.parse({ id: result }));
   });
 beforeAll(() => {
   HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
@@ -76,7 +77,7 @@ describe('category review', () => {
   });
   it('requires a reason before rejection', async () => {
     page();
-    const call = vi.spyOn(rpc, 'rpc');
+    const call = vi.spyOn(apiModule, 'api');
     const form = await open('דחייה');
     await userEvent.click(within(form).getByRole('button', { name: 'דחייה' }));
     expect(await within(form).findByText('שדה חובה.')).toBeDefined();
@@ -89,10 +90,10 @@ describe('category review', () => {
     await userEvent.type(within(form).getByRole('textbox', { name: /נימוק לאישור/ }), 'תחום חדש');
     await userEvent.click(within(form).getByRole('button', { name: 'אישור כקטגוריה חדשה' }));
     expect(await screen.findByRole('heading', { name: 'אין בקשות קטגוריה ממתינות' })).toBeDefined();
-    expect(call.mock.calls[0]?.slice(0, 2)).toEqual([
-      'decide_category_request',
-      { request_id: 'request', decision: 'approved', note: 'תחום חדש', category_id: null },
-    ]);
+    expect(call.mock.calls[0]?.[0]).toEqual({
+      path: 'admin-queues/category-requests/decide',
+      body: { request: 'request', decision: 'approved', note: 'תחום חדש', category: null },
+    });
   });
   it('links to a searched category, keeping the reason when none was chosen', async () => {
     const value = page();
@@ -110,7 +111,7 @@ describe('category review', () => {
     await userEvent.click(within(form).getByRole('radio', { name: 'תכנון ערים' }));
     await userEvent.click(within(form).getByRole('button', { name: 'קישור לקטגוריה קיימת' }));
     expect(await screen.findByRole('heading', { name: 'אין בקשות קטגוריה ממתינות' })).toBeDefined();
-    expect(call.mock.calls[0]?.[1]).toMatchObject({ decision: 'linked', category_id: 'other' });
+    expect(call.mock.calls[0]?.[0].body).toMatchObject({ decision: 'linked', category: 'other' });
   });
   it('says so when no category matches the search', async () => {
     page();
@@ -120,7 +121,7 @@ describe('category review', () => {
   });
   it('keeps the request visible when the database denies approval', async () => {
     page();
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new DataError(403));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new DataError(403));
     const form = await open('אישור כקטגוריה חדשה');
     await userEvent.type(within(form).getByRole('textbox', { name: /נימוק/ }), 'תחום חדש');
     await userEvent.click(within(form).getByRole('button', { name: 'אישור כקטגוריה חדשה' }));
@@ -129,7 +130,7 @@ describe('category review', () => {
   });
   it('refreshes the list when another administrator already decided the request', async () => {
     const value = page();
-    vi.spyOn(rpc, 'rpc').mockImplementation(() => {
+    vi.spyOn(apiModule, 'api').mockImplementation(() => {
       value.requests = [];
       return Promise.reject(new DataError(404));
     });

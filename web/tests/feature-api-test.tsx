@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DataError } from '../src/data/client.ts';
+import * as apiModule from '../src/data/api.ts';
 import * as rpc from '../src/data/rpc.ts';
 import * as screenData from '../src/data/screen-data.ts';
 import type * as RpcModule from '../src/data/rpc.ts';
@@ -19,6 +20,7 @@ import {
 } from '../src/features/users/api/users.ts';
 import { decideChange } from '../src/features/users/api/changes.ts';
 
+vi.mock('../src/data/api.ts', () => ({ api: vi.fn(() => Promise.resolve(null)) }));
 vi.mock('../src/data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   identity: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
@@ -74,10 +76,10 @@ describe('loaders check the role and read the right rows', () => {
     ]);
     vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
     await approveProfile(viewer);
-    expect(vi.mocked(rpc.rpc).mock.calls.at(-1)?.slice(0, 2)).toEqual([
-      'decide_profile',
-      { target_user: 'u', decision: 'active', note: null },
-    ]);
+    expect(vi.mocked(apiModule.api).mock.calls.at(-1)?.[0]).toEqual({
+      path: 'access/profiles/decide',
+      body: { user: 'u', decision: 'active', note: null },
+    });
     vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
     await expect(approveProfile({ ...viewer, role: 'editor' })).rejects.toThrow();
     vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
@@ -87,9 +89,9 @@ describe('loaders check the role and read the right rows', () => {
   it('decides a change request, sending an empty note as none', async () => {
     await decideChange('c1', false, 'אין צורך');
     await decideChange('c2', true, '');
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call.slice(0, 2))).toEqual([
-      ['decide_access_change', { request_id: 'c1', approve: false, note: 'אין צורך' }],
-      ['decide_access_change', { request_id: 'c2', approve: true, note: null }],
+    expect(vi.mocked(apiModule.api).mock.calls.map((call) => call[0])).toEqual([
+      { path: 'access/changes/decide', body: { request: 'c1', approve: false, note: 'אין צורך' } },
+      { path: 'access/changes/decide', body: { request: 'c2', approve: true, note: null } },
     ]);
   });
 
@@ -116,28 +118,33 @@ describe('loaders check the role and read the right rows', () => {
   });
 });
 
-describe('writes go to their database function', () => {
+describe('writes go to their api route', () => {
   it('sends grants, revocations, candidates and proposals', async () => {
     await addGrant({ target_user: 'u', wanted_role: 'editor', target_unit: null });
     await removeGrant('g1');
     await decideCandidate('c1', true);
     await decideProposal('p1', false, 'סיבה');
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call.slice(0, 2))).toEqual([
-      ['grant_role', { target_user: 'u', wanted_role: 'editor', target_unit: null }],
-      ['revoke_role', { grant_id: 'g1' }],
-      ['decide_identifier_candidate', { candidate: 'c1', accept: true }],
-      ['decide_threshold_proposal', { proposal: 'p1', approve: false, note: 'סיבה' }],
+    expect(vi.mocked(apiModule.api).mock.calls.map((call) => call[0])).toEqual([
+      { path: 'access/grants', body: { user: 'u', role: 'editor', unit: null } },
+      { path: 'access/grants/revoke', body: { grant: 'g1' } },
+      {
+        path: 'admin-queues/identifier-candidates/decide',
+        body: { candidate: 'c1', accept: true },
+      },
+      {
+        path: 'admin-queues/threshold-proposals/decide',
+        body: { proposal: 'p1', approve: false, note: 'סיבה' },
+      },
     ]);
   });
-  it('decides a proposal without the reason where the database is not migrated yet', async () => {
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
-    await decideProposal('p1', false, 'סיבה');
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call[1])).toEqual([
-      { proposal: 'p1', approve: false, note: 'סיבה' },
-      { proposal: 'p1', approve: false },
-    ]);
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
+  it('refreshes the proposals when another admin decided first, and reports other errors', async () => {
+    const invalidate = vi.spyOn(screenData, 'invalidate');
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(404));
+    await expect(decideProposal('p1', false, 'סיבה')).rejects.toThrow(DataError);
+    expect(invalidate).toHaveBeenCalledOnce();
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(403));
     await expect(decideProposal('p1', true)).rejects.toThrow(DataError);
+    expect(invalidate).toHaveBeenCalledOnce();
   });
 });
 
@@ -145,7 +152,7 @@ describe('profile review', () => {
   it('requires a decision and a note for a rejection', async () => {
     expect((await decideReview('u', form({}))).error).toBe('יש לבחור החלטה.');
     expect((await decideReview('u', form({ decision: 'rejected' }))).fieldError).not.toBe('');
-    expect(rpc.rpc).not.toHaveBeenCalled();
+    expect(apiModule.api).not.toHaveBeenCalled();
   });
 
   it('saves an approval with an empty note as null', async () => {
@@ -154,18 +161,18 @@ describe('profile review', () => {
       fieldError: '',
       committed: true,
     });
-    expect(vi.mocked(rpc.rpc).mock.calls[0]?.[1]).toEqual({
-      target_user: 'u',
+    expect(vi.mocked(apiModule.api).mock.calls[0]?.[0].body).toEqual({
+      user: 'u',
       decision: 'active',
       note: null,
     });
   });
 
   it('reports a refused save and a list that did not refresh', async () => {
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(403));
     const refused = await decideReview('u', form({ decision: 'active' }));
     expect(refused.error).toBe(new DataError(403).message);
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new Error('x'));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new Error('x'));
     const failed = await decideReview('u', form({ decision: 'active' }));
     expect(failed.error).toMatch(/תקלה במערכת/u);
     failRefresh();
@@ -188,13 +195,13 @@ describe('identifier decision', () => {
   });
 
   it('treats a candidate someone else decided as done, and reports other errors', async () => {
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(404));
     expect((await decide('c', form({ decision: 'accept' }))).message).toBe('המועמד כבר טופל.');
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(403));
     expect((await decide('c', form({ decision: 'accept' }))).error).toBe(
       new DataError(403).message,
     );
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new Error('x'));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new Error('x'));
     expect((await decide('c', form({ decision: 'accept' }))).committed).toBe(false);
   });
 });
@@ -204,7 +211,7 @@ describe('category request decision', () => {
 
   it('returns the form error without saving', async () => {
     expect(await decideRequest('r', form({}))).toMatchObject({ committed: false });
-    expect(rpc.rpc).not.toHaveBeenCalled();
+    expect(apiModule.api).not.toHaveBeenCalled();
   });
 
   it('saves, refreshes, and says when the refresh failed', async () => {
@@ -219,12 +226,12 @@ describe('category request decision', () => {
 
   it('refreshes when another admin already decided, and reports other errors', async () => {
     const refresh = failRefresh();
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(404));
     expect((await decideRequest('r', form(approve))).error).toBe('הבקשה כבר טופלה. הרשימה רועננה.');
     expect(refresh).toHaveBeenCalledOnce();
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(403));
     expect((await decideRequest('r', form(approve))).error).toBe(new DataError(403).message);
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new Error('x'));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new Error('x'));
     expect((await decideRequest('r', form(approve))).error).toMatch(/תקלה במערכת/u);
   });
 });
