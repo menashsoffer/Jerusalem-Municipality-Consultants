@@ -828,13 +828,16 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "admin-queues/identifier-candidates/decide": [
+              "propose_identifier_decision"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "admin-queues/category-requests/decide",
-            "admin-queues/identifier-candidates/decide"
+            "admin-queues/category-requests/decide"
           ]
         }
       },
@@ -873,16 +876,18 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "admin-queues/identifier-candidates/decide": [
+              "propose_identifier_decision"
+            ]
+          }
         },
         "missing": {
           "rpc": [
             "decide_kind_suggestion",
             "suggest_supplier_kinds"
           ],
-          "api": [
-            "admin-queues/identifier-candidates/decide"
-          ]
+          "api": []
         }
       },
       "tests": {
@@ -1584,12 +1589,15 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "admin-queues/identifier-candidates/decide": [
+              "propose_identifier_decision"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "admin-queues/identifier-candidates/decide",
             "admin-queues/threshold-proposals/decide"
           ]
         }
