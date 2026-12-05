@@ -871,12 +871,15 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {},
+          "rpc": {
+            "decide_identifier_candidate": [
+              "propose_identifier_decision"
+            ]
+          },
           "api": {}
         },
         "missing": {
           "rpc": [
-            "decide_identifier_candidate",
             "decide_kind_suggestion",
             "suggest_supplier_kinds"
           ],

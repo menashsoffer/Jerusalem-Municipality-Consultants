@@ -1,9 +1,15 @@
 // The identifier candidate decision proposal, checked by hand (no npm dependencies: the eval
 // scripts run this code with plain node). Nothing is read or written here; the site shows the
 // supplier and the identifier from its own data and sends the decision after the user's click.
+import type { Covers } from './coverage.ts';
 import type { ToolDefinition } from './tools.ts';
 
 export const PROPOSE_IDENTIFIER = 'propose_identifier_decision';
+
+/** The call the site makes after the user's click. */
+export const IDENTIFIER_COVERS: Covers = {
+  [PROPOSE_IDENTIFIER]: { rpc: ['decide_identifier_candidate'], api: [] },
+};
 
 export const IDENTIFIER_TOOL: ToolDefinition = {
   name: PROPOSE_IDENTIFIER,
