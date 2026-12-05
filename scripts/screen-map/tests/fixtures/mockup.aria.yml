@@ -1,0 +1,6 @@
+- main:
+    - heading "איתור ספקים" [level=1]
+    - link "בית":
+        - /url: '#/'
+    - textbox "חיפוש"
+    - button "חפש"
