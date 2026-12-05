@@ -163,15 +163,20 @@ describe('usage events', () => {
     assert.equal(today.ended_visits, 1);
   });
 
+  // Noon in Jerusalem, so the two events share a day whatever time the test runs (at 23:59
+  // the second one fell on the next day and the sums split).
+  const NOON_200_DAYS_AGO = `((current_date - 200)::timestamp + interval '12 hours')
+    at time zone 'Asia/Jerusalem'`;
+
   it('rolls days past 90 into daily sums that the summary still counts', async () => {
     await db.exec(`
       delete from public.usage_events;
       insert into public.usage_events
         (visit_id, visitor_key, role, kind, screen, action, device, created_at)
       values ('${VISIT}', repeat('a', 64), 'editor', 'action', 'catalog', 'export', 'desktop',
-        now() - interval '200 days'),
+        ${NOON_200_DAYS_AGO}),
         ('${VISIT}', repeat('a', 64), 'editor', 'action', 'catalog', 'export', 'desktop',
-        now() - interval '200 days' + interval '1 minute');
+        ${NOON_200_DAYS_AGO} + interval '1 minute');
     `);
     await as(db, USERS.viewer, () => send(db, [start]));
     const left = await db.query(
