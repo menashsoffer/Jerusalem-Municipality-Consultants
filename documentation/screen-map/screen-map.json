@@ -835,10 +835,11 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "decide_category_request"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "admin-queues/category-requests/decide",
+            "admin-queues/identifier-candidates/decide"
+          ]
         }
       },
       "tests": {
@@ -875,11 +876,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "decide_identifier_candidate": [
-              "propose_identifier_decision"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
@@ -887,7 +884,9 @@
             "decide_kind_suggestion",
             "suggest_supplier_kinds"
           ],
-          "api": []
+          "api": [
+            "admin-queues/identifier-candidates/decide"
+          ]
         }
       },
       "tests": {
@@ -1495,13 +1494,14 @@
         },
         "missing": {
           "rpc": [
-            "approve_profile",
-            "decide_access_change",
-            "decide_profile",
-            "grant_role",
-            "revoke_role"
+            "approve_profile"
           ],
-          "api": []
+          "api": [
+            "access/changes/decide",
+            "access/grants",
+            "access/grants/revoke",
+            "access/profiles/decide"
+          ]
         }
       },
       "tests": {
@@ -1593,10 +1593,11 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "decide_threshold_proposal"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "admin-queues/identifier-candidates/decide",
+            "admin-queues/threshold-proposals/decide"
+          ]
         }
       },
       "tests": {
@@ -1779,10 +1780,11 @@
         },
         "missing": {
           "rpc": [
-            "cancel_access_change",
             "request_access_change"
           ],
-          "api": []
+          "api": [
+            "access/changes/cancel"
+          ]
         }
       },
       "tests": {
