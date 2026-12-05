@@ -3,6 +3,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { Access } from '../../../data/access.ts';
+import * as data from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { HomePage, loader } from '../home-page.tsx';
 import type { HomeOverview } from '../model/overview.ts';
@@ -30,8 +31,8 @@ const HOME: HomeOverview = {
 function signIn(access: Access, home: HomeOverview | Error) {
   vi.spyOn(rpc, 'getAdminSession').mockReturnValue({ token: 't', exp: 1, refresh: 'r' });
   vi.spyOn(rpc, 'identity').mockResolvedValue({ userId: 'u', access });
-  vi.spyOn(rpc, 'rpc').mockImplementation((name) => {
-    if (name === 'home_overview')
+  vi.spyOn(data, 'api').mockImplementation(({ path }) => {
+    if (path === 'overview/home')
       return home instanceof Error ? Promise.reject(home) : Promise.resolve(home);
     return Promise.resolve({ identifiers_pending: 377 });
   });
@@ -78,7 +79,10 @@ describe('home screen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'חיפוש' }));
     await screen.findByRole('heading', { name: 'איתור ספקים' });
     expect(router.state.location.state).toEqual({ query: 'הדרכה' });
-    expect(rpc.rpc).toHaveBeenCalledWith('record_search', { query: 'הדרכה' }, expect.anything());
+    expect(data.api).toHaveBeenCalledWith(
+      { path: 'overview/search', body: { query: 'הדרכה' } },
+      expect.anything(),
+    );
   });
 
   it('offers the searches staff made most, each opening the catalog with that search', async () => {

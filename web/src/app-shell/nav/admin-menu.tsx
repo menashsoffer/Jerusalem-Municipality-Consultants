@@ -21,7 +21,7 @@ const MENU_ID = ADMIN_MENU_ID;
 type Counts = Partial<Record<OverviewKey, number | undefined>>;
 
 /**
- * The counters from admin_overview, read once and again after each move between screens, since
+ * The counters from overview/admin, read once and again after each move between screens, since
  * the work done on a screen changes them. The reader loads on use, so it stays out of the
  * first bundle; without counters the menu simply shows no badges.
  */

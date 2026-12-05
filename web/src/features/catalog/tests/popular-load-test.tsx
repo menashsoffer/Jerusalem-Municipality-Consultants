@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import * as data from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import { loadPopularSearches, recordSearch } from '../model/popular-searches.ts';
 
 afterEach(() => {
@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 function home(value: unknown) {
-  return vi.spyOn(data, 'rpc').mockResolvedValue(value);
+  return vi.spyOn(data, 'api').mockResolvedValue(value);
 }
 
 describe('loadPopularSearches', () => {
@@ -25,21 +25,24 @@ describe('loadPopularSearches', () => {
   });
 
   it('returns nothing when the call rejects', async () => {
-    vi.spyOn(data, 'rpc').mockRejectedValue(new Error('down'));
+    vi.spyOn(data, 'api').mockRejectedValue(new Error('down'));
     expect(await loadPopularSearches()).toEqual([]);
   });
 });
 
 describe('recordSearch', () => {
   it('records the trimmed term once', () => {
-    const spy = vi.spyOn(data, 'rpc').mockResolvedValue(null);
+    const spy = vi.spyOn(data, 'api').mockResolvedValue(null);
     recordSearch('  הנדסה ');
     expect(spy).toHaveBeenCalledTimes(1);
-    expect(spy).toHaveBeenCalledWith('record_search', { query: 'הנדסה' }, expect.anything());
+    expect(spy).toHaveBeenCalledWith(
+      { path: 'overview/search', body: { query: 'הנדסה' } },
+      expect.anything(),
+    );
   });
 
   it('skips an empty or blank term and ignores a failing call', () => {
-    const spy = vi.spyOn(data, 'rpc').mockRejectedValue(new Error('down'));
+    const spy = vi.spyOn(data, 'api').mockRejectedValue(new Error('down'));
     recordSearch('');
     recordSearch('   ');
     expect(spy).not.toHaveBeenCalled();

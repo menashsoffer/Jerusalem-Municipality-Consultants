@@ -17,7 +17,7 @@ export interface AdminCard {
   group: 'work' | 'tools';
   /** The row's icon in the admin menu (navigation-spec-he.md 3.2). */
   icon: IconName;
-  /** The admin_overview counter for this card, with its singular and plural wording. */
+  /** The overview/admin counter for this card, with its singular and plural wording. */
   waiting?: { key: OverviewKey; one: string; many: string };
 }
 

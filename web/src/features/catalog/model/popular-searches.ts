@@ -1,17 +1,17 @@
 import { z } from 'zod';
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 
 export const POPULAR_LIMIT = 4;
 
-// Only the part of home_overview the catalog needs; the rest is ignored.
+// Only the part of the home overview the catalog needs; the rest is ignored.
 const overviewSchema = z.object({
   popular_searches: z.array(z.object({ term: z.string() })).optional(),
 });
 
-/** Up to four popular search terms from home_overview; empty when the call fails. */
+/** Up to four popular search terms from the home overview; empty when the call fails. */
 export async function loadPopularSearches(): Promise<string[]> {
   try {
-    const home = await rpc('home_overview', {}, overviewSchema);
+    const home = await api({ path: 'overview/home', body: null }, overviewSchema);
     return (home.popular_searches ?? [])
       .map((item) => item.term.trim())
       .filter((term) => term !== '')
@@ -26,7 +26,7 @@ export function recordSearch(term: string): void {
   const query = term.trim();
   if (!query) return;
   try {
-    rpc('record_search', { query }, z.null()).catch(() => undefined);
+    api({ path: 'overview/search', body: { query } }, z.null()).catch(() => undefined);
   } catch {
     // A failing count must never block the search.
   }

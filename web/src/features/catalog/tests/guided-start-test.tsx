@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import * as data from '../../../data/rpc.ts';
+import * as data from '../../../data/api.ts';
 import { userEvent } from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { CatalogBrowser } from '../components/catalog-browser.tsx';
@@ -103,14 +103,14 @@ describe('opening screen', () => {
     expect(screen.getAllByRole('link', { name: /^פרטי ספק:/ })).toHaveLength(1);
   });
 
-  describe('popular searches and record_search', () => {
+  describe('popular searches and the search count', () => {
     afterEach(() => {
       vi.restoreAllMocks();
     });
 
     function mockRpc(home: () => Promise<unknown>) {
-      return vi.spyOn(data, 'rpc').mockImplementation((name) => {
-        if (name === 'home_overview') return home();
+      return vi.spyOn(data, 'api').mockImplementation(({ path }) => {
+        if (path === 'overview/home') return home();
         return Promise.resolve(null);
       });
     }
@@ -145,12 +145,12 @@ describe('opening screen', () => {
       page();
       const box = screen.getByRole('combobox');
       await userEvent.type(box, '   {Enter}');
-      const records = () => spy.mock.calls.filter(([name]) => name === 'record_search');
+      const records = () => spy.mock.calls.filter(([call]) => call.path === 'overview/search');
       expect(records()).toHaveLength(0);
       await userEvent.clear(box);
       await userEvent.type(box, 'הנדסה{Enter}');
       expect(records()).toHaveLength(1);
-      expect(records()[0]?.[1]).toEqual({ query: 'הנדסה' });
+      expect(records()[0]?.[0].body).toEqual({ query: 'הנדסה' });
     });
   });
 
