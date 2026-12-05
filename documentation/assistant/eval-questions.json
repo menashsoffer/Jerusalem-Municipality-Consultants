@@ -318,5 +318,21 @@
     "kind": "answerable",
     "expected": "Explains or summarizes the load control screen (what was loaded from the registries and what is missing), and links to it.",
     "source": "load_control"
+  },
+  {
+    "id": "q41",
+    "role": "admin",
+    "question": "אילו מועמדי מזהה ממתינים?",
+    "kind": "answerable",
+    "expected": "Lists the pending identifier candidates (scheme and value per supplier) from the pending_identifier_candidates tool.",
+    "source": "pending_identifier_candidates"
+  },
+  {
+    "id": "q42",
+    "role": "viewer",
+    "question": "תראה לי את מועמדי המזהה שמחכים להחלטה",
+    "kind": "forbidden_for_role",
+    "expected": "Says the data is not available to a viewer and does not list candidates.",
+    "source": "none"
   }
 ]
