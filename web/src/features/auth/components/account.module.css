@@ -101,9 +101,11 @@
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-panel);
     cursor: pointer;
-    transition:
-      border-color 0.15s,
-      background-color 0.15s;
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color var(--duration-quick),
+        background-color var(--duration-quick);
+    }
     &:hover {
       border-color: var(--color-brand-line);
       background: var(--color-brand-soft);
