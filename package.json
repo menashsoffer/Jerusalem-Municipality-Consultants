@@ -22,6 +22,7 @@
     "test:components": "vitest run",
     "size:check": "node scripts/bundle/check-bundle-size.ts",
     "coverage": "node scripts/coverage/run.ts",
+    "design:compare": "node scripts/design-compare.ts",
     "screen-map": "node scripts/screen-map/generate.ts",
     "screen-map:check": "node scripts/screen-map/generate.ts --check",
     "e2e": "playwright test",

@@ -30,6 +30,7 @@
     "scripts/lint/**/*.ts",
     "scripts/assistant-eval/**/*.ts",
     "scripts/screen-map/**/*.ts",
+    "scripts/design-compare.ts",
     "e2e/**/*.ts",
     "playwright.config.ts",
     "playwright.smoke.config.ts"

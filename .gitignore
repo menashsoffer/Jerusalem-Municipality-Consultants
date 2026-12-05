@@ -1,6 +1,7 @@
 *.sqlite3
 __pycache__/
 node_modules/
+design-compare/
 dist/
 supabase/.temp/
 supabase/.branches/
