@@ -1,4 +1,5 @@
-import { rows, rpc } from '../../../data/rpc.ts';
+import { decideIdentifier } from '../../../data/identifier-decision.ts';
+import { rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { candidateSchema } from '../model/candidate.ts';
 import { kindSuggestionSchema } from '../model/kinds.ts';
@@ -17,5 +18,5 @@ export async function loadCandidates() {
   return { candidates, kinds, suppliers };
 }
 export async function decideCandidate(id: string, accept: boolean): Promise<void> {
-  await rpc('decide_identifier_candidate', { candidate: id, accept }, z.string().nullable());
+  await decideIdentifier(id, accept);
 }
