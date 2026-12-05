@@ -7,6 +7,8 @@ export const READ_COVERS: Covers = {
   last_approaches: { rpc: ['last_approaches'], api: [] },
   load_control: { rpc: ['load_control'], api: [] },
   addresses_to_check: { rpc: ['addresses_to_check'], api: [] },
+  // Reads the identifier_candidates table directly through PostgREST, so no rpc or api route.
+  pending_identifier_candidates: { rpc: [], api: [] },
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu;
