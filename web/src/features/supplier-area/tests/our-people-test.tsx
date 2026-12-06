@@ -2,7 +2,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import { refusal } from '../../../data/client.ts';
 import type { Member, Members } from '../api/members.ts';
 import { OurPeople } from '../components/our-people.tsx';
@@ -45,7 +45,7 @@ function show(list: Members = LIST) {
   );
   render(<RouterProvider router={router} />);
 }
-const calls = () => vi.spyOn(rpc, 'rpc').mockResolvedValue(null);
+const calls = () => vi.spyOn(apiModule, 'api').mockResolvedValue(null);
 
 beforeAll(() => {
   Object.defineProperty(HTMLDialogElement.prototype, 'close', {
@@ -73,40 +73,41 @@ describe('our people', () => {
   });
 
   it('checks the address, then invites and gives the link to pass on', async () => {
-    const rpcCall = vi.spyOn(rpc, 'rpc').mockResolvedValue('i2');
+    const apiCall = vi.spyOn(apiModule, 'api').mockResolvedValue({ invite_id: 'i2' });
     show();
     const email = screen.getByLabelText(/דוא"ל/);
     await userEvent.type(email, 'noa@x.co.il');
     await userEvent.click(screen.getByRole('button', { name: 'הזמנת עובד' }));
     expect(await screen.findByText('האדם הזה כבר משויך לספק.')).toBeTruthy();
-    expect(rpcCall).not.toHaveBeenCalled();
+    expect(apiCall).not.toHaveBeenCalled();
     await userEvent.clear(email);
     await userEvent.type(email, ' New@X.co.il');
     await userEvent.selectOptions(screen.getByLabelText(/הרשאה/), 'owner');
     await userEvent.click(screen.getByRole('button', { name: 'הזמנת עובד' }));
     expect(await screen.findByText(/ההזמנה ל-new@x.co.il נשמרה/)).toBeTruthy();
-    expect(rpcCall).toHaveBeenCalledWith(
-      'portal_invite_member',
-      { invite: { supplier_id: 's1', email: 'new@x.co.il', role: 'owner' } },
+    expect(apiCall).toHaveBeenCalledWith(
+      {
+        path: 'portal/members/invite',
+        body: { supplier_id: 's1', email: 'new@x.co.il', role: 'owner' },
+      },
       expect.anything(),
     );
     expect((email as HTMLInputElement).value).toBe('');
   });
 
   it('withdraws an open invite', async () => {
-    const rpcCall = calls();
+    const apiCall = calls();
     show();
     await userEvent.click(screen.getByRole('button', { name: 'ביטול ההזמנה' }));
-    expect(rpcCall).toHaveBeenCalledWith(
-      'portal_cancel_invite',
-      { invite_id: 'i1' },
+    expect(apiCall).toHaveBeenCalledWith(
+      { path: 'portal/members/cancel-invite', body: { invite_id: 'i1' } },
       expect.anything(),
     );
   });
 
   it('removes a colleague after asking, and shows a refusal', async () => {
-    const rpcCall = vi
-      .spyOn(rpc, 'rpc')
+    const apiCall = vi
+      .spyOn(apiModule, 'api')
       .mockRejectedValueOnce(refusal(400, 'reason:already_decided', 'rule'));
     show();
     const dialog = screen.getByRole('dialog', { hidden: true });
@@ -114,11 +115,10 @@ describe('our people', () => {
     expect(within(dialog).getByText('להסיר את נועה כהן?')).toBeTruthy();
     await userEvent.click(within(dialog).getByRole('button', { name: 'הסרה' }));
     expect(await within(dialog).findByText(/כבר הוחלט/)).toBeTruthy();
-    rpcCall.mockResolvedValueOnce(null);
+    apiCall.mockResolvedValueOnce(null);
     await userEvent.click(within(dialog).getByRole('button', { name: 'הסרה' }));
-    expect(rpcCall).toHaveBeenLastCalledWith(
-      'portal_remove_member',
-      { account_id: 'a2' },
+    expect(apiCall).toHaveBeenLastCalledWith(
+      { path: 'portal/members/remove', body: { account_id: 'a2' } },
       expect.anything(),
     );
   });

@@ -253,10 +253,6 @@
           "cancel_supplier_change",
           "portal_answer_approach",
           "portal_approaches",
-          "portal_cancel_invite",
-          "portal_invite_member",
-          "portal_members",
-          "portal_remove_member",
           "portal_withdraw_answer"
         ],
         "api": [
@@ -268,6 +264,10 @@
           "portal/invites/accept",
           "portal/link-request",
           "portal/me",
+          "portal/members",
+          "portal/members/cancel-invite",
+          "portal/members/invite",
+          "portal/members/remove",
           "portal/supplier"
         ]
       },
@@ -281,10 +281,6 @@
             "cancel_supplier_change",
             "portal_answer_approach",
             "portal_approaches",
-            "portal_cancel_invite",
-            "portal_invite_member",
-            "portal_members",
-            "portal_remove_member",
             "portal_withdraw_answer"
           ],
           "api": [
@@ -296,6 +292,10 @@
             "portal/invites/accept",
             "portal/link-request",
             "portal/me",
+            "portal/members",
+            "portal/members/cancel-invite",
+            "portal/members/invite",
+            "portal/members/remove",
             "portal/supplier"
           ]
         }

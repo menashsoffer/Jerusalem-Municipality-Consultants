@@ -1,7 +1,7 @@
 // Rules of "המשתמשים שלנו" that the screen checks before it asks the database.
 import type { Member, Members } from '../api/members.ts';
 
-/** The same shape the database accepts (portal_invite_member). */
+/** The same shape the database accepts (POST api/portal/members/invite). */
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export const ROLE_LABELS = { owner: 'מורשה', member: 'עובד' } as const;
