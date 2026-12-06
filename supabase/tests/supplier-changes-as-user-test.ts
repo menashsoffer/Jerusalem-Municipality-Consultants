@@ -51,7 +51,6 @@ describe('supplier changes written as the user', () => {
       ['checks', '[]'],
       ['outcome', 'green'],
       ['created_by', USERS.admin],
-      ['origin', 'supplier'],
       ['old_value', 'דנה'],
     ];
     for (const [column, value] of forged) {
@@ -59,6 +58,13 @@ describe('supplier changes written as the user', () => {
       const values = [TRADER, 'rename', 'דנה כהן', 'כתיב', value];
       await assert.rejects(insert(USERS.editor, columns, values), { code: '42501' }, column);
     }
+  });
+
+  it('refuses staff who claim to be a supplier of a supplier they are not linked to', async () => {
+    // origin is sendable since #408 (a supplier proposes with it); the trigger checks the link.
+    const columns = 'supplier_id, change_kind, new_value, reason, origin';
+    const values = [TRADER, 'rename', 'דנה כהן', 'כתיב', 'supplier'];
+    await assert.rejects(insert(USERS.editor, columns, values), /reason:supplier_unavailable/u);
   });
 
   it('refuses a role that may not edit suppliers, and a red change', async () => {
