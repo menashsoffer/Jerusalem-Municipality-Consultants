@@ -55,7 +55,11 @@ export type ApiPath =
   | 'registries/validity'
   | 'imports/excel/stage'
   | 'imports/excel/decide'
-  | 'imports/excel/apply';
+  | 'imports/excel/apply'
+  | 'portal/me'
+  | 'portal/find-supplier'
+  | 'portal/link-request'
+  | 'portal/invites/accept';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
@@ -67,6 +71,7 @@ const GETS: ReadonlySet<ApiPath> = new Set([
   'overview/home',
   'overview/admin',
   'registries/reviews',
+  'portal/me',
 ]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
@@ -76,6 +81,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'supplier-accounts/area',
   'suppliers/detail',
   'registries/review',
+  'portal/find-supplier',
   ...GETS,
 ]);
 

@@ -252,24 +252,25 @@
         "rpc": [
           "cancel_supplier_change",
           "catalog_snapshot",
-          "portal_accept_invite",
           "portal_answer_approach",
           "portal_approaches",
           "portal_cancel_invite",
           "portal_changes",
           "portal_documents",
-          "portal_find_supplier",
           "portal_invite_member",
-          "portal_me",
           "portal_members",
           "portal_propose_change",
           "portal_remove_member",
-          "portal_request_link",
           "portal_save_document",
           "portal_supplier",
           "portal_withdraw_answer"
         ],
-        "api": []
+        "api": [
+          "portal/find-supplier",
+          "portal/invites/accept",
+          "portal/link-request",
+          "portal/me"
+        ]
       },
       "assistant": {
         "covered": {
@@ -283,24 +284,25 @@
         "missing": {
           "rpc": [
             "cancel_supplier_change",
-            "portal_accept_invite",
             "portal_answer_approach",
             "portal_approaches",
             "portal_cancel_invite",
             "portal_changes",
             "portal_documents",
-            "portal_find_supplier",
             "portal_invite_member",
-            "portal_me",
             "portal_members",
             "portal_propose_change",
             "portal_remove_member",
-            "portal_request_link",
             "portal_save_document",
             "portal_supplier",
             "portal_withdraw_answer"
           ],
-          "api": []
+          "api": [
+            "portal/find-supplier",
+            "portal/invites/accept",
+            "portal/link-request",
+            "portal/me"
+          ]
         }
       },
       "tests": {

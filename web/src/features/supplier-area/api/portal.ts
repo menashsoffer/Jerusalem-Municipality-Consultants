@@ -1,5 +1,7 @@
 // The supplier side of the site (supplier-portal-spec-he.md 7.2). Every call goes through a
-// portal_* database function; the browser never reads a staff table for a supplier.
+// portal_* database function or the api layer's /portal routes; the browser never reads a
+// staff table for a supplier.
+import { api } from '../../../data/api.ts';
 import { rpc, freshToken, sessionToken, savePortalPerson } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { tokenUserId } from '../../../data/snapshot.ts';
@@ -62,20 +64,19 @@ const fileSchema = z.object({
 });
 export type SupplierFile = z.infer<typeof fileSchema>;
 
-export const loadMe = () => rpc('portal_me', {}, meSchema);
+export const loadMe = () => api({ path: 'portal/me', body: null }, meSchema);
 
 export const loadFile = (supplierId: string) =>
   rpc('portal_supplier', { supplier_id: supplierId }, fileSchema);
 
 const foundSchema = z.object({ supplier_id: z.string(), name: z.string() }).nullable();
 export const findSupplier = (scheme: 'company' | 'nonprofit', value: string) =>
-  rpc('portal_find_supplier', { scheme, value }, foundSchema);
+  api({ path: 'portal/find-supplier', body: { scheme, value } }, foundSchema);
 
 const linkSchema = z.object({ account_id: z.string(), status: z.enum(['pending', 'active']) });
 export const requestLink = (supplierId: string, proofPath: string | null) =>
-  rpc(
-    'portal_request_link',
-    { request: { supplier_id: supplierId, proof_path: proofPath } },
+  api(
+    { path: 'portal/link-request', body: { supplier_id: supplierId, proof_path: proofPath } },
     linkSchema,
   );
 
@@ -117,7 +118,7 @@ export const cancelProposal = (id: string) =>
   rpc('cancel_supplier_change', { request_id: id }, z.null());
 
 export const acceptInvite = (inviteId: string) =>
-  rpc('portal_accept_invite', { invite_id: inviteId }, linkSchema);
+  api({ path: 'portal/invites/accept', body: { invite_id: inviteId } }, linkSchema);
 
 export const PROOF_TYPES = ['application/pdf', 'image/jpeg', 'image/png'] as const;
 export const PROOF_MAX_BYTES = 10 * 1024 * 1024;
