@@ -182,6 +182,11 @@ assumed, or "None".
 - `tests`: map every acceptance criterion to a unit test and, for site
   flows, a Playwright spec in `e2e/`.
 - `risks`: RTL, accessibility, bundle-size, and any migration or RLS change (data loss, locked tables, authorization).
+  When the change touches the database, an Edge Function or anything already in production, `risks`
+  also states the **release order** and **what cannot be undone**: which migration must run in
+  production before the site code that uses it merges; a removal goes in two steps (stop every caller
+  and ship that, then drop in a later migration); and which step deletes or rewrites data that a later
+  migration cannot bring back.
 - `definition_of_done`: `npm run check` passes; e2e passes if site
   routes/flows changed; every new rule or RLS policy has a test.
 

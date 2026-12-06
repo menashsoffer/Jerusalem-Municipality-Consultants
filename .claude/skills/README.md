@@ -17,6 +17,7 @@ below and follow it.
 | Client-side HTML/CSS/JS/React, before writing code | `modern-web-guidance` (plugin) |
 | Any UI work | Skills IL (MCP `skills`, `try_skill`): `israeli-ui-design-system`, `hebrew-rtl-best-practices`, `israeli-accessibility-compliance` (IS 5568), `wcag-accessibility-widget` |
 | Review or polish an existing screen | `impeccable` (`critique`, `audit`, `polish`) |
+| A button or form that "does nothing" or leaves the wrong state (one call undoes another, races, stale closures); after changing shared state | `click-path-audit` |
 | Stress-test a card, table or form with worst-case data (long Hebrew names, missing fields, zero rows) | `break-ui` |
 | Mobile behaviour (zoom on input, 100vh, sticky hover, safe areas) | `mobile-native` |
 | Review existing motion / remove motion that has no purpose | `review-animations`, `remove-animations` |
@@ -36,6 +37,7 @@ Copied verbatim at a fixed commit, with each source's licence in the folder.
 | `impeccable` | github.com/pbakaus/impeccable (`.claude/skills/impeccable`) | `2fc5e14` (v4.11.1) | Apache-2.0 |
 | `codebase-design`, `domain-modeling` | github.com/mattpocock/skills (`skills/engineering`) | `6f7f783` | MIT |
 | `break-ui`, `mobile-native`, `review-animations`, `remove-animations` | github.com/emilkowalski/skill | `64eb3de` | MIT |
+| `click-path-audit` | github.com/affaan-m/ECC (`skills/click-path-audit`) | `4adeee6` | MIT |
 | `security-audit` | github.com/cloudflare/security-audit-skill | `c1c8a8c` | MIT |
 | `ponytail` | github.com/DietrichGebert/ponytail (`skills/ponytail`) | `ebd8654` | MIT |
 
