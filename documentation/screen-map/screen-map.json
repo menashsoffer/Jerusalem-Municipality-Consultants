@@ -1624,12 +1624,12 @@
       ],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "apply_import_batch",
-          "decide_import_rows",
-          "stage_excel_import"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "imports/excel/apply",
+          "imports/excel/decide",
+          "imports/excel/stage"
+        ]
       },
       "assistant": {
         "covered": {
@@ -1637,12 +1637,12 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "apply_import_batch",
-            "decide_import_rows",
-            "stage_excel_import"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "imports/excel/apply",
+            "imports/excel/decide",
+            "imports/excel/stage"
+          ]
         }
       },
       "tests": {

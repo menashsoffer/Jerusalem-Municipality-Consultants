@@ -49,7 +49,10 @@ export type ApiPath =
   | 'admin-queues/error-cases'
   | 'overview/home'
   | 'overview/admin'
-  | 'overview/search';
+  | 'overview/search'
+  | 'imports/excel/stage'
+  | 'imports/excel/decide'
+  | 'imports/excel/apply';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([

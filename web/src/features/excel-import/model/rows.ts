@@ -1,4 +1,4 @@
-// From a sheet of text cells to the rows sent to stage_excel_import (spec section 6, steps 1-3).
+// From a sheet of text cells to the rows sent to the import stage route (spec section 6, 1-3).
 import type { Field } from './columns.ts';
 import { cleanCell } from './safety.ts';
 import { editedRow, type Edited, type Issue } from './values.ts';
