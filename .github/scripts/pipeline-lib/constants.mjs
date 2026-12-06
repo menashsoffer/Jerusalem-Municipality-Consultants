@@ -101,6 +101,15 @@ const NEVER_APPROVABLE_PATH_PATTERNS = [
 export const APPROVABLE_PATH_PATTERNS = [
   /(^|\/)package\.json$/,
   /(^|\/)package-lock\.json$/,
+  // The configs that set what the checks enforce (lint rules, formatting,
+  // strict TypeScript, the 90% coverage gate): an agent must not loosen a
+  // check to make it pass (AGENTS.md rule 4), so the owner approves each change.
+  /^eslint\.config\.[cm]?js$/,
+  /^\.prettierrc(\.[a-z]+)?$/,
+  /^\.prettierignore$/,
+  /(^|\/)tsconfig(\.[\w-]+)?\.json$/,
+  /^vitest\.config\.[cm]?[jt]s$/,
+  /^scripts\/coverage\/scope\.json$/,
 ];
 
 // Approvable patterns are members of this array (same objects), so the

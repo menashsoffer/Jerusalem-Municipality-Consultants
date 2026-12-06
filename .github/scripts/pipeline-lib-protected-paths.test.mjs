@@ -52,6 +52,13 @@ test('APPROVABLE_PATH_PATTERNS is a strict subset of FORBIDDEN_PATH_PATTERNS', (
     'web/package.json',
     'scripts/package.json',
     'e2e/package.json',
+    'eslint.config.mjs',
+    '.prettierrc.json',
+    '.prettierignore',
+    'tsconfig.json',
+    'web/tsconfig.app.json',
+    'vitest.config.mjs',
+    'scripts/coverage/scope.json',
   ];
   const isAny = (patterns, p) => patterns.some((re) => re.test(p));
   for (const p of never) {
@@ -66,7 +73,12 @@ test('APPROVABLE_PATH_PATTERNS is a strict subset of FORBIDDEN_PATH_PATTERNS', (
     assert.ok(isAny(APPROVABLE_PATH_PATTERNS, p), p);
   }
   // near misses are neither
-  for (const p of ['apps/site/src/package.json.ts', 'docs/github/x.md'])
+  for (const p of [
+    'apps/site/src/package.json.ts',
+    'docs/github/x.md',
+    'web/src/eslint.config.mjs.ts',
+    'scripts/coverage/check-coverage.ts',
+  ])
     assert.ok(!isAny(FORBIDDEN_PATH_PATTERNS, p), p);
 });
 

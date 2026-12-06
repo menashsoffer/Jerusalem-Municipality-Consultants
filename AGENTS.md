@@ -93,8 +93,9 @@ goes into a linked document.
 ### Protected files (the pipeline's trust boundary, must)
 
 Do not change these unless the user explicitly asks: `.github/`, `.claude/`, `CODEOWNERS`, `.npmrc`,
-`.gitmodules`. `package.json` and `package-lock.json` change only as a plan lists them; the owner
-approves such a patch before any PR exists. See `documentation/factory/pipeline.md`.
+`.gitmodules`. `package.json`, `package-lock.json` and the check configs (`eslint.config.mjs`,
+`.prettierrc.json`, `tsconfig*.json`, `vitest.config.mjs`, `scripts/coverage/scope.json`) change
+only as a plan lists them; the owner approves such a patch before any PR exists. See `documentation/factory/pipeline.md`.
 
 ## The pipeline
 

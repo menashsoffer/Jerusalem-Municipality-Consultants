@@ -149,7 +149,10 @@ When an item moves to `stage:needs-attention` and carries the
     hard gate, a local session changes those), or the execution surface of
     `pnpm` and the pre-approved commands (`package.json` and
     `pnpm-lock.yaml` at any depth, `pnpm-workspace.yaml`,
-    `tools/workspace-plugin/`, `tools/pipeline-map/`: **approvable**),
+    `tools/workspace-plugin/`, `tools/pipeline-map/`, and the configs that set
+    what the checks enforce: `eslint.config.*`, `.prettierrc*`,
+    `.prettierignore`, `tsconfig*.json`, `vitest.config.*`,
+    `scripts/coverage/scope.json`: **approvable**),
     checked twice. The check reads every header `git apply` uses
     (`diff --git`, rename/copy, `---`/`+++`), decodes git's C-quoted names
     and rejects any patch it cannot parse. A develop patch whose protected
