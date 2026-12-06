@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { ImportPage, loader } from '../import-page.tsx';
 import type { ImportContext } from '../api/import.ts';
@@ -56,10 +57,12 @@ function show(context = CONTEXT) {
   render(<RouterProvider router={router} />);
 }
 
-function answer(handler: (name: string, args: unknown) => unknown) {
+function answer(handler: (path: string, body: unknown) => unknown) {
   return vi
-    .spyOn(rpc, 'rpc')
-    .mockImplementation((name, args, schema) => Promise.resolve(schema.parse(handler(name, args))));
+    .spyOn(apiModule, 'api')
+    .mockImplementation(({ path, body }, schema) =>
+      Promise.resolve(schema.parse(handler(path, body))),
+    );
 }
 
 function tables(byTable: Record<string, unknown[]>) {
@@ -93,7 +96,7 @@ describe('excel import page', () => {
     const calls: string[] = [];
     answer((name) => {
       calls.push(name);
-      if (name === 'stage_excel_import') {
+      if (name === 'imports/excel/stage') {
         return {
           batch_id: 'b1',
           duplicate: false,
@@ -103,7 +106,7 @@ describe('excel import page', () => {
           ],
         };
       }
-      if (name === 'decide_import_rows') return 2;
+      if (name === 'imports/excel/decide') return 2;
       return { promoted: 1, failed: 0, pending: 0 };
     });
     tables({
@@ -141,7 +144,7 @@ describe('excel import page', () => {
       '/supplier/s1',
     );
     expect(screen.getByText('כפול')).toBeDefined();
-    expect(calls).toEqual(['stage_excel_import', 'decide_import_rows', 'apply_import_batch']);
+    expect(calls).toEqual(['imports/excel/stage', 'imports/excel/decide', 'imports/excel/apply']);
   });
 
   it('asks for the name column in a file that is not the template, and shows file problems', async () => {
@@ -164,7 +167,7 @@ describe('excel import page', () => {
   it('reopens a saved draft and a file already staged, and explains a duplicate source', async () => {
     answer((name, args) => {
       const batch = (args as { batch: Record<string, unknown> }).batch;
-      if (name === 'stage_excel_import' && !batch.batch_id)
+      if (name === 'imports/excel/stage' && !batch.batch_id)
         return { batch_id: null, duplicate: true };
       return { batch_id: 'old', duplicate: true, rows: [{ row_id: 11, candidates: [] }] };
     });

@@ -52,7 +52,10 @@ export type ApiPath =
   | 'overview/search'
   | 'registries/reviews'
   | 'registries/review'
-  | 'registries/validity';
+  | 'registries/validity'
+  | 'imports/excel/stage'
+  | 'imports/excel/decide'
+  | 'imports/excel/apply';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
