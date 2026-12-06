@@ -12,6 +12,7 @@ import {
   linkSchema,
   meSchema,
 } from './schemas.ts';
+import { supplierRoutes } from './supplier-routes.ts';
 import { acceptInvite, findSupplier, requestLink, whoAmI } from './service.ts';
 
 // /api/portal/...: who the caller is on the supplier side, finding a supplier by number,
@@ -38,5 +39,6 @@ export function portalRoutes(deps: AppDeps): Hono<ApiEnv> {
     const body = await asUser(deps.db, c.get('caller'), (db) => acceptInvite({ db }, invite));
     return c.json(output(linkSchema, body));
   });
+  routes.route('/', supplierRoutes(deps));
   return routes;
 }
