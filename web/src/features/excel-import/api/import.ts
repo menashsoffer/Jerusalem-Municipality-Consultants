@@ -1,6 +1,7 @@
 // Calls behind the import screen (supplier-excel-import-spec-he.md, sections 4 and 6). Every call
 // is checked again in the database: admin only, sizes, field rules.
-import { rpc, rows, freshToken } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
+import { rows, freshToken } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { failedResponse } from '../../../data/client.ts';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../../../data/environment.ts';
@@ -89,11 +90,11 @@ export function stage(
     ...target,
     rows: staged.map(({ row_number, raw, edited }) => ({ row_number, raw, edited })),
   };
-  return rpc('stage_excel_import', { batch }, stagedSchema);
+  return api({ path: 'imports/excel/stage', body: { batch } }, stagedSchema);
 }
 
 export const reopen = (batchId: string) =>
-  rpc('stage_excel_import', { batch: { batch_id: batchId } }, stagedSchema);
+  api({ path: 'imports/excel/stage', body: { batch: { batch_id: batchId } } }, stagedSchema);
 
 const rowSchema = z.object({
   id: z.number(),
@@ -126,10 +127,11 @@ export async function approve(batchId: string, decisions: readonly Decision[]) {
     ...(choice.decision === 'link' ? { target_supplier_id: choice.target } : {}),
     ...(choice.decision === 'skip' ? { note: choice.note } : {}),
   }));
-  if (payload.length) await rpc('decide_import_rows', { decisions: payload }, z.number());
-  return rpc(
-    'apply_import_batch',
-    { batch: batchId },
+  if (payload.length) {
+    await api({ path: 'imports/excel/decide', body: { decisions: payload } }, z.number());
+  }
+  return api(
+    { path: 'imports/excel/apply', body: { batch: batchId } },
     z.object({ promoted: z.number(), failed: z.number(), pending: z.number() }),
   );
 }
