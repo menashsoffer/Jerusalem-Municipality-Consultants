@@ -5,6 +5,7 @@ import { cors } from 'hono/cors';
 import { accessRoutes } from './domains/access/routes.ts';
 import { adminQueueRoutes } from './domains/admin-queues/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
+import { catalogRoutes } from './domains/catalog/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
 import { importRoutes } from './domains/imports/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
@@ -69,6 +70,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/portal', portalRoutes(deps));
   app.route('/registries', registryRoutes(deps));
   app.route('/imports', importRoutes(deps));
+  app.route('/catalog', catalogRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
