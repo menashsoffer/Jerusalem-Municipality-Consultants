@@ -151,8 +151,18 @@ async function registryOf(db: Db, batch: Item): Promise<RegistryChoice> {
   const name = text(batch.registry_name)?.trim();
   if (registry === null && name) registry = await insertRegistry(db, name);
   const created = registry !== null && version === null;
-  if (created) version = await insertVersion(db, registry ?? '');
+  if (created) version = await newVersion(db, registry ?? '');
   return { registry, version, created };
+}
+
+/** A registry id that matches no registry fails its foreign key (23503) before the trigger. */
+async function newVersion(db: Db, registry: string): Promise<string> {
+  try {
+    return await insertVersion(db, registry);
+  } catch (error) {
+    if ((error as { code?: string }).code !== '23503') throw error;
+    throw refusal('import_registry_invalid');
+  }
 }
 
 // ---- decide
