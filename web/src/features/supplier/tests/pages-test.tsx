@@ -122,14 +122,15 @@ describe('supplier page', () => {
     expect(create).toHaveBeenLastCalledWith('token', '', expect.any(Function));
   });
 
-  it('loads the waiting changes for an editor, and none when the list cannot load', async () => {
+  it('loads the waiting changes for an editor, and marks a list that cannot load', async () => {
     const resource = { supplierId: ID, userId: 'u', promise: Promise.resolve(sparse()) };
     vi.spyOn(rpc, 'identity').mockResolvedValue({ userId: 'u', access: access({ admin: true }) });
     vi.spyOn(rpc, 'sessionToken').mockReturnValue('token');
     vi.spyOn(reactCatalog, 'createSupplierDetailResource').mockReturnValue(resource);
     const rows = vi.spyOn(rpc, 'rows').mockRejectedValue(new Error('no table'));
     const args = { params: { id: 'other-supplier' }, request: new Request('https://x.test') };
-    expect((await supplierLoader(args as never)).changes).toEqual([]);
+    // A failure is not "no waiting changes": the card says the list did not load.
+    expect((await supplierLoader(args as never)).changes).toBeNull();
     expect(rows.mock.calls[0]?.[0]).toBe('supplier_change_requests');
   });
 

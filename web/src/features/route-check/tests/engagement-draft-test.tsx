@@ -37,6 +37,7 @@ const supplier = {
 function page() {
   const value: PageData = {
     suppliers: [supplier],
+    missing: 0,
     units: [{ id: 'u1', name: 'אגף 1' }],
     today: '2026-11-17',
     saved: null,

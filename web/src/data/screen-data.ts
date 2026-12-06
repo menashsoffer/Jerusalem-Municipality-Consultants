@@ -74,6 +74,7 @@ export async function getScreenData<T>(key: Key, fetcher: () => Promise<T>): Pro
   if (entry.snapshot && isFresh(entry, Date.now())) return entry.snapshot.value as T;
   const pending = fetchEntry(id, entry);
   if (entry.snapshot) {
+    // Serves the saved copy; a failed background refresh keeps it and marks it stale.
     pending.catch(() => undefined);
     return entry.snapshot.value as T;
   }
@@ -96,6 +97,7 @@ function broadcast(): BroadcastChannel | null {
   channel = new BroadcastChannel(CHANNEL);
   channel.onmessage = (event: MessageEvent<unknown>) => {
     const prefix: unknown = event.data;
+    // Another tab's change: a failed background refetch keeps the screen's current copy.
     if (Array.isArray(prefix) && prefix.every((part) => typeof part === 'string'))
       for (const wait of invalidateHere(prefix)) wait.catch(() => undefined);
   };

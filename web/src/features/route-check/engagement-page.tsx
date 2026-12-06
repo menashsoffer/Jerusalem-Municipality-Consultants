@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { EmptyState } from '../../ui/empty-state.tsx';
+import { Notice } from '../../ui/notice.tsx';
 import { PageHeader } from '../../ui/page-header.tsx';
 import { identity } from '../../data/rpc.ts';
 import { getCatalogState } from '../../data/site.ts';
@@ -62,6 +63,11 @@ export function EngagementPage() {
             setEditing(null);
           }}
         />
+      )}
+      {data.missing > 0 && (
+        <Notice tone="warning" title={`${String(data.missing)} מהספקים שנבחרו לא נטענו.`}>
+          הם לא נכללים בבקשה. רעננו את הדף כדי לנסות שוב.
+        </Notice>
       )}
       {data.suppliers.length ? (
         <NewRequest data={data} />

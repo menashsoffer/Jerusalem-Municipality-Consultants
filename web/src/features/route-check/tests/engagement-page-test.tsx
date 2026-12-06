@@ -61,6 +61,7 @@ function savedRow(): SavedRequest {
 function page(units: PageData['units'], more: Partial<PageData> = {}) {
   const value: PageData = {
     suppliers: [supplier],
+    missing: 0,
     units,
     today: '2026-11-17',
     saved: null,
@@ -304,6 +305,14 @@ describe('engagement request page', () => {
     expect(pill('תוצאה').disabled).toBe(false);
     await userEvent.click(pill('תוצאה'));
     expect(screen.getByRole('heading', { name: 'תוצאה' })).toBeDefined();
+  });
+
+  it('says how many picked suppliers did not load', () => {
+    page([], { missing: 2 });
+    expect(screen.getByRole('status').textContent).toMatch(/2 מהספקים שנבחרו לא נטענו/u);
+    cleanup();
+    page([]);
+    expect(screen.queryByText(/לא נטענו/u)).toBeNull();
   });
 
   it('points to the catalog when no supplier is picked', () => {

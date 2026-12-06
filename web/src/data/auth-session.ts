@@ -156,6 +156,7 @@ export class SessionKeeper {
     const delay = Math.max(0, session.exp - REFRESH_MARGIN_MS - this.now());
     this.timer = setTimeout(
       () => {
+        // A background renewal; the next request that needs the token recovers or signs out.
         this.fresh().catch(() => undefined);
       },
       Math.min(delay, MAX_DELAY_MS),

@@ -25,21 +25,26 @@ export async function loader({ params }: LoaderFunctionArgs) {
   // Waiting changes are shown to editors, managers, admins and the auditor only.
   // The detail request starts first, so the short list of changes does not delay it.
   const resource = createSupplierDetailResource(sessionToken(), id, fetchDetail(id));
-  const changes: ChangeRequest[] = permitted(who.access, ['editor', 'unit_manager', 'auditor'])
+  const changes: ChangeRequest[] | null = permitted(who.access, [
+    'editor',
+    'unit_manager',
+    'auditor',
+  ])
     ? await getScreenData(changesKey(id), fetchChanges(id))
     : [];
   return { resource, changes };
 }
 
-/** A list that cannot load (an older database) shows nothing rather than an error page. */
-const fetchChanges = (id: string) => () => loadPendingChanges(id).catch(() => []);
+/** A list that cannot load is null, so the card says so instead of an error page or "none". */
+const fetchChanges = (id: string) => () =>
+  loadPendingChanges(id).catch((): ChangeRequest[] | null => null);
 
 /** Each load takes a current token: a save reloads the card long after the visit began. */
 const fetchDetail = (id: string) => async () => detail(await freshToken(), id);
 
 interface DetailProps {
   resource: SupplierDetailResource;
-  changes: ChangeRequest[];
+  changes: ChangeRequest[] | null;
 }
 function Detail({ resource, changes }: DetailProps) {
   const loaded = useSupplierDetail(resource);

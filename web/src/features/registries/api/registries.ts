@@ -66,6 +66,7 @@ async function changed(version: string, run: () => Promise<unknown>): Promise<st
   } catch (error) {
     return errorText(error);
   }
+  // The change is saved; a failed background refresh only leaves the lists to refresh later.
   await Promise.all([
     refreshScreen(reviewKey(version)).catch(() => undefined),
     refreshScreen(REVIEWS_KEY).catch(() => undefined),

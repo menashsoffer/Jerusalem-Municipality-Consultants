@@ -17,7 +17,7 @@ interface Props {
   editor?: boolean;
   admin?: boolean;
   /** Waiting changes the signed-in person may see, and who that person is. */
-  pending?: { changes: readonly ChangeRequest[]; userId: string | null };
+  pending?: { changes: readonly ChangeRequest[] | null; userId: string | null };
 }
 
 /** The supplier screen (documentation/supplier-page-spec-he.md): header, listings, side cards. */
