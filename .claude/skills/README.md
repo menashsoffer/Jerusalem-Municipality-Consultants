@@ -34,7 +34,7 @@ Copied verbatim at a fixed commit, with each source's licence in the folder.
 
 | Skill | Source | Commit | Licence |
 | --- | --- | --- | --- |
-| `impeccable` | github.com/pbakaus/impeccable (`.claude/skills/impeccable`) | `2fc5e14` (v4.11.1) | Apache-2.0 |
+| `impeccable` | github.com/pbakaus/impeccable (`.claude/skills/impeccable`) | `2c8eadf` (v4.13.1) | Apache-2.0 |
 | `codebase-design`, `domain-modeling` | github.com/mattpocock/skills (`skills/engineering`) | `6f7f783` | MIT |
 | `break-ui`, `mobile-native`, `review-animations`, `remove-animations` | github.com/emilkowalski/skill | `64eb3de` | MIT |
 | `click-path-audit` | github.com/affaan-m/ECC (`skills/click-path-audit`) | `4adeee6` | MIT |
@@ -45,7 +45,7 @@ Left out on purpose:
 
 - `impeccable/scripts/` (1.8 MB of executables and browser helpers). Commands that call it
   (`context`, `shot`, `pin`, `live`, `foundations`) are not available. For the detector run
-  `npx impeccable@4.11.1 detect web/src` on a machine that allows it.
+  `npx impeccable@4.13.1 detect web/src` on a machine that allows it.
 - The `agents/` folders of the Matt Pocock skills (other harnesses only) and the test files of
   `security-audit`.
 
