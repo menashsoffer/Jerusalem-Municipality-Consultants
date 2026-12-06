@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium, devices } from '@playwright/test';
 
 import type { Device } from './design-compare-paths.ts';
+import { mockupSnapshot } from './design-compare-root.ts';
 
 const CONTEXTS = {
   phone: { ...devices['Pixel 7'], deviceScaleFactor: 1 },
@@ -20,7 +21,7 @@ export async function snapshots(file: string, deviceList: readonly Device[]) {
       const context = await browser.newContext(CONTEXTS[device]);
       const page = await context.newPage();
       await page.goto(pathToFileURL(resolve(file)).href);
-      out[device] = await page.locator('body').ariaSnapshot();
+      out[device] = await mockupSnapshot(page);
       await context.close();
     }
   } finally {
