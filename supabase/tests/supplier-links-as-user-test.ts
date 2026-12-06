@@ -51,8 +51,9 @@ describe('supplier links written as the user', () => {
   });
 
   it('refuses every other role', async () => {
-    // An admin holds every role, as for invite_supplier_account.
-    const others = [USERS.viewer, USERS.auditor, USERS.pending, PEOPLE.owner];
+    // An admin holds every role, as for invite_supplier_account. An owner of this supplier may
+    // invite since #409 (portal-members-as-user-test.ts); an owner of another supplier may not.
+    const others = [USERS.viewer, USERS.auditor, USERS.pending, PEOPLE.otherOwner];
     for (const user of others) {
       await assert.rejects(invite(user, SUPPLIER, 'office@example.co.il'), { code: '42501' });
     }
@@ -71,11 +72,18 @@ describe('supplier links written as the user', () => {
   });
 
   it('refuses an invite that sets what the server decides, or from anon', async () => {
+    // The role column is open since #409 (owners choose it); staff still always invite an owner.
+    const asked = await run<{ role: string }>(
+      USERS.editor,
+      `insert into public.supplier_invites (supplier_id, email, role)
+      values ('${SUPPLIER}', 'office@example.co.il', 'member') returning role`,
+    );
+    assert.equal(asked.rows[0]?.role, 'owner');
     await assert.rejects(
       run(
         USERS.editor,
-        `insert into public.supplier_invites (supplier_id, email, role)
-        values ('${SUPPLIER}', 'office@example.co.il', 'member')`,
+        `insert into public.supplier_invites (supplier_id, email, accepted_at)
+        values ('${SUPPLIER}', 'office@example.co.il', now())`,
       ),
       /permission denied/u,
     );
@@ -111,7 +119,8 @@ describe('supplier links written as the user', () => {
 
   it('leaves a link to an admin alone, and a column outside the grant', async () => {
     const id = await account(PEOPLE.otherOwner);
-    for (const user of [USERS.editor, USERS.manager, USERS.viewer, PEOPLE.otherOwner]) {
+    // An owner may remove people of their own supplier since #409 (portal-members-as-user-test).
+    for (const user of [USERS.editor, USERS.manager, USERS.viewer, PEOPLE.owner]) {
       assert.equal((await setStatus(user, id, ['revoked', 'ניסיון'])).rows.length, 0, user);
     }
     await assert.rejects(
