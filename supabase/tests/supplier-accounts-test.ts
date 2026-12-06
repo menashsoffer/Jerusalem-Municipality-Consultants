@@ -40,9 +40,21 @@ describe('supplier accounts', () => {
   });
 
   it('shows a person only their own links and details', async () => {
+    // Since #409 an owner also sees the links of their own supplier (the waiting colleague),
+    // never those of another supplier.
     await as(db, PEOPLE.owner, async () => {
-      assert.equal(await count(db, 'select 1 from public.supplier_accounts'), 1);
+      assert.equal(await count(db, 'select 1 from public.supplier_accounts'), 2);
+      assert.equal(
+        await count(
+          db,
+          `select 1 from public.supplier_accounts where supplier_id <> '${SUPPLIER}'`,
+        ),
+        0,
+      );
       assert.equal(await count(db, 'select 1 from public.portal_people'), 1);
+    });
+    await as(db, PEOPLE.otherOwner, async () => {
+      assert.equal(await count(db, 'select 1 from public.supplier_accounts'), 1);
     });
     await as(db, PEOPLE.waiting, async () => {
       assert.equal(await count(db, 'select 1 from public.supplier_accounts'), 1);
