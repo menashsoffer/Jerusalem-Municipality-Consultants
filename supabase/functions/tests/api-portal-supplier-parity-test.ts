@@ -226,4 +226,26 @@ describe('portal supplier routes match the SQL functions', () => {
       false,
     );
   });
+
+  it('refuses a second save of a path, so the read-back by path finds one row', async () => {
+    // storage_path is unique (20261122170000), so portal_document_saved(path) can only find the
+    // row this request inserted; a repeat is refused before any read-back, as by the old function.
+    const again = {
+      supplier_id: SUPPLIER,
+      kind: 'insurance',
+      storage_path: `${SUPPLIER}/again.pdf`,
+      valid_until: SOON,
+    };
+    const before = await p.old(PEOPLE.owner, 'select public.portal_save_document($1::jsonb) as v', [
+      JSON.stringify(again),
+    ]);
+    const after = await p.route(PEOPLE.owner, '/documents/save', again);
+    assert.deepEqual(after.left, before.left);
+    assert.deepEqual(plain(after.answer), plain(before.answer));
+    const { rows } = await h.pg.query(
+      'select 1 from public.supplier_documents where storage_path = $1',
+      [again.storage_path],
+    );
+    assert.equal(rows.length, 1);
+  });
 });
