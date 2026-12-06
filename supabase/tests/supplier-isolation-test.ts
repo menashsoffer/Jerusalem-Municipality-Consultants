@@ -22,8 +22,10 @@ function json(value: Json): string {
 // Relations a supplier may read, and what they may hold for the fixture's owner.
 const READABLE: Record<string, (rows: Json[]) => void> = {
   org_units: () => undefined, // unit names, shown on the municipality's site too
+  // An owner sees the links of their own supplier (#409): theirs and the waiting colleague's.
   supplier_accounts: (rows) => {
-    assert.equal(rows.length, 1);
+    assert.equal(rows.length, 2);
+    assert.ok(rows.every((row) => row.supplier_id === SUPPLIER));
   },
   portal_people: (rows) => {
     assert.equal(rows.length, 1);
