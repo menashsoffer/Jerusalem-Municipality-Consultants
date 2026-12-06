@@ -3,7 +3,7 @@ import { sql } from 'kysely';
 import type { Db } from '../../server/db.ts';
 
 // Writes of the Excel import. Each runs as the caller: the admin policies pick who may write,
-// and the check_excel_* triggers (20261214000000 and 20261214000100) hold the content rules.
+// and the check_excel_* triggers (20261216000000 and 20261216000100) hold the content rules.
 
 export async function isAdmin(db: Db): Promise<boolean> {
   const result = await sql<{ admin: boolean }>`select private.is_admin() as admin`.execute(db);
