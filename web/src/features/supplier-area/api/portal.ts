@@ -67,7 +67,7 @@ export type SupplierFile = z.infer<typeof fileSchema>;
 export const loadMe = () => api({ path: 'portal/me', body: null }, meSchema);
 
 export const loadFile = (supplierId: string) =>
-  rpc('portal_supplier', { supplier_id: supplierId }, fileSchema);
+  api({ path: 'portal/supplier', body: { supplier_id: supplierId } }, fileSchema);
 
 const foundSchema = z.object({ supplier_id: z.string(), name: z.string() }).nullable();
 export const findSupplier = (scheme: 'company' | 'nonprofit', value: string) =>
@@ -96,7 +96,7 @@ export type Proposal = z.infer<typeof proposalSchema>;
 
 /** The supplier's proposed fixes, newest first, without the checks (spec 6.3). */
 export const loadProposals = (supplierId: string) =>
-  rpc('portal_changes', { supplier_id: supplierId }, z.array(proposalSchema));
+  api({ path: 'portal/changes', body: { supplier_id: supplierId } }, z.array(proposalSchema));
 
 export interface ProposalInput {
   supplier_id: string;
@@ -108,9 +108,8 @@ export interface ProposalInput {
 }
 /** Sends a fix; it always waits for the municipality (decision 4). */
 export const proposeChange = (change: ProposalInput) =>
-  rpc(
-    'portal_propose_change',
-    { change },
+  api(
+    { path: 'portal/changes/propose', body: change },
     z.object({ request_id: z.string(), status: z.literal('pending') }),
   );
 

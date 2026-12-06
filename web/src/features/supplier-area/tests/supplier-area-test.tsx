@@ -110,10 +110,10 @@ describe('the supplier area', () => {
     };
     answer((name) => {
       if (name === 'portal/me') return me({ accounts: [account] as never });
-      if (name === 'portal_documents') return { kinds: ['insurance'], documents: [] };
+      if (name === 'portal/documents') return { kinds: ['insurance'], documents: [] };
       if (name === 'portal_members') return { members: [], invites: [] };
       if (name === 'portal_approaches') return [];
-      return name === 'portal_changes' ? [] : FILE;
+      return name === 'portal/changes' ? [] : FILE;
     });
     const result = await loader();
     expect(result).toMatchObject({
@@ -280,14 +280,14 @@ describe('proposing a fix', () => {
     await userEvent.type(within(form).getByLabelText(/הערך הנכון/), 'abc');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
     expect(await within(form).findByText(/מספר טלפון לא תקין/)).toBeDefined();
-    expect(call.called).not.toHaveBeenCalled();
+    expect(call.sent).not.toHaveBeenCalled();
     await userEvent.clear(within(form).getByLabelText(/הערך הנכון/));
     await userEvent.type(within(form).getByLabelText(/הערך הנכון/), '026293333');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
-    expect(call.called).toHaveBeenCalledWith(
-      'portal_propose_change',
+    expect(call.sent).toHaveBeenCalledWith(
       {
-        change: {
+        path: 'portal/changes/propose',
+        body: {
           supplier_id: 's1',
           kind: 'contact',
           value: '026293333',
@@ -323,10 +323,10 @@ describe('proposing a fix', () => {
     await userEvent.selectOptions(within(form).getByLabelText(/סוג הפרט/), 'email');
     await userEvent.type(within(form).getByLabelText(/^הערך/), 'office@example.co.il');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
-    expect(call.called).toHaveBeenCalledWith(
-      'portal_propose_change',
+    expect(call.sent).toHaveBeenCalledWith(
       {
-        change: {
+        path: 'portal/changes/propose',
+        body: {
           supplier_id: 's1',
           kind: 'contact',
           value: 'office@example.co.il',
@@ -458,8 +458,8 @@ describe('my documents', () => {
     });
     expect(upload.mock.calls[0]?.[0]).toMatch(/\/supplier-documents\/s1\/.+\.pdf$/);
     expect(calls[0]).toMatchObject([
-      'portal_save_document',
-      { document: { supplier_id: 's1', kind: 'insurance', valid_until: '2027-03-31' } },
+      'portal/documents/save',
+      { supplier_id: 's1', kind: 'insurance', valid_until: '2027-03-31' },
     ]);
   });
 });
