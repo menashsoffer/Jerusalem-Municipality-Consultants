@@ -16,6 +16,6 @@
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | מחקר נושא ברשתות חברתיות ב-30 הימים האחרונים | דולג: אין מקורות ישראליים, לא קשור לרכש | 6.12.2026 |
 | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | גריפת אתרים בפייתון עם בוררים מסתגלים ועקיפת חסימות | דולג: הסקריפטים שלנו רק מורידים PDF ו-Excel. לא עוקפים את חסימת הענן של העירייה | 6.12.2026 |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 54 סוגי תרשימים כ-HTML ו-SVG | דולג: 6.5MB, אין RTL, כמעט אין תרשימים במסמכים. עיקרון שנשמר: תרשים דליל, עד 9 צמתים | 6.12.2026 |
-| [meta/astryx](https://github.com/meta/astryx) | מערכת עיצוב של Meta (React ו-StyleX, בטא) עם CLI לסוכנים | דולג: לנו יש מערכת עיצוב משלנו ב-DESIGN.md, ומעבר אליה הוא כתיבה מחדש של כל המסכים | 6.12.2026 |
+| [meta/astryx](https://github.com/meta/astryx) | מערכת עיצוב של Meta (React ו-StyleX, בטא) עם CLI לסוכנים | לא עכשיו (החלטת מנש 6.12): בטא 0.7, ומעבר הוא כתיבה מחדש של כל המסכים. לבדוק שוב כשתצא גרסה 1.0. יתרונות: RTL מובנה, 156 רכיבים, CLI לסוכנים | 6.12.2026 |
 | [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) | 33 איורי קו איזומטריים שמגיבים לעכבר | דולג: קישוט, וכלי פנימי לא צריך אותו | 6.12.2026 |
 | [heydamir/unslop](https://github.com/heydamir/unslop) | סקיל שמנקה ממשק שנראה "עשוי ב-AI" | דולג: impeccable מכסה. בדקנו מול כללי ה-RTL והעברית שלו: באתר אין `left`/`right` פיזיים, אין נטוי ואין ריווח אותיות, ו-`bdi` בשימוש | 6.12.2026 |
