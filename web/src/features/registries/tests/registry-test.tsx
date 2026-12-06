@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { RegistryPage } from '../registry-page.tsx';
 import { RegistriesPage } from '../registries-page.tsx';
@@ -46,10 +47,17 @@ function show(Component: () => React.ReactNode, data: unknown) {
   render(<RouterProvider router={router} />);
   for (const dialog of document.querySelectorAll('dialog')) dialog.setAttribute('open', '');
 }
+/** Membership decisions still go through rpc; registry reads and validity through the api. */
 function answer(handler: (name: string, args: unknown) => unknown) {
-  return vi
+  const sent = vi
+    .spyOn(apiModule, 'api')
+    .mockImplementation(({ path, body }, schema) =>
+      Promise.resolve(schema.parse(handler(path, body))),
+    );
+  const called = vi
     .spyOn(rpc, 'rpc')
     .mockImplementation((name, args, schema) => Promise.resolve(schema.parse(handler(name, args))));
+  return { sent, called };
 }
 beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, 'close', {
@@ -74,10 +82,10 @@ describe('registry verification', () => {
   });
 
   it('verifies one supplier at a time', async () => {
-    const call = answer((name) => (name === 'registry_review' ? REGISTRY : null));
+    const call = answer((name) => (name === 'registries/review' ? REGISTRY : null));
     show(RegistryPage, { version: 'v', registry: REGISTRY });
     await userEvent.click(screen.getByRole('button', { name: 'מופיע במסמך' }));
-    expect(call).toHaveBeenCalledWith(
+    expect(call.called).toHaveBeenCalledWith(
       'decide_membership',
       { membership: 'm1', approve: true, note: null },
       expect.anything(),
@@ -85,14 +93,14 @@ describe('registry verification', () => {
   });
 
   it('rejects only with a reason', async () => {
-    const call = answer((name) => (name === 'registry_review' ? REGISTRY : null));
+    const call = answer((name) => (name === 'registries/review' ? REGISTRY : null));
     show(RegistryPage, { version: 'v', registry: REGISTRY });
     const dialog = screen.getByRole('dialog', { name: /דחיית אלפא/ });
     await userEvent.click(within(dialog).getByRole('button', { name: 'דחייה' }));
     expect(within(dialog).getByText('צריך לכתוב למה הספק לא תואם למסמך.')).toBeDefined();
     await userEvent.type(within(dialog).getByLabelText(/סיבה/), 'לא מופיע במסמך');
     await userEvent.click(within(dialog).getByRole('button', { name: 'דחייה' }));
-    expect(call).toHaveBeenCalledWith(
+    expect(call.called).toHaveBeenCalledWith(
       'decide_membership',
       { membership: 'm1', approve: false, note: 'לא מופיע במסמך' },
       expect.anything(),
@@ -100,14 +108,13 @@ describe('registry verification', () => {
   });
 
   it('saves the registry valid-until', async () => {
-    const call = answer((name) => (name === 'registry_review' ? REGISTRY : null));
+    const call = answer((name) => (name === 'registries/review' ? REGISTRY : null));
     show(RegistryPage, { version: 'v', registry: REGISTRY });
     const form = screen.getByRole('form', { name: 'תוקף המאגר' });
     await userEvent.type(within(form).getByLabelText(/בתוקף עד/), '2026-12-24');
     await userEvent.click(within(form).getByRole('button', { name: 'שמירת התוקף' }));
-    expect(call).toHaveBeenCalledWith(
-      'set_registry_validity',
-      { version: 'v', valid_until: '2026-12-24' },
+    expect(call.sent).toHaveBeenCalledWith(
+      { path: 'registries/validity', body: { version: 'v', valid_until: '2026-12-24' } },
       expect.anything(),
     );
     expect(await screen.findByText('התוקף נשמר.')).toBeDefined();
