@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import { clearScreenData } from '../../../data/screen-data.ts';
 import { Component, loader } from '../registries-route.tsx';
 
@@ -30,8 +30,8 @@ function open(path: string) {
   render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
 }
 beforeEach(() => {
-  vi.spyOn(rpc, 'rpc').mockImplementation((name, _args, schema) =>
-    Promise.resolve(schema.parse(name === 'registry_review' ? DETAIL : [REVIEW])),
+  vi.spyOn(apiModule, 'api').mockImplementation(({ path }, schema) =>
+    Promise.resolve(schema.parse(path === 'registries/review' ? DETAIL : [REVIEW])),
   );
 });
 afterEach(() => {
