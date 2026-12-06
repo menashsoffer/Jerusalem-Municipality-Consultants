@@ -1377,12 +1377,13 @@
       "dynamicLinks": 0,
       "server": {
         "rpc": [
-          "decide_membership",
-          "registry_review",
-          "registry_reviews",
-          "set_registry_validity"
+          "decide_membership"
         ],
-        "api": []
+        "api": [
+          "registries/review",
+          "registries/reviews",
+          "registries/validity"
+        ]
       },
       "assistant": {
         "covered": {
@@ -1391,12 +1392,13 @@
         },
         "missing": {
           "rpc": [
-            "decide_membership",
-            "registry_review",
-            "registry_reviews",
-            "set_registry_validity"
+            "decide_membership"
           ],
-          "api": []
+          "api": [
+            "registries/review",
+            "registries/reviews",
+            "registries/validity"
+          ]
         }
       },
       "tests": {

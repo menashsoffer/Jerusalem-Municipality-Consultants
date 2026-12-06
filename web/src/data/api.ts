@@ -50,6 +50,9 @@ export type ApiPath =
   | 'overview/home'
   | 'overview/admin'
   | 'overview/search'
+  | 'registries/reviews'
+  | 'registries/review'
+  | 'registries/validity'
   | 'imports/excel/stage'
   | 'imports/excel/decide'
   | 'imports/excel/apply';
@@ -63,6 +66,7 @@ const GETS: ReadonlySet<ApiPath> = new Set([
   'admin-queues/error-cases',
   'overview/home',
   'overview/admin',
+  'registries/reviews',
 ]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
@@ -71,6 +75,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'approaches/last',
   'supplier-accounts/area',
   'suppliers/detail',
+  'registries/review',
   ...GETS,
 ]);
 

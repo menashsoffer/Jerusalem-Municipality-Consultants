@@ -1,5 +1,6 @@
 // Verifying a registry against its document (stage B, 25.11): the registries this user
 // reviews, one registry's suppliers, its "valid until", and one decision per supplier.
+import { api } from '../../../data/api.ts';
 import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
@@ -52,11 +53,11 @@ const detailSchema = z.object({
 export type RegistryDetail = z.infer<typeof detailSchema>;
 
 export async function loadReviews(): Promise<RegistryReview[]> {
-  return rpc('registry_reviews', {}, z.array(reviewSchema));
+  return api({ path: 'registries/reviews', body: null }, z.array(reviewSchema));
 }
 
 export async function loadReview(version: string): Promise<RegistryDetail> {
-  return rpc('registry_review', { version }, detailSchema);
+  return api({ path: 'registries/review', body: { version } }, detailSchema);
 }
 
 /** Runs a change, refreshes this registry and the list, and returns an error sentence or ''. */
@@ -74,7 +75,9 @@ async function changed(version: string, run: () => Promise<unknown>): Promise<st
 }
 
 export const saveValidity = (version: string, until: string | null) =>
-  changed(version, () => rpc('set_registry_validity', { version, valid_until: until }, z.null()));
+  changed(version, () =>
+    api({ path: 'registries/validity', body: { version, valid_until: until } }, z.null()),
+  );
 
 export const decideMember = (version: string, decision: { id: string; note: string | null }) =>
   changed(version, () =>
