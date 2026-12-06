@@ -1,5 +1,5 @@
 // "המשתמשים שלנו" (supplier-portal-spec-he.md 6.8): an owner's view of the supplier's people.
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 
 const roleSchema = z.enum(['owner', 'member']);
@@ -30,21 +30,24 @@ export type Members = z.infer<typeof membersSchema>;
 export type MemberRole = z.infer<typeof roleSchema>;
 
 export const loadMembers = (supplierId: string) =>
-  rpc('portal_members', { supplier_id: supplierId }, membersSchema);
+  api({ path: 'portal/members', body: { supplier_id: supplierId } }, membersSchema);
 
 export interface MemberInvite {
   supplierId: string;
   email: string;
   role: MemberRole;
 }
-export const inviteMember = ({ supplierId, email, role }: MemberInvite) =>
-  rpc('portal_invite_member', { invite: { supplier_id: supplierId, email, role } }, z.string());
+const invitedSchema = z.object({ invite_id: z.string() });
+export const inviteMember = async ({ supplierId, email, role }: MemberInvite) => {
+  const body = { supplier_id: supplierId, email, role };
+  return (await api({ path: 'portal/members/invite', body }, invitedSchema)).invite_id;
+};
 
 export const cancelInvite = (id: string) =>
-  rpc('portal_cancel_invite', { invite_id: id }, z.null());
+  api({ path: 'portal/members/cancel-invite', body: { invite_id: id } }, z.null());
 
 export const removeMember = (id: string) =>
-  rpc('portal_remove_member', { account_id: id }, z.null());
+  api({ path: 'portal/members/remove', body: { account_id: id } }, z.null());
 
 /** The supplier area's address, passed on by hand: version 1 sends no email (decision 7). */
 export function areaLink(location: Pick<Location, 'origin' | 'pathname'> = window.location) {
