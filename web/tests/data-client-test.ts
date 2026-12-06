@@ -201,3 +201,19 @@ it('shows the Hebrew reason a database function gave, and keeps its status', asy
     message: /כבר הוחלט/,
   });
 });
+
+it('sends an api read to the functions root as a POST, once more after a passing failure', async () => {
+  const seen: { url: string; method: string | undefined; body: unknown }[] = [];
+  const answers = [new Response(null, { status: 503 }), Response.json({ unchanged: true })];
+  const client = api((input, init) => {
+    seen.push({ url: url(input), method: init?.method, body: init?.body });
+    return Promise.resolve(answers.shift() ?? new Response(null, { status: 500 }));
+  });
+  assert.deepEqual(await client.apiRead('catalog/snapshot', { known_version: 'v1' }), {
+    unchanged: true,
+  });
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0]?.url, 'https://db.test/functions/v1/api/catalog/snapshot');
+  assert.equal(seen[0].method, 'POST');
+  assert.equal(seen[0].body, '{"known_version":"v1"}');
+});

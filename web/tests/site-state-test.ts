@@ -8,7 +8,7 @@ import { requestUrl, response, TOKEN } from './catalog-fixture.ts';
 it('clears current state on any current-session 401 and ignores unauthorized stale sessions', async () => {
   const fetcher: typeof fetch = (input) =>
     Promise.resolve(
-      requestUrl(input).endsWith('/catalog_snapshot')
+      requestUrl(input).endsWith('/api/catalog/snapshot')
         ? Response.json(response())
         : new Response(null, { status: 401 }),
     );

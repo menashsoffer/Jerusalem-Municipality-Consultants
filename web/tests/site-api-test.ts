@@ -25,7 +25,7 @@ function stubFetch(reply: Reply) {
 
 function snapshotOr(reply: Reply, overrides: Record<string, unknown> = {}): Reply {
   return (url, init) =>
-    url.endsWith('/catalog_snapshot') ? Response.json(response(overrides)) : reply(url, init);
+    url.endsWith('/api/catalog/snapshot') ? Response.json(response(overrides)) : reply(url, init);
 }
 
 function signIn(): void {
@@ -184,9 +184,9 @@ describe('admin RPC helpers', () => {
       rpc.requireRoles(['viewer']),
     ]);
     assert.equal(first.userId, second.userId);
-    assert.equal(calls.filter(({ url }) => url.endsWith('/catalog_snapshot')).length, 1);
+    assert.equal(calls.filter(({ url }) => url.endsWith('/api/catalog/snapshot')).length, 1);
     await rpc.identity();
-    assert.equal(calls.filter(({ url }) => url.endsWith('/catalog_snapshot')).length, 2);
+    assert.equal(calls.filter(({ url }) => url.endsWith('/api/catalog/snapshot')).length, 2);
   });
 
   it('lets an admin through any role check, but never an inactive user', () => {

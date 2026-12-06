@@ -181,7 +181,7 @@ export class SnapshotLoader {
     let duration: string;
     let response: unknown;
     try {
-      const pending = client.rpc('catalog_snapshot', { known_version: options.version });
+      const pending = client.apiRead('catalog/snapshot', { known_version: options.version });
       options.onRequest?.();
       response = await pending;
     } finally {

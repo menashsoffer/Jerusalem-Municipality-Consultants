@@ -251,7 +251,6 @@
       "server": {
         "rpc": [
           "cancel_supplier_change",
-          "catalog_snapshot",
           "portal_answer_approach",
           "portal_approaches",
           "portal_cancel_invite",
@@ -274,11 +273,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "catalog_snapshot": [
-              "search_suppliers"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
@@ -410,9 +405,7 @@
       ],
       "dynamicLinks": 3,
       "server": {
-        "rpc": [
-          "catalog_snapshot"
-        ],
+        "rpc": [],
         "api": [
           "overview/home",
           "overview/search"
@@ -420,11 +413,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "catalog_snapshot": [
-              "search_suppliers"
-            ]
-          },
+          "rpc": {},
           "api": {
             "overview/home": [
               "home_overview",
@@ -1756,7 +1745,6 @@
       "dynamicLinks": 0,
       "server": {
         "rpc": [
-          "catalog_snapshot",
           "request_access_change"
         ],
         "api": [
@@ -1765,11 +1753,7 @@
       },
       "assistant": {
         "covered": {
-          "rpc": {
-            "catalog_snapshot": [
-              "search_suppliers"
-            ]
-          },
+          "rpc": {},
           "api": {}
         },
         "missing": {
