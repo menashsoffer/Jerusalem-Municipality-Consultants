@@ -11,7 +11,7 @@
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | עיצוב אתרי שיווק בלי מראה של AI, 50 ערכות | דולג: אין RTL. בדיקת "מה נשמר אחרי עיצוב מחדש" כבר מכוסה בבדיקות המסכים | 6.12.2026 |
 | [blader/humanizer](https://github.com/blader/humanizer) | 26 סימנים של כתיבת AI | דולג: אנגלית בלבד. יש לנו plain-language | 6.12.2026 |
 | [onyx-dot-app/onyx](https://github.com/onyx-dot-app/onyx) | פלטפורמת חיפוש וצ'אט ארגונית (RAG) | דולג: כבד (Docker, וקטורים, Redis). אולי לחיפוש בדוחות הפטור הסרוקים אם ה-OCR יחזור | 6.12.2026 |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | סקיל לביקורת ושיפור עיצוב | מותקן 4.11.1. במקור 4.13.1: קובץ הסקיל קטן כמעט בחצי ותיקונים בביקורת. עדכון ממתין לאישור | 6.12.2026 |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | סקיל לביקורת ושיפור עיצוב | עודכן ל-4.13.1 באישור (PR #449): ביקורת ממספרת כל ממצא ובודקת מה תוקן מאז הריצה הקודמת | 6.12.2026 |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | מאגר CSV של סגנונות, פונטים וכללי UX עם חיפוש בפייתון | דולג: העיצוב קבוע ב-DESIGN.md, ו-impeccable ובדיקות המסכים מכסים נגישות וטפסים | 6.12.2026 |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | מחקר נושא ברשתות חברתיות ב-30 הימים האחרונים | דולג: אין מקורות ישראליים, לא קשור לרכש | 6.12.2026 |
 | [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | גריפת אתרים בפייתון עם בוררים מסתגלים ועקיפת חסימות | דולג: הסקריפטים שלנו רק מורידים PDF ו-Excel. לא עוקפים את חסימת הענן של העירייה | 6.12.2026 |
