@@ -1,5 +1,5 @@
 // The supplier's documents (supplier-portal-spec-he.md 6.5, 7.4): list, upload and record.
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { DOCUMENT_KINDS, type DocumentKind } from '../model/kinds.ts';
 import { fileName, uploadFile } from './portal.ts';
@@ -23,7 +23,7 @@ const listSchema = z.object({
 export type DocumentList = z.infer<typeof listSchema>;
 
 export const loadDocuments = (supplierId: string) =>
-  rpc('portal_documents', { supplier_id: supplierId }, listSchema);
+  api({ path: 'portal/documents', body: { supplier_id: supplierId } }, listSchema);
 
 export interface DocumentInput {
   supplierId: string;
@@ -36,16 +36,11 @@ export interface DocumentInput {
 export async function sendDocument(input: DocumentInput, upload: typeof fetch = fetch) {
   const path = `${input.supplierId}/${fileName(input.file, crypto.randomUUID())}`;
   await uploadFile(path, input.file, upload);
-  return rpc(
-    'portal_save_document',
-    {
-      document: {
-        supplier_id: input.supplierId,
-        kind: input.kind,
-        storage_path: path,
-        valid_until: input.validUntil,
-      },
-    },
-    documentSchema,
-  );
+  const document = {
+    supplier_id: input.supplierId,
+    kind: input.kind,
+    storage_path: path,
+    valid_until: input.validUntil,
+  };
+  return api({ path: 'portal/documents/save', body: document }, documentSchema);
 }

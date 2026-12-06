@@ -59,7 +59,12 @@ export type ApiPath =
   | 'portal/me'
   | 'portal/find-supplier'
   | 'portal/link-request'
-  | 'portal/invites/accept';
+  | 'portal/invites/accept'
+  | 'portal/supplier'
+  | 'portal/changes'
+  | 'portal/changes/propose'
+  | 'portal/documents'
+  | 'portal/documents/save';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
@@ -82,6 +87,9 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'suppliers/detail',
   'registries/review',
   'portal/find-supplier',
+  'portal/supplier',
+  'portal/changes',
+  'portal/documents',
   ...GETS,
 ]);
 

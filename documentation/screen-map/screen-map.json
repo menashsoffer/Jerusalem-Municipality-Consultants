@@ -254,21 +254,21 @@
           "portal_answer_approach",
           "portal_approaches",
           "portal_cancel_invite",
-          "portal_changes",
-          "portal_documents",
           "portal_invite_member",
           "portal_members",
-          "portal_propose_change",
           "portal_remove_member",
-          "portal_save_document",
-          "portal_supplier",
           "portal_withdraw_answer"
         ],
         "api": [
+          "portal/changes",
+          "portal/changes/propose",
+          "portal/documents",
+          "portal/documents/save",
           "portal/find-supplier",
           "portal/invites/accept",
           "portal/link-request",
-          "portal/me"
+          "portal/me",
+          "portal/supplier"
         ]
       },
       "assistant": {
@@ -282,21 +282,21 @@
             "portal_answer_approach",
             "portal_approaches",
             "portal_cancel_invite",
-            "portal_changes",
-            "portal_documents",
             "portal_invite_member",
             "portal_members",
-            "portal_propose_change",
             "portal_remove_member",
-            "portal_save_document",
-            "portal_supplier",
             "portal_withdraw_answer"
           ],
           "api": [
+            "portal/changes",
+            "portal/changes/propose",
+            "portal/documents",
+            "portal/documents/save",
             "portal/find-supplier",
             "portal/invites/accept",
             "portal/link-request",
-            "portal/me"
+            "portal/me",
+            "portal/supplier"
           ]
         }
       },

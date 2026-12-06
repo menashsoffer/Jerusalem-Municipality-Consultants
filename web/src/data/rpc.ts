@@ -85,18 +85,11 @@ interface AdminRpc extends RegistryRpc {
     category_id: string | null;
   };
   // The supplier personal area (supplier-portal-spec-he.md 7.2).
-  portal_supplier: { supplier_id: string };
   supplier_link_queue: Record<string, never>;
   decide_supplier_account: { account_id: string; approve: boolean; note: string | null };
   revoke_supplier_account: { account_id: string; note: string };
   invite_supplier_account: { supplier_id: string; email: string };
   supplier_area_accounts: { target: string };
-  portal_propose_change: { change: SupplierChange };
-  portal_changes: { supplier_id: string };
-  portal_documents: { supplier_id: string };
-  portal_save_document: {
-    document: { supplier_id: string; kind: string; storage_path: string; valid_until: string };
-  };
   supplier_document_queue: Record<string, never>;
   decide_supplier_document: {
     document_id: string;
@@ -159,16 +152,11 @@ declare module '../database.types.ts' {
       Args: AdminRpc['last_approaches'];
       Returns: { supplier_id: string; last_on: string }[];
     };
-    portal_supplier: { Args: AdminRpc['portal_supplier']; Returns: unknown };
     supplier_link_queue: { Args: AdminRpc['supplier_link_queue']; Returns: unknown };
     invite_supplier_account: { Args: AdminRpc['invite_supplier_account']; Returns: string };
     decide_supplier_account: { Args: AdminRpc['decide_supplier_account']; Returns: null };
     revoke_supplier_account: { Args: AdminRpc['revoke_supplier_account']; Returns: null };
     supplier_area_accounts: { Args: AdminRpc['supplier_area_accounts']; Returns: unknown };
-    portal_propose_change: { Args: AdminRpc['portal_propose_change']; Returns: unknown };
-    portal_changes: { Args: AdminRpc['portal_changes']; Returns: unknown };
-    portal_documents: { Args: AdminRpc['portal_documents']; Returns: unknown };
-    portal_save_document: { Args: AdminRpc['portal_save_document']; Returns: unknown };
     supplier_document_queue: { Args: AdminRpc['supplier_document_queue']; Returns: unknown };
     decide_supplier_document: { Args: AdminRpc['decide_supplier_document']; Returns: null };
     portal_members: { Args: AdminRpc['portal_members']; Returns: unknown };
