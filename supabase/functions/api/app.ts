@@ -6,6 +6,7 @@ import { accessRoutes } from './domains/access/routes.ts';
 import { adminQueueRoutes } from './domains/admin-queues/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
+import { importRoutes } from './domains/imports/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
 import { portalRoutes } from './domains/portal/routes.ts';
 import { registryRoutes } from './domains/registries/routes.ts';
@@ -20,6 +21,7 @@ import { toFailure } from './server/errors.ts';
 // Supabase hands the function its path with the function name, hence the /api base.
 
 const MAX_BODY_BYTES = 100 * 1024;
+const MAX_IMPORT_BYTES = 16 * 1024 * 1024; // the staged rows may weigh 15 MB (stage_excel_import)
 
 function guarded(deps: AppDeps): Hono<ApiEnv> {
   const app = new Hono<ApiEnv>().basePath('/api');
@@ -32,7 +34,10 @@ function guarded(deps: AppDeps): Hono<ApiEnv> {
     await next();
     c.header('x-request-id', requestId);
   });
-  app.use(bodyLimit({ maxSize: MAX_BODY_BYTES, onError: (c) => c.json(refused(413), 413) }));
+  // An Excel import sends up to 5000 rows at once, so its routes get a larger limit.
+  const small = bodyLimit({ maxSize: MAX_BODY_BYTES, onError: (c) => c.json(refused(413), 413) });
+  const large = bodyLimit({ maxSize: MAX_IMPORT_BYTES, onError: (c) => c.json(refused(413), 413) });
+  app.use((c, next) => (c.req.path.startsWith('/api/imports/') ? large : small)(c, next));
   // No route is open without a signed-in user (server-layer guide, rule 2).
   app.use(async (c, next) => {
     const token = bearer(c.req.header('authorization'));
@@ -63,6 +68,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/overview', overviewRoutes(deps));
   app.route('/portal', portalRoutes(deps));
   app.route('/registries', registryRoutes(deps));
+  app.route('/imports', importRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
