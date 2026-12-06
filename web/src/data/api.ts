@@ -49,7 +49,11 @@ export type ApiPath =
   | 'admin-queues/error-cases'
   | 'overview/home'
   | 'overview/admin'
-  | 'overview/search';
+  | 'overview/search'
+  | 'portal/me'
+  | 'portal/find-supplier'
+  | 'portal/link-request'
+  | 'portal/invites/accept';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
@@ -60,6 +64,7 @@ const GETS: ReadonlySet<ApiPath> = new Set([
   'admin-queues/error-cases',
   'overview/home',
   'overview/admin',
+  'portal/me',
 ]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
@@ -68,6 +73,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'approaches/last',
   'supplier-accounts/area',
   'suppliers/detail',
+  'portal/find-supplier',
   ...GETS,
 ]);
 

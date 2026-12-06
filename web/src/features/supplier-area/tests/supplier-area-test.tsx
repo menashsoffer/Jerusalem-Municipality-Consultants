@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { refusal } from '../../../data/client.ts';
 import { SupplierAreaPage, loader } from '../supplier-area-page.tsx';
@@ -62,14 +63,24 @@ function page(value: {
   render(<RouterProvider router={router} />);
 }
 type Rpc = (name: string, args: unknown) => unknown;
+function settle<T>(run: () => T): Promise<T> {
+  try {
+    return Promise.resolve(run());
+  } catch (error) {
+    return Promise.reject(error instanceof Error ? error : new Error(String(error)));
+  }
+}
+/** Answers both rpc names (portal_*) and api paths (portal/*) with one handler. */
 function answer(handler: Rpc) {
-  return vi.spyOn(rpc, 'rpc').mockImplementation((name, args, schema) => {
-    try {
-      return Promise.resolve(schema.parse(handler(name, args)));
-    } catch (error) {
-      return Promise.reject(error instanceof Error ? error : new Error(String(error)));
-    }
-  });
+  const called = vi
+    .spyOn(rpc, 'rpc')
+    .mockImplementation((name, args, schema) => settle(() => schema.parse(handler(name, args))));
+  const sent = vi
+    .spyOn(apiModule, 'api')
+    .mockImplementation(({ path, body }, schema) =>
+      settle(() => schema.parse(handler(path, body))),
+    );
+  return { called, sent };
 }
 afterEach(() => {
   cleanup();
@@ -98,7 +109,7 @@ describe('the supplier area', () => {
       created_at: '2026-11-22T08:00:00Z',
     };
     answer((name) => {
-      if (name === 'portal_me') return me({ accounts: [account] as never });
+      if (name === 'portal/me') return me({ accounts: [account] as never });
       if (name === 'portal_documents') return { kinds: ['insurance'], documents: [] };
       if (name === 'portal_members') return { members: [], invites: [] };
       if (name === 'portal_approaches') return [];
@@ -139,8 +150,8 @@ describe('the supplier area', () => {
     const calls: string[] = [];
     answer((name, args) => {
       calls.push(name);
-      if (name === 'portal_find_supplier') return { supplier_id: 's1', name: 'ספק בע"מ' };
-      if ((args as { request: { proof_path: string | null } }).request.proof_path === null)
+      if (name === 'portal/find-supplier') return { supplier_id: 's1', name: 'ספק בע"מ' };
+      if ((args as { proof_path: string | null }).proof_path === null)
         throw refusal(400, 'reason:proof_required', 'rule');
       return { account_id: 'a', status: 'pending' };
     });
@@ -165,7 +176,7 @@ describe('the supplier area', () => {
     proof.removeAttribute('required');
     await userEvent.click(screen.getByRole('button', { name: 'שליחה לאישור' }));
     await vi.waitFor(() => {
-      expect(calls).toEqual(['portal_find_supplier', 'portal_request_link', 'portal_request_link']);
+      expect(calls).toEqual(['portal/find-supplier', 'portal/link-request', 'portal/link-request']);
     });
     expect(upload.mock.calls[0]?.[0]).toMatch(
       new RegExp(`/storage/v1/object/supplier-documents/link-proofs/${USER}/.+\\.pdf$`),
@@ -173,7 +184,7 @@ describe('the supplier area', () => {
   });
 
   it('says when no supplier has the number, and goes back on "not this one"', async () => {
-    answer((name) => (name === 'portal_find_supplier' ? null : {}));
+    answer((name) => (name === 'portal/find-supplier' ? null : {}));
     page({ me: me(), step: 'link', file: null });
     await userEvent.type(screen.getByLabelText(/ח"פ או מספר עמותה/), '512345679');
     await userEvent.click(screen.getByRole('button', { name: 'המשך' }));
@@ -190,9 +201,8 @@ describe('the supplier area', () => {
     };
     page({ me: me({ invites: [invite] }), step: 'invites', file: null });
     await userEvent.click(screen.getByRole('button', { name: 'קבלת ההזמנה' }));
-    expect(call).toHaveBeenCalledWith(
-      'portal_accept_invite',
-      { invite_id: 'i1' },
+    expect(call.sent).toHaveBeenCalledWith(
+      { path: 'portal/invites/accept', body: { invite_id: 'i1' } },
       expect.anything(),
     );
   });
@@ -270,11 +280,11 @@ describe('proposing a fix', () => {
     await userEvent.type(within(form).getByLabelText(/הערך הנכון/), 'abc');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
     expect(await within(form).findByText(/מספר טלפון לא תקין/)).toBeDefined();
-    expect(call).not.toHaveBeenCalled();
+    expect(call.called).not.toHaveBeenCalled();
     await userEvent.clear(within(form).getByLabelText(/הערך הנכון/));
     await userEvent.type(within(form).getByLabelText(/הערך הנכון/), '026293333');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
-    expect(call).toHaveBeenCalledWith(
+    expect(call.called).toHaveBeenCalledWith(
       'portal_propose_change',
       {
         change: {
@@ -313,7 +323,7 @@ describe('proposing a fix', () => {
     await userEvent.selectOptions(within(form).getByLabelText(/סוג הפרט/), 'email');
     await userEvent.type(within(form).getByLabelText(/^הערך/), 'office@example.co.il');
     await userEvent.click(within(form).getByRole('button', { name: 'שליחה לבדיקה' }));
-    expect(call).toHaveBeenCalledWith(
+    expect(call.called).toHaveBeenCalledWith(
       'portal_propose_change',
       {
         change: {
@@ -361,7 +371,7 @@ describe('proposing a fix', () => {
     expect(within(list).getByText(/ממתין לבדיקה/)).toBeDefined();
     expect(within(list).getByText(/נדחה · .*הסיבה: לא נכון/)).toBeDefined();
     await userEvent.click(within(list).getByRole('button', { name: 'ביטול הבקשה' }));
-    expect(call).toHaveBeenCalledWith(
+    expect(call.called).toHaveBeenCalledWith(
       'cancel_supplier_change',
       { request_id: 'p1' },
       expect.anything(),
