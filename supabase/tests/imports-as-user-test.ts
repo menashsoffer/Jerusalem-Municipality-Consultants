@@ -7,8 +7,8 @@ import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, USERS, VERSION } from './access-fix
 import { as, count, migratedDatabase } from './pglite.ts';
 
 // The rules stage_excel_import, decide_import_rows and apply_import_batch checked inside
-// security definer now hold for a direct write too (20261214000000, 20261214000100,
-// 20261214000200): by policy, trigger or constraint, and the new definer functions check
+// security definer now hold for a direct write too (20261216000000, 20261216000100,
+// 20261216000200): by policy, trigger or constraint, and the new definer functions check
 // who calls them.
 
 const HASH = 'd'.repeat(64);

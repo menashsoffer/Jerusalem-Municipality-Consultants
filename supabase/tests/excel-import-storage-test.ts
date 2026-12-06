@@ -44,7 +44,7 @@ describe('Excel import storage and audit isolation', () => {
   });
 
   it('does not expose edited data or source filenames in the audit log', async () => {
-    // A direct write meets the import rules now (20261214000000): a path built from the hash,
+    // A direct write meets the import rules now (20261216000000): a path built from the hash,
     // a file in the bucket, a row count and a pending hold row. The error is set by the owner,
     // as the apply function does, since an admin's own row may not carry one.
     const path = `excel/${'a'.repeat(64)}.xlsx`;

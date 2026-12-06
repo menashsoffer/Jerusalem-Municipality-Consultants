@@ -25,8 +25,8 @@ import {
 import type { Staged } from './schemas.ts';
 
 // The Excel import (moved from stage_excel_import, decide_import_rows and apply_import_batch).
-// Admin only, as the caller. The content rules are checked by the triggers of 20261214000000
-// and 20261214000100; what is checked here is only what must be known before a write, and the
+// Admin only, as the caller. The content rules are checked by the triggers of 20261216000000
+// and 20261216000100; what is checked here is only what must be known before a write, and the
 // answers carry the same reason:<key> as the functions did.
 
 export interface Context {
