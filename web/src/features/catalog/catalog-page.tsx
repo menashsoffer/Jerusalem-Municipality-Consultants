@@ -11,6 +11,7 @@ import { CatalogBrowser } from './components/catalog-browser.tsx';
 /** Start the catalog request in the loader, before mounting React content. */
 export function loader() {
   const verified = identity();
+  // Handled here so an early failure is not unhandled; the page reads `verified` and shows it.
   void verified.catch(() => undefined);
   return { verified, today: israelToday() };
 }

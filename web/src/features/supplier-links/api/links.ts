@@ -33,6 +33,7 @@ async function decided(run: () => Promise<unknown>): Promise<string> {
   } catch (error) {
     return errorText(error);
   }
+  // The decision is saved; a failed background refresh only leaves the queue to refresh later.
   await refreshScreen(SUPPLIER_LINKS_KEY).catch(() => undefined);
   return '';
 }

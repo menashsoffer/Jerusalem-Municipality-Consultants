@@ -49,6 +49,7 @@ export async function decideRequest(id: string, form: FormData): Promise<Decisio
   } catch (error) {
     // 404: another administrator already decided the request.
     if (error instanceof DataError && error.status === 404) {
+      // Background refresh; the message below already tells the admin what happened.
       await refresh().catch(() => undefined);
       return { ...INITIAL_DECISION, error: 'הבקשה כבר טופלה. הרשימה רועננה.' };
     }

@@ -37,6 +37,7 @@ export async function signOut(): Promise<void> {
   const token = getAdminSession()?.token;
   getKeeper().clear();
   await clearCatalog();
+  // Signing out locally already happened; a failed server logout only leaves a token to expire.
   if (token) await logout(token).catch(() => undefined);
   window.location.assign(window.location.pathname);
 }

@@ -23,23 +23,32 @@ interface Props {
   onApprove: () => Promise<string>;
 }
 
+interface Loaded {
+  existing: Map<string, Existing>;
+  /** The comparison did not load: say so rather than show linked rows without it. */
+  failed: boolean;
+}
+
 /** Existing values of every candidate, loaded once so a comparison opens at once. */
-function useExisting(rows: readonly ReviewRow[]): Map<string, Existing> {
-  const [existing, setExisting] = useState(new Map<string, Existing>());
+function useExisting(rows: readonly ReviewRow[]): Loaded {
+  const [loaded, setLoaded] = useState<Loaded>({ existing: new Map(), failed: false });
   const ids = rows.flatMap((row) => row.candidates.map((c) => c.id)).join(',');
   useEffect(() => {
     if (!ids) return;
     let live = true;
-    loadExisting(ids.split(','))
-      .then((found) => {
-        if (live) setExisting(found);
-      })
-      .catch(() => undefined);
+    loadExisting(ids.split(',')).then(
+      (existing) => {
+        if (live) setLoaded({ existing, failed: false });
+      },
+      () => {
+        if (live) setLoaded({ existing: new Map(), failed: true });
+      },
+    );
     return () => {
       live = false;
     };
   }, [ids]);
-  return existing;
+  return loaded;
 }
 
 function Summary({ rows }: { rows: readonly ReviewRow[] }) {
@@ -74,10 +83,24 @@ function More({ left, onMore }: { left: number; onMore: () => void }) {
   );
 }
 
+const FILTER_OPTIONS = Object.entries(FILTERS).map(([key, label]) => (
+  <option key={key} value={key}>
+    {label}
+  </option>
+));
+
+function ComparisonFailed() {
+  return (
+    <Notice tone="warning" title="ההשוואה לספקים הקיימים לא נטענה.">
+      בשורות ששויכו לספק קיים לא יוצגו הערכים הקיימים. רעננו את הדף לפני האישור.
+    </Notice>
+  );
+}
+
 function RowList({ rows, onRows }: Pick<Props, 'rows' | 'onRows'>) {
   const [filter, setFilter] = useState<Filter>('all');
   const [shown, setShown] = useState(PAGE);
-  const existing = useExisting(rows);
+  const { existing, failed } = useExisting(rows);
   const visible = rows.filter((row) => matches(row, filter));
   const update = (rowId: number, change: Partial<ReviewRow>) => {
     onRows(rows.map((row) => (row.rowId === rowId ? { ...row, ...change } : row)));
@@ -92,14 +115,11 @@ function RowList({ rows, onRows }: Pick<Props, 'rows' | 'onRows'>) {
             onChange: (e) => {
               setFilter(e.currentTarget.value as Filter);
             },
-            children: Object.entries(FILTERS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            )),
+            children: FILTER_OPTIONS,
           }}
         />
       </div>
+      {failed && <ComparisonFailed />}
       <ul className={styles.list} aria-label={`שורות (${String(visible.length)})`}>
         {visible.slice(0, shown).map((row) => (
           <RowCard

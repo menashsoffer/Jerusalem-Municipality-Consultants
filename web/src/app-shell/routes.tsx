@@ -12,6 +12,7 @@ import { getAdminSession, identity } from '../data/rpc.ts';
 export type { RouteHandle };
 
 function prefetchAccess(): null {
+  // A warm-up only: the screen's own loader asks again and shows any failure.
   if (getAdminSession()) void identity().catch(() => undefined);
   return null;
 }

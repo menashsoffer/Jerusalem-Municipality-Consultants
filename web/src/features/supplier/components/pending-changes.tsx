@@ -4,12 +4,14 @@ import { errorText } from '../../../data/errors.ts';
 import { dayOf } from '../../../lib/dates.ts';
 import { Button } from '../../../ui/button.tsx';
 import { FormField } from '../../../ui/form-field.tsx';
+import { Notice } from '../../../ui/notice.tsx';
 import { cancelChange, decideChange } from '../api/changes.ts';
 import { changeLabel, changeValue, checkText, isRemoval } from '../model/change-checks.ts';
 import styles from './supplier.module.css';
 
 interface Props {
-  changes: readonly ChangeRequest[];
+  /** null: the list did not load. */
+  changes: readonly ChangeRequest[] | null;
   userId: string | null;
   admin: boolean;
   editor: boolean;
@@ -98,6 +100,13 @@ function PendingChange({ change, props }: { change: ChangeRequest; props: Props 
 
 /** "שינויים ממתינים" on the supplier page: shown only when there is something to see. */
 export function PendingChanges(props: Props) {
+  if (props.changes === null) {
+    return (
+      <Notice tone="warning" title="השינויים הממתינים לא נטענו.">
+        ייתכן שיש שינויים שמחכים לאישור. רעננו את הדף כדי לנסות שוב.
+      </Notice>
+    );
+  }
   if (props.changes.length === 0) return null;
   return (
     <section aria-labelledby="pending-changes">

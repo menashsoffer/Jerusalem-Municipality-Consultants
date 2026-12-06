@@ -88,6 +88,7 @@ export class EventBatcher<T = TrackedEvent> {
       const request = this.build(events);
       if (!request) return;
       const { url, init } = request;
+      // Usage events are best effort; a lost batch never interrupts the user.
       this.win.fetch(url, { ...init, keepalive: true }).catch(() => undefined);
     } catch {
       // Usage tracking never interrupts the user.

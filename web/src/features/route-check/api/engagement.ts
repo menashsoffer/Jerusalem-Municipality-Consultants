@@ -24,17 +24,26 @@ function pickedIds(url: URL): string[] {
   return ids;
 }
 
-async function loadSuppliers(ids: string[]): Promise<PickedSupplier[]> {
-  if (!ids.length) return [];
+interface Picked {
+  suppliers: PickedSupplier[];
+  /** Picked suppliers whose details did not load; the page says how many. */
+  missing: number;
+}
+
+async function loadSuppliers(ids: string[]): Promise<Picked> {
+  if (!ids.length) return { suppliers: [], missing: 0 };
   const token = await freshToken();
   const [details, last] = await Promise.all([
+    // One supplier that fails (deleted, or a network error) does not block the others.
     Promise.all(ids.map((id) => detail(token, id).catch(() => null))),
     api({ path: 'approaches/last', body: { suppliers: ids } }, lastSchema),
   ]);
   const lastOn = new Map(last.map((row) => [row.supplierId, row.lastOn]));
-  return details
-    .filter((d) => d !== null)
-    .map((d) => pickedSupplier(d, lastOn.get(d.supplier.id) ?? null));
+  const loaded = details.filter((d) => d !== null);
+  return {
+    suppliers: loaded.map((d) => pickedSupplier(d, lastOn.get(d.supplier.id) ?? null)),
+    missing: ids.length - loaded.length,
+  };
 }
 
 export async function loadEngagement(args: LoaderFunctionArgs) {
@@ -44,11 +53,11 @@ export async function loadEngagement(args: LoaderFunctionArgs) {
 /** For a caller that already knows who is signed in; a second identity() would race the first. */
 export async function loadEngagementFor({ request }: LoaderFunctionArgs, who: Identity) {
   if (who.access.state !== 'active' || !who.access.member) throw new DataError(403);
-  const suppliers = await loadSuppliers(pickedIds(new URL(request.url)));
+  const { suppliers, missing } = await loadSuppliers(pickedIds(new URL(request.url)));
   const units = (getCatalogState()?.catalog?.units ?? []).filter((unit) =>
     mayWriteUnit(who.access, unit.id),
   );
-  return { suppliers, units, today: israelToday() };
+  return { suppliers, missing, units, today: israelToday() };
 }
 export type EngagementData = Awaited<ReturnType<typeof loadEngagement>>;
 

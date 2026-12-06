@@ -76,6 +76,7 @@ export class SnapshotLoader {
   /** The server-confirmed state: waits for a pending refresh before reporting. */
   async settled(): Promise<CatalogState | null> {
     const pending = this.inflight;
+    // Only waits for the refresh to end; its own caller reports a failure.
     if (pending) await pending.catch(() => undefined);
     return this.current?.access ? this.current : null;
   }
@@ -89,6 +90,7 @@ export class SnapshotLoader {
   }
 
   private persist(action: () => Promise<void>): Promise<void> {
+    // Local storage is a cache: a failed write only means the next visit loads from the server.
     this.storage = this.storage.then(action).catch(() => undefined);
     return this.storage;
   }

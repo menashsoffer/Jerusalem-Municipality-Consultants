@@ -112,12 +112,13 @@ describe('loadEngagement', () => {
     } as never);
     const value = await loadEngagement(request('https://site.test/'));
     expect(value.suppliers).toEqual([]);
+    expect(value.missing).toBe(0);
     expect(value.units).toEqual([{ id: 'u1', name: 'א' }]);
     expect(value.today).toMatch(/^\d{4}-\d{2}-\d{2}$/u);
     expect(data.api).not.toHaveBeenCalled();
   });
 
-  it('opens a shared list, skips suppliers that fail to load and adds the last approach', async () => {
+  it('opens a shared list, counts suppliers that fail to load and adds the last approach', async () => {
     vi.mocked(rpc.identity).mockResolvedValue({ userId: 'x', access: access() });
     vi.mocked(site.getCatalogState).mockReturnValue(null);
     vi.mocked(site.detail).mockImplementation((_token, id) =>
@@ -133,6 +134,8 @@ describe('loadEngagement', () => {
       expect.anything(),
     );
     expect(value.units).toEqual([]);
+    // B failed to load: the page says one supplier is missing instead of dropping it unseen.
+    expect(value.missing).toBe(1);
     expect(value.suppliers).toEqual([
       {
         id: A,

@@ -48,6 +48,11 @@ describe('waiting supplier changes', () => {
     expect(container.textContent).toBe('');
   });
 
+  it('says the waiting changes did not load, rather than showing none', () => {
+    render(<PendingChanges changes={null} userId={ME} admin={false} editor />);
+    expect(screen.getByRole('status').textContent).toMatch(/השינויים הממתינים לא נטענו/);
+  });
+
   it('lets another editor approve a contact change, and asks for a reason to reject', async () => {
     const call = vi.spyOn(data, 'api').mockResolvedValue(null);
     vi.spyOn(screenData, 'invalidate').mockResolvedValue();
