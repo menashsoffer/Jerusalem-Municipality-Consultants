@@ -72,6 +72,8 @@ const REJECT = new Set([
   'apply_import_batch(uuid)',
   'decide_import_rows(jsonb)',
   'stage_excel_import(jsonb)',
+  'import_batch_candidates(uuid)',
+  'promote_import_row(bigint)',
   'last_approaches(uuid[])',
   'load_control()',
   'merge_suppliers(uuid,uuid)',

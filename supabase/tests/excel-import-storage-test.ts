@@ -44,25 +44,32 @@ describe('Excel import storage and audit isolation', () => {
   });
 
   it('does not expose edited data or source filenames in the audit log', async () => {
+    // A direct write meets the import rules now (20261214000000): a path built from the hash,
+    // a file in the bucket, a row count and a pending hold row. The error is set by the owner,
+    // as the apply function does, since an admin's own row may not carry one.
+    const path = `excel/${'a'.repeat(64)}.xlsx`;
     await as(db, USERS.admin, async () => {
       await db.exec(`
-        insert into storage.objects (bucket_id, name) values ('source-files', 'secret.xlsx');
+        insert into storage.objects (bucket_id, name, metadata)
+        values ('source-files', '${path}', '{"size": 500}');
         insert into public.source_documents (file_name, content_sha256, storage_path)
-        values ('secret.xlsx', repeat('a', 64), 'secret.xlsx');
-        insert into public.import_batches (script_name) values ('excel_import');
-        insert into public.import_rows (batch_id, row_number, raw, edited, error)
-        select id, 1, '{"name":"raw-secret"}', '{"name":"edited-secret"}', 'error-secret'
+        values ('secret.xlsx', repeat('a', 64), '${path}');
+        insert into public.import_batches (script_name, source_document_id, row_count)
+        select 'excel_import', id, 1 from public.source_documents where storage_path = '${path}';
+        insert into public.import_rows (batch_id, row_number, raw, edited, decision)
+        select id, 1, '{"name":"raw-secret"}', '{"name":"edited-secret"}', 'hold'
         from public.import_batches where script_name = 'excel_import';
       `);
       const deleted = await db.query(
-        "delete from storage.objects where name = 'secret.xlsx' returning id",
+        `delete from storage.objects where name = '${path}' returning id`,
       );
       assert.equal(deleted.rows.length, 0);
       const changed = await db.query(
-        "update storage.objects set name = 'changed.xlsx' where name = 'secret.xlsx' returning id",
+        `update storage.objects set name = 'changed.xlsx' where name = '${path}' returning id`,
       );
       assert.equal(changed.rows.length, 0);
     });
+    await db.exec("update public.import_rows set error = 'error-secret'");
     await as(db, USERS.auditor, async () => {
       assert.equal(
         await count(db, 'select 1 from public.source_documents where storage_path is not null'),
