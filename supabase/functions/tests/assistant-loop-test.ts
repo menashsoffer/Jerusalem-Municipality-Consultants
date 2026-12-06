@@ -64,7 +64,8 @@ const sequence = (...replies: unknown[]) => {
   let i = 0;
   return () => replies[Math.min(i++, replies.length - 1)];
 };
-const rpcCalls = (seen: Seen[]) => seen.filter((c) => c.url.includes('/rest/v1/'));
+const rpcCalls = (seen: Seen[]) =>
+  seen.filter((c) => c.url.includes('/rest/v1/') || c.url.includes('/functions/v1/api/'));
 const modelCalls = (seen: Seen[]) => seen.filter((c) => c.url.includes('anthropic'));
 
 describe('runLoop', () => {
@@ -78,7 +79,7 @@ describe('runLoop', () => {
     assert.equal(result.answer, 'סיימתי');
     const [rpc, ...more] = rpcCalls(w.seen);
     assert.equal(more.length, 0);
-    assert.equal(rpc?.url, 'https://project.test/rest/v1/rpc/catalog_snapshot');
+    assert.equal(rpc?.url, 'https://project.test/functions/v1/api/catalog/snapshot');
     assert.equal(rpc.auth, 'Bearer tok');
     assert.equal(rpc.apikey, 'pk');
     assert.ok(!JSON.stringify(rpcCalls(w.seen)).includes('sk'));

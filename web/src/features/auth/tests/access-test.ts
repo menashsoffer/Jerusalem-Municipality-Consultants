@@ -63,7 +63,7 @@ describe('admin auth and route permissions', () => {
     globalThis.fetch = (input) => {
       const url = new URL(input instanceof Request ? input.url : input);
       calls.push(url.pathname);
-      assert.ok(url.pathname.endsWith('catalog_snapshot'));
+      assert.ok(url.pathname.endsWith('/api/catalog/snapshot'));
       return Promise.resolve(
         Response.json({
           user_id: USER,
@@ -89,7 +89,7 @@ describe('admin auth and route permissions', () => {
       requireRoles(['admin']),
       (error: unknown) => error instanceof DataError && error.status === 403,
     );
-    assert.equal(calls.filter((p) => p.endsWith('catalog_snapshot')).length, 2);
+    assert.equal(calls.filter((p) => p.endsWith('/api/catalog/snapshot')).length, 2);
     assert.equal(
       calls.some((p) => p.includes('/auth/v1/user')),
       false,

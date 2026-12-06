@@ -115,7 +115,6 @@ const READ_RPCS: ReadonlySet<string> = new Set([
   'last_approaches',
   'load_control',
   'addresses_to_check',
-  'catalog_snapshot',
 ]);
 
 function sleep(ms: number): Promise<void> {
@@ -125,12 +124,15 @@ function sleep(ms: number): Promise<void> {
 export class DataClient {
   private readonly fetcher: typeof fetch;
   private readonly root: string;
+  private readonly functions: string;
   private readonly headers: Record<string, string>;
   private readonly onUnauthorized: (() => Promise<void>) | undefined;
   private readonly pause: (ms: number) => Promise<void>;
 
   constructor(options: ClientOptions) {
-    this.root = `${options.baseUrl.replace(/\/$/, '')}/rest/v1`;
+    const base = options.baseUrl.replace(/\/$/, '');
+    this.root = `${base}/rest/v1`;
+    this.functions = `${base}/functions/v1`;
     this.fetcher = options.fetcher ?? fetch;
     this.onUnauthorized = options.onUnauthorized;
     this.pause = options.pause ?? sleep;
@@ -147,17 +149,18 @@ export class DataClient {
     init: RequestInit = {},
     read = (init.method ?? 'GET') === 'GET',
   ): Promise<unknown> {
+    const url = path.startsWith('api/') ? `${this.functions}/${path}` : `${this.root}/${path}`;
     try {
-      return await this.send(path, init);
+      return await this.send(url, init);
     } catch (error) {
       if (!read || !(error instanceof DataError) || !error.retryable) throw error;
       if (error.kind === 'offline') throw error;
       await this.pause(READ_RETRY_MS);
-      return this.send(path, init);
+      return this.send(url, init);
     }
   }
 
-  private async send(path: string, init: RequestInit): Promise<unknown> {
+  private async send(url: string, init: RequestInit): Promise<unknown> {
     let response: Response;
     const headers = new Headers(this.headers);
     new Headers(init.headers).forEach((value, key) => {
@@ -165,7 +168,7 @@ export class DataClient {
     });
     try {
       const fetcher = this.fetcher;
-      response = await fetcher(`${this.root}/${path}`, {
+      response = await fetcher(url, {
         ...init,
         headers,
         signal: init.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -181,6 +184,14 @@ export class DataClient {
     } catch {
       throw new DataError(0);
     }
+  }
+
+  /** A read from the api function (server-layer guide), with the same token and retry. */
+  async apiRead(path: string, body: unknown): Promise<unknown> {
+    const init = { method: 'POST', body: JSON.stringify(body) };
+    return this.request(`api/${path}`, init, true).catch((error: unknown) => {
+      throw tagRequest(error, path);
+    });
   }
 
   async rpc<K extends keyof PublicFunctions>(

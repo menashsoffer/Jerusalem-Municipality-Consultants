@@ -51,7 +51,7 @@ describe('React adapters over the existing catalog', () => {
     let requests = 0,
       finish: (() => void) | undefined;
     vi.stubGlobal('fetch', (input: RequestInfo | URL) => {
-      if (requestUrl(input).endsWith('/catalog_snapshot'))
+      if (requestUrl(input).endsWith('/api/catalog/snapshot'))
         return Promise.resolve(Response.json(response()));
       requests++;
       return new Promise<Response>((resolve) => {
@@ -98,7 +98,7 @@ describe('React adapters over the existing catalog', () => {
     vi.stubGlobal('fetch', (input: RequestInfo | URL) =>
       Promise.resolve(
         Response.json(
-          requestUrl(input).endsWith('/catalog_snapshot')
+          requestUrl(input).endsWith('/api/catalog/snapshot')
             ? response()
             : { identifiers: [], contacts: [], audit: null },
         ),

@@ -32,7 +32,7 @@ describe('versioned IndexedDB catalog cache', () => {
     let requests = 0;
     const api = client((url, init) => {
       requests++;
-      assert.match(requestUrl(url), /rpc\/catalog_snapshot$/);
+      assert.match(requestUrl(url), /functions\/v1\/api\/catalog\/snapshot$/);
       assert.deepEqual(requestBody(init), { known_version: null });
       return Response.json(response());
     });

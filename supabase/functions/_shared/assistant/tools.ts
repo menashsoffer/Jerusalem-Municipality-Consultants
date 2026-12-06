@@ -34,7 +34,7 @@ const HOME: ReadRequest = { path: 'overview/home', body: null, method: 'GET', ap
 
 /** Server calls of the tools below; kept out of ToolDefinition, which goes to the model. */
 export const BASE_COVERS: Covers = {
-  search_suppliers: { rpc: ['catalog_snapshot'], api: [] },
+  search_suppliers: { rpc: [], api: ['catalog/snapshot'] },
   supplier_detail: { rpc: [], api: ['suppliers/detail'] },
   home_overview: { rpc: [], api: ['overview/home'] },
 };
@@ -95,7 +95,8 @@ function plan(name: string, input: unknown): Request | null {
   if (name === 'home_overview') return { ...HOME, shape: (d) => d };
   if (name === 'search_suppliers' && typeof input.query === 'string') {
     const query = input.query;
-    return { path: 'rpc/catalog_snapshot', body: {}, shape: (d) => searchSuppliers(d, query) };
+    const catalog = { path: 'catalog/snapshot', body: {}, api: true } as const;
+    return { ...catalog, shape: (d) => searchSuppliers(d, query) };
   }
   const id = input.supplier_id;
   if (name === 'supplier_detail' && typeof id === 'string' && UUID.test(id)) {
