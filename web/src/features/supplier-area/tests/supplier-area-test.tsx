@@ -112,7 +112,7 @@ describe('the supplier area', () => {
       if (name === 'portal/me') return me({ accounts: [account] as never });
       if (name === 'portal/documents') return { kinds: ['insurance'], documents: [] };
       if (name === 'portal/members') return { members: [], invites: [] };
-      if (name === 'portal_approaches') return [];
+      if (name === 'portal/approaches') return [];
       return name === 'portal/changes' ? [] : FILE;
     });
     const result = await loader();

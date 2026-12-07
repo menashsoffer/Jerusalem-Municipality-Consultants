@@ -1,5 +1,6 @@
 // The municipality's approaches to the supplier and its answers (supplier-approaches-spec 5).
 // The database checks the deadline, the link and the file; an offer stays sealed until then.
+import { api } from '../../../data/api.ts';
 import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { fileName, uploadFile } from './portal.ts';
@@ -34,7 +35,7 @@ export type Approach = z.infer<typeof approachSchema>;
 export type ApproachAnswer = z.infer<typeof answerSchema>;
 
 export const loadApproaches = (supplierId: string) =>
-  rpc('portal_approaches', { supplier_id: supplierId }, z.array(approachSchema));
+  api({ path: 'portal/approaches', body: { supplier_id: supplierId } }, z.array(approachSchema));
 
 export interface OfferInput {
   supplierId: string;

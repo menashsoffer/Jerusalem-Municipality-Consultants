@@ -252,10 +252,10 @@
         "rpc": [
           "cancel_supplier_change",
           "portal_answer_approach",
-          "portal_approaches",
           "portal_withdraw_answer"
         ],
         "api": [
+          "portal/approaches",
           "portal/changes",
           "portal/changes/propose",
           "portal/documents",
@@ -280,10 +280,10 @@
           "rpc": [
             "cancel_supplier_change",
             "portal_answer_approach",
-            "portal_approaches",
             "portal_withdraw_answer"
           ],
           "api": [
+            "portal/approaches",
             "portal/changes",
             "portal/changes/propose",
             "portal/documents",
