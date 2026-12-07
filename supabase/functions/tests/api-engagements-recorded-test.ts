@@ -1,13 +1,13 @@
-import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import { UNIT_1, UNIT_2, USERS } from '../../tests/access-fixture.ts';
-import { as } from '../../tests/pglite.ts';
 import { harness, type Harness } from './api-support.ts';
+import { golden } from './golden-support.ts';
 
-// The old SQL functions and the new routes, from the same starting state, for every role:
-// the same outcome and the same row (server-layer guide, section 4). Deleted with the old
-// functions once the site has used the new routes for a week.
+const g = golden('api-engagements');
+
+// The engagement routes for every role, checked against the answers the old create, update
+// and cancel SQL functions gave in the same state (golden-support.ts).
 
 const STATUS_CODE: Record<number, string> = { 403: '42501', 404: 'P0002' };
 const FIELDS = `unit_id, subject, estimated_value::float as value, value_includes_vat,
@@ -34,7 +34,7 @@ const camel = (d: Draft) => ({
   requestedExemption: d.requested_exemption,
 });
 
-describe('engagement routes match the SQL functions', () => {
+describe('engagement routes answer as the SQL functions did', () => {
   let h: Harness;
   before(async () => {
     h = await harness();
@@ -43,15 +43,6 @@ describe('engagement routes match the SQL functions', () => {
     await h.close();
   });
 
-  async function old(user: string, sql: string, args: unknown[]) {
-    try {
-      const rows = await as(h.pg, user, () => h.pg.query<{ id?: string }>(sql, args));
-      return { outcome: 'ok', id: rows.rows[0]?.id };
-    } catch (error) {
-      const { code, message } = error as { code?: string; message: string };
-      return { outcome: /^(invalid|reason):/u.test(message) ? message : String(code) };
-    }
-  }
   async function now(user: string, path: string, body: unknown) {
     const init = { method: 'POST', body: JSON.stringify(body) };
     const response = await h.request(`/engagements/${path}`, await h.token(user), init);
@@ -90,49 +81,33 @@ describe('engagement routes match the SQL functions', () => {
   ];
 
   for (const [name, draft] of drafts) {
-    it(`creates the same way for every role: ${name}`, async () => {
+    it(`creates as before for every role: ${name}`, async () => {
       for (const [role, user] of users) {
-        const before = await old(user, 'select public.create_engagement_request($1::jsonb) as id', [
-          JSON.stringify(draft),
-        ]);
         const after = await now(user, 'create', { unitId: draft.unit_id, ...camel(draft) });
-        assert.equal(after.outcome, before.outcome, role);
-        assert.deepEqual(await row(after.id), await row(before.id), role);
+        g.check(`create ${name}: ${role}`, JSON.stringify([after.outcome, await row(after.id)]));
       }
     });
   }
 
   for (const status of ['draft', 'submitted', 'approved', 'cancelled']) {
-    it(`edits and cancels the same way for every role: ${status} request`, async () => {
+    it(`edits and cancels as before for every role: ${status} request`, async () => {
       for (const [role, user] of users) {
-        const [a, b] = [await seeded(status), await seeded(status)];
+        const request = await seeded(status);
         const edit = { ...DRAFT, subject: 'נושא חדש' };
-        const oldEdit = await old(user, 'select public.update_engagement_request($1, $2::jsonb)', [
-          a,
-          JSON.stringify(edit),
-        ]);
-        const newEdit = await now(user, 'update', { request: b, ...camel(edit) });
-        assert.equal(newEdit.outcome, oldEdit.outcome, `${role} edit`);
+        const edited = await now(user, 'update', { request, ...camel(edit) });
+        g.check(`${status} edit: ${role}`, edited.outcome);
         for (const note of ['א', ' לא נחוץ עוד ']) {
-          const oldCancel = await old(user, 'select public.cancel_engagement_request($1, $2)', [
-            a,
-            note,
-          ]);
-          const newCancel = await now(user, 'cancel', { request: b, note });
-          assert.equal(newCancel.outcome, oldCancel.outcome, `${role} cancel "${note}"`);
+          const cancelled = await now(user, 'cancel', { request, note });
+          g.check(`${status} cancel "${note}": ${role}`, cancelled.outcome);
         }
-        assert.deepEqual(await row(b), await row(a), role);
+        g.check(`${status} row: ${role}`, JSON.stringify(await row(request)));
       }
     });
   }
 
-  it('answers an unknown request the same way', async () => {
+  it('answers an unknown request as before', async () => {
     const missing = '50000000-0000-0000-0000-000000000099';
-    const before = await old(USERS.editor, 'select public.cancel_engagement_request($1, $2)', [
-      missing,
-      'לא נחוץ',
-    ]);
     const after = await now(USERS.editor, 'cancel', { request: missing, note: 'לא נחוץ' });
-    assert.equal(after.outcome, before.outcome);
+    g.check('unknown request', after.outcome);
   });
 });
