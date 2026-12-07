@@ -137,7 +137,12 @@ describe('sealed offers when staff work as themselves', () => {
     it('refuses a viewer, a portal answer, a file and a supplier account', async () => {
       await assert.rejects(insert(USERS.viewer, {}), /row-level security/);
       await assert.rejects(insert(USERS.editor, { source: 'portal' }), /row-level security/);
-      await assert.rejects(insert(USERS.editor, { file_path: 'x/offers/y/z.pdf' }), /denied/);
+      // The file column is open for a supplier's own offer since #454; the staff policy
+      // (file_path is null) still refuses it.
+      await assert.rejects(
+        insert(USERS.editor, { file_path: 'x/offers/y/z.pdf' }),
+        /denied|row-level security/,
+      );
       await assert.rejects(insert(USERS.editor, { withdrawn_at: 'now()' }), /denied/);
     });
   });
