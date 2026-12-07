@@ -121,7 +121,7 @@ it('sends a read once more after a failure that may pass, and a write never', as
     calls += 1;
     return Promise.resolve(new Response(null, { status: 503 }));
   });
-  await assert.rejects(failing.rpc('create_engagement_request', { draft: {} } as never));
+  await assert.rejects(failing.rpc('decide_membership', {} as never));
   assert.equal(calls, 1, 'a write is not sent twice');
   calls = 0;
   await assert.rejects(failing.rpc('load_control', {}));

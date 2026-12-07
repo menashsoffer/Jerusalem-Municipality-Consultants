@@ -111,11 +111,7 @@ export interface ClientOptions {
 }
 
 /** Database functions that only read, so a failed call may be sent again. */
-const READ_RPCS: ReadonlySet<string> = new Set([
-  'last_approaches',
-  'load_control',
-  'addresses_to_check',
-]);
+const READ_RPCS: ReadonlySet<string> = new Set(['load_control', 'addresses_to_check']);
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
