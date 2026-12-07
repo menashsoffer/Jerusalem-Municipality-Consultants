@@ -327,11 +327,10 @@ describe('portal answer routes match the SQL functions', () => {
       [id],
     );
     for (const staff of [USERS.admin, USERS.editor, USERS.manager, USERS.viewer, USERS.auditor]) {
-      const shown = await p.old(staff, 'select public.request_approaches($1::uuid) as v', [
-        rows[0]?.r,
-      ]);
-      assert.equal(JSON.stringify(shown.answer).includes('424242'), false, staff);
-      assert.equal(JSON.stringify(shown.answer).includes('סודי'), false, staff);
+      const init = { method: 'POST', body: JSON.stringify({ request: rows[0]?.r }) };
+      const shown = await (await h.request('/approaches/list', await h.token(staff), init)).text();
+      assert.equal(shown.includes('424242'), false, staff);
+      assert.equal(shown.includes('סודי'), false, staff);
       const refused = await p.route(staff, '/answer', {
         approach_id: id,
         answer: 'declined',

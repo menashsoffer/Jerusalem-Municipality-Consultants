@@ -240,12 +240,6 @@ describe('approach answers written as the user', () => {
     const id = await approach(SUPPLIER, 9);
     const path = await file(SUPPLIER, id);
     const saved = (await offer(PEOPLE.owner, id, '98765.43', path)).rows[0]?.id ?? '';
-    const request = (
-      await db.query<{ r: string }>(
-        'select request_id as r from public.supplier_approaches where id = $1',
-        [id],
-      )
-    ).rows[0]?.r;
     for (const user of [...STAFF, PEOPLE.otherOwner]) {
       for (const column of ['offer_amount', 'offer_includes_vat', 'note', 'file_path', '*']) {
         await assert.rejects(
@@ -257,12 +251,6 @@ describe('approach answers written as the user', () => {
       await assert.rejects(run(user, 'select private.portal_response_read($1)', [saved]), {
         message: 'reason:supplier_unavailable',
       });
-      const shown = await run<{ v: string }>(
-        user,
-        'select public.request_approaches($1)::text as v',
-        [request],
-      ).catch(() => null);
-      assert.equal(String(shown?.rows[0]?.v).includes('98765'), false);
     }
     for (const user of STAFF) {
       assert.equal((await run(user, 'select id from public.approach_responses')).rows.length, 0);
@@ -282,23 +270,6 @@ describe('approach answers written as the user', () => {
       [saved],
     );
     assert.equal(read.rows[0]?.v.offer_amount, 98765.43);
-  });
-
-  it('keeps the staff recording path', async () => {
-    const id = await approach(SUPPLIER, 10);
-    const { rows } = await run<{ v: { source: string } }>(
-      USERS.editor,
-      'select public.record_approach_answer($1::jsonb) as v',
-      [
-        JSON.stringify({
-          approach_id: id,
-          answer: 'declined',
-          decline_reason: 'too_short',
-          received_on: await day(0),
-        }),
-      ],
-    );
-    assert.equal(rows[0]?.v.source, 'staff');
   });
 
   it('refuses each new function to a caller who is not linked, and the triggers to everyone', async () => {
