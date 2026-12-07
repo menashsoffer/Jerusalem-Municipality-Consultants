@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, describe, it } from 'node:test';
 
 import { SUPPLIER, UNIT_1, USERS } from '../../tests/access-fixture.ts';
-import { as } from '../../tests/pglite.ts';
 import { OTHER_SUPPLIER, SUPPLIER_ACCOUNT_FIXTURE } from '../../tests/supplier-account-fixture.ts';
 import { harness, type Harness } from './api-support.ts';
+import { golden } from './golden-support.ts';
 
-// record_supplier_approaches, extend_approach_deadline and record_approach_answer against
-// the new routes: two identical requests, the old function on one and the route on the
-// other, for every role. Same outcome, same rows (server-layer guide, section 4).
+const g = golden('api-approaches');
 
-const OLD = '50000000-0000-0000-0000-0000000000a1';
+// Recording approaches, moving deadlines and recording answers through the routes, for every
+// role, checked against what the old SQL functions answered and saved (golden-support.ts).
+
 const NEW = '50000000-0000-0000-0000-0000000000a2';
 const STATUS_CODE: Record<number, string> = { 403: '42501', 404: 'P0002' };
 
@@ -19,44 +19,29 @@ const day = (offset: number) =>
     timeZone: 'Asia/Jerusalem',
   });
 
-type Call = [sql: string, args: (request: string) => unknown[]];
-
 interface Step {
-  readonly old: Call;
   readonly path: string;
   readonly body: (request: string) => Promise<unknown>;
 }
 
-describe('approach routes match the SQL functions', () => {
+describe('approach routes answer as the SQL functions did', () => {
   let h: Harness;
   before(async () => {
     h = await harness(SUPPLIER_ACCOUNT_FIXTURE);
     await h.pg.exec(`insert into public.engagement_requests
       (id, unit_id, subject, estimated_value, value_includes_vat) values
-      ('${OLD}', '${UNIT_1}', 'בקשה', 5000, false), ('${NEW}', '${UNIT_1}', 'בקשה', 5000, false)`);
+      ('${NEW}', '${UNIT_1}', 'בקשה', 5000, false)`);
   });
   beforeEach(async () => {
     await h.pg.exec(`
       delete from public.approach_responses;
       delete from public.supplier_approaches;
-      update public.engagement_requests set status = 'submitted' where id in ('${OLD}', '${NEW}');`);
+      update public.engagement_requests set status = 'submitted' where id = '${NEW}';`);
   });
   after(async () => {
     await h.close();
   });
 
-  async function old(user: string, [sql, args]: Call) {
-    try {
-      const { rows } = await as(h.pg, user, () =>
-        h.pg.query<{ v: unknown }>(`select ${sql} as v`, args(OLD)),
-      );
-      const value = rows[0]?.v;
-      return typeof value === 'number' ? `ok ${String(value)}` : 'ok';
-    } catch (error) {
-      const { code, message } = error as { code?: string; message: string };
-      return /^(invalid|reason):/u.test(message) ? message : String(code);
-    }
-  }
   async function now(user: string, path: string, body: unknown) {
     const init = { method: 'POST', body: JSON.stringify(body) };
     const response = await h.request(`/approaches/${path}`, await h.token(user), init);
@@ -86,12 +71,11 @@ describe('approach routes match the SQL functions', () => {
     for (const [role, user] of Object.entries(USERS)) {
       await setup();
       for (const [i, step] of steps.entries()) {
-        const before = await old(user, step.old);
         const after = await now(user, step.path, await step.body(NEW));
-        assert.equal(after, before, `${label}: ${role}, step ${String(i + 1)}`);
+        g.check(`${label}: ${role}, step ${String(i + 1)}`, after);
       }
-      const saved = await state(OLD);
-      assert.deepEqual(await state(NEW), saved, `${label}: ${role}`);
+      const saved = await state(NEW);
+      g.check(`${label} rows: ${role}`, JSON.stringify(saved));
       results.push(`${label} ${role} ${String(saved.approaches.length)}`);
       await h.pg.exec(
         `delete from public.approach_responses; delete from public.supplier_approaches;`,
@@ -100,15 +84,10 @@ describe('approach routes match the SQL functions', () => {
   }
 
   const record = (suppliers: string[], channel: string, due: string | null): Step => ({
-    old: [
-      'public.record_supplier_approaches($1, $2::uuid[], $3, $4)',
-      (request) => [request, suppliers, channel, due],
-    ],
     path: 'record',
     body: (request) => Promise.resolve({ request, suppliers, channel, respondBy: due }),
   });
   const extend = (due: string, reason: string): Step => ({
-    old: ['public.extend_approach_deadline($1, $2, $3)', (request) => [request, due, reason]],
     path: 'extend',
     body: (request) => Promise.resolve({ request, respondBy: due, reason }),
   });
@@ -129,10 +108,6 @@ describe('approach routes match the SQL functions', () => {
       ...fields,
     };
     return {
-      old: [
-        'public.record_approach_answer($1::jsonb)',
-        () => [JSON.stringify({ ...snake, approach_id: approachIds.old })],
-      ],
       path: 'answer',
       body: async (request) => {
         const base = {
@@ -147,15 +122,14 @@ describe('approach routes match the SQL functions', () => {
       },
     };
   };
-  const approachIds = { old: '' };
   /** Approaches to both suppliers on both requests, written as the owner. */
   const seeded = () =>
     h.pg.exec(`insert into public.supplier_approaches (request_id, supplier_id, approached_on,
       channel, respond_by) select r, s, '${day(0)}', 'portal', '${day(7)}'
-      from unnest(array['${OLD}', '${NEW}']::uuid[]) r,
+      from unnest(array['${NEW}']::uuid[]) r,
         unnest(array['${SUPPLIER}', '${OTHER_SUPPLIER}']::uuid[]) s`);
 
-  it('records approaches the same way', async () => {
+  it('records approaches as before', async () => {
     results.length = 0;
     await same(
       [
@@ -171,13 +145,13 @@ describe('approach routes match the SQL functions', () => {
     assert.ok(results.includes('record editor 2'), 'the editor recorded approaches');
   });
 
-  it('refuses a closed request the same way', async () => {
+  it('refuses a closed request as before', async () => {
     await h.pg.exec(`update public.engagement_requests set status = 'cancelled'
-      where id in ('${OLD}', '${NEW}')`);
+      where id = '${NEW}'`);
     await same([record([SUPPLIER], 'email', null)], 'closed');
   });
 
-  it('moves deadlines the same way', async () => {
+  it('moves deadlines as before', async () => {
     await same(
       [extend(day(9), 'ab'), extend(day(5), 'ביקשו עוד זמן'), extend(day(9), ' ביקשו עוד זמן ')],
       'extend',
@@ -187,11 +161,11 @@ describe('approach routes match the SQL functions', () => {
     );
   });
 
-  it('refuses to move deadlines when none is running, the same way', async () => {
+  it('refuses to move deadlines when none is running, as before', async () => {
     await same([extend(day(9), 'ביקשו עוד זמן')], 'extend none');
   });
 
-  it('records answers the same way', async () => {
+  it('records answers as before', async () => {
     const steps: Step[] = [
       answer({ offer_amount: '0' }),
       answer({ offer_amount: '12,000' }),
@@ -205,13 +179,11 @@ describe('approach routes match the SQL functions', () => {
     for (const [role, user] of Object.entries(USERS)) {
       await seeded();
       for (const [i, step] of steps.entries()) {
-        approachIds.old = await approachOf(OLD);
-        const before = await old(user, step.old);
         const after = await now(user, step.path, await step.body(NEW));
-        assert.equal(after, before, `answer: ${role}, step ${String(i + 1)}`);
+        g.check(`answer: ${role}, step ${String(i + 1)}`, after);
       }
-      const saved = await state(OLD);
-      assert.deepEqual(await state(NEW), saved, `answer: ${role}`);
+      const saved = await state(NEW);
+      g.check(`answer rows: ${role}`, JSON.stringify(saved));
       if (role === 'editor') assert.equal(saved.answers.length, 1, 'the editor saved an answer');
       await h.pg.exec(
         `delete from public.approach_responses; delete from public.supplier_approaches;`,
