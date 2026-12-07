@@ -107,6 +107,11 @@
     & > input:placeholder-shown {
       direction: rtl;
     }
+    /* Concentric corners (DESIGN.md 5): the button sits 4px inside the box, so its radius is the
+       box's radius less that gap and the border. IconButton wraps it with its name bubble. */
+    & button {
+      border-radius: calc(var(--radius-control) - var(--space-xs) - var(--border-width));
+    }
   }
   .chips {
     display: flex;

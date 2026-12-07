@@ -12,7 +12,8 @@
     align-content: start;
     gap: var(--space-sm);
     padding: var(--space-md);
-    border-radius: calc(var(--radius-panel) * 0.75);
+    /* Concentric corners (DESIGN.md 5): the items' radius plus the padding around them. */
+    border-radius: calc(var(--radius-control) + var(--space-md));
     background: var(--lane-surface);
     &[data-tone='danger'] {
       --lane-surface: var(--color-badge-danger-surface);
