@@ -17,6 +17,7 @@ below and follow it.
 | Client-side HTML/CSS/JS/React, before writing code | `modern-web-guidance` (plugin) |
 | Any UI work | Skills IL (MCP `skills`, `try_skill`): `israeli-ui-design-system`, `hebrew-rtl-best-practices`, `israeli-accessibility-compliance` (IS 5568), `wcag-accessibility-widget` |
 | Review or polish an existing screen | `impeccable` (`critique`, `audit`, `polish`) |
+| Check a screen's code against a fixed rule list (accessibility, focus, forms, motion, content), with `file:line` findings | `web-design-guidelines`. Skip its English-copy rules: Hebrew abbreviations keep the straight `"` (חל"צ), dates stay `DD.MM.YYYY` (`DESIGN.md`), and SSR/hydration rules do not apply to our Vite site |
 | A button or form that "does nothing" or leaves the wrong state (one call undoes another, races, stale closures); after changing shared state | `click-path-audit` |
 | Stress-test a card, table or form with worst-case data (long Hebrew names, missing fields, zero rows) | `break-ui` |
 | Mobile behaviour (zoom on input, 100vh, sticky hover, safe areas) | `mobile-native` |
@@ -40,6 +41,7 @@ Copied verbatim at a fixed commit, with each source's licence in the folder.
 | `click-path-audit` | github.com/affaan-m/ECC (`skills/click-path-audit`) | `4adeee6` | MIT |
 | `security-audit` | github.com/cloudflare/security-audit-skill | `c1c8a8c` | MIT |
 | `ponytail` | github.com/DietrichGebert/ponytail (`skills/ponytail`) | `ebd8654` | MIT |
+| `web-design-guidelines` | github.com/vercel-labs/agent-skills (`skills/web-design-guidelines`); rules from vercel-labs/web-interface-guidelines `434b7f9` | `5a37a63` | MIT |
 
 Left out on purpose:
 

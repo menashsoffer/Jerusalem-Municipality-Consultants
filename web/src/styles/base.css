@@ -27,6 +27,11 @@
     line-height: var(--line-height-heading);
     text-wrap: balance;
   }
+  /* Numbers, company numbers, phones and sums sit in <bdi> (DESIGN.md 3): every digit gets the
+     same width, so a number that changes or a column of numbers does not shift. */
+  :where(bdi) {
+    font-variant-numeric: tabular-nums;
+  }
   h1 {
     font-size: var(--font-title);
     font-weight: var(--font-weight-title);
