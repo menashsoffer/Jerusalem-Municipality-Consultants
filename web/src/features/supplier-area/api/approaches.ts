@@ -1,7 +1,6 @@
 // The municipality's approaches to the supplier and its answers (supplier-approaches-spec 5).
 // The database checks the deadline, the link and the file; an offer stays sealed until then.
 import { api } from '../../../data/api.ts';
-import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { fileName, uploadFile } from './portal.ts';
 import '../model/approach-reasons.ts';
@@ -59,7 +58,7 @@ export async function sendOffer(input: OfferInput, upload: typeof fetch = fetch)
     file_path: path,
     note: input.note,
   };
-  await rpc('portal_answer_approach', { answer }, answerSchema);
+  await api({ path: 'portal/approaches/answer', body: answer }, answerSchema);
 }
 
 export interface DeclineInput {
@@ -75,9 +74,9 @@ export async function sendDecline({ approachId, reason, note }: DeclineInput) {
     decline_reason: reason,
     note,
   };
-  await rpc('portal_answer_approach', { answer }, answerSchema);
+  await api({ path: 'portal/approaches/answer', body: answer }, answerSchema);
 }
 
 export async function withdrawAnswer(responseId: string) {
-  await rpc('portal_withdraw_answer', { response_id: responseId }, z.null());
+  await api({ path: 'portal/approaches/withdraw', body: { response_id: responseId } }, z.null());
 }

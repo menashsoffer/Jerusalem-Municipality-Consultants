@@ -66,6 +66,8 @@ export type ApiPath =
   | 'portal/documents'
   | 'portal/documents/save'
   | 'portal/approaches'
+  | 'portal/approaches/answer'
+  | 'portal/approaches/withdraw'
   | 'portal/members'
   | 'portal/members/invite'
   | 'portal/members/cancel-invite'

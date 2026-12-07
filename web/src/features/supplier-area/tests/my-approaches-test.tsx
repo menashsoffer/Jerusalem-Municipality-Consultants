@@ -4,6 +4,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import * as apiModule from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { refusal } from '../../../data/client.ts';
 import type { Approach } from '../api/approaches.ts';
@@ -99,8 +100,8 @@ describe('my approaches', () => {
     vi.spyOn(rpc, 'freshToken').mockResolvedValue('t');
     const upload = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}'));
     const call = vi
-      .spyOn(rpc, 'rpc')
-      .mockImplementation((_n, _a, schema) => Promise.resolve(schema.parse(ANSWERED.answer)));
+      .spyOn(apiModule, 'api')
+      .mockImplementation((_c, schema) => Promise.resolve(schema.parse(ANSWERED.answer)));
     show([WAITING]);
     const dialog = within(openDialog('הגשת הצעה: ייעוץ תנועה'));
     const send = dialog.getByRole('button', { name: 'שליחת ההצעה' });
@@ -123,9 +124,9 @@ describe('my approaches', () => {
     });
     expect(upload.mock.calls[0]?.[0]).toMatch(/\/supplier-documents\/s1\/offers\/ap1\/.+\.pdf$/u);
     expect(call).toHaveBeenCalledWith(
-      'portal_answer_approach',
       {
-        answer: expect.objectContaining({
+        path: 'portal/approaches/answer',
+        body: expect.objectContaining({
           approach_id: 'ap1',
           answer: 'offer',
           offer_amount: '120000',
@@ -138,7 +139,7 @@ describe('my approaches', () => {
 
   it('asks why on "other", and shows a refusal', async () => {
     const call = vi
-      .spyOn(rpc, 'rpc')
+      .spyOn(apiModule, 'api')
       .mockRejectedValue(refusal(400, 'reason:approach_closed', 'rule'));
     show([WAITING]);
     const dialog = within(openDialog('לא מעוניינים: ייעוץ תנועה'));
@@ -150,9 +151,9 @@ describe('my approaches', () => {
     await userEvent.click(dialog.getByRole('button', { name: 'שליחה' }));
     expect(await dialog.findByText(/המועד לתשובה עבר/u)).toBeTruthy();
     expect(call).toHaveBeenCalledWith(
-      'portal_answer_approach',
       {
-        answer: {
+        path: 'portal/approaches/answer',
+        body: {
           approach_id: 'ap1',
           answer: 'declined',
           decline_reason: 'other',
@@ -165,7 +166,7 @@ describe('my approaches', () => {
 
   it('withdraws an answer before the deadline', async () => {
     const call = vi
-      .spyOn(rpc, 'rpc')
+      .spyOn(apiModule, 'api')
       .mockRejectedValueOnce(refusal(400, 'reason:approach_closed', 'rule'))
       .mockResolvedValueOnce(null);
     const declined = ANSWERED.answer ? { ...ANSWERED.answer, answer: 'declined' as const } : null;
@@ -175,8 +176,7 @@ describe('my approaches', () => {
     expect(await screen.findByText(/המועד לתשובה עבר/u)).toBeTruthy();
     await userEvent.click(button);
     expect(call).toHaveBeenLastCalledWith(
-      'portal_withdraw_answer',
-      { response_id: 'r1' },
+      { path: 'portal/approaches/withdraw', body: { response_id: 'r1' } },
       expect.anything(),
     );
   });
