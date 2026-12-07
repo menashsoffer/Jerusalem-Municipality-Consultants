@@ -97,8 +97,6 @@ interface AdminRpc extends RegistryRpc {
     note: string | null;
     corrected_until: string | null;
   };
-  portal_answer_approach: { answer: AnswerParts };
-  portal_withdraw_answer: { response_id: string };
   check_supplier_change: { change: SupplierChange };
   submit_supplier_change: { change: SupplierChange };
   decide_supplier_change: { request_id: string; approve: boolean; note: string | null };
@@ -154,8 +152,6 @@ declare module '../database.types.ts' {
     supplier_area_accounts: { Args: AdminRpc['supplier_area_accounts']; Returns: unknown };
     supplier_document_queue: { Args: AdminRpc['supplier_document_queue']; Returns: unknown };
     decide_supplier_document: { Args: AdminRpc['decide_supplier_document']; Returns: null };
-    portal_answer_approach: { Args: AdminRpc['portal_answer_approach']; Returns: unknown };
-    portal_withdraw_answer: { Args: AdminRpc['portal_withdraw_answer']; Returns: null };
   }
 }
 const accessSchema = z.object({
