@@ -65,6 +65,7 @@ export type ApiPath =
   | 'portal/changes/propose'
   | 'portal/documents'
   | 'portal/documents/save'
+  | 'portal/approaches'
   | 'portal/members'
   | 'portal/members/invite'
   | 'portal/members/cancel-invite'
@@ -95,6 +96,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'portal/changes',
   'portal/documents',
   'portal/members',
+  'portal/approaches',
   ...GETS,
 ]);
 
