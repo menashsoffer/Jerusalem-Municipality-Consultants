@@ -4,6 +4,7 @@ import type { ApiEnv, AppDeps } from '../../server/context.ts';
 import { asUser } from '../../server/db.ts';
 import { output } from '../../server/errors.ts';
 import { input } from '../../server/input.ts';
+import { approachesRoutes } from './approaches-routes.ts';
 import { membersRoutes } from './members-routes.ts';
 import {
   acceptSchema,
@@ -42,5 +43,6 @@ export function portalRoutes(deps: AppDeps): Hono<ApiEnv> {
   });
   routes.route('/', supplierRoutes(deps));
   routes.route('/members', membersRoutes(deps));
+  routes.route('/approaches', approachesRoutes(deps));
   return routes;
 }
