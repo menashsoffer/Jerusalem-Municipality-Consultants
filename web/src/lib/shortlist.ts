@@ -5,7 +5,7 @@ import { useSyncExternalStore } from 'react';
 
 const KEY = 'consultants-shortlist-v1';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** The same limit as public.last_approaches. */
+/** The same limit as the api route approaches/last. */
 export const SHORTLIST_MAX = 50;
 const EMPTY: readonly string[] = [];
 const listeners = new Set<() => void>();

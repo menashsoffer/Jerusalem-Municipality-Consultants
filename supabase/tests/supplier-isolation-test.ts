@@ -43,7 +43,6 @@ const REJECT = new Set([
   'registry_review(uuid)',
   'set_registry_validity(uuid,date)',
   'decide_membership(uuid,boolean,text)',
-  'award_engagement_request(uuid,uuid,text)',
   'supplier_link_queue()',
   'supplier_area_accounts(uuid)',
   'supplier_document_queue()',
@@ -76,7 +75,6 @@ const REJECT = new Set([
   'stage_excel_import(jsonb)',
   'import_batch_candidates(uuid)',
   'promote_import_row(bigint)',
-  'last_approaches(uuid[])',
   'load_control()',
   'merge_suppliers(uuid,uuid)',
   'record_threshold(numeric,date,text)',
@@ -96,13 +94,9 @@ const REJECT = new Set([
   'portal_invite_member(jsonb)',
   'portal_cancel_invite(uuid)',
   'portal_remove_member(uuid)',
-  // Approaches: null input finds no approach; staff functions refuse a supplier.
+  // Approaches: null input finds no approach.
   'portal_answer_approach(jsonb)',
   'portal_withdraw_answer(uuid)',
-  'record_supplier_approaches(uuid,uuid[],text,text)',
-  'request_approaches(uuid)',
-  'record_approach_answer(jsonb)',
-  'extend_approach_deadline(uuid,text,text)',
 ]);
 
 // Calls that need real arguments: with nulls they would fail on input before the access check.
@@ -118,16 +112,11 @@ const CALLS: Record<string, [string, Expect]> = {
     'reject',
   ],
   'calculate_thresholds(numeric)': ['100', () => undefined], // arithmetic on public amounts
-  'cancel_engagement_request(uuid,text)': [`'${REQUEST}', 'סיבה לביטול'`, 'reject'],
   'catalog_snapshot(text)': [
     'null',
     (v) => {
       assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
     },
-  ],
-  'create_engagement_request(jsonb)': [
-    json({ unit_id: UNIT_1, subject: 'בדיקה', estimated_value: 1, value_includes_vat: true }),
-    'reject',
   ],
   'decide_profile(uuid,text,text)': [`'${PEOPLE.owner}', 'active', null`, 'reject'],
   // The supplier side: the caller's own links and own supplier only.
@@ -173,11 +162,6 @@ const CALLS: Record<string, [string, Expect]> = {
       assert.deepEqual(v, NO_ACCESS);
     },
   ],
-  'record_supplier_approaches(uuid,uuid[],text)': [
-    `'${REQUEST}', array['${SUPPLIER}']::uuid[],
-    'email'`,
-    'reject',
-  ],
   // Suppliers report usage like staff; the server stores their role only.
   'record_usage_events(jsonb)': [
     `'[{"visit_id":"70000000-0000-0000-0000-000000000001","kind":"visit_start",` +
@@ -200,10 +184,6 @@ const CALLS: Record<string, [string, Expect]> = {
     (v) => {
       assert.deepEqual(v, { audit: null, contacts: [], identifiers: [] });
     },
-  ],
-  'update_engagement_request(uuid,jsonb)': [
-    `'${REQUEST}', ${json({ subject: 'שינוי' })}`,
-    'reject',
   ],
 };
 
