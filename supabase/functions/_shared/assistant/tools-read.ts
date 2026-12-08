@@ -32,7 +32,8 @@ const API_GETS: Readonly<Record<string, string>> = {
 
 export const PENDING_TOOL = 'pending_identifier_candidates';
 const PENDING_QUERY =
-  'identifier_candidates?select=id,supplier_id,scheme,value&status=eq.pending' +
+  'identifier_candidates?select=id,supplier_id,scheme,value,supplier:suppliers(display_name)' +
+  '&status=eq.pending' +
   '&order=found_at.desc&limit=20';
 
 function planPending(input: Record<string, unknown>): ReadRequest | null {
@@ -75,7 +76,8 @@ export const TOOLS_READ: readonly ToolDefinition[] = [
     name: PENDING_TOOL,
     description:
       'Returns up to 20 pending supplier identifier candidates {candidate_id, supplier_id, ' +
-      `scheme, value}, newest first, optionally for one supplier_id. ${REFUSAL}`,
+      'supplier_name, scheme, value}, newest first, optionally for one supplier_id. Name the ' +
+      `supplier by supplier_name, not by its id. ${REFUSAL}`,
     input_schema: { type: 'object', properties: { supplier_id: { type: 'string' } } },
   },
 ];
