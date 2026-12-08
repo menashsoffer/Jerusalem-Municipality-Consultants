@@ -35,10 +35,13 @@ describe('magic link', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it('sends a trimmed address and gives the same answer whether or not it exists', async () => {
+  it('sends a trimmed address and says where to look for the link', async () => {
     const send = vi.spyOn(site, 'sendLink').mockResolvedValue(new Response(null));
     const result = await requestLink(IDLE, form('  a@x.test '));
-    expect(result).toEqual({ message: 'אם החשבון מורשה, קישור כניסה נשלח לדוא״ל.', error: '' });
+    expect(result).toEqual({
+      message: 'קישור כניסה נשלח לדוא״ל. אם לא הגיע תוך כמה דקות, כדאי לבדוק בדואר הזבל.',
+      error: '',
+    });
     expect(send).toHaveBeenCalledWith('a@x.test', window.location.origin + '/');
   });
 

@@ -39,7 +39,7 @@ afterEach(async () => {
 });
 
 describe('sign-in requests', () => {
-  it('exchanges a PKCE code and asks for a magic link with the public key', async () => {
+  it('exchanges a PKCE code and asks for a magic link that may create the account', async () => {
     const calls = stubFetch(() => new Response(null, { status: 200 }));
     await site.exchangeCode('code', 'verifier');
     await site.sendLink('a@x.test', 'https://site.test/a b');
@@ -49,7 +49,7 @@ describe('sign-in requests', () => {
       calls[1]?.url ?? '',
       /\/auth\/v1\/otp\?redirect_to=https%3A%2F%2Fsite\.test%2Fa%20b$/,
     );
-    assert.deepEqual(requestBody(calls[1]?.init), { email: 'a@x.test', create_user: false });
+    assert.deepEqual(requestBody(calls[1]?.init), { email: 'a@x.test', create_user: true });
   });
 });
 
