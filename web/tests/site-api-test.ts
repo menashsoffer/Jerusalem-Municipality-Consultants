@@ -51,6 +51,13 @@ describe('sign-in requests', () => {
     );
     assert.deepEqual(requestBody(calls[1]?.init), { email: 'a@x.test', create_user: true });
   });
+
+  it('asks for a password grant with the address and password', async () => {
+    const calls = stubFetch(() => new Response(null, { status: 200 }));
+    await site.passwordGrant('a@x.test', 'secret');
+    assert.match(calls[0]?.url ?? '', /\/auth\/v1\/token\?grant_type=password$/);
+    assert.deepEqual(requestBody(calls[0]?.init), { email: 'a@x.test', password: 'secret' });
+  });
 });
 
 describe('session renewal requests', () => {

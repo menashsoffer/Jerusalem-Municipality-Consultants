@@ -44,6 +44,16 @@ export function exchangeCode(code: string, verifier: string): Promise<Response> 
   });
 }
 
+/** Signs in with an email and a password that an admin set for the user. */
+export function passwordGrant(email: string, password: string): Promise<Response> {
+  return fetch(`${BASE}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify({ email, password }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+}
+
 /** Trades a refresh token for a new access token (and a new refresh token). */
 export function refreshGrant(refreshToken: string): Promise<Response> {
   return fetch(`${BASE}/auth/v1/token?grant_type=refresh_token`, {

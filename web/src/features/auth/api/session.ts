@@ -1,10 +1,12 @@
 import { getAdminSession, getKeeper } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
-import { sendLink, BASE, clearCatalog, logout } from '../../../data/site.ts';
+import { sendLink, passwordGrant, BASE, clearCatalog, logout } from '../../../data/site.ts';
 import {
   googleAuthorizeUrl,
   nextFromHash,
+  parseGrant,
   rememberNext,
+  sessionFrom,
   type BrowserContext,
 } from '../../../data/session.ts';
 const emailSchema = z.email().max(320);
@@ -29,6 +31,28 @@ export async function requestLink(_previous: LoginResult, form: FormData): Promi
     return { message: '', error: 'לא ניתן לשלוח קישור כעת. יש לנסות שוב.' };
   }
 }
+const passwordSchema = z.string().min(1).max(200);
+export const WRONG_PASSWORD = 'הדוא״ל או הסיסמה שגויים.';
+
+/** Signs in with a password, keeps the session and reloads so every screen sees it. */
+export async function passwordSignIn(_previous: string, form: FormData): Promise<string> {
+  const raw = form.get('email');
+  const email = emailSchema.safeParse(typeof raw === 'string' ? raw.trim() : raw);
+  const password = passwordSchema.safeParse(form.get('password'));
+  if (!email.success || !password.success) return 'יש להזין דוא״ל וסיסמה.';
+  try {
+    const response = await passwordGrant(email.data, password.data);
+    if (response.status === 400) return WRONG_PASSWORD;
+    const grant = response.ok ? parseGrant(await response.json()) : null;
+    if (!grant) throw new Error('sign-in failed');
+    getKeeper().adopt(sessionFrom(grant));
+    window.location.reload();
+    return '';
+  } catch {
+    return 'לא ניתן להתחבר כעת. יש לנסות שוב.';
+  }
+}
+
 export async function googleSignIn(ctx: BrowserContext): Promise<void> {
   rememberNext(ctx.storage, nextFromHash(ctx.location.hash));
   const url = new URL(ctx.location.href);
