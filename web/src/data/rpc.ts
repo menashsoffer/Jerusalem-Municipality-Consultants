@@ -13,14 +13,6 @@ import { tagRequest } from '../lib/telemetry.ts';
 import type { SupplierChange } from './supplier-changes.ts';
 import type { RegistryRpc } from './registry-rpc.ts';
 
-/** An approach answer from the supplier area. */
-type AnswerParts = Partial<Record<'offer_amount' | 'file_path' | 'decline_reason', string>> & {
-  approach_id: string;
-  answer: 'offer' | 'declined';
-  note: string;
-  offer_includes_vat?: boolean;
-};
-
 interface AdminRpc extends RegistryRpc {
   decide_threshold_proposal: { proposal: string; approve: boolean; note?: string | null };
   decide_profile: { target_user: string; decision: 'active' | 'rejected'; note: string | null };
