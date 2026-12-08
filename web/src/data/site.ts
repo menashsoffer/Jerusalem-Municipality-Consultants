@@ -75,7 +75,7 @@ export function sendLink(email: string, redirect: string): Promise<Response> {
   return fetch(`${BASE}/auth/v1/otp?redirect_to=${encodeURIComponent(redirect)}`, {
     method: 'POST',
     headers: authHeaders(),
-    body: JSON.stringify({ email, create_user: false }),
+    body: JSON.stringify({ email, create_user: true }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 }

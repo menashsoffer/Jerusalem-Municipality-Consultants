@@ -21,7 +21,10 @@ export async function requestLink(_previous: LoginResult, form: FormData): Promi
     const redirect = window.location.origin + window.location.pathname;
     const response = await sendLink(parsed.data, redirect);
     if (!response.ok) throw new Error('request failed');
-    return { message: 'אם החשבון מורשה, קישור כניסה נשלח לדוא״ל.', error: '' };
+    return {
+      message: 'קישור כניסה נשלח לדוא״ל. אם לא הגיע תוך כמה דקות, כדאי לבדוק בדואר הזבל.',
+      error: '',
+    };
   } catch {
     return { message: '', error: 'לא ניתן לשלוח קישור כעת. יש לנסות שוב.' };
   }
