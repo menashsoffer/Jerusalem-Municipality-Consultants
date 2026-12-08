@@ -8,6 +8,7 @@ import { safePath } from '../../data/session.ts';
 import { dayOf } from '../../lib/dates.ts';
 import { LoginForm } from './components/login-form.tsx';
 import { GoogleLogin } from './components/google-login.tsx';
+import { PasswordLoginToggle } from './components/password-login.tsx';
 import { AccessRequest } from './components/access-request.tsx';
 import { MyAccount } from './components/my-account.tsx';
 import { loadAccount, type Account } from './api/account.ts';
@@ -85,6 +86,7 @@ export function AuthPage() {
           <GoogleLogin />
           <p className={styles.divider}>או בקישור לדוא״ל</p>
           <LoginForm />
+          <PasswordLoginToggle />
         </>
       )}
     </Card>
