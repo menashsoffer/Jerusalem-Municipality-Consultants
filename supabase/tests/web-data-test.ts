@@ -6,17 +6,16 @@ import type { PGlite } from '@electric-sql/pglite';
 import { parseAccess, mayWriteUnit } from '../../web/src/data/access.ts';
 import { object } from '../../web/src/data/parse.ts';
 import { DataClient } from '../../web/src/data/client.ts';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, UNIT_1, UNIT_2, USERS } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
 function clientFor(db: PGlite, user: string): DataClient {
   const fetcher: typeof fetch = async (input) => {
     const url = new URL(input instanceof Request ? input.url : input);
-    if (url.pathname.endsWith('/rpc/catalog_snapshot')) {
-      const result = await db.query<{ value: unknown }>(
-        'select public.catalog_snapshot() as value',
-      );
-      return Response.json(result.rows[0]?.value);
+    if (url.pathname.endsWith('/api/catalog/snapshot')) {
+      const call = { path: '/catalog/snapshot', body: {} };
+      return Response.json(await post(await harnessOn(db), user, call));
     }
     const table = url.pathname.split('/').at(-1);
     if (table !== 'profiles' && table !== 'role_grants') return new Response('', { status: 404 });
@@ -46,7 +45,7 @@ describe('website access against the migrated database', () => {
   it('gives a pending user a waiting state and no write permission', async () => {
     await as(db, USERS.pending, async () => {
       const access = parseAccess(
-        object(await clientFor(db, USERS.pending).rpc('catalog_snapshot', {})).access,
+        object(await clientFor(db, USERS.pending).apiRead('catalog/snapshot', {})).access,
       );
       assert.equal(access.state, 'pending');
       assert.equal(access.member, false);
@@ -57,14 +56,14 @@ describe('website access against the migrated database', () => {
   it('limits an editor to the assigned unit and keeps viewers read-only', async () => {
     await as(db, USERS.editor, async () => {
       const access = parseAccess(
-        object(await clientFor(db, USERS.editor).rpc('catalog_snapshot', {})).access,
+        object(await clientFor(db, USERS.editor).apiRead('catalog/snapshot', {})).access,
       );
       assert.equal(mayWriteUnit(access, UNIT_1), true);
       assert.equal(mayWriteUnit(access, UNIT_2), false);
     });
     await as(db, USERS.viewer, async () => {
       const access = parseAccess(
-        object(await clientFor(db, USERS.viewer).rpc('catalog_snapshot', {})).access,
+        object(await clientFor(db, USERS.viewer).apiRead('catalog/snapshot', {})).access,
       );
       assert.equal(access.member, true);
       assert.equal(mayWriteUnit(access, UNIT_1), false);
@@ -75,7 +74,7 @@ describe('website access against the migrated database', () => {
     for (const user of [USERS.auditor, USERS.admin]) {
       await as(db, user, async () => {
         const access = parseAccess(
-          object(await clientFor(db, user).rpc('catalog_snapshot', {})).access,
+          object(await clientFor(db, user).apiRead('catalog/snapshot', {})).access,
         );
         assert.equal(access.member, true);
         assert.equal(access.admin, user === USERS.admin);

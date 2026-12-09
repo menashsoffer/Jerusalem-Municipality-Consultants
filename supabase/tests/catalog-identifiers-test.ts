@@ -4,6 +4,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
@@ -15,13 +16,11 @@ interface Catalog {
   identifiers: [number, string][];
 }
 
+// POST /catalog/snapshot, which replaced catalog_snapshot.
 async function catalogAs(db: PGlite, user: string): Promise<Catalog | undefined> {
-  return as(db, user, async () => {
-    const result = await db.query<{ value: { catalog?: Catalog } }>(
-      'select public.catalog_snapshot() as value',
-    );
-    return result.rows[0]?.value.catalog;
-  });
+  const path = '/catalog/snapshot';
+  return ((await post(await harnessOn(db), user, { path, body: {} })) as { catalog?: Catalog })
+    .catalog;
 }
 
 /** The numbers in the catalog, each with the id of the supplier its position names. */

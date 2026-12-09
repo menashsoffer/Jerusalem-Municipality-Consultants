@@ -3,8 +3,9 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, UNIT_1, USERS, VERSION } from './access-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { migratedDatabase } from './pglite.ts';
 
 const FIELD = '30000000-0000-0000-0000-000000000003';
 const SECOND = '40000000-0000-0000-0000-000000000002';
@@ -21,11 +22,9 @@ interface Overview {
   [key: string]: unknown;
 }
 
-function overview(db: PGlite, user: string | null): Promise<Overview | undefined> {
-  return as(db, user, async () => {
-    const result = await db.query<{ value: Overview }>('select public.home_overview() as value');
-    return result.rows[0]?.value;
-  });
+// GET /overview/home, which replaced home_overview.
+async function overview(db: PGlite, user: string | null): Promise<Overview | undefined> {
+  return (await get(await harnessOn(db), user, '/overview/home')) as Overview;
 }
 
 describe('home overview', () => {
@@ -83,11 +82,7 @@ describe('home overview', () => {
 
   it('refuses visitors and users who are not active', async () => {
     for (const user of [null, USERS.pending, USERS.blocked]) {
-      await assert.rejects(
-        overview(db, user),
-        /Only active members|permission denied/,
-        String(user),
-      );
+      await assert.rejects(overview(db, user), /Sign in required|Not authorized/, String(user));
     }
   });
 });
