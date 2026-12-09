@@ -10,13 +10,11 @@ import {
   USERS,
   VERSION,
 } from '../../tests/access-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// home_overview, admin_overview and record_search against the overview routes (#344), for every
-// role. Each old call runs in a transaction that is rolled back; the route then runs from the
-// same state and must answer and leave the same (server-layer guide, section 4). Deleted with
-// the old functions after the site and the bot switch.
+// The overview routes (#344) for every role, against what the dropped home_overview,
+// admin_overview and record_search answered and left in the same state (recorded()).
 
 const FIELD = '32000000-0000-0000-0000-000000000003';
 const OPEN_REGISTRY = '32000000-0000-0000-0000-000000000004';
@@ -61,12 +59,12 @@ const FIXTURE = `
 
 const TERMS = 'select term, day::text, hits from private.search_terms';
 
-describe('overview routes match the SQL functions', () => {
+describe('overview routes answer as the SQL functions did', () => {
   let h: Harness;
-  let check: ReturnType<typeof parity>;
+  let check: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(ACCESS_FIXTURE + FIXTURE);
-    check = parity(h, [TERMS], '/overview');
+    check = recorded('api-overview', parity(h, [TERMS], '/overview'));
   });
   after(async () => {
     await h.close();

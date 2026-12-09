@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -144,7 +145,7 @@ describe('supplier documents', () => {
     );
     const [waiting = {}] = queue.rows[0]?.v ?? [];
     assert.equal(waiting.supplier_name, 'ספק');
-    const overview = await as(db, USERS.admin, () => one(db, 'public.admin_overview()'));
+    const overview = (await get(await harnessOn(db), USERS.admin, '/overview/admin')) as Row;
     assert.equal(overview.supplier_links_pending, 3, 'two links to check and one document');
     await as(db, USERS.admin, async () => {
       await assert.rejects(

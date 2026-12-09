@@ -37,8 +37,6 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 
 const REJECT = new Set([
   'assistant_quota()',
-  'home_overview()',
-  'record_search(text)',
   'decide_membership(uuid,boolean,text)',
   'supplier_link_queue()',
   'supplier_area_accounts(uuid)',
@@ -88,23 +86,11 @@ const REJECT = new Set([
 
 // Calls that need real arguments: with nulls they would fail on input before the access check.
 const CALLS: Record<string, [string, Expect]> = {
-  'admin_overview()': [
-    '',
-    (v) => {
-      assert.deepEqual(v, {});
-    },
-  ],
   'approve_profile(uuid,text,uuid,text)': [
     `'${PEOPLE.owner}', 'viewer', '${UNIT_1}', null`,
     'reject',
   ],
   'calculate_thresholds(numeric)': ['100', () => undefined], // arithmetic on public amounts
-  'catalog_snapshot(text)': [
-    'null',
-    (v) => {
-      assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
-    },
-  ],
   // The supplier side: the caller's own links and own supplier only.
   'portal_me()': [
     '',

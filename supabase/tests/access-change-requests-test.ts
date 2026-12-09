@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
-import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
+import { get, harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS, UNIT_1, UNIT_2 } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
@@ -121,12 +121,8 @@ describe('access change requests (screens-spec 4.1)', () => {
         assert.equal(rows.rows.length, sees, who);
       });
     }
-    await as(db, USERS.manager, async () => {
-      const overview = await db.query<{ counters: { users_pending: number } }>(
-        'select public.admin_overview() as counters',
-      );
-      assert.equal(overview.rows[0]?.counters.users_pending, 2);
-    });
+    const overview = await get(api, USERS.manager, '/overview/admin');
+    assert.equal((overview as { users_pending: number }).users_pending, 2);
     await assert.rejects(decide(api, USERS.viewer, [id, true]), /not authorized/i);
     await assert.rejects(decide(api, USERS.editor, [id, true]), /not authorized/i);
     await decide(api, USERS.manager, [id, true]);

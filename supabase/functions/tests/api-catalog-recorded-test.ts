@@ -2,12 +2,27 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// catalog_snapshot against POST /catalog/snapshot (#344), for every role: the same access,
-// version and catalog rows, and the same `unchanged` answer for a cached version. Deleted
-// with the old function after the site and the assistant switch.
+// POST /catalog/snapshot (#344) for every role, against what the dropped catalog_snapshot
+// answered: the same access, version and catalog rows, and the same `unchanged` answer for a
+// cached version (recorded()). Rows made by the migrations (units, categories) get new random
+// ids in every database, and lists are ordered by id, so the answers are compared with those
+// ids blanked and every list sorted.
+
+/** The value with every list sorted, inner lists first, and random ids blanked. */
+function sorted(value: unknown): unknown {
+  return sortedLists(JSON.parse(JSON.stringify(value).replace(/"id-\d+"/gu, '"id"')));
+}
+function sortedLists(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    const items = value.map(sortedLists);
+    return items.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  }
+  if (value === null || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sortedLists(item)]));
+}
 
 const DOC = '33000000-0000-0000-0000-000000000001';
 const FIELD = '33000000-0000-0000-0000-000000000002';
@@ -71,12 +86,12 @@ const FIXTURE = `
     values ('${HALL}', 300, 'עד 300', '20x30', 2025);
 `;
 
-describe('catalog route matches catalog_snapshot', () => {
+describe('catalog route answers as catalog_snapshot did', () => {
   let h: Harness;
-  let check: ReturnType<typeof parity>;
+  let check: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(ACCESS_FIXTURE + FIXTURE);
-    check = parity(h, [], '/catalog');
+    check = recorded('api-catalog', parity(h, [], '/catalog'));
   });
   after(async () => {
     await h.close();
@@ -86,7 +101,7 @@ describe('catalog route matches catalog_snapshot', () => {
     for (const [role, user] of Object.entries(USERS)) {
       const before = await check.old(user, 'select public.catalog_snapshot() as v', []);
       const after = await check.route(user, '/snapshot', {});
-      assert.deepEqual(after.answer, before.answer, role);
+      assert.deepEqual(sorted(after.answer), sorted(before.answer), role);
     }
     const admin = await check.route(USERS.admin, '/snapshot', {});
     const catalog = (admin.answer as { catalog: { suppliers: unknown[][] } }).catalog;
@@ -102,7 +117,7 @@ describe('catalog route matches catalog_snapshot', () => {
         const sql = 'select public.catalog_snapshot($1) as v';
         const before = await check.old(user, sql, [version]);
         const after = await check.route(user, '/snapshot', { known_version: version });
-        assert.deepEqual(after.answer, before.answer, `${role}: ${version}`);
+        assert.deepEqual(sorted(after.answer), sorted(before.answer), `${role}: ${version}`);
       }
     }
   });

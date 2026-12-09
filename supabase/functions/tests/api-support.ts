@@ -54,8 +54,21 @@ export async function harness(fixture = ACCESS_FIXTURE): Promise<Harness> {
   return harnessOn(pg);
 }
 
-/** The app over a database a test already holds (its close() closes that database too). */
-export async function harnessOn(pg: PGlite): Promise<Harness> {
+const apps = new WeakMap<PGlite, Promise<Harness>>();
+
+/**
+ * The app over a database a test already holds, made once per database (its close() closes
+ * that database too).
+ */
+export function harnessOn(pg: PGlite): Promise<Harness> {
+  const known = apps.get(pg);
+  if (known) return known;
+  const made = newHarness(pg);
+  apps.set(pg, made);
+  return made;
+}
+
+async function newHarness(pg: PGlite): Promise<Harness> {
   const keys = await signer();
   const logged: Harness['logged'] = [];
   const db = new Kysely<Database>({ dialect: new PGliteDialect({ pglite: pg }) });
@@ -122,7 +135,15 @@ export async function routeOutcome(h: Harness, user: string, call: RouteCall) {
 export async function post(h: Harness, user: string | null, call: RouteCall) {
   const init = { method: 'POST', body: JSON.stringify(call.body) };
   const token = user === null ? undefined : await h.token(user);
-  const response = await h.request(call.path, token, init);
+  return answerOf(await h.request(call.path, token, init));
+}
+
+/** A GET route as `user`, answered like post(). */
+export async function get(h: Harness, user: string | null, path: string) {
+  return answerOf(await h.request(path, user === null ? undefined : await h.token(user)));
+}
+
+async function answerOf(response: Response): Promise<unknown> {
   if (response.status === 204) return null;
   const answer: unknown = await response.json();
   if (response.ok) return answer;
