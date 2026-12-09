@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, UNIT_2, USERS, VERSION } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -54,15 +55,17 @@ describe('auditor role', () => {
           values ('${UNIT_2}', 'בדיקה', 'test', 1, true)`),
         /row-level security/,
       );
-      await assert.rejects(
-        db.query(`select public.grant_role('${USERS.viewer}', 'editor', '${UNIT_2}')`),
-        /not authorized/i,
-      );
       const updated = await db.query(
         `update public.engagement_requests set subject = 'שונה' returning id`,
       );
       assert.equal(updated.rows.length, 0);
     });
+    const grant = { user: USERS.viewer, role: 'editor', unit: UNIT_2 };
+    const api = await harnessOn(db);
+    await assert.rejects(
+      post(api, USERS.auditor, { path: '/access/grants', body: grant }),
+      /not authorized/i,
+    );
   });
 
   it('does not let a plain viewer read the audit log', async () => {

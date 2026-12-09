@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { UNIT_1, UNIT_2, USERS } from '../../tests/access-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// decide_access_change and cancel_access_change against the new routes, for every role and
-// every kind of request, on identical rows. Deleted with the old functions after the switch.
+// The access change routes for every role and every kind of request, against what the dropped
+// decide_access_change and cancel_access_change answered on identical rows (recorded()).
 
 const MISSING = '41000000-0000-0000-0000-0000000000ff';
 const KINDS = ['add_role', 'add_admin', 'remove_role', 'move_unit', 'details'] as const;
@@ -37,12 +36,13 @@ function fields(kind: Kind, grant: string | null): (string | null)[] {
   }
 }
 
-describe('access routes match decide_access_change and cancel_access_change', () => {
+describe('access routes answer as decide_access_change and cancel_access_change did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let people = 0;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness();
-    p = parity(h, TABLES, '/access');
+    p = recorded('api-access-changes', parity(h, TABLES, '/access'));
   });
   after(async () => {
     await h.close();
@@ -50,7 +50,8 @@ describe('access routes match decide_access_change and cancel_access_change', ()
 
   /** A person with an active profile and a viewer grant in UNIT_1. */
   async function requester() {
-    const id = randomUUID();
+    // Fixed ids, so the recorded rows keep their order on every run.
+    const id = `4a000000-0000-0000-0000-${String(++people).padStart(12, '0')}`;
     await h.pg.query('insert into auth.users (id) values ($1)', [id]);
     await h.pg.query(
       `insert into public.profiles (user_id, first_name, last_name, email, job_title, unit_id,

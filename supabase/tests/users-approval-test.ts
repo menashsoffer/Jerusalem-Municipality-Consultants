@@ -1,35 +1,33 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
+import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS, UNIT_1, UNIT_2 } from './access-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { migratedDatabase } from './pglite.ts';
+// Through the /access routes that replaced decide_profile, grant_role and revoke_role.
 describe('user administration invariants used by R5', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
   });
+  const decide = (actor: string | null, user: string, [decision, note]: [string, null]) =>
+    post(api, actor, { path: '/access/profiles/decide', body: { user, decision, note } });
+  const grantRole = (actor: string, user: string, [role, unit]: [string, string | null]) =>
+    post(api, actor, { path: '/access/grants', body: { user, role, unit } });
   after(async () => {
     await db.close();
   });
   it('does not allow an active administrator to decide their own active profile again', async () => {
-    await as(db, USERS.admin, async () => {
-      await assert.rejects(
-        db.query("select public.decide_profile($1,'active',null)", [USERS.admin]),
-        /not found or not authorized/i,
-      );
-    });
+    await assert.rejects(decide(USERS.admin, USERS.admin, ['active', null]), /not authorized/i);
   });
   it('does not let a pending profile with an admin grant approve itself', async () => {
     await db.query("insert into public.role_grants(user_id,role) values($1,'admin')", [
       USERS.pending,
     ]);
-    await as(db, USERS.pending, async () => {
-      await assert.rejects(
-        db.query("select public.decide_profile($1,'active',null)", [USERS.pending]),
-        /not found or not authorized/i,
-      );
-    });
+    await assert.rejects(decide(USERS.pending, USERS.pending, ['active', null]), /not authorized/i);
     const profile = await db.query<{ status: string }>(
       'select status from public.profiles where user_id=$1',
       [USERS.pending],
@@ -49,11 +47,7 @@ describe('user administration invariants used by R5', () => {
       USERS.blocked,
       USERS.otherViewer,
     ]) {
-      await as(db, actor, async () => {
-        await assert.rejects(
-          db.query("select public.decide_profile($1,'active',null)", [USERS.pending]),
-        );
-      });
+      await assert.rejects(decide(actor, USERS.pending, ['active', null]));
     }
     const profile = await db.query<{ status: string }>(
       'select status from public.profiles where user_id=$1',
@@ -62,17 +56,13 @@ describe('user administration invariants used by R5', () => {
     assert.equal(profile.rows[0]?.status, 'pending');
   });
   it('needs a reason to reject an access request', async () => {
-    await as(db, USERS.manager, async () => {
-      await assert.rejects(
-        db.query("select public.decide_profile($1,'rejected',null)", [USERS.pending]),
-        /profiles_check/,
-      );
+    // The profiles_check constraint (23514); the route does not echo its name.
+    await assert.rejects(decide(USERS.manager, USERS.pending, ['rejected', null]), {
+      code: '23514',
     });
   });
   it('allows another unit manager to approve and records the reviewer and initial viewer role', async () => {
-    await as(db, USERS.manager, async () => {
-      await db.query("select public.decide_profile($1,'active',null)", [USERS.pending]);
-    });
+    await decide(USERS.manager, USERS.pending, ['active', null]);
     const row = await db.query<{ reviewed_by: string; status: string }>(
       'select reviewed_by,status from public.profiles where user_id=$1',
       [USERS.pending],
@@ -86,25 +76,22 @@ describe('user administration invariants used by R5', () => {
     assert.deepEqual(grant.rows, [{ role: 'viewer', unit_id: UNIT_1 }]);
   });
   it('keeps manager grants scoped and prevents removal of the last administrator', async () => {
-    await as(db, USERS.manager, async () => {
-      await assert.rejects(
-        db.query("select public.grant_role($1,'admin',null)", [USERS.viewer]),
-        /not authorized/i,
-      );
-      await assert.rejects(
-        db.query("select public.grant_role($1,'editor',$2)", [USERS.viewer, UNIT_2]),
-        /not authorized/i,
-      );
-    });
+    await assert.rejects(
+      grantRole(USERS.manager, USERS.viewer, ['admin', null]),
+      /not authorized/i,
+    );
+    await assert.rejects(
+      grantRole(USERS.manager, USERS.viewer, ['editor', UNIT_2]),
+      /not authorized/i,
+    );
     const grant = await db.query<{ id: string }>(
       "select id from public.role_grants where user_id=$1 and role='admin'",
       [USERS.admin],
     );
-    await as(db, USERS.admin, async () => {
-      await assert.rejects(
-        db.query('select public.revoke_role($1)', [grant.rows[0]?.id]),
-        /reason:last_admin/,
-      );
-    });
+    const revoke = { grant: grant.rows[0]?.id };
+    await assert.rejects(
+      post(api, USERS.admin, { path: '/access/grants/revoke', body: revoke }),
+      /reason:last_admin/,
+    );
   });
 });
