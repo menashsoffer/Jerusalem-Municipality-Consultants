@@ -24,10 +24,10 @@ async function errorCode(action: Promise<unknown>): Promise<string | undefined> 
   }
 }
 
+// POST /suppliers/status, which replaced set_supplier_status.
 async function setStatus(db: PGlite, user: string, change: string) {
-  return as(db, user, () =>
-    db.query('select public.set_supplier_status($1, $2::jsonb)', [SUPPLIER, change]),
-  );
+  const body = { supplier: SUPPLIER, ...(JSON.parse(change) as object) };
+  return post(await harnessOn(db), user, { path: '/suppliers/status', body });
 }
 
 // POST /catalog/snapshot, which replaced catalog_snapshot.
@@ -70,7 +70,8 @@ describe('supplier status', () => {
     assert.equal(await errorCode(setStatus(db, USERS.admin, noReason)), '22023');
     const noDate = JSON.stringify({ active: false, reason: 'סיבה' });
     assert.equal(await errorCode(setStatus(db, USERS.admin, noDate)), '22023');
-    assert.equal(await errorCode(setStatus(db, USERS.admin, '{"active": "no"}')), '22023');
+    // A wrong type is refused by the route's input check, before the database.
+    assert.equal(await errorCode(setStatus(db, USERS.admin, '{"active": "no"}')), 'invalid_input');
   });
 
   it('shows the reason in the catalog and blocks new engagements and approaches', async () => {

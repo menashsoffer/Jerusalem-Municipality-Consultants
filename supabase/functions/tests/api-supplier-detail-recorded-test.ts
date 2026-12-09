@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
+import { compact, type Outcome } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
-// supplier_detail and save_supplier_membership against the new routes, for every role. Each old
-// call runs in a transaction that is rolled back after its outcome and the rows are read; the
-// route then runs from the same state and must answer and leave the same (server-layer guide,
-// section 4). Deleted with the old functions a week after the site switch.
+// The supplier page and membership routes for every role, against what the dropped
+// supplier_detail and save_supplier_membership answered and left in the same state
+// (golden-support.ts, recording(); each old call ran in a transaction that was rolled back).
+
+const g = recording('api-supplier-detail');
 
 const STATUS_CODE: Record<number, string> = {
   400: '22023',
@@ -100,7 +103,7 @@ const MEMBERSHIPS: [string, Record<string, string>][] = [
   ['short name', { ...pool, display_name: 'א' }],
 ];
 
-describe('supplier detail and membership routes match the SQL functions', () => {
+describe('supplier detail and membership routes answer as the SQL functions did', () => {
   let h: Harness;
   before(async () => {
     h = await harness(ACCESS_FIXTURE + FIXTURE);
@@ -134,7 +137,11 @@ describe('supplier detail and membership routes match the SQL functions', () => 
   }
 
   /** The old function's answer and the rows it leaves, then everything rolled back. */
-  async function old(user: string, sql: string, args: unknown[]) {
+  async function old(user: string, sql: string, args: unknown[]): Promise<Outcome> {
+    const key = `${String(g.next())} ${user}`;
+    return (await g.was(key, async () => compact(await liveOld(user, sql, args)))) as Outcome;
+  }
+  async function liveOld(user: string, sql: string, args: unknown[]) {
     await h.pg.exec('begin');
     await h.pg.query("select set_config('request.jwt.claims', $1, true)", [
       JSON.stringify({ sub: user, role: 'authenticated', email: `${user}@example.test` }),
@@ -190,9 +197,13 @@ describe('supplier detail and membership routes match the SQL functions', () => 
       registry_details = '{"a": 1}', checked_at = now() where value = '512345678'`);
     for (const [role, user] of Object.entries(USERS)) {
       for (const supplier of [SUPPLIER, RETIRED, MISSING]) {
-        const before = await old(user, 'select public.supplier_detail($1) as v', [supplier]);
+        const label = `${role}: ${supplier}`;
+        const sql = 'select public.supplier_detail($1) as v';
+        const before = await g.was(label, async () =>
+          asSiteReads((await liveOld(user, sql, [supplier])).answer),
+        );
         const after = await now(user, 'detail', { supplier });
-        assert.deepEqual(after.answer, asSiteReads(before.answer), `${role}: ${supplier}`);
+        assert.deepEqual(stable(after.answer), before, label);
       }
     }
     const admin = await now(USERS.admin, 'detail', { supplier: SUPPLIER });
@@ -213,7 +224,7 @@ describe('supplier detail and membership routes match the SQL functions', () => 
         if (typeof after.answer === 'object' && after.answer !== null) {
           after.answer = await nameOf((after.answer as { supplier: string }).supplier);
         }
-        assert.deepEqual(after, before, `${role}: ${name}`);
+        assert.deepEqual(stable(compact(after)), before, `${role}: ${name}`);
       }
     }
     const { rows: saved } = await h.pg.query(

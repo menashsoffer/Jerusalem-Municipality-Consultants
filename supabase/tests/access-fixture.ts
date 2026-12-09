@@ -62,6 +62,8 @@ export const ACCESS_FIXTURE = `
   insert into public.registries (id, name, owner_unit_id) values ('${REGISTRY}', 'מאגר', '${UNIT_1}');
   insert into public.registry_versions (id, registry_id) values ('${VERSION}', '${REGISTRY}');
   insert into public.suppliers (id, display_name) values ('${SUPPLIER}', 'ספק');
-  insert into public.supplier_identifiers (supplier_id, scheme, value) values
-    ('${SUPPLIER}', 'company', '512345678'), ('${SUPPLIER}', 'personal_id', '012345678');
+  -- Fixed ids keep the identifier order (by id) the same in every run.
+  insert into public.supplier_identifiers (id, supplier_id, scheme, value) values
+    ('4d000000-0000-4000-8000-000000000001', '${SUPPLIER}', 'company', '512345678'),
+    ('4d000000-0000-4000-8000-000000000002', '${SUPPLIER}', 'personal_id', '012345678');
 `;

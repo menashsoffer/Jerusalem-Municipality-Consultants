@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, UNIT_2, USERS, VERSION } from './access-fixture.ts';
 import { as, asOwnerFor, count, migratedDatabase } from './pglite.ts';
 
@@ -20,12 +21,10 @@ function payload(extra: Record<string, unknown> = {}): string {
     ...extra,
   });
 }
+// POST /suppliers/save-membership, which replaced save_supplier_membership.
 async function save(db: PGlite, value: string): Promise<string> {
-  const result = await db.query<{ id: string }>(
-    'select public.save_supplier_membership($1::jsonb) as id',
-    [value],
-  );
-  return result.rows[0]?.id ?? '';
+  const call = { path: '/suppliers/save-membership', body: JSON.parse(value) as unknown };
+  return ((await postAsSession(db, call)) as { supplier: string }).supplier;
 }
 
 describe('supplier and membership creation', () => {

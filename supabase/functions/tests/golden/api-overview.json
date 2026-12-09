@@ -1,39 +1,39 @@
 {
   "1 home_overview 10000000-0000-0000-0000-00000000000a": {
     "answer": {
+      "active_suppliers": 4,
+      "kind_suggestions_pending": 0,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 2,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
-      "requests_to_award": 0,
-      "memberships_verified": 1,
-      "suppliers_identified": 2,
+      "registries": 2,
       "registries_without_unit": 1,
-      "kind_suggestions_pending": 0
+      "requests_to_award": 0,
+      "suppliers_identified": 2
     },
     "left": [
       [
@@ -46,36 +46,36 @@
   },
   "2 home_overview 10000000-0000-0000-0000-00000000000b": {
     "answer": {
+      "active_suppliers": 4,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 1,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
+      "registries": 2,
       "requests_to_award": 0,
-      "memberships_verified": 1,
       "suppliers_identified": 2
     },
     "left": [
@@ -89,36 +89,36 @@
   },
   "3 home_overview 10000000-0000-0000-0000-00000000000c": {
     "answer": {
+      "active_suppliers": 4,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 1,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
+      "registries": 2,
       "requests_to_award": 0,
-      "memberships_verified": 1,
       "suppliers_identified": 2
     },
     "left": [
@@ -132,36 +132,36 @@
   },
   "4 home_overview 10000000-0000-0000-0000-00000000000d": {
     "answer": {
+      "active_suppliers": 4,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 1,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
+      "registries": 2,
       "requests_to_award": 0,
-      "memberships_verified": 1,
       "suppliers_identified": 2
     },
     "left": [
@@ -175,36 +175,36 @@
   },
   "5 home_overview 10000000-0000-0000-0000-00000000000e": {
     "answer": {
+      "active_suppliers": 4,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 1,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
+      "registries": 2,
       "requests_to_award": 0,
-      "memberships_verified": 1,
       "suppliers_identified": 2
     },
     "left": [
@@ -240,36 +240,36 @@
   },
   "8 home_overview 10000000-0000-0000-0000-000000000011": {
     "answer": {
+      "active_suppliers": 4,
       "lapsed": [
         {
-          "name": "מאגר",
           "count": 1,
           "ended_on": "day-2504",
+          "name": "מאגר",
           "registry_id": "30000000-0000-0000-0000-000000000001"
         },
         {
-          "name": "מאגר פתוח",
           "count": 1,
           "ended_on": "day-2353",
+          "name": "מאגר פתוח",
           "registry_id": "32000000-0000-0000-0000-000000000004"
         }
       ],
-      "registries": 2,
       "memberships": 3,
-      "active_suppliers": 4,
+      "memberships_verified": 1,
       "my_open_requests": 2,
       "popular_searches": [
         {
-          "term": "הדרכה",
-          "count": 5
+          "count": 5,
+          "term": "הדרכה"
         },
         {
-          "term": "תכנון",
-          "count": 3
+          "count": 3,
+          "term": "תכנון"
         }
       ],
+      "registries": 2,
       "requests_to_award": 0,
-      "memberships_verified": 1,
       "suppliers_identified": 2
     },
     "left": [
@@ -283,12 +283,12 @@
   },
   "9 admin_overview 10000000-0000-0000-0000-00000000000a": {
     "answer": {
-      "users_pending": 2,
-      "categories_pending": 0,
-      "thresholds_pending": 0,
       "addresses_not_found": 0,
+      "categories_pending": 0,
       "identifiers_pending": 1,
-      "supplier_links_pending": 0
+      "supplier_links_pending": 0,
+      "thresholds_pending": 0,
+      "users_pending": 2
     },
     "left": [
       [

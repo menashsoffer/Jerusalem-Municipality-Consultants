@@ -12,20 +12,14 @@ import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
-/** The catalog comes from POST /catalog/snapshot as `user`; details still from the database. */
+/** The catalog and a supplier's details come from the api routes, as `user`. */
 function clientFor(db: PGlite, user: string): DataClient {
   const fetcher: typeof fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : input);
-    if (url.pathname.endsWith('/api/catalog/snapshot')) {
-      const call = { path: '/catalog/snapshot', body: {} };
-      return Response.json(await post(await harnessOn(db), user, call));
-    }
-    if (!url.pathname.endsWith('/rpc/supplier_detail')) return new Response(null, { status: 404 });
-    if (typeof init?.body !== 'string') throw new Error('Missing request body');
-    const args = object(JSON.parse(init.body) as unknown);
-    const sql = 'select public.supplier_detail($1) as value';
-    const result = await db.query<{ value: unknown }>(sql, [args.supplier_id]);
-    return Response.json(result.rows[0]?.value);
+    const path = /\/api(\/(catalog\/snapshot|suppliers\/detail))$/u.exec(url.pathname)?.[1];
+    if (!path) return new Response(null, { status: 404 });
+    const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : {};
+    return Response.json(await post(await harnessOn(db), user, { path, body }));
   };
   return new DataClient({
     baseUrl: 'https://test.invalid',
@@ -74,7 +68,7 @@ describe('new catalog respects database visibility', () => {
       assert.deepEqual(buildCatalog(cached)[0]?.contactKinds, ['phone']);
       assert.equal(JSON.stringify(cached).includes('0502222222'), false);
       const detail = await supplierDetail(cached, SUPPLIER, (id) =>
-        client.rpc('supplier_detail', { supplier_id: id }),
+        client.apiRead('suppliers/detail', { supplier: id }),
       );
       assert.deepEqual(
         detail.contacts.map((contact) => contact.value),
@@ -89,11 +83,11 @@ describe('new catalog respects database visibility', () => {
       [USERS.editor, ['company', 'personal_id']],
     ] as const) {
       await as(db, user, async () => {
-        const result = await db.query<{ value: { identifiers: { scheme: string }[] } }>(
-          'select public.supplier_detail($1) as value',
-          [SUPPLIER],
-        );
-        const schemes = result.rows[0]?.value.identifiers.map((row) => row.scheme).sort();
+        const call = { path: '/suppliers/detail', body: { supplier: SUPPLIER } };
+        const value = (await post(await harnessOn(db), user, call)) as {
+          identifiers: { scheme: string }[];
+        };
+        const schemes = value.identifiers.map((row) => row.scheme).sort();
         assert.deepEqual(schemes, expected);
       });
     }

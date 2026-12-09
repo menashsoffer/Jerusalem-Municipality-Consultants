@@ -51,18 +51,14 @@ describe('validation rules in the database', () => {
   });
 
   it('refuses a bad status reason, a future date and reversed membership dates', async () => {
+    const api = await harnessOn(db);
+    const status = (body: object) =>
+      post(api, USERS.admin, { path: '/suppliers/status', body: { supplier: SUPPLIER, ...body } });
+    const change = { active: false, reason: '...', changedOn: '2026-01-01' };
+    await assert.rejects(status(change), { message: 'invalid:needs_letters' });
+    const future = { ...change, reason: 'החברה פורקה', changedOn: '2999-01-01' };
+    await assert.rejects(status(future), { message: 'invalid:date_range' });
     await as(db, USERS.admin, async () => {
-      const status = 'select public.set_supplier_status($1::uuid, $2::jsonb)';
-      const change = { active: false, reason: '...', changedOn: '2026-01-01' };
-      assert.equal(
-        await rejection(db, status, [SUPPLIER, JSON.stringify(change)]),
-        'invalid:needs_letters',
-      );
-      const future = { ...change, reason: 'החברה פורקה', changedOn: '2999-01-01' };
-      assert.equal(
-        await rejection(db, status, [SUPPLIER, JSON.stringify(future)]),
-        'invalid:date_range',
-      );
       const insert = `insert into public.memberships (supplier_id, registry_version_id,
         registered_from, registered_until) values ($1::uuid, $2::uuid, '2025-01-01', '2024-01-01')`;
       assert.equal(await rejection(db, insert, [SUPPLIER, VERSION]), 'invalid:dates_order');

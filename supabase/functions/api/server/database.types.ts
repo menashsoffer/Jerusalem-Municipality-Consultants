@@ -1935,8 +1935,5 @@ export interface PublicSchema {
 }
 
 export interface PublicFunctions {
-  supplier_detail: {
-    Args: { supplier_id: string };
-    Returns: Json;
-  };
+
 }

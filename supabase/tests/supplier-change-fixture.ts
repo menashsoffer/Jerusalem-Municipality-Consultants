@@ -2,6 +2,7 @@
 // the access fixture holds a pending company number and no registrar name.
 import type { PGlite } from '@electric-sql/pglite';
 
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER } from './access-fixture.ts';
 
 export const VERIFIED = '41000000-0000-0000-0000-000000000001';
@@ -46,22 +47,17 @@ export interface Submitted extends CheckResult {
   status: string;
 }
 
-export async function checkChange(db: PGlite, change: ChangeInput): Promise<CheckResult> {
-  const { rows } = await db.query<{ value: CheckResult }>(
-    'select public.check_supplier_change($1::jsonb) as value',
-    [JSON.stringify(change)],
-  );
-  if (!rows[0]) throw new Error('No answer');
-  return rows[0].value;
+/** Calls a supplier change route as the user that as() set (the old SQL functions moved there). */
+function change(db: PGlite, path: string, body: unknown): Promise<unknown> {
+  return postAsSession(db, { path: `/suppliers/${path}`, body });
 }
 
-export async function submitChange(db: PGlite, change: ChangeInput): Promise<Submitted> {
-  const { rows } = await db.query<{ value: Submitted }>(
-    'select public.submit_supplier_change($1::jsonb) as value',
-    [JSON.stringify(change)],
-  );
-  if (!rows[0]) throw new Error('No answer');
-  return rows[0].value;
+export async function checkChange(db: PGlite, input: ChangeInput): Promise<CheckResult> {
+  return (await change(db, 'check-change', { change: input })) as CheckResult;
+}
+
+export async function submitChange(db: PGlite, input: ChangeInput): Promise<Submitted> {
+  return (await change(db, 'submit-change', { change: input })) as Submitted;
 }
 
 export async function decideChange(
@@ -69,11 +65,8 @@ export async function decideChange(
   id: string,
   decision: { approve: boolean; note?: string },
 ): Promise<void> {
-  await db.query('select public.decide_supplier_change($1::uuid, $2, $3)', [
-    id,
-    decision.approve,
-    decision.note ?? null,
-  ]);
+  const body = { request: id, approve: decision.approve, note: decision.note ?? null };
+  await change(db, 'decide-change', body);
 }
 
 export async function failure(action: Promise<unknown>): Promise<string> {

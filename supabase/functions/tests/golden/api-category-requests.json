@@ -2,865 +2,865 @@
   "admin: approved": [
     "ok",
     {
-      "status": "approved",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": "נדרש",
       "has_category": true,
+      "is_chosen": false,
       "is_new": true,
-      "is_chosen": false
+      "status": "approved"
     }
   ],
   "admin: approved without a note": [
     "23514",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "admin: rejected": [
     "ok",
     {
-      "status": "rejected",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": "סיבה טובה",
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "rejected"
     }
   ],
   "admin: rejected without a note": [
     "reason:reason_required",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "admin: rejected with a short note": [
     "reason:reason_required",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "admin: linked": [
     "ok",
     {
-      "status": "linked",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": "קיים כבר",
       "has_category": true,
+      "is_chosen": true,
       "is_new": false,
-      "is_chosen": true
+      "status": "linked"
     }
   ],
   "admin: linked to an inactive category": [
     "reason:choose_active_category",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "admin: linked to a missing category": [
     "reason:choose_active_category",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "admin: linked without a category": [
     "reason:choose_active_category",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "manager: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "editor: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "viewer: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "otherViewer: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "pending: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "blocked: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: approved": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: approved without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: rejected": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: rejected without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: rejected with a short note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: linked": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: linked to an inactive category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: linked to a missing category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "auditor: linked without a category": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_category": false,
+      "is_chosen": null,
       "is_new": null,
-      "is_chosen": null
+      "status": "pending"
     }
   ],
   "missing": "reason:already_decided",

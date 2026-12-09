@@ -48,13 +48,21 @@ const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9
 // The time of day of a timestamp, which now() makes differ on every run.
 const TIME = /(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}(:\d{2})?|Z)?/gu;
 
+/** Object keys in order, so ids are numbered the same whatever order the keys came in. */
+function sortedKeys(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sortedKeys);
+  if (value === null || typeof value !== 'object') return value;
+  const entries = Object.entries(value).sort(([a], [b]) => a.localeCompare(b));
+  return Object.fromEntries(entries.map(([key, item]) => [key, sortedKeys(item)]));
+}
+
 /**
- * A value as it holds on any run: dates as `day+N`, no time of day, random ids numbered in
- * order. Recording compares the full values first, so this only loosens the replay.
+ * A value as it holds on any run: keys sorted, dates as `day+N`, no time of day, random ids
+ * numbered in order. Recording compares the full values first, so this only loosens the replay.
  */
 export function stable(value: unknown): unknown {
   const ids = new Map<string, string>();
-  const text = relativeDates(JSON.stringify(value).replace(TIME, ''));
+  const text = relativeDates(JSON.stringify(sortedKeys(value)).replace(TIME, ''));
   return JSON.parse(
     text.replace(RANDOM_ID, (id) => {
       if (!ids.has(id)) ids.set(id, `id-${String(ids.size + 1)}`);
