@@ -59,3 +59,10 @@ export async function insertDocument(db: Db, document: NewDocument): Promise<unk
     select private.portal_document_saved(trim(${document.path})) as v`.execute(db);
   return result.rows[0]?.v;
 }
+
+/** Cancels the caller's own waiting proposal; false when there is none. */
+export async function cancelOwnChange(db: Db, request: string): Promise<boolean> {
+  const result = await sql<{ v: boolean }>`
+    select private.portal_cancel_change(${request}::uuid) as v`.execute(db);
+  return result.rows[0]?.v === true;
+}

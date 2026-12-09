@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { Db } from '../../server/db.ts';
 import { ApiError } from '../../server/errors.ts';
 import {
+  cancelOwnChange,
   insertChange,
   insertDocument,
   supplierChanges,
@@ -55,6 +56,14 @@ export async function proposeChange({ db }: Context, request: Propose) {
     reason: request.reason ?? null,
   });
   return { request_id: id, status: 'pending' };
+}
+
+const decided = () =>
+  new ApiError({ status: 404, code: 'P0002', message: 'reason:already_decided' });
+
+/** Cancels the caller's own waiting proposal (moved from cancel_supplier_change). */
+export async function cancelChange({ db }: Context, request: string): Promise<void> {
+  if (!(await cancelOwnChange(db, request))) throw decided();
 }
 
 /** Saves an uploaded file: an insert as the caller; the trigger checks and replaces. */

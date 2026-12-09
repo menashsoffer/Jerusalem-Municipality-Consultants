@@ -41,6 +41,8 @@ export const documentsSchema = z.looseObject({
 });
 export const documentSchema = z.looseObject({ id: z.guid() });
 
+export const cancelChangeSchema = z.object({ request_id: z.guid() }).strict();
+
 export type SupplierBody = z.infer<typeof supplierBodySchema>;
 export type Propose = z.infer<typeof proposeSchema>;
 export type SaveDocument = z.infer<typeof saveDocumentSchema>;
