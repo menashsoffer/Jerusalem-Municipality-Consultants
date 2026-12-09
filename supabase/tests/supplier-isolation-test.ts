@@ -49,9 +49,6 @@ const REJECT = new Set([
   'import_pool_contacts(jsonb)',
   'import_pool_registry(jsonb)',
   'import_venue_specs(jsonb)',
-  'apply_import_batch(uuid)',
-  'decide_import_rows(jsonb)',
-  'stage_excel_import(jsonb)',
   'import_batch_candidates(uuid)',
   'promote_import_row(bigint)',
   'merge_suppliers(uuid,uuid)',
@@ -207,6 +204,9 @@ const ROUTES: [string, unknown, Expect][] = [
     { document: ANY, approve: true, note: null, correctedUntil: null },
     'reject',
   ],
+  ['/imports/excel/stage', { batch: { batch_id: ANY } }, 'reject'],
+  ['/imports/excel/decide', { decisions: [] }, 'reject'],
+  ['/imports/excel/apply', { batch: ANY }, 'reject'],
 ];
 
 const RELATIONS = `select c.relname as name from pg_class c

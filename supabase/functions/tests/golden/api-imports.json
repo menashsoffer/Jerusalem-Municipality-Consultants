@@ -1,0 +1,527 @@
+{
+  "1 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "batch_id": "id-1",
+      "duplicate": false,
+      "rows": [
+        {
+          "candidates": [
+            {
+              "id": "40000000-0000-0000-0000-000000000001",
+              "match_rank": 3,
+              "name": "ספק"
+            }
+          ],
+          "row_id": 1
+        },
+        {
+          "candidates": [
+            {
+              "id": "40000000-0000-0000-0000-000000000001",
+              "match_rank": 2,
+              "name": "ספק"
+            }
+          ],
+          "row_id": 2
+        },
+        {
+          "candidates": [],
+          "row_id": 3
+        }
+      ]
+    },
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "2 stage_excel_import 10000000-0000-0000-0000-00000000000b": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "3 stage_excel_import 10000000-0000-0000-0000-00000000000c": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "4 stage_excel_import 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "5 stage_excel_import 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "6 stage_excel_import 10000000-0000-0000-0000-00000000000f": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "7 stage_excel_import 10000000-0000-0000-0000-000000000010": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "8 stage_excel_import 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [[], [], []]
+  },
+  "9 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "10 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "11 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "12 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "13 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "14 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "15 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "16 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "17 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "18 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "19 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "20 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "21 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_row_invalid",
+    "left": [[], [], []]
+  },
+  "22 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_registry_invalid",
+    "left": [[], [], []]
+  },
+  "23 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_registry_invalid",
+    "left": [[], [], []]
+  },
+  "24 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_file_missing",
+    "left": [[], [], []]
+  },
+  "25 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_invalid",
+    "left": [[], [], []]
+  },
+  "26 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "batch_id": "id-1",
+      "duplicate": true
+    },
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "27 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "batch_id": "id-1",
+      "duplicate": true,
+      "rows": [
+        {
+          "candidates": [
+            {
+              "id": "40000000-0000-0000-0000-000000000001",
+              "match_rank": 3,
+              "name": "ספק"
+            }
+          ],
+          "row_id": 12
+        },
+        {
+          "candidates": [
+            {
+              "id": "40000000-0000-0000-0000-000000000001",
+              "match_rank": 2,
+              "name": "ספק"
+            }
+          ],
+          "row_id": 13
+        },
+        {
+          "candidates": [],
+          "row_id": 14
+        }
+      ]
+    },
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "28 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_missing",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "29 stage_excel_import 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "batch_id": null,
+      "duplicate": true,
+      "source_document_id": "id-1"
+    },
+    "left": [[], [], []]
+  },
+  "30 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": 3,
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"rejected\",\"error\":null,\"reviewer_note\":\"כפול\",\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "31 decide_import_rows 10000000-0000-0000-0000-00000000000b": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "32 decide_import_rows 10000000-0000-0000-0000-00000000000c": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "33 decide_import_rows 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "34 decide_import_rows 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "35 decide_import_rows 10000000-0000-0000-0000-00000000000f": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "36 decide_import_rows 10000000-0000-0000-0000-000000000010": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "37 decide_import_rows 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "38 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "39 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "40 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "41 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "42 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "43 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "44 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:already_decided",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "45 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_decision_invalid",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "46 decide_import_rows 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:already_decided",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"hold\",\"status\":\"rejected\",\"error\":null,\"reviewer_note\":\"כפול\",\"edited\":{\"name\":\"ספק\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":null,\"at\":false}",
+        "{\"row_number\":4,\"decision\":\"hold\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":null,\"at\":false}"
+      ],
+      []
+    ]
+  },
+  "47 apply_import_batch 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "failed": 1,
+      "pending": 1,
+      "promoted": 2
+    },
+    "left": [
+      ["{\"status\":\"in_review\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"promoted\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":\"reason:identifier_taken\",\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"promoted\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      ["{\"name_as_published\":\"חדש נוסף\"}", "{\"name_as_published\":\"ספק\"}"]
+    ]
+  },
+  "48 apply_import_batch 10000000-0000-0000-0000-00000000000b": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "49 apply_import_batch 10000000-0000-0000-0000-00000000000c": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "50 apply_import_batch 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "51 apply_import_batch 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "52 apply_import_batch 10000000-0000-0000-0000-00000000000f": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "53 apply_import_batch 10000000-0000-0000-0000-000000000010": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "54 apply_import_batch 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      ["{\"status\":\"loaded\",\"row_count\":3,\"script_name\":\"excel_import\"}"],
+      [
+        "{\"row_number\":2,\"decision\":\"link\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"ספק\",\"phone\":\"021234567\"},\"targeted\":true,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":3,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש\",\"value\":\"012345678\",\"scheme\":\"personal_id\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}",
+        "{\"row_number\":4,\"decision\":\"new\",\"status\":\"pending\",\"error\":null,\"reviewer_note\":null,\"edited\":{\"name\":\"חדש נוסף\",\"value\":\"000001234\",\"scheme\":\"personal_id\",\"entity_kind\":\"\"},\"targeted\":false,\"decided_by\":\"10000000-0000-0000-0000-00000000000a\",\"at\":true}"
+      ],
+      []
+    ]
+  },
+  "55 apply_import_batch 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_missing",
+    "left": []
+  },
+  "56 apply_import_batch 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:import_batch_missing",
+    "left": []
+  }
+}
