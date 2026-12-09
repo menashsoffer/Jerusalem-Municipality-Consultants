@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { UNIT_1, UNIT_2, USERS } from '../../tests/access-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// decide_profile, grant_role and revoke_role against the new routes, for every role, on
-// identical rows. Deleted with the old functions a week after the site switch.
+// The access routes for every role, against what the dropped decide_profile, grant_role and
+// revoke_role answered on identical rows (api-parity-support.ts, recorded()).
 
 const MISSING = '41000000-0000-0000-0000-0000000000ff';
-const UUID = /^[0-9a-f-]{36}$/u;
+// A new grant's id: a uuid, or its stable() name in a recording.
+const UUID = /^([0-9a-f-]{36}|id-\d+)$/u;
 
 const TABLES = [
   `select user_id, status, reviewed_by, reviewed_at is not null as reviewed, review_note
@@ -19,19 +19,21 @@ const TABLES = [
     from public.role_grants`,
 ];
 
-describe('access routes match decide_profile, grant_role and revoke_role', () => {
+describe('access routes answer as decide_profile, grant_role and revoke_role did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let people = 0;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness();
-    p = parity(h, TABLES, '/access');
+    p = recorded('api-access', parity(h, TABLES, '/access'));
   });
   after(async () => {
     await h.close();
   });
 
   async function person(status: 'pending' | 'active', unit = UNIT_1) {
-    const id = randomUUID();
+    // Fixed ids, so the recorded rows keep their order on every run.
+    const id = `4a000000-0000-0000-0000-${String(++people).padStart(12, '0')}`;
     await h.pg.query('insert into auth.users (id) values ($1)', [id]);
     await h.pg.query(
       `insert into public.profiles (user_id, first_name, last_name, email, job_title, unit_id,
