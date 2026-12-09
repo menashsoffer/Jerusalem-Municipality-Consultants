@@ -78,10 +78,17 @@ const RECORD = process.env.RECORD_GOLDEN === '1';
 const books = new Map<string, { saved: Record<string, string>; count: number }>();
 const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
 
-/** An outcome as text that holds on any run: dates as `day+N`, random ids numbered in order. */
+// The time of day of a timestamp, which now() makes differ on every run.
+const TIME = /(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}(:\d{2})?|Z)?/gu;
+
+/**
+ * An outcome as text that holds on any run: dates as `day+N`, no time of day, random ids
+ * numbered in order. Recording compares the full values, so this only loosens the replay.
+ */
 function stable(outcome: Outcome): string {
   const ids = new Map<string, string>();
-  return relativeDates(JSON.stringify(outcome)).replace(RANDOM_ID, (id) => {
+  const text = JSON.stringify(outcome).replace(TIME, '');
+  return relativeDates(text).replace(RANDOM_ID, (id) => {
     if (!ids.has(id)) ids.set(id, `id-${String(ids.size + 1)}`);
     return ids.get(id) ?? id;
   });

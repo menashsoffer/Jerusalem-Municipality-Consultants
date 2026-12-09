@@ -55,7 +55,7 @@ interface Listed {
 
 async function listed(db: PGlite, user: string): Promise<Listed> {
   return as(db, user, async () => {
-    const rows = await db.query<{ value: Listed }>('select public.addresses_to_check() as value');
+    const rows = await db.query<{ value: Listed }>('select private.addresses_to_check() as value');
     const value = rows.rows[0]?.value;
     if (!value) throw new Error('No answer');
     return value;

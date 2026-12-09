@@ -60,10 +60,10 @@ describe('admin queue reads as the user', () => {
     await run(USERS.admin, 'private.error_cases(null)');
   });
 
-  it('keeps the public functions', async () => {
-    await run(USERS.admin, 'public.addresses_to_check()');
-    await run(USERS.admin, 'public.load_control()');
-    await run(USERS.admin, 'public.error_cases()');
-    await assert.rejects(run(USERS.editor, 'public.load_control()'), { code: '42501' });
+  it('has dropped the old public functions', async () => {
+    const { rows } = await db.query(`select proname from pg_proc
+      where pronamespace = 'public'::regnamespace
+        and proname in ('addresses_to_check', 'load_control', 'error_cases')`);
+    assert.deepEqual(rows, []);
   });
 });
