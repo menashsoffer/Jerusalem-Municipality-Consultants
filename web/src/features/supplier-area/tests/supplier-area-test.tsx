@@ -371,9 +371,8 @@ describe('proposing a fix', () => {
     expect(within(list).getByText(/ממתין לבדיקה/)).toBeDefined();
     expect(within(list).getByText(/נדחה · .*הסיבה: לא נכון/)).toBeDefined();
     await userEvent.click(within(list).getByRole('button', { name: 'ביטול הבקשה' }));
-    expect(call.called).toHaveBeenCalledWith(
-      'cancel_supplier_change',
-      { request_id: 'p1' },
+    expect(call.sent).toHaveBeenCalledWith(
+      { path: 'portal/changes/cancel', body: { request_id: 'p1' } },
       expect.anything(),
     );
   });

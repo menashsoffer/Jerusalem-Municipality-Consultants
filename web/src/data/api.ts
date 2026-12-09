@@ -63,6 +63,7 @@ export type ApiPath =
   | 'portal/supplier'
   | 'portal/changes'
   | 'portal/changes/propose'
+  | 'portal/changes/cancel'
   | 'portal/documents'
   | 'portal/documents/save'
   | 'portal/approaches'

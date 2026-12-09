@@ -68,7 +68,6 @@ interface AdminRpc extends RegistryRpc {
   check_supplier_change: { change: SupplierChange };
   submit_supplier_change: { change: SupplierChange };
   decide_supplier_change: { request_id: string; approve: boolean; note: string | null };
-  cancel_supplier_change: { request_id: string };
   // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
 }
 // Existing SQL RPCs not yet covered by the snapshot-only generator.
@@ -101,7 +100,6 @@ declare module '../database.types.ts' {
     check_supplier_change: { Args: AdminRpc['check_supplier_change']; Returns: unknown };
     submit_supplier_change: { Args: AdminRpc['submit_supplier_change']; Returns: unknown };
     decide_supplier_change: { Args: AdminRpc['decide_supplier_change']; Returns: null };
-    cancel_supplier_change: { Args: AdminRpc['cancel_supplier_change']; Returns: null };
     supplier_link_queue: { Args: AdminRpc['supplier_link_queue']; Returns: unknown };
     invite_supplier_account: { Args: AdminRpc['invite_supplier_account']; Returns: string };
     decide_supplier_account: { Args: AdminRpc['decide_supplier_account']; Returns: null };
