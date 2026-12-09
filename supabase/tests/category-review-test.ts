@@ -1,14 +1,28 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
+import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
+// Decisions go through POST /admin-queues/category-requests/decide, which replaced
+// decide_category_request.
 describe('R8 category request decisions', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
   });
+  const decide = (
+    user: string | null,
+    request: string,
+    choice: [string, (string | undefined)?, (string | undefined)?],
+  ) => {
+    const [decision, note = null, category = null] = choice;
+    const body = { request, decision, note, category };
+    return post(api, user, { path: '/admin-queues/category-requests/decide', body });
+  };
   after(async () => {
     await db.close();
   });
@@ -33,11 +47,7 @@ describe('R8 category request decisions', () => {
       USERS.blocked,
       USERS.otherViewer,
     ]) {
-      await as(db, actor, async () => {
-        await assert.rejects(
-          db.query("select public.decide_category_request($1,'approved','נדרש')", [id]),
-        );
-      });
+      await assert.rejects(decide(actor, id, ['approved', 'נדרש']));
     }
     const result = await db.query<{ status: string }>(
       'select status from public.category_requests where id=$1',
@@ -51,13 +61,8 @@ describe('R8 category request decisions', () => {
     const category = await db.query<{ id: string }>(
       "insert into public.categories(name,description) values('קטגוריה לקישור','תיאור') returning id",
     );
-    await as(db, USERS.admin, async () => {
-      await db.query("select public.decide_category_request($1,'approved','נדרש')", [first]);
-      await db.query("select public.decide_category_request($1,'linked','קישור',$2)", [
-        second,
-        category.rows[0]?.id,
-      ]);
-    });
+    await decide(USERS.admin, first, ['approved', 'נדרש']);
+    await decide(USERS.admin, second, ['linked', 'קישור', category.rows[0]?.id]);
     const result = await db.query<{ status: string }>(
       'select status from public.category_requests where id = any($1) order by status',
       [[first, second]],
@@ -66,9 +71,7 @@ describe('R8 category request decisions', () => {
   });
   it('allows a different administrator to approve and records the reviewer', async () => {
     const id = await request();
-    await as(db, USERS.admin, async () => {
-      await db.query("select public.decide_category_request($1,'approved','נדרש')", [id]);
-    });
+    await decide(USERS.admin, id, ['approved', 'נדרש']);
     const result = await db.query<{
       status: string;
       decided_by: string;
@@ -87,18 +90,13 @@ describe('R8 category request decisions', () => {
       "insert into public.categories(name,description) values('קטגוריה קיימת','תיאור') returning id",
     );
     const target = category.rows[0]?.id ?? '';
-    await as(db, USERS.admin, async () => {
-      await assert.rejects(
-        db.query("select public.decide_category_request($1,'linked','קישור')", [id]),
-        /reason:choose_active_category/,
-      );
-      await assert.rejects(
-        db.query("select public.decide_category_request($1,'rejected',' ')", [own]),
-        /reason/i,
-      );
-      await db.query("select public.decide_category_request($1,'linked','קישור',$2)", [id, target]);
-      await db.query("select public.decide_category_request($1,'rejected','לא נדרש')", [own]);
-    });
+    await assert.rejects(
+      decide(USERS.admin, id, ['linked', 'קישור']),
+      /reason:choose_active_category/,
+    );
+    await assert.rejects(decide(USERS.admin, own, ['rejected', ' ']), /reason/i);
+    await decide(USERS.admin, id, ['linked', 'קישור', target]);
+    await decide(USERS.admin, own, ['rejected', 'לא נדרש']);
     const result = await db.query<{ status: string; resolved_category_id: string }>(
       'select status,resolved_category_id from public.category_requests where id=$1',
       [id],
@@ -108,25 +106,19 @@ describe('R8 category request decisions', () => {
 
   it('reports an already decided request as missing, so the site can refresh', async () => {
     const id = await request();
-    await as(db, USERS.admin, async () => {
-      await db.query("select public.decide_category_request($1,'rejected','לא נדרש')", [id]);
-      await assert.rejects(
-        db.query("select public.decide_category_request($1,'rejected','שוב')", [id]),
-        (error: unknown) => (error as { code?: string }).code === 'P0002',
-      );
-    });
+    await decide(USERS.admin, id, ['rejected', 'לא נדרש']);
+    await assert.rejects(
+      decide(USERS.admin, id, ['rejected', 'שוב']),
+      (error: unknown) => (error as { code?: string }).code === 'P0002',
+    );
   });
 
   it('needs a reason for every decision, approval and link included', async () => {
     const id = await request(USERS.viewer, 'תחום בלי נימוק');
-    await as(db, USERS.admin, async () => {
-      for (const note of [null, '', ' ']) {
-        await assert.rejects(
-          db.query("select public.decide_category_request($1,'approved',$2)", [id, note]),
-          /category_requests_check/,
-        );
-      }
-    });
+    for (const note of [undefined, '', ' ']) {
+      // The category_requests_check constraint (23514); the route does not echo its name.
+      await assert.rejects(decide(USERS.admin, id, ['approved', note]), { code: '23514' });
+    }
     const result = await db.query<{ status: string }>(
       'select status from public.category_requests where id=$1',
       [id],

@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -53,20 +54,17 @@ interface Choice {
   approve: boolean;
   note?: string;
 }
-function decide(db: PGlite, user: string | null, choice: Choice) {
-  return as(db, user, () =>
-    db.query('select public.decide_threshold_proposal($1, $2, $3)', [
-      choice.id,
-      choice.approve,
-      choice.note ?? null,
-    ]),
-  );
+function decide(api: Harness, user: string | null, choice: Choice) {
+  const body = { proposal: choice.id, approve: choice.approve, note: choice.note ?? null };
+  return post(api, user, { path: '/admin-queues/threshold-proposals/decide', body });
 }
 
 describe('threshold proposals', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
   });
   after(async () => {
@@ -106,15 +104,15 @@ describe('threshold proposals', () => {
 
   it('refuses decisions from anyone but an admin', async () => {
     const id = await proposalId(db, NOVEMBER);
-    assert.equal(await errorCode(decide(db, USERS.manager, { id, approve: true })), '42501');
-    assert.equal(await errorCode(decide(db, USERS.auditor, { id, approve: true })), '42501');
-    assert.equal(await errorCode(decide(db, null, { id, approve: true })), '42501');
+    assert.equal(await errorCode(decide(api, USERS.manager, { id, approve: true })), '42501');
+    assert.equal(await errorCode(decide(api, USERS.auditor, { id, approve: true })), '42501');
+    assert.equal(await errorCode(decide(api, null, { id, approve: true })), 'unauthorized');
   });
 
   it('adds the threshold row only when an admin approves', async () => {
     const id = await proposalId(db, NOVEMBER);
     const before = await count(db, 'select 1 from public.thresholds');
-    await decide(db, USERS.admin, { id, approve: true });
+    await decide(api, USERS.admin, { id, approve: true });
     assert.equal(await count(db, 'select 1 from public.thresholds'), before + 1);
     const added = await db.query<{ valid_until: string; is_official: boolean }>(
       'select valid_until::text, is_official from public.thresholds where valid_from = $1',
@@ -122,7 +120,7 @@ describe('threshold proposals', () => {
     );
     assert.deepEqual(added.rows, [{ valid_until: '2026-12-15', is_official: false }]);
     assert.equal(
-      await errorCode(decide(db, USERS.admin, { id, approve: true })),
+      await errorCode(decide(api, USERS.admin, { id, approve: true })),
       'P0002',
       'decided once',
     );
@@ -132,8 +130,8 @@ describe('threshold proposals', () => {
   it('keeps a rejected month closed to new proposals', async () => {
     assert.equal(await propose(db, '2026-12-16'), 'proposed');
     const id = await proposalId(db, '2026-12-16');
-    await assert.rejects(decide(db, USERS.admin, { id, approve: false }), /invalid:required/);
-    await decide(db, USERS.admin, { id, approve: false, note: 'המדד תוקן אחרי הפרסום' });
+    await assert.rejects(decide(api, USERS.admin, { id, approve: false }), /invalid:required/);
+    await decide(api, USERS.admin, { id, approve: false, note: 'המדד תוקן אחרי הפרסום' });
     const kept = await db.query<{ decision_note: string }>(
       'select decision_note from public.threshold_proposals where id = $1',
       [id],

@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -72,16 +73,17 @@ async function save(db: PGlite, found: unknown[]): Promise<Candidate[]> {
   }
 }
 
-function decide(db: PGlite, user: string, choice: { id: string; accept: boolean }) {
-  return as(db, user, () =>
-    db.query('select public.decide_identifier_candidate($1, $2)', [choice.id, choice.accept]),
-  );
+function decide(api: Harness, user: string, choice: { id: string; accept: boolean }) {
+  const body = { candidate: choice.id, accept: choice.accept };
+  return post(api, user, { path: '/admin-queues/identifier-candidates/decide', body });
 }
 
 describe('identifier candidates', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
     await db.exec(`insert into public.supplier_names (supplier_id, name, kind)
       values ('${SUPPLIER}', 'שם מסחרי', 'trade_name')`);
@@ -147,9 +149,9 @@ describe('identifier candidates', () => {
     const [company] = (await save(db, [])).filter((c) => c.value === '515301596');
     assert.ok(company);
     for (const user of [USERS.viewer, USERS.editor, USERS.manager]) {
-      assert.equal(await errorCode(decide(db, user, { id: company.id, accept: true })), '42501');
+      assert.equal(await errorCode(decide(api, user, { id: company.id, accept: true })), '42501');
     }
-    await decide(db, USERS.admin, { id: company.id, accept: true });
+    await decide(api, USERS.admin, { id: company.id, accept: true });
     const added = await db.query<{ review_status: string; source: string; created_by: string }>(
       "select review_status, source, created_by from public.supplier_identifiers where value = '515301596'",
     );
@@ -157,7 +159,7 @@ describe('identifier candidates', () => {
       { review_status: 'needs_review', source: 'companies_registrar', created_by: USERS.admin },
     ]);
     assert.equal(
-      await errorCode(decide(db, USERS.admin, { id: company.id, accept: true })),
+      await errorCode(decide(api, USERS.admin, { id: company.id, accept: true })),
       'P0002',
     );
     assert.equal((await save(db, [FOUND[0]])).length, 1, 'not offered again');
@@ -166,7 +168,7 @@ describe('identifier candidates', () => {
   it('keeps a dismissed candidate out of later results', async () => {
     const [nonprofit] = await save(db, []);
     assert.ok(nonprofit);
-    await decide(db, USERS.admin, { id: nonprofit.id, accept: false });
+    await decide(api, USERS.admin, { id: nonprofit.id, accept: false });
     assert.deepEqual(await save(db, [FOUND[1]]), []);
   });
   it('accepts a candidate found in the Nonprofits Registrar with that source', async () => {
@@ -178,7 +180,7 @@ describe('identifier candidates', () => {
       [SUPPLIER],
     );
     const id = inserted.rows[0]?.id ?? '';
-    await decide(db, USERS.admin, { id, accept: true });
+    await decide(api, USERS.admin, { id, accept: true });
     const added = await db.query<{ source: string; registrar_name: string }>(
       "select source, registrar_name from public.supplier_identifiers where value = '580000008'",
     );

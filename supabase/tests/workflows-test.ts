@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -87,9 +88,9 @@ describe('workflow functions', () => {
         (proposed_name, description) values ('ייעוץ אקוסטי', 'תחום חסר במאגרים') returning id`);
       return row.rows[0]?.id ?? '';
     });
-    await as(db, USERS.admin, async () => {
-      await db.query(`select public.decide_category_request('${id}', 'approved', 'נדרש')`);
-    });
+    const body = { request: id, decision: 'approved', note: 'נדרש' };
+    const path = '/admin-queues/category-requests/decide';
+    await post(await harnessOn(db), USERS.admin, { path, body });
     assert.equal(await count(db, "select 1 from public.categories where name = 'ייעוץ אקוסטי'"), 1);
   });
 });
