@@ -28,7 +28,7 @@ async function call<T>(db: PGlite, user: string, query: Query) {
 }
 
 const reviews = (db: PGlite, user: string) =>
-  call<Review[]>(db, user, 'select public.registry_reviews() as value');
+  call<Review[]>(db, user, 'select private.registry_reviews() as value');
 
 const decide = (db: PGlite, user: string, args: [string, boolean, string?]) =>
   call(db, user, [
@@ -100,7 +100,7 @@ describe('registry verification', () => {
   });
 
   it('shows one registry with its members only to its reviewers', async () => {
-    const sql = 'select public.registry_review($1) as value';
+    const sql = 'select private.registry_review($1) as value';
     const review = await call<{ members: { id: string }[] }>(db, USERS.manager, [sql, [VERSION]]);
     assert.deepEqual(
       review?.members.map((m) => m.id),
@@ -111,14 +111,19 @@ describe('registry verification', () => {
   });
 
   it('sets the valid-until date, which members without their own date inherit', async () => {
-    const sql = 'select public.set_registry_validity($1, $2) as value';
-    await call(db, USERS.manager, [sql, [VERSION, '2020-12-31']]);
+    const set = (user: string, version: string, until: string | null) =>
+      as(db, user, async () => {
+        const sql = `update public.registry_versions set valid_until = $2 where id = $1
+          returning id`;
+        return (await db.query(sql, [version, until])).rows.length;
+      });
+    assert.equal(await set(USERS.manager, VERSION, '2020-12-31'), 1);
     const [row] = (await reviews(db, USERS.manager)) ?? [];
     assert.equal(row?.valid_until, '2020-12-31');
     assert.equal(row.counts.expired, 2);
-    await assert.rejects(call(db, USERS.manager, [sql, [VERSION, '2019-01-01']]), /before/);
-    await assert.rejects(call(db, USERS.editor, [sql, [VERSION, '2030-01-01']]), /Not permitted/);
-    await assert.rejects(call(db, USERS.manager, [sql, [OTHER_VERSION, null]]), /Not permitted/);
+    await assert.rejects(set(USERS.manager, VERSION, '2019-01-01'), /before/);
+    assert.equal(await set(USERS.editor, VERSION, '2030-01-01'), 0);
+    assert.equal(await set(USERS.manager, OTHER_VERSION, null), 0);
   });
 
   it('verifies one supplier at a time, and rejects only with a reason', async () => {

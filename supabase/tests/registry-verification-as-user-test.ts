@@ -100,9 +100,10 @@ describe('registry verification as the user', () => {
     assert.equal(rows[0]?.fresh, true);
   });
 
-  it('keeps the public functions', async () => {
-    await run(USERS.admin, 'select public.registry_reviews()');
-    await run(USERS.admin, `select public.registry_review('${VERSION}')`);
-    await run(USERS.admin, `select public.set_registry_validity('${VERSION}', null)`);
+  it('has dropped the old public functions', async () => {
+    const { rows } = await db.query(`select proname from pg_proc
+      where pronamespace = 'public'::regnamespace
+        and proname in ('registry_reviews', 'registry_review', 'set_registry_validity')`);
+    assert.deepEqual(rows, []);
   });
 });
