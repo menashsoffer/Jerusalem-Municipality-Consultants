@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
@@ -8,7 +7,7 @@ import {
   RETIRED_SUPPLIER,
   SUPPLIER_DOCUMENT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
 // invite_, decide_ and revoke_supplier_account and the link queue and area reads against the
@@ -16,7 +15,8 @@ import { harness, type Harness } from './api-support.ts';
 
 const MISSING = '41000000-0000-0000-0000-0000000000ff';
 const ROLES = { ...USERS, supplier: PEOPLE.owner };
-const UUID = /^[0-9a-f-]{36}$/u;
+// A uuid, or the id-N a recording numbers it as (golden-support.ts).
+const UUID = /^([0-9a-f-]{36}|id-\d+)$/u;
 
 const TABLES = [
   `select supplier_id, email, role, created_by, accepted_at from public.supplier_invites`,
@@ -24,20 +24,22 @@ const TABLES = [
     decision_note from public.supplier_accounts`,
 ];
 
-describe('supplier account routes match the SQL functions', () => {
+describe('supplier account routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_DOCUMENT_FIXTURE);
-    p = parity(h, TABLES);
+    p = recorded('api-supplier-accounts', parity(h, TABLES));
   });
   after(async () => {
     await h.close();
   });
 
+  // Fixed ids keep the recorded row order the same in every run.
+  let people = 0;
   /** A link of SUPPLIER for a new person, in the given state. */
   async function fresh(status: 'pending' | 'active' | 'rejected') {
-    const person = randomUUID();
+    const person = `4e000000-0000-0000-0000-${String(++people).padStart(12, '0')}`;
     await h.pg.query('insert into auth.users (id) values ($1)', [person]);
     const { rows } = await h.pg.query<{ id: string }>(
       `insert into public.supplier_accounts (user_id, supplier_id, role, status, method,

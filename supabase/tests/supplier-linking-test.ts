@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { getAsSession, postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -14,6 +15,17 @@ const NAMELESS = '10000000-0000-0000-0000-0000000000b3';
 const OTHER_NUMBER = '512345679';
 
 type Row = Record<string, unknown>;
+
+/** The link id of a person (read as the database owner). */
+async function linkOf(db: PGlite, user: string): Promise<string> {
+  const sql = 'select id from public.supplier_accounts where user_id = $1';
+  return (await db.query<{ id: string }>(sql, [user])).rows[0]?.id ?? '';
+}
+
+// The /supplier-accounts routes, which replaced decide_ and revoke_supplier_account.
+function account(db: PGlite, action: 'decide' | 'revoke', body: object) {
+  return postAsSession(db, { path: `/supplier-accounts/${action}`, body });
+}
 
 async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
   const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
@@ -122,10 +134,11 @@ describe('linking a person to a supplier', () => {
   it('shows the admin what waits and the recent email matches, and only the admin', async () => {
     const queue = await as(db, USERS.admin, async () => {
       assert.equal((await db.query('select name from storage.objects')).rows.length, 1);
-      return db.query<{ v: Row[] }>('select public.supplier_link_queue() as v');
+      return (await getAsSession(db, '/supplier-accounts/link-queue')) as Row[];
     });
-    const rows = queue.rows[0]?.v ?? [];
-    const seen = rows.map((r) => `${String(r.method)} ${String(r.status)} ${String(r.first_name)}`);
+    const seen = queue.map(
+      (r) => `${String(r.method)} ${String(r.status)} ${String(r.first_name)}`,
+    );
     assert.deepEqual(seen.toSorted(), [
       'document pending null',
       'document pending יעל',
@@ -133,68 +146,46 @@ describe('linking a person to a supplier', () => {
       'email_match active נעם',
     ]);
     await as(db, USERS.manager, async () => {
-      await assert.rejects(db.query('select public.supplier_link_queue()'), /Not authorized/);
+      await assert.rejects(getAsSession(db, '/supplier-accounts/link-queue'), /Not authorized/);
     });
   });
 
   it('lets only an admin decide, with a reason to reject, once', async () => {
-    const pending = `(select id from public.supplier_accounts where user_id = '${PROOF}')`;
+    const pending = await linkOf(db, PROOF);
+    const decide = (approve: boolean | null, note: string | null) =>
+      account(db, 'decide', { account: pending, approve, note });
     await as(db, USERS.manager, async () => {
-      await assert.rejects(
-        db.query(`select public.decide_supplier_account(${pending}, true,
-        null)`),
-        /Not authorized/,
-      );
+      await assert.rejects(decide(true, null), /Not authorized/);
     });
     await as(db, USERS.admin, async () => {
-      await assert.rejects(
-        db.query(`select public.decide_supplier_account(${pending}, false,
-        '')`),
-        /reason_required/,
-      );
-      await assert.rejects(
-        db.query(`select public.decide_supplier_account(${pending}, null,
-        null)`),
-        /bad_choice/,
-      );
-      await db.query(`select public.decide_supplier_account(${pending}, true, null)`);
-      await assert.rejects(
-        db.query(`select public.decide_supplier_account(${pending}, true,
-        null)`),
-        /already_decided/,
-      );
+      await assert.rejects(decide(false, ''), /reason_required/);
+      await assert.rejects(decide(null, null), /bad_choice/);
+      await decide(true, null);
+      await assert.rejects(decide(true, null), /already_decided/);
     });
     const ids = await as(db, PROOF, () => db.query('select private.my_supplier_ids() as id'));
     assert.deepEqual(ids.rows, [{ id: SUPPLIER }]);
   });
 
   it('rejects a waiting link with the reason the person sees', async () => {
-    const waiting = `(select id from public.supplier_accounts where user_id = '${PEOPLE.waiting}')`;
+    const waiting = await linkOf(db, PEOPLE.waiting);
     await as(db, USERS.admin, () =>
-      db.query(`select public.decide_supplier_account(${waiting}, false, 'אין הוכחה')`),
+      account(db, 'decide', { account: waiting, approve: false, note: 'אין הוכחה' }),
     );
     const me = await as(db, PEOPLE.waiting, () => one(db, 'public.portal_me()'));
     assert.equal((me.accounts as Row[])[0]?.decision_note, 'אין הוכחה');
   });
 
   it('revokes a link at once, with a reason, and only once', async () => {
-    const active = `(select id from public.supplier_accounts where user_id = '${MATCH}')`;
+    const active = await linkOf(db, MATCH);
+    const revoke = (note: string) => account(db, 'revoke', { account: active, note });
     await as(db, USERS.admin, async () => {
-      await assert.rejects(
-        db.query(`select public.revoke_supplier_account(${active}, ' ')`),
-        /reason_required/,
-      );
-      await db.query(`select public.revoke_supplier_account(${active}, 'דוא"ל משותף')`);
-      await assert.rejects(
-        db.query(`select public.revoke_supplier_account(${active}, 'שוב')`),
-        /already_decided/,
-      );
+      await assert.rejects(revoke(' '), /reason_required/);
+      await revoke('דוא"ל משותף');
+      await assert.rejects(revoke('שוב'), /already_decided/);
     });
     await as(db, USERS.editor, async () => {
-      await assert.rejects(
-        db.query(`select public.revoke_supplier_account(${active}, 'x y')`),
-        /Not authorized/,
-      );
+      await assert.rejects(revoke('x y'), /Not authorized/);
     });
     await as(db, MATCH, async () => {
       await assert.rejects(

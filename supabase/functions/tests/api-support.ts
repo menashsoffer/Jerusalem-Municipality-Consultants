@@ -143,10 +143,19 @@ export async function post(h: Harness, user: string | null, call: RouteCall) {
  * token when none is, so a SQL test's `as(db, user, ...)` blocks keep their meaning.
  */
 export async function postAsSession(pg: PGlite, call: RouteCall) {
+  return post(await harnessOn(pg), await sessionUser(pg), call);
+}
+
+/** A GET route as the user that as() set, answered like postAsSession(). */
+export async function getAsSession(pg: PGlite, path: string) {
+  return get(await harnessOn(pg), await sessionUser(pg), path);
+}
+
+async function sessionUser(pg: PGlite): Promise<string | null> {
   const { rows } = await pg.query<{ sub: string | null }>(
     "select nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub' as sub",
   );
-  return post(await harnessOn(pg), rows[0]?.sub ?? null, call);
+  return rows[0]?.sub ?? null;
 }
 
 /** A GET route as `user`, answered like post(). */

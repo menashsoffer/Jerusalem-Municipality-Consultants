@@ -21,11 +21,15 @@ export const SUPPLIER_ACCOUNT_FIXTURE = `
   insert into public.engagement_requests
     (id, unit_id, subject, subject_key, estimated_value, value_includes_vat)
     values ('${REQUEST}', '${UNIT_1}', 'ייעוץ', 'consulting', 50000, true);
-  insert into public.supplier_accounts (user_id, supplier_id, role, status, method, decided_at)
-    values ('${PEOPLE.owner}', '${SUPPLIER}', 'owner', 'active', 'email_match', now()),
-      ('${PEOPLE.otherOwner}', '${OTHER_SUPPLIER}', 'owner', 'active', 'invite', now());
-  insert into public.supplier_accounts (user_id, supplier_id, role, method, proof_path)
-    values ('${PEOPLE.waiting}', '${SUPPLIER}', 'owner', 'document', 'link-proofs/a.pdf');
+  -- Fixed ids: lists order links of the same moment by id, so the order is the same each run.
+  insert into public.supplier_accounts (id, user_id, supplier_id, role, status, method, decided_at)
+    values ('4f000000-0000-4000-8000-000000000001', '${PEOPLE.owner}', '${SUPPLIER}', 'owner',
+        'active', 'email_match', now()),
+      ('4f000000-0000-4000-8000-000000000002', '${PEOPLE.otherOwner}', '${OTHER_SUPPLIER}',
+        'owner', 'active', 'invite', now());
+  insert into public.supplier_accounts (id, user_id, supplier_id, role, method, proof_path)
+    values ('4f000000-0000-4000-8000-000000000003', '${PEOPLE.waiting}', '${SUPPLIER}', 'owner',
+      'document', 'link-proofs/a.pdf');
   insert into public.portal_people (user_id, first_name, last_name) values
     ('${PEOPLE.owner}', 'דנה', 'כהן'), ('${PEOPLE.otherOwner}', 'רון', 'לוי');
 `;

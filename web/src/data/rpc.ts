@@ -31,19 +31,6 @@ interface AdminRpc extends RegistryRpc {
     target_grant?: string | null;
     new_details?: Record<string, string> | null;
   };
-  // The supplier personal area (supplier-portal-spec-he.md 7.2).
-  supplier_link_queue: Record<string, never>;
-  decide_supplier_account: { account_id: string; approve: boolean; note: string | null };
-  revoke_supplier_account: { account_id: string; note: string };
-  invite_supplier_account: { supplier_id: string; email: string };
-  supplier_area_accounts: { target: string };
-  supplier_document_queue: Record<string, never>;
-  decide_supplier_document: {
-    document_id: string;
-    approve: boolean;
-    note: string | null;
-    corrected_until: string | null;
-  };
   cancel_supplier_change: { request_id: string };
   // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
 }
@@ -57,13 +44,6 @@ declare module '../database.types.ts' {
     usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
     request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
     cancel_supplier_change: { Args: AdminRpc['cancel_supplier_change']; Returns: null };
-    supplier_link_queue: { Args: AdminRpc['supplier_link_queue']; Returns: unknown };
-    invite_supplier_account: { Args: AdminRpc['invite_supplier_account']; Returns: string };
-    decide_supplier_account: { Args: AdminRpc['decide_supplier_account']; Returns: null };
-    revoke_supplier_account: { Args: AdminRpc['revoke_supplier_account']; Returns: null };
-    supplier_area_accounts: { Args: AdminRpc['supplier_area_accounts']; Returns: unknown };
-    supplier_document_queue: { Args: AdminRpc['supplier_document_queue']; Returns: unknown };
-    decide_supplier_document: { Args: AdminRpc['decide_supplier_document']; Returns: null };
   }
 }
 const accessSchema = z.object({
