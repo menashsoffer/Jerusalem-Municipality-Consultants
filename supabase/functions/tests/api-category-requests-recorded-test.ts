@@ -3,10 +3,13 @@ import { after, before, describe, it } from 'node:test';
 
 import { USERS } from '../../tests/access-fixture.ts';
 import { harness, routeOutcome, sqlOutcome, type Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
-// decide_category_request against the new route: the old function on one row and the route on
-// an identical one, for every role. Same outcome, same row (server-layer guide, section 4).
-// Also the route-level answers for all three decision routes: 401 and a strict body.
+// The category request route for every role, against what the dropped decide_category_request
+// did to an identical row: same outcome, same row (golden-support.ts, recording()). Also the
+// route-level answers for all three decision routes: 401 and a strict body.
+
+const g = recording('api-category-requests');
 
 const ACTIVE = '40000000-0000-0000-0000-0000000000e1';
 const INACTIVE = '40000000-0000-0000-0000-0000000000e2';
@@ -14,7 +17,7 @@ const MISSING = '40000000-0000-0000-0000-0000000000ff';
 const BASE = '/admin-queues';
 const ROUTES = ['identifier-candidates', 'threshold-proposals', 'category-requests'];
 
-describe('category request decisions match the SQL function', () => {
+describe('category request decisions answer as the SQL function did', () => {
   let h: Harness;
   let serial = 0;
   before(async () => {
@@ -79,18 +82,19 @@ describe('category request decisions match the SQL function', () => {
       for (const [name, choice] of CASES) {
         const [a, b] = [await request(), await request()];
         const label = `${role}: ${name}`;
-        assert.equal(await route(user, b, choice), await old(user, a, choice), label);
-        assert.deepEqual(await row(b), await row(a), label);
+        const before = await g.was(label, async () => [await old(user, a, choice), await row(a)]);
+        assert.deepEqual(stable([await route(user, b, choice), await row(b)]), before, label);
       }
     }
   });
 
   it('answers 404 for a missing or already decided request, like the function', async () => {
     const decided = await request();
-    await old(USERS.admin, decided, { decision: 'rejected', note: 'סיבה טובה' });
+    const reject = { decision: 'rejected', note: 'סיבה טובה' };
+    assert.equal(await route(USERS.admin, decided, reject), 'ok');
     const approve = { decision: 'approved', note: null };
-    for (const id of [MISSING, decided]) {
-      const before = await old(USERS.admin, id, approve);
+    for (const [name, id] of Object.entries({ missing: MISSING, decided })) {
+      const before = await g.was(name, () => old(USERS.admin, id, approve));
       assert.equal(await route(USERS.admin, id, approve), before);
       assert.equal(before, 'reason:already_decided');
     }

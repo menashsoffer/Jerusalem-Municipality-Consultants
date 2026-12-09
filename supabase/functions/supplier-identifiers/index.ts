@@ -13,7 +13,7 @@ export { guidestarCredentials };
 // POST { supplier_id } with the caller's token. Searches the Companies Registrar
 // and GuideStar by the supplier's names and stores what they find as candidates.
 // Nothing becomes an identifier until an editor accepts a candidate
-// (public.decide_identifier_candidate) and a second person verifies it.
+// (POST /api/admin-queues/identifier-candidates/decide) and a second person verifies it.
 
 declare const Deno: {
   serve: (handler: (request: Request) => Promise<Response>) => void;

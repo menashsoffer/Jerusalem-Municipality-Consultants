@@ -14,7 +14,6 @@ import type { SupplierChange } from './supplier-changes.ts';
 import type { RegistryRpc } from './registry-rpc.ts';
 
 interface AdminRpc extends RegistryRpc {
-  decide_threshold_proposal: { proposal: string; approve: boolean; note?: string | null };
   decide_profile: { target_user: string; decision: 'active' | 'rejected'; note: string | null };
   approve_profile: {
     target_user: string;
@@ -24,7 +23,6 @@ interface AdminRpc extends RegistryRpc {
   };
   grant_role: { target_user: string; wanted_role: Role; target_unit: string | null };
   revoke_role: { grant_id: string };
-  decide_identifier_candidate: { candidate: string; accept: boolean };
   decide_kind_suggestion: { target: string; accept: boolean };
   suggest_supplier_kinds: Record<string, never>;
   set_supplier_status: {
@@ -43,12 +41,6 @@ interface AdminRpc extends RegistryRpc {
   };
   cancel_access_change: { request_id: string };
   decide_access_change: { request_id: string; approve: boolean; note: string | null };
-  decide_category_request: {
-    request_id: string;
-    decision: 'approved' | 'rejected' | 'linked';
-    note: string;
-    category_id: string | null;
-  };
   // The supplier personal area (supplier-portal-spec-he.md 7.2).
   supplier_link_queue: Record<string, never>;
   decide_supplier_account: { account_id: string; approve: boolean; note: string | null };
@@ -71,19 +63,10 @@ interface AdminRpc extends RegistryRpc {
 // Existing SQL RPCs not yet covered by the snapshot-only generator.
 declare module '../database.types.ts' {
   interface PublicFunctions {
-    decide_threshold_proposal: {
-      Args: AdminRpc['decide_threshold_proposal'];
-      Returns: string | null;
-    };
     decide_profile: { Args: AdminRpc['decide_profile']; Returns: null };
     approve_profile: { Args: AdminRpc['approve_profile']; Returns: null };
     grant_role: { Args: AdminRpc['grant_role']; Returns: string };
     revoke_role: { Args: AdminRpc['revoke_role']; Returns: null };
-    decide_identifier_candidate: {
-      Args: AdminRpc['decide_identifier_candidate'];
-      Returns: string | null;
-    };
-    decide_category_request: { Args: AdminRpc['decide_category_request']; Returns: string | null };
     decide_kind_suggestion: { Args: AdminRpc['decide_kind_suggestion']; Returns: string };
     suggest_supplier_kinds: { Args: AdminRpc['suggest_supplier_kinds']; Returns: unknown };
     set_supplier_status: { Args: AdminRpc['set_supplier_status']; Returns: null };

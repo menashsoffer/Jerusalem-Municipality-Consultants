@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -107,9 +108,9 @@ describe('identifier candidates from a pool file', () => {
     );
     const id = pending.rows[0]?.id;
     assert.ok(id);
-    await as(db, USERS.admin, () =>
-      db.query('select public.decide_identifier_candidate($1, true)', [id]),
-    );
+    const body = { candidate: id, accept: true };
+    const path = '/admin-queues/identifier-candidates/decide';
+    await post(await harnessOn(db), USERS.admin, { path, body });
     const added = await db.query<{ scheme: string; source: string; review_status: string }>(
       "select scheme, source, review_status from public.supplier_identifiers where value = '007654321'",
     );
