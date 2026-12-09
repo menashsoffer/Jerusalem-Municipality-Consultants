@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -19,9 +20,15 @@ async function value<T = Row>(db: PGlite, sql: string): Promise<T> {
   return rows[0]?.v as T;
 }
 
+// POST /supplier-accounts/invite, which replaced invite_supplier_account; answers the invite id.
+async function invite(db: PGlite, supplier: string, email: string): Promise<string> {
+  const call = { path: '/supplier-accounts/invite', body: { supplier, email } };
+  return ((await postAsSession(db, call)) as { invite_id: string }).invite_id;
+}
+
 describe('invites and the supplier’s own file', () => {
   let db: PGlite;
-  let invite = '';
+  let invited = '';
   before(async () => {
     db = await migratedDatabase();
     await db.exec(SUPPLIER_ACCOUNT_FIXTURE);
@@ -49,35 +56,16 @@ describe('invites and the supplier’s own file', () => {
 
   it('lets staff invite only through an email the supplier already has', async () => {
     await as(db, USERS.viewer, async () => {
-      await assert.rejects(
-        value(db, `public.invite_supplier_account('${SUPPLIER}', '${OFFICE}')`),
-        /Not authorized/,
-      );
+      await assert.rejects(invite(db, SUPPLIER, OFFICE), /Not authorized/);
     });
     await as(db, USERS.editor, async () => {
+      await assert.rejects(invite(db, SUPPLIER, 'new@example.co.il'), /invite_email_unknown/);
       await assert.rejects(
-        value(db, `public.invite_supplier_account('${SUPPLIER}', 'new@example.co.il')`),
-        /invite_email_unknown/,
-      );
-      await assert.rejects(
-        value(
-          db,
-          `public.invite_supplier_account('40000000-0000-0000-0000-0000000000ff',
-          '${OFFICE}')`,
-        ),
+        invite(db, '40000000-0000-0000-0000-0000000000ff', OFFICE),
         /supplier_unavailable/,
       );
-      invite = await value<string>(
-        db,
-        `public.invite_supplier_account('${SUPPLIER}',
-        ' ${OFFICE.toUpperCase()} ')`,
-      );
-      const again = await value<string>(
-        db,
-        `public.invite_supplier_account('${SUPPLIER}',
-        '${OFFICE}')`,
-      );
-      assert.equal(again, invite);
+      invited = await invite(db, SUPPLIER, ` ${OFFICE.toUpperCase()} `);
+      assert.equal(await invite(db, SUPPLIER, OFFICE), invited);
     });
   });
 
@@ -90,14 +78,14 @@ describe('invites and the supplier’s own file', () => {
     await as(db, STRANGER, async () => {
       assert.deepEqual((await value(db, 'public.portal_me()')).invites, []);
       await assert.rejects(
-        value(db, `public.portal_accept_invite('${invite}')`),
+        value(db, `public.portal_accept_invite('${invited}')`),
         /invite_unavailable/,
       );
     });
     await as(db, INVITED, async () => {
-      assert.equal((await value(db, `public.portal_accept_invite('${invite}')`)).status, 'active');
+      assert.equal((await value(db, `public.portal_accept_invite('${invited}')`)).status, 'active');
       await assert.rejects(
-        value(db, `public.portal_accept_invite('${invite}')`),
+        value(db, `public.portal_accept_invite('${invited}')`),
         /invite_unavailable/,
       );
     });
@@ -109,11 +97,7 @@ describe('invites and the supplier’s own file', () => {
       insert into public.supplier_contacts (supplier_id, kind, value)
         values ('${SUPPLIER}', 'email', '${PEOPLE.waiting}@example.test')`);
     const second = await as(db, USERS.manager, () =>
-      value<string>(
-        db,
-        `public.invite_supplier_account('${SUPPLIER}',
-        '${PEOPLE.waiting}@example.test')`,
-      ),
+      invite(db, SUPPLIER, `${PEOPLE.waiting}@example.test`),
     );
     await as(db, PEOPLE.waiting, () => value(db, `public.portal_accept_invite('${second}')`));
     const ids = await as(db, PEOPLE.waiting, () =>

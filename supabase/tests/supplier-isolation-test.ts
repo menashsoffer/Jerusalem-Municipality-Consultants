@@ -39,16 +39,9 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 const REJECT = new Set([
   'assistant_quota()',
   'decide_membership(uuid,boolean,text)',
-  'supplier_link_queue()',
-  'supplier_area_accounts(uuid)',
-  'supplier_document_queue()',
-  'decide_supplier_document(uuid,boolean,text,text)',
-  'revoke_supplier_account(uuid,text)',
   'portal_request_link(jsonb)',
   'portal_find_supplier(text,text)',
   'portal_accept_invite(uuid)',
-  'invite_supplier_account(uuid,text)',
-  'decide_supplier_account(uuid,boolean,text)',
   'cancel_supplier_change(uuid)',
   'error_summary()',
   'identifier_lookup_input(uuid)',
@@ -194,6 +187,26 @@ const ROUTES: [string, unknown, Expect][] = [
     },
   ],
   ['/suppliers/save-membership', { supplier_id: SUPPLIER, registry_version_id: VERSION }, 'reject'],
+  ['GET /supplier-accounts/link-queue', null, 'reject'],
+  ['GET /supplier-accounts/documents/queue', null, 'reject'],
+  ['/supplier-accounts/area', { supplier: SUPPLIER }, 'reject'],
+  ['/supplier-accounts/invite', { supplier: SUPPLIER, email: 'office@example.co.il' }, 'reject'],
+  // The fixture's waiting link and the owner's own link (supplier-account-fixture.ts).
+  [
+    '/supplier-accounts/decide',
+    { account: '4f000000-0000-4000-8000-000000000003', approve: true, note: null },
+    'reject',
+  ],
+  [
+    '/supplier-accounts/revoke',
+    { account: '4f000000-0000-4000-8000-000000000001', note: 'סיבה' },
+    'reject',
+  ],
+  [
+    '/supplier-accounts/documents/decide',
+    { document: ANY, approve: true, note: null, correctedUntil: null },
+    'reject',
+  ],
 ];
 
 const RELATIONS = `select c.relname as name from pg_class c
