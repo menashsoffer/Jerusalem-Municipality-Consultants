@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import { REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
 // stage_excel_import, decide_import_rows and apply_import_batch against the routes: the old
@@ -27,7 +27,7 @@ const DECIDE = 'select public.decide_import_rows($1) as v';
 const APPLY = 'select public.apply_import_batch($1) as v';
 const MISSING = '40000000-0000-0000-0000-0000000000ff';
 
-describe('Excel import routes match the SQL functions', () => {
+describe('Excel import routes answer as the SQL functions did', () => {
   let h: Harness;
   let serial = 0;
   before(async () => {
@@ -108,7 +108,7 @@ describe('Excel import routes match the SQL functions', () => {
   it('stages a batch the same way for every role', async () => {
     for (const [role, user] of Object.entries(USERS)) {
       const hash = await digest();
-      const p = parity(h, tablesOf(hash), '/imports');
+      const p = recorded('api-imports', parity(h, tablesOf(hash), '/imports'));
       const input = batch(hash);
       const old = await p.old(user, STAGE, [input]);
       const route = await p.route(user, '/excel/stage', { batch: input });
@@ -121,7 +121,7 @@ describe('Excel import routes match the SQL functions', () => {
   it('refuses an invalid batch with the same reason and writes nothing', async () => {
     const hash = await digest();
     const lone = await digest(false);
-    const p = parity(h, tablesOf(hash), '/imports');
+    const p = recorded('api-imports', parity(h, tablesOf(hash), '/imports'));
     const row = (edited: unknown, row_number: unknown = 1) => ({ row_number, raw: {}, edited });
     const cases: Record<string, unknown>[] = [
       batch(hash, { file_name: 'macros.xlsm' }),
@@ -157,15 +157,19 @@ describe('Excel import routes match the SQL functions', () => {
 
   it('answers a repeated file, a reopened batch and an unknown batch like the function', async () => {
     const first = await staged();
-    const p = parity(h, tablesOf(first.hash), '/imports');
+    const p = recorded('api-imports', parity(h, tablesOf(first.hash), '/imports'));
     for (const input of [batch(first.hash), { batch_id: first.id }, { batch_id: MISSING }]) {
       const old = await p.old(USERS.admin, STAGE, [input]);
       const route = await p.route(USERS.admin, '/excel/stage', { batch: input });
       assert.deepEqual(same(route.answer), same(old.answer), JSON.stringify(input).slice(0, 60));
       assert.deepEqual(route.left, old.left);
     }
-    const again = await p.route(USERS.admin, '/excel/stage', { batch: batch(first.hash) });
-    assert.deepEqual((again.answer as { batch_id: string }).batch_id, first.id);
+    // Read raw: a recorded route answer numbers its ids (golden-support.ts, stable()).
+    const again = await h.request('/imports/excel/stage', await h.token(USERS.admin), {
+      method: 'POST',
+      body: JSON.stringify({ batch: batch(first.hash) }),
+    });
+    assert.equal(((await again.json()) as { batch_id: string }).batch_id, first.id);
     assert.equal(
       (await p.route(USERS.admin, '/excel/stage', { batch: { batch_id: MISSING } })).answer,
       'reason:import_batch_missing',
@@ -177,7 +181,7 @@ describe('Excel import routes match the SQL functions', () => {
       values ('x.xlsx', $1, $2)`,
       [hash, `excel/${hash}.xlsx`],
     );
-    const q = parity(h, tablesOf(hash), '/imports');
+    const q = recorded('api-imports', parity(h, tablesOf(hash), '/imports'));
     const old = await q.old(USERS.admin, STAGE, [batch(hash)]);
     const route = await q.route(USERS.admin, '/excel/stage', { batch: batch(hash) });
     assert.deepEqual(same(route.answer), same(old.answer));
@@ -187,7 +191,7 @@ describe('Excel import routes match the SQL functions', () => {
   it('decides the same way for every role', async () => {
     for (const [role, user] of Object.entries(USERS)) {
       const run = await staged();
-      const p = parity(h, tablesOf(run.hash), '/imports');
+      const p = recorded('api-imports', parity(h, tablesOf(run.hash), '/imports'));
       const input: Record<string, unknown>[] = decisions(run.rows);
       input[2] = { row_id: run.rows[2], decision: 'skip', note: 'כפול', edited: ROWS[2]?.edited };
       const old = await p.old(user, DECIDE, [input]);
@@ -200,7 +204,7 @@ describe('Excel import routes match the SQL functions', () => {
 
   it('refuses an invalid decision or a decided row and changes no row of the request', async () => {
     const run = await staged();
-    const p = parity(h, tablesOf(run.hash), '/imports');
+    const p = recorded('api-imports', parity(h, tablesOf(run.hash), '/imports'));
     const [a = 0, b = 0] = run.rows;
     const edited = { name: 'ספק' };
     const good = { row_id: a, decision: 'new', edited };
@@ -238,7 +242,7 @@ describe('Excel import routes match the SQL functions', () => {
         method: 'POST',
         body: JSON.stringify({ decisions: decisions(run.rows) }),
       });
-      const p = parity(h, tablesOf(run.hash), '/imports');
+      const p = recorded('api-imports', parity(h, tablesOf(run.hash), '/imports'));
       const old = await p.old(user, APPLY, [run.id]);
       const route = await p.route(user, '/excel/apply', { batch: run.id });
       assert.deepEqual(route.answer, old.answer, role);
@@ -256,7 +260,7 @@ describe('Excel import routes match the SQL functions', () => {
         "insert into public.import_batches (script_name) values ('pool_file') returning id",
       )
     ).rows[0]?.id;
-    const p = parity(h, [], '/imports');
+    const p = recorded('api-imports', parity(h, [], '/imports'));
     for (const id of [MISSING, other ?? '']) {
       const old = await p.old(USERS.admin, APPLY, [id]);
       const route = await p.route(USERS.admin, '/excel/apply', { batch: id });

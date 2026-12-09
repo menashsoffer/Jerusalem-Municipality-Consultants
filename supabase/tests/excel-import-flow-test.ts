@@ -1,15 +1,29 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS, VERSION, REGISTRY } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
+// The /imports/excel routes, which replaced stage_excel_import, decide_import_rows and
+// apply_import_batch, called as the user that as() set.
+interface Staged {
+  batch_id: string;
+  duplicate?: boolean;
+  rows: { row_id: number; candidates: unknown[] }[];
+}
+const stage = async (db: PGlite, batch: unknown) =>
+  (await postAsSession(db, { path: '/imports/excel/stage', body: { batch } })) as Staged;
+const decide = (db: PGlite, decisions: unknown[]) =>
+  postAsSession(db, { path: '/imports/excel/decide', body: { decisions } });
+const apply = async (db: PGlite, batch: string) =>
+  (await postAsSession(db, { path: '/imports/excel/apply', body: { batch } })) as Record<
+    string,
+    number
+  >;
+
 async function assertReopened(db: PGlite, batchId: string, rowId: number) {
-  const result = await db.query<{ data: { rows: { row_id: number; candidates: unknown[] }[] } }>(
-    'select public.stage_excel_import($1) as data',
-    [{ batch_id: batchId }],
-  );
-  const first = result.rows[0]?.data.rows[0];
+  const first = (await stage(db, { batch_id: batchId })).rows[0];
   assert.ok(first);
   assert.equal(first.candidates.length, 1);
   assert.equal(first.row_id, rowId);
@@ -55,7 +69,7 @@ describe('Excel import decisions and promotion', () => {
         { rows: valid.rows },
         [],
       ]) {
-        await assert.rejects(db.query('select public.stage_excel_import($1)', [bad]));
+        await assert.rejects(stage(db, bad));
       }
     });
   });
@@ -83,45 +97,37 @@ describe('Excel import decisions and promotion', () => {
     };
     for (const user of [USERS.auditor, USERS.viewer, USERS.pending, USERS.blocked]) {
       await as(db, user, async () => {
-        await assert.rejects(
-          db.query('select public.stage_excel_import($1)', [input]),
-          /authorized/i,
-        );
-        await assert.rejects(db.query('select public.decide_import_rows($1)', [[]]), /authorized/i);
-        await assert.rejects(
-          db.query('select public.apply_import_batch($1)', [VERSION]),
-          /authorized/i,
-        );
+        await assert.rejects(stage(db, input), /authorized/i);
+        await assert.rejects(decide(db, []), /authorized/i);
+        await assert.rejects(apply(db, VERSION), /authorized/i);
         assert.equal(await count(db, 'select 1 from public.import_rows'), 0);
       });
     }
+    // Without a sign-in nothing is staged, decided or applied (excel_import.test.sql had this).
+    await as(db, null, async () => {
+      await assert.rejects(stage(db, input), { code: 'unauthorized' });
+      await assert.rejects(decide(db, []), { code: 'unauthorized' });
+      await assert.rejects(apply(db, VERSION), { code: 'unauthorized' });
+    });
     await as(db, USERS.admin, async () => {
-      const result = await db.query<{
-        data: { batch_id: string; rows: { row_id: number; candidates: unknown[] }[] };
-      }>('select public.stage_excel_import($1) as data', [input]);
-      const data = result.rows[0]?.data;
-      assert.ok(data);
+      const data = await stage(db, input);
       const [first, second, third] = data.rows;
       assert.ok(first && second && third);
       assert.equal(first.candidates.length, 1);
       await assertReopened(db, data.batch_id, first.row_id);
       assert.equal(await count(db, 'select 1 from public.memberships'), 0);
-      const held = await db.query<{ data: { pending: number } }>(
-        'select public.apply_import_batch($1) as data',
-        [data.batch_id],
-      );
-      assert.equal(held.rows[0]?.data.pending, 3);
-      await db.query('select public.decide_import_rows($1)', [
-        [
-          {
-            row_id: first.row_id,
-            decision: 'link',
-            target_supplier_id: SUPPLIER,
-            edited: input.rows[0].edited,
-          },
-          { row_id: second.row_id, decision: 'new', edited: input.rows[1].edited },
-          { row_id: third.row_id, decision: 'new', edited: input.rows[2].edited },
-        ],
+      const linked = 'select 1 from public.import_rows where target_supplier_id is not null';
+      assert.equal(await count(db, linked), 0, 'staging does not link a supplier');
+      assert.equal((await apply(db, data.batch_id)).pending, 3);
+      await decide(db, [
+        {
+          row_id: first.row_id,
+          decision: 'link',
+          target_supplier_id: SUPPLIER,
+          edited: input.rows[0].edited,
+        },
+        { row_id: second.row_id, decision: 'new', edited: input.rows[1].edited },
+        { row_id: third.row_id, decision: 'new', edited: input.rows[2].edited },
       ]);
       assert.equal(
         await count(
@@ -130,11 +136,13 @@ describe('Excel import decisions and promotion', () => {
         ),
         3,
       );
-      const applied = await db.query<{ data: { promoted: number; failed: number } }>(
-        'select public.apply_import_batch($1) as data',
-        [data.batch_id],
+      const applied = await apply(db, data.batch_id);
+      assert.deepEqual([applied.promoted, applied.failed], [2, 1]);
+      const source = await db.query<{ name: string }>(
+        "select raw ->> 'name' as name from public.import_rows where id = $1",
+        [first.row_id],
       );
-      assert.deepEqual([applied.rows[0]?.data.promoted, applied.rows[0]?.data.failed], [2, 1]);
+      assert.equal(source.rows[0]?.name, 'ספק', 'the source row is unchanged after promotion');
       assert.equal(await count(db, 'select 1 from public.memberships'), 2);
       assert.equal(
         await count(db, "select 1 from public.import_rows where error = 'reason:identifier_taken'"),
@@ -166,22 +174,12 @@ describe('Excel import decisions and promotion', () => {
         0,
       );
       await assert.rejects(
-        db.query('select public.decide_import_rows($1)', [
-          [{ row_id: third.row_id, decision: 'new', edited: { name: '@SUM(A1)' } }],
-        ]),
+        decide(db, [{ row_id: third.row_id, decision: 'new', edited: { name: '@SUM(A1)' } }]),
         /reason:import_decision_invalid/,
       );
-      const again = await db.query<{ data: { promoted: number } }>(
-        'select public.apply_import_batch($1) as data',
-        [data.batch_id],
-      );
-      assert.equal(again.rows[0]?.data.promoted, 0);
+      assert.equal((await apply(db, data.batch_id)).promoted, 0);
       assert.equal(await count(db, 'select 1 from public.memberships'), 2);
-      const duplicate = await db.query<{ data: { duplicate: boolean } }>(
-        'select public.stage_excel_import($1) as data',
-        [input],
-      );
-      assert.equal(duplicate.rows[0]?.data.duplicate, true);
+      assert.equal((await stage(db, input)).duplicate, true);
     });
   });
 });
