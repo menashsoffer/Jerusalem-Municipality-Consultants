@@ -1,7 +1,11 @@
 // Parity helpers: an old SQL function runs in a transaction that is rolled back after its
 // answer and the rows are read; the route then runs from the same state (server-layer guide,
 // section 4). Used by the api-*-parity tests of #339.
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
 import type { Harness } from './api-support.ts';
+import { relativeDates } from './golden-support.ts';
 
 const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
 const SQL_CODE = /^[0-9A-Z]{5}$/u;
@@ -66,5 +70,55 @@ export function parity(h: Harness, tables: string[], prefix = '/supplier-account
     return { answer, left: await rows() };
   }
 
+  return { old, route };
+}
+
+const RECORD = process.env.RECORD_GOLDEN === '1';
+// One recording per file, shared by every recorded() of a test file, numbered in call order.
+const books = new Map<string, { saved: Record<string, string>; count: number }>();
+const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
+
+/** An outcome as text that holds on any run: dates as `day+N`, random ids numbered in order. */
+function stable(outcome: Outcome): string {
+  const ids = new Map<string, string>();
+  return relativeDates(JSON.stringify(outcome)).replace(RANDOM_ID, (id) => {
+    if (!ids.has(id)) ids.set(id, `id-${String(ids.size + 1)}`);
+    return ids.get(id) ?? id;
+  });
+}
+
+/**
+ * A parity() for a domain whose old SQL functions are dropped: old() gives back what the
+ * function answered, from golden/<name>.json, recorded while the route and the function
+ * still agreed. Both sides are compared as stable(), so a recording holds on any day and run.
+ * RECORD_GOLDEN=1 runs the function and writes the file; that is only for moving a domain off
+ * its old functions, never to make a failing test pass.
+ */
+export function recorded(name: string, live: ReturnType<typeof parity>) {
+  const file = new URL(`./golden/${name}.json`, import.meta.url);
+  const book = books.get(name) ?? {
+    saved: (RECORD ? {} : JSON.parse(readFileSync(file, 'utf8'))) as Record<string, string>,
+    count: 0,
+  };
+  books.set(name, book);
+  const { saved } = book;
+  async function old(
+    user: string,
+    sql: string,
+    ...rest: [args: unknown[], email?: string]
+  ): Promise<Outcome> {
+    book.count += 1;
+    const key = `${String(book.count)} ${/public\.(\w+)/u.exec(sql)?.[1] ?? sql} ${user}`;
+    if (RECORD) {
+      saved[key] = stable(await live.old(user, sql, ...rest));
+      writeFileSync(file, `${JSON.stringify(saved, null, 2)}\n`);
+    }
+    const answer = saved[key];
+    assert.ok(answer !== undefined, `nothing recorded for ${key}`);
+    return JSON.parse(answer) as Outcome;
+  }
+  async function route(...args: Parameters<typeof live.route>): Promise<Outcome> {
+    return JSON.parse(stable(await live.route(...args))) as Outcome;
+  }
   return { old, route };
 }
