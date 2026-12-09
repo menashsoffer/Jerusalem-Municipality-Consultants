@@ -4,6 +4,7 @@ import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
 
 import { RULE_CASES } from '../../web/src/lib/rules/tests/rule-cases.ts';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { as, asOwnerFor, migratedDatabase } from './pglite.ts';
 
@@ -94,9 +95,11 @@ describe('request and note rules', () => {
   });
 
   it('refuses a review note that says nothing', async () => {
-    await as(db, USERS.admin, async () => {
-      const decide = "select public.decide_profile($1::uuid, 'rejected', $2)";
-      assert.equal(await rejection(db, decide, [USERS.pending, '!!!']), 'invalid:needs_letters');
+    const body = { user: USERS.pending, decision: 'rejected', note: '!!!' };
+    const decided = post(await harnessOn(db), USERS.admin, {
+      path: '/access/profiles/decide',
+      body,
     });
+    await assert.rejects(decided, { message: 'invalid:needs_letters' });
   });
 });

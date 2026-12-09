@@ -1,10 +1,11 @@
 // Row level security on contracts, committee decisions and contract changes, by role, and the
-// successful paths of revoke_role.
+// successful paths of POST /access/grants/revoke (which replaced revoke_role).
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, UNIT_1, UNIT_2, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -90,12 +91,16 @@ describe('contract records by role', () => {
   });
 });
 
-describe('revoke_role', () => {
+describe('revoking a grant', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
   });
+  const revoke = (user: string, grant: string) =>
+    post(api, user, { path: '/access/grants/revoke', body: { grant } });
   after(async () => {
     await db.close();
   });
@@ -113,11 +118,10 @@ describe('revoke_role', () => {
   it('lets a unit manager revoke a viewer in their unit but not another manager', async () => {
     const viewer = await grantOf(USERS.viewer, 'viewer');
     const manager = await grantOf(USERS.manager, 'unit_manager');
-    await as(db, USERS.manager, async () => {
-      await assert.rejects(db.query('select public.revoke_role($1)', [manager]), /not authorized/);
-      await db.query('select public.revoke_role($1)', [viewer]);
-      await assert.rejects(db.query('select public.revoke_role($1)', [viewer]), /not found/);
-    });
+    await assert.rejects(revoke(USERS.manager, manager), /Not authorized/);
+    await revoke(USERS.manager, viewer);
+    // Gone and not permitted answer the same (403), so a caller learns nothing either way.
+    await assert.rejects(revoke(USERS.manager, viewer), { code: '42501' });
     assert.equal(
       await count(
         db,
@@ -132,9 +136,7 @@ describe('revoke_role', () => {
       USERS.auditor,
     ]);
     const second = await grantOf(USERS.auditor, 'admin');
-    await as(db, USERS.admin, async () => {
-      await db.query('select public.revoke_role($1)', [second]);
-    });
+    await revoke(USERS.admin, second);
     await as(db, USERS.viewer, async () => {
       const admin = `select id from public.role_grants where role = 'admin'`;
       assert.equal(await count(db, admin), 0, 'a viewer does not see admin grants');

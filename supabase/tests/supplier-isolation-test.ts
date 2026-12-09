@@ -50,13 +50,10 @@ const REJECT = new Set([
   'portal_accept_invite(uuid)',
   'invite_supplier_account(uuid,text)',
   'decide_supplier_account(uuid,boolean,text)',
-  'cancel_access_change(uuid)',
   'cancel_supplier_change(uuid)',
   'check_supplier_change(jsonb)',
-  'decide_access_change(uuid,boolean,text)',
   'decide_supplier_change(uuid,boolean,text)',
   'error_summary()',
-  'grant_role(uuid,text,uuid)',
   'identifier_lookup_input(uuid)',
   'import_identifier_candidates(jsonb)',
   'import_pool_contacts(jsonb)',
@@ -71,7 +68,6 @@ const REJECT = new Set([
   'record_threshold(numeric,date,text)',
   'record_web_telemetry(jsonb)',
   'request_access_change(text,text,text,uuid,uuid,jsonb)',
-  'revoke_role(uuid)',
   'registry_check_input(uuid)',
   'suggest_supplier_kinds()',
   'decide_kind_suggestion(uuid,boolean)',
@@ -109,7 +105,6 @@ const CALLS: Record<string, [string, Expect]> = {
       assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
     },
   ],
-  'decide_profile(uuid,text,text)': [`'${PEOPLE.owner}', 'active', null`, 'reject'],
   // The supplier side: the caller's own links and own supplier only.
   'portal_me()': [
     '',
