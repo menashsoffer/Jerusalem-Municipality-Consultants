@@ -2,19 +2,19 @@
   "1 registry_reviews 10000000-0000-0000-0000-00000000000a": {
     "answer": [
       {
-        "name": "מאגר",
-        "unit": "אגף 1",
         "counts": {
           "expired": 0,
+          "needs_review": 1,
           "rejected": 0,
-          "verified": 0,
-          "needs_review": 1
+          "verified": 0
         },
         "document": null,
-        "valid_from": "day-342",
-        "version_id": "30000000-0000-0000-0000-000000000002",
+        "name": "מאגר",
         "registry_id": "30000000-0000-0000-0000-000000000001",
-        "valid_until": null
+        "unit": "אגף 1",
+        "valid_from": "day-342",
+        "valid_until": null,
+        "version_id": "30000000-0000-0000-0000-000000000002"
       }
     ],
     "left": [["{\"valid_until\":null}"]]
@@ -22,19 +22,19 @@
   "2 registry_reviews 10000000-0000-0000-0000-00000000000b": {
     "answer": [
       {
-        "name": "מאגר",
-        "unit": "אגף 1",
         "counts": {
           "expired": 0,
+          "needs_review": 1,
           "rejected": 0,
-          "verified": 0,
-          "needs_review": 1
+          "verified": 0
         },
         "document": null,
-        "valid_from": "day-342",
-        "version_id": "30000000-0000-0000-0000-000000000002",
+        "name": "מאגר",
         "registry_id": "30000000-0000-0000-0000-000000000001",
-        "valid_until": null
+        "unit": "אגף 1",
+        "valid_from": "day-342",
+        "valid_until": null,
+        "version_id": "30000000-0000-0000-0000-000000000002"
       }
     ],
     "left": [["{\"valid_until\":null}"]]
@@ -65,49 +65,49 @@
   },
   "9 registry_review 10000000-0000-0000-0000-00000000000a": {
     "answer": {
-      "name": "מאגר",
+      "document": null,
       "members": [
         {
-          "id": "id-1",
-          "note": null,
           "field": null,
-          "supplier": "ספק",
-          "source_page": 3,
-          "supplier_id": "40000000-0000-0000-0000-000000000001",
-          "review_status": "needs_review",
+          "id": "id-1",
+          "name_as_published": "ספק בע\"מ",
+          "note": null,
           "registered_until": null,
-          "name_as_published": "ספק בע\"מ"
+          "review_status": "needs_review",
+          "source_page": 3,
+          "supplier": "ספק",
+          "supplier_id": "40000000-0000-0000-0000-000000000001"
         }
       ],
-      "document": null,
-      "valid_from": "day-342",
-      "version_id": "30000000-0000-0000-0000-000000000002",
+      "name": "מאגר",
       "registry_id": "30000000-0000-0000-0000-000000000001",
-      "valid_until": null
+      "valid_from": "day-342",
+      "valid_until": null,
+      "version_id": "30000000-0000-0000-0000-000000000002"
     },
     "left": [["{\"valid_until\":null}"]]
   },
   "10 registry_review 10000000-0000-0000-0000-00000000000b": {
     "answer": {
-      "name": "מאגר",
+      "document": null,
       "members": [
         {
-          "id": "id-1",
-          "note": null,
           "field": null,
-          "supplier": "ספק",
-          "source_page": 3,
-          "supplier_id": "40000000-0000-0000-0000-000000000001",
-          "review_status": "needs_review",
+          "id": "id-1",
+          "name_as_published": "ספק בע\"מ",
+          "note": null,
           "registered_until": null,
-          "name_as_published": "ספק בע\"מ"
+          "review_status": "needs_review",
+          "source_page": 3,
+          "supplier": "ספק",
+          "supplier_id": "40000000-0000-0000-0000-000000000001"
         }
       ],
-      "document": null,
-      "valid_from": "day-342",
-      "version_id": "30000000-0000-0000-0000-000000000002",
+      "name": "מאגר",
       "registry_id": "30000000-0000-0000-0000-000000000001",
-      "valid_until": null
+      "valid_from": "day-342",
+      "valid_until": null,
+      "version_id": "30000000-0000-0000-0000-000000000002"
     },
     "left": [["{\"valid_until\":null}"]]
   },

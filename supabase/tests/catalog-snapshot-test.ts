@@ -72,27 +72,28 @@ describe('catalog RPCs preserve RLS and invalidate cached snapshots', () => {
   it('denies anonymous calls and direct reads under both policies', async () => {
     await as(db, null, async () => {
       for (const sql of [
-        `select public.supplier_detail('${SUPPLIER}')`,
         'select private.editable_version_ids()',
         'select * from public.memberships',
       ])
         await assert.rejects(db.query(sql), /permission denied/);
     });
-    const call = { path: '/catalog/snapshot', body: {} };
-    await assert.rejects(post(await harnessOn(db), null, call), { code: 'unauthorized' });
+    const api = await harnessOn(db);
+    for (const call of [
+      { path: '/catalog/snapshot', body: {} },
+      { path: '/suppliers/detail', body: { supplier: SUPPLIER } },
+    ])
+      await assert.rejects(post(api, null, call), { code: 'unauthorized' });
   });
 
   it('uses invoker functions except for the private editable-version helper', async () => {
     const result = await db.query<{ proname: string; prosecdef: boolean }>(`
       select proname, prosecdef from pg_proc
-      where proname in ('supplier_detail', 'editable_version_ids',
-        'bump_catalog_version') order by proname`);
+      where proname in ('editable_version_ids', 'bump_catalog_version') order by proname`);
     assert.deepEqual(
       result.rows.map((row) => [row.proname, row.prosecdef]),
       [
         ['bump_catalog_version', false],
         ['editable_version_ids', true],
-        ['supplier_detail', false],
       ],
     );
   });
@@ -162,7 +163,8 @@ describe('catalog RPCs preserve RLS and invalidate cached snapshots', () => {
       const before = await snapshot(db, USERS.admin);
       // An admin's checked rename is saved at once.
       const change = { supplier_id: SUPPLIER, kind: 'rename', value: 'שם חדש', reason: 'תיקון' };
-      await db.query('select public.submit_supplier_change($1::jsonb)', [JSON.stringify(change)]);
+      const call = { path: '/suppliers/submit-change', body: { change } };
+      await post(await harnessOn(db), USERS.admin, call);
       const changed = await snapshot(db, USERS.admin);
       assert.notEqual(changed.version, before.version);
       await db.exec('update private.catalog_version set counter = 1');
@@ -181,21 +183,18 @@ describe('catalog RPCs preserve RLS and invalidate cached snapshots', () => {
       delete from public.supplier_names where name = 'שם שנמחק'`);
     for (const [role, user] of Object.entries(USERS)) {
       await as(db, user, async () => {
-        const detail = (
-          await db.query<{ value: { identifiers: unknown[]; audit: unknown } }>(
-            'select public.supplier_detail($1) as value',
-            [SUPPLIER],
-          )
-        ).rows[0]?.value;
-        const direct = await db.query<{ row: unknown }>(
-          `select to_jsonb(i) as row from public.supplier_identifiers i
-          where supplier_id = $1 order by id`,
+        const call = { path: '/suppliers/detail', body: { supplier: SUPPLIER } };
+        const detail = (await post(await harnessOn(db), user, call)) as {
+          identifiers: { id: string; value: string }[];
+          audit: unknown;
+        };
+        const direct = await db.query<{ id: string; value: string }>(
+          'select id, value from public.supplier_identifiers where supplier_id = $1 order by id',
           [SUPPLIER],
         );
-        assert.ok(detail);
         assert.deepEqual(
-          detail.identifiers,
-          direct.rows.map((entry) => entry.row),
+          detail.identifiers.map(({ id, value }) => ({ id, value })),
+          direct.rows,
         );
         if (role === 'admin') {
           assert.ok(Array.isArray(detail.audit));

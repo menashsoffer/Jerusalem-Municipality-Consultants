@@ -6,6 +6,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn, post } from '../functions/tests/api-support.ts';
 import { SUPPLIER, UNIT_1, USERS, VERSION } from './access-fixture.ts';
 import { PEOPLE, REQUEST, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -49,8 +50,6 @@ const REJECT = new Set([
   'invite_supplier_account(uuid,text)',
   'decide_supplier_account(uuid,boolean,text)',
   'cancel_supplier_change(uuid)',
-  'check_supplier_change(jsonb)',
-  'decide_supplier_change(uuid,boolean,text)',
   'error_summary()',
   'identifier_lookup_input(uuid)',
   'import_identifier_candidates(jsonb)',
@@ -70,7 +69,6 @@ const REJECT = new Set([
   'suggest_supplier_kinds()',
   'decide_kind_suggestion(uuid,boolean)',
   'route_check_preview_input(jsonb,date)',
-  'set_supplier_status(uuid,jsonb)',
   'submit_supplier_change(jsonb)',
   // A linked supplier may propose or record a file; null input fails on its shape first.
   'portal_propose_change(jsonb)',
@@ -147,17 +145,56 @@ const CALLS: Record<string, [string, Expect]> = {
     'reject',
   ],
   'route_check_input(uuid,date)': [`'${REQUEST}', null`, 'reject'],
-  'save_supplier_membership(jsonb)': [
-    json({ supplier_id: SUPPLIER, registry_version_id: VERSION }),
+};
+
+// The api routes that replaced staff functions (#299): a refusal, or nothing for a supplier.
+const ANY = '00000000-0000-4000-8000-000000000001';
+const ROUTES: [string, unknown, Expect][] = [
+  ['GET /overview/home', null, 'reject'],
+  [
+    'GET /overview/admin',
+    null,
+    (v) => {
+      assert.deepEqual(v, {});
+    },
+  ],
+  ['GET /admin-queues/addresses', null, 'reject'],
+  ['GET /admin-queues/load-control', null, 'reject'],
+  ['GET /admin-queues/error-cases', null, 'reject'],
+  ['GET /registries/reviews', null, 'reject'],
+  ['/registries/review', { version: VERSION }, 'reject'],
+  ['/overview/search', { query: 'ספק' }, 'reject'],
+  [
+    '/catalog/snapshot',
+    {},
+    (v) => {
+      assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
+    },
+  ],
+  ['/admin-queues/identifier-candidates/decide', { candidate: ANY, accept: true }, 'reject'],
+  [
+    '/admin-queues/threshold-proposals/decide',
+    { proposal: ANY, approve: true, note: null },
     'reject',
   ],
-  'supplier_detail(uuid)': [
-    `'${SUPPLIER}'`,
+  ['/access/profiles/decide', { user: PEOPLE.owner, decision: 'active', note: null }, 'reject'],
+  ['/access/grants/revoke', { grant: ANY }, 'reject'],
+  ['/suppliers/status', { supplier: SUPPLIER, active: true }, 'reject'],
+  [
+    '/suppliers/check-change',
+    { change: { supplier_id: SUPPLIER, kind: 'rename', value: 'x' } },
+    'reject',
+  ],
+  ['/suppliers/decide-change', { request: ANY, approve: true, note: null }, 'reject'],
+  [
+    '/suppliers/detail',
+    { supplier: SUPPLIER },
     (v) => {
       assert.deepEqual(v, { audit: null, contacts: [], identifiers: [] });
     },
   ],
-};
+  ['/suppliers/save-membership', { supplier_id: SUPPLIER, registry_version_id: VERSION }, 'reject'],
+];
 
 const RELATIONS = `select c.relname as name from pg_class c
   where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'v', 'm', 'p')
@@ -217,6 +254,17 @@ describe('a supplier account and the staff side', () => {
         else expect((await call).rows[0]?.v);
       }
     });
+  });
+
+  it('gets a refusal or nothing from the staff routes', async () => {
+    const api = await harnessOn(db);
+    for (const [route, body, expect] of ROUTES) {
+      const path = route.replace(/^GET /u, '');
+      const call =
+        path === route ? post(api, PEOPLE.owner, { path, body }) : get(api, PEOPLE.owner, path);
+      if (expect === 'reject') await assert.rejects(call, Error, route);
+      else expect(await call);
+    }
   });
 
   it('still lets staff use what the supplier is refused', async () => {

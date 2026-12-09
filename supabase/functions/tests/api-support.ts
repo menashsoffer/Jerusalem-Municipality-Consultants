@@ -138,6 +138,17 @@ export async function post(h: Harness, user: string | null, call: RouteCall) {
   return answerOf(await h.request(call.path, token, init));
 }
 
+/**
+ * Posts as the user that as() (supabase/tests/pglite.ts) set on this connection, or with no
+ * token when none is, so a SQL test's `as(db, user, ...)` blocks keep their meaning.
+ */
+export async function postAsSession(pg: PGlite, call: RouteCall) {
+  const { rows } = await pg.query<{ sub: string | null }>(
+    "select nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub' as sub",
+  );
+  return post(await harnessOn(pg), rows[0]?.sub ?? null, call);
+}
+
 /** A GET route as `user`, answered like post(). */
 export async function get(h: Harness, user: string | null, path: string) {
   return answerOf(await h.request(path, user === null ? undefined : await h.token(user)));

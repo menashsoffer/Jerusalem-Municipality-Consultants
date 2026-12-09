@@ -10,7 +10,6 @@ import { MemoryStorage } from './memory-storage.ts';
 import type { Access, Role } from './access.ts';
 import { DataError } from './client.ts';
 import { tagRequest } from '../lib/telemetry.ts';
-import type { SupplierChange } from './supplier-changes.ts';
 import type { RegistryRpc } from './registry-rpc.ts';
 
 interface AdminRpc extends RegistryRpc {
@@ -22,10 +21,6 @@ interface AdminRpc extends RegistryRpc {
   };
   decide_kind_suggestion: { target: string; accept: boolean };
   suggest_supplier_kinds: Record<string, never>;
-  set_supplier_status: {
-    target: string;
-    change: { active: boolean; reason?: string; source?: string; changedOn?: string };
-  };
   error_summary: Record<string, never>;
   usage_summary: { from_day: string; to_day: string; only_role: string | null };
   request_access_change: {
@@ -49,9 +44,6 @@ interface AdminRpc extends RegistryRpc {
     note: string | null;
     corrected_until: string | null;
   };
-  check_supplier_change: { change: SupplierChange };
-  submit_supplier_change: { change: SupplierChange };
-  decide_supplier_change: { request_id: string; approve: boolean; note: string | null };
   cancel_supplier_change: { request_id: string };
   // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
 }
@@ -61,13 +53,9 @@ declare module '../database.types.ts' {
     approve_profile: { Args: AdminRpc['approve_profile']; Returns: null };
     decide_kind_suggestion: { Args: AdminRpc['decide_kind_suggestion']; Returns: string };
     suggest_supplier_kinds: { Args: AdminRpc['suggest_supplier_kinds']; Returns: unknown };
-    set_supplier_status: { Args: AdminRpc['set_supplier_status']; Returns: null };
     error_summary: { Args: AdminRpc['error_summary']; Returns: unknown };
     usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
     request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
-    check_supplier_change: { Args: AdminRpc['check_supplier_change']; Returns: unknown };
-    submit_supplier_change: { Args: AdminRpc['submit_supplier_change']; Returns: unknown };
-    decide_supplier_change: { Args: AdminRpc['decide_supplier_change']; Returns: null };
     cancel_supplier_change: { Args: AdminRpc['cancel_supplier_change']; Returns: null };
     supplier_link_queue: { Args: AdminRpc['supplier_link_queue']; Returns: unknown };
     invite_supplier_account: { Args: AdminRpc['invite_supplier_account']; Returns: string };

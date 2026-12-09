@@ -129,7 +129,7 @@ describe('supplier change checks', () => {
   it('lets only editors check, and only active suppliers', async () => {
     const input = { supplier_id: SUPPLIER, kind: 'rename' as const, value: 'ספק חדש' };
     assert.match(await as(db, USERS.viewer, () => failure(checkChange(db, input))), /^42501/);
-    assert.match(await as(db, null, () => failure(checkChange(db, input))), /^42501/);
+    assert.match(await as(db, null, () => failure(checkChange(db, input))), /^unauthorized/);
     assert.match(
       await failure(check({ ...input, supplier_id: RETIRED })),
       /reason:supplier_inactive/,
@@ -137,6 +137,6 @@ describe('supplier change checks', () => {
     const absent = { ...input, supplier_id: '41000000-0000-0000-0000-0000000000ff' };
     assert.match(await failure(check(absent)), /reason:supplier_unavailable/);
     const extra = { ...input, note: 'x' } as unknown as typeof input;
-    assert.match(await failure(check(extra)), /^22023/);
+    assert.match(await failure(check(extra)), /invalid:input/);
   });
 });

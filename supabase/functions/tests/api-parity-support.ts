@@ -73,7 +73,7 @@ export function parity(h: Harness, tables: string[], prefix = '/supplier-account
 }
 
 /** Rows left behind, as a hash once they are too many to keep in a recording file. */
-function compact(outcome: Outcome): Outcome {
+export function compact(outcome: Outcome): Outcome {
   const rows = JSON.stringify(stable(outcome.left));
   if (rows.length <= 2000) return outcome;
   return { ...outcome, left: [[`sha256:${createHash('sha256').update(rows).digest('hex')}`]] };

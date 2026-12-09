@@ -1,23 +1,23 @@
 {
   "1 addresses_to_check 10000000-0000-0000-0000-00000000000a": {
     "answer": {
+      "counts": {
+        "approximate": 0,
+        "found": 0,
+        "not_found": 1,
+        "waiting": 0
+      },
       "items": [
         {
-          "value": "רחוב לא קיים 1, ירושלים",
-          "result": "not_found",
-          "map_label": null,
           "checked_at": "day+0",
           "contact_id": "42000000-0000-0000-0000-0000000000e1",
+          "map_label": null,
+          "result": "not_found",
           "supplier_id": "40000000-0000-0000-0000-000000000001",
-          "supplier_name": "ספק"
+          "supplier_name": "ספק",
+          "value": "רחוב לא קיים 1, ירושלים"
         }
-      ],
-      "counts": {
-        "found": 0,
-        "waiting": 0,
-        "not_found": 1,
-        "approximate": 0
-      }
+      ]
     },
     "left": []
   },
@@ -51,43 +51,43 @@
   },
   "9 load_control 10000000-0000-0000-0000-00000000000a": {
     "answer": {
-      "jobs": [
-        {
-          "job": "threshold_proposals",
-          "status": "ok",
-          "started_at": "day+0",
-          "finished_at": "day+0"
-        },
-        {
-          "job": "address_checks",
-          "status": "failed",
-          "started_at": "day+0",
-          "finished_at": "day+0"
-        }
-      ],
-      "venues": 0,
       "batches": [
         {
-          "status": "loaded",
-          "pending": 0,
-          "row_count": 12,
           "created_at": "day+0",
           "duplicates": 0,
-          "script_name": "load_registry.py"
+          "pending": 0,
+          "row_count": 12,
+          "script_name": "load_registry.py",
+          "status": "loaded"
         }
       ],
       "candidates": {},
+      "identifiers_pending": 2,
+      "jobs": [
+        {
+          "finished_at": "day+0",
+          "job": "threshold_proposals",
+          "started_at": "day+0",
+          "status": "ok"
+        },
+        {
+          "finished_at": "day+0",
+          "job": "address_checks",
+          "started_at": "day+0",
+          "status": "failed"
+        }
+      ],
       "registries": [
         {
-          "name": "מאגר",
-          "status": "active",
-          "verified": 0,
           "memberships": 0,
-          "needs_review": 0
+          "name": "מאגר",
+          "needs_review": 0,
+          "status": "active",
+          "verified": 0
         }
       ],
       "same_names": 0,
-      "identifiers_pending": 2
+      "venues": 0
     },
     "left": []
   },
@@ -117,72 +117,72 @@
   },
   "16 load_control 10000000-0000-0000-0000-000000000011": {
     "answer": {
-      "jobs": [
-        {
-          "job": "threshold_proposals",
-          "status": "ok",
-          "started_at": "day+0",
-          "finished_at": "day+0"
-        },
-        {
-          "job": "address_checks",
-          "status": "failed",
-          "started_at": "day+0",
-          "finished_at": "day+0"
-        }
-      ],
-      "venues": 0,
       "batches": [
         {
-          "status": "loaded",
-          "pending": 0,
-          "row_count": 12,
           "created_at": "day+0",
           "duplicates": 0,
-          "script_name": "load_registry.py"
+          "pending": 0,
+          "row_count": 12,
+          "script_name": "load_registry.py",
+          "status": "loaded"
         }
       ],
       "candidates": {},
+      "identifiers_pending": 2,
+      "jobs": [
+        {
+          "finished_at": "day+0",
+          "job": "threshold_proposals",
+          "started_at": "day+0",
+          "status": "ok"
+        },
+        {
+          "finished_at": "day+0",
+          "job": "address_checks",
+          "started_at": "day+0",
+          "status": "failed"
+        }
+      ],
       "registries": [
         {
-          "name": "מאגר",
-          "status": "active",
-          "verified": 0,
           "memberships": 0,
-          "needs_review": 0
+          "name": "מאגר",
+          "needs_review": 0,
+          "status": "active",
+          "verified": 0
         }
       ],
       "same_names": 0,
-      "identifiers_pending": 2
+      "venues": 0
     },
     "left": []
   },
   "17 error_cases 10000000-0000-0000-0000-00000000000a": {
     "answer": [
       {
+        "boundary": "root",
+        "cause": "unknown",
+        "created_at": "day-1",
+        "device": null,
+        "error_code": "unexpected",
         "id": 1,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "root",
-        "created_at": "day-1",
-        "error_code": "unexpected",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-3",
+        "device": null,
+        "error_code": "http_403",
         "id": 2,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-3",
-        "error_code": "http_403",
+        "role": null,
+        "screen": "other",
         "site_version": null
       }
     ],
@@ -251,55 +251,55 @@
   "33 error_cases 10000000-0000-0000-0000-00000000000a": {
     "answer": [
       {
+        "boundary": "root",
+        "cause": "unknown",
+        "created_at": "day-1",
+        "device": null,
+        "error_code": "unexpected",
         "id": 1,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "root",
-        "created_at": "day-1",
-        "error_code": "unexpected",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-3",
+        "device": null,
+        "error_code": "http_403",
         "id": 2,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-3",
-        "error_code": "http_403",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-30",
+        "device": null,
+        "error_code": "http_5xx",
         "id": 3,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-30",
-        "error_code": "http_5xx",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-400",
+        "device": null,
+        "error_code": "http_404",
         "id": 4,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-400",
-        "error_code": "http_404",
+        "role": null,
+        "screen": "other",
         "site_version": null
       }
     ],
@@ -336,55 +336,55 @@
   "41 error_cases 10000000-0000-0000-0000-00000000000a": {
     "answer": [
       {
+        "boundary": "root",
+        "cause": "unknown",
+        "created_at": "day-1",
+        "device": null,
+        "error_code": "unexpected",
         "id": 1,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "root",
-        "created_at": "day-1",
-        "error_code": "unexpected",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-3",
+        "device": null,
+        "error_code": "http_403",
         "id": 2,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-3",
-        "error_code": "http_403",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-30",
+        "device": null,
+        "error_code": "http_5xx",
         "id": 3,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-30",
-        "error_code": "http_5xx",
+        "role": null,
+        "screen": "other",
         "site_version": null
       },
       {
+        "boundary": "route",
+        "cause": "unknown",
+        "created_at": "day-400",
+        "device": null,
+        "error_code": "http_404",
         "id": 4,
         "kind": "system",
-        "role": null,
-        "cause": "unknown",
-        "device": null,
-        "screen": "other",
         "request": null,
-        "boundary": "route",
-        "created_at": "day-400",
-        "error_code": "http_404",
+        "role": null,
+        "screen": "other",
         "site_version": null
       }
     ],

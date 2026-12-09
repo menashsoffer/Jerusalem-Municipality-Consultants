@@ -1,0 +1,468 @@
+{
+  "admin: inactive with reason": [
+    "ok",
+    {
+      "changed_on": "day+0",
+      "status": "inactive",
+      "status_reason": "סגר את העסק",
+      "status_source": null
+    }
+  ],
+  "admin: inactive with source": [
+    "ok",
+    {
+      "changed_on": "day+0",
+      "status": "inactive",
+      "status_reason": "פשט רגל",
+      "status_source": "רשם"
+    }
+  ],
+  "admin: inactive without reason": [
+    "invalid:required",
+    {
+      "changed_on": "day+0",
+      "status": "inactive",
+      "status_reason": "פשט רגל",
+      "status_source": "רשם"
+    }
+  ],
+  "admin: inactive without date": [
+    "invalid:required",
+    {
+      "changed_on": "day+0",
+      "status": "inactive",
+      "status_reason": "פשט רגל",
+      "status_source": "רשם"
+    }
+  ],
+  "admin: inactive in the future": [
+    "invalid:date_range",
+    {
+      "changed_on": "day+0",
+      "status": "inactive",
+      "status_reason": "פשט רגל",
+      "status_source": "רשם"
+    }
+  ],
+  "admin: active again": [
+    "ok",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "manager: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "editor: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "viewer: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "otherViewer: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "pending: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "blocked: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: inactive with reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: inactive with source": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: inactive without reason": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: inactive without date": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: inactive in the future": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "auditor: active again": [
+    "42501",
+    {
+      "changed_on": null,
+      "status": "active",
+      "status_reason": null,
+      "status_source": null
+    }
+  ],
+  "merged": "reason:supplier_unavailable",
+  "missing": "reason:supplier_unavailable",
+  "admin, owner self, pending": ["ok", "cancelled"],
+  "admin, owner self, approved": ["reason:already_decided", "approved"],
+  "admin, owner admin, pending": ["ok", "cancelled"],
+  "admin, owner admin, approved": ["reason:already_decided", "approved"],
+  "manager, owner self, pending": ["ok", "cancelled"],
+  "manager, owner self, approved": ["reason:already_decided", "approved"],
+  "manager, owner admin, pending": ["reason:already_decided", "pending"],
+  "manager, owner admin, approved": ["reason:already_decided", "approved"],
+  "editor, owner self, pending": ["ok", "cancelled"],
+  "editor, owner self, approved": ["reason:already_decided", "approved"],
+  "editor, owner admin, pending": ["reason:already_decided", "pending"],
+  "editor, owner admin, approved": ["reason:already_decided", "approved"],
+  "viewer, owner self, pending": ["ok", "cancelled"],
+  "viewer, owner self, approved": ["reason:already_decided", "approved"],
+  "viewer, owner admin, pending": ["reason:already_decided", "pending"],
+  "viewer, owner admin, approved": ["reason:already_decided", "approved"],
+  "otherViewer, owner self, pending": ["ok", "cancelled"],
+  "otherViewer, owner self, approved": ["reason:already_decided", "approved"],
+  "otherViewer, owner admin, pending": ["reason:already_decided", "pending"],
+  "otherViewer, owner admin, approved": ["reason:already_decided", "approved"],
+  "pending, owner self, pending": ["ok", "cancelled"],
+  "pending, owner self, approved": ["reason:already_decided", "approved"],
+  "pending, owner admin, pending": ["reason:already_decided", "pending"],
+  "pending, owner admin, approved": ["reason:already_decided", "approved"],
+  "blocked, owner self, pending": ["ok", "cancelled"],
+  "blocked, owner self, approved": ["reason:already_decided", "approved"],
+  "blocked, owner admin, pending": ["reason:already_decided", "pending"],
+  "blocked, owner admin, approved": ["reason:already_decided", "approved"],
+  "auditor, owner self, pending": ["ok", "cancelled"],
+  "auditor, owner self, approved": ["reason:already_decided", "approved"],
+  "auditor, owner admin, pending": ["reason:already_decided", "pending"],
+  "auditor, owner admin, approved": ["reason:already_decided", "approved"]
+}

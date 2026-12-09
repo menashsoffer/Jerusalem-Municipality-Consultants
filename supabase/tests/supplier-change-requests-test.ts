@@ -70,7 +70,8 @@ describe('supplier change requests', () => {
     assert.equal((await supplier(db, TRADER))?.display_name, 'דנה כהן ייעוץ');
     const approve = (user: string) =>
       as(db, user, () => failure(decideChange(db, saved.request_id, { approve: true })));
-    assert.match(await approve(USERS.manager), /^42501 Not authorized/);
+    // A rename a manager may not decide is not found for them (api-supplier-changes-recorded-test).
+    assert.match(await approve(USERS.manager), /reason:already_decided/);
     assert.match(await approve(USERS.editor), /^42501/);
     assert.equal(await approve(USERS.admin), 'no error');
     assert.equal((await supplier(db, TRADER))?.display_name, 'דנה כהן יעוץ');

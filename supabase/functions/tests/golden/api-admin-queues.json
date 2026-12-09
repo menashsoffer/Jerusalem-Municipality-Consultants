@@ -2,257 +2,257 @@
   "admin, accept true": [
     "ok",
     {
-      "status": "accepted",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
-      "decided": true,
-      "has_identifier": true,
-      "scheme": "company",
-      "source": "companies_registrar",
-      "review_status": "needs_review",
+      "checked_at_kept": true,
       "created_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "has_identifier": true,
       "registrar_name": "חברה בע\"מ",
       "registrar_status": "פעילה",
-      "checked_at_kept": true
+      "review_status": "needs_review",
+      "scheme": "company",
+      "source": "companies_registrar",
+      "status": "accepted"
     }
   ],
   "admin, accept false": [
     "ok",
     {
-      "status": "dismissed",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
-      "decided": true,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "dismissed"
     }
   ],
   "manager, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "manager, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "editor, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "editor, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "viewer, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "viewer, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "otherViewer, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "otherViewer, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "pending, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "pending, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "blocked, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "blocked, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "auditor, accept true": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "auditor, accept false": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
-      "decided": false,
-      "has_identifier": false,
-      "scheme": null,
-      "source": null,
-      "review_status": null,
+      "checked_at_kept": null,
       "created_by": null,
+      "decided": false,
+      "decided_by": null,
+      "has_identifier": false,
       "registrar_name": null,
       "registrar_status": null,
-      "checked_at_kept": null
+      "review_status": null,
+      "scheme": null,
+      "source": null,
+      "status": "pending"
     }
   ],
   "candidate missing": "reason:already_decided",
@@ -261,625 +261,625 @@
   "admin: approve": [
     "ok",
     {
-      "status": "approved",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "created_by": "10000000-0000-0000-0000-00000000000a",
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": null,
       "has_threshold": true,
       "is_official": false,
-      "created_by": "10000000-0000-0000-0000-00000000000a",
-      "month_end": true
+      "month_end": true,
+      "status": "approved"
     }
   ],
   "admin: approve with a note": [
     "ok",
     {
-      "status": "approved",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "created_by": "10000000-0000-0000-0000-00000000000a",
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": "אושר בתנאי",
       "has_threshold": true,
       "is_official": false,
-      "created_by": "10000000-0000-0000-0000-00000000000a",
-      "month_end": true
+      "month_end": true,
+      "status": "approved"
     }
   ],
   "admin: approve with a bad note": [
     "invalid:too_short",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "admin: reject without a note": [
     "invalid:required",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "admin: reject with a bad note": [
     "invalid:too_short",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "admin: reject with a note": [
     "ok",
     {
-      "status": "rejected",
-      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "created_by": null,
       "decided": true,
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
       "decision_note": "סיבה טובה",
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "rejected"
     }
   ],
   "manager: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "manager: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "manager: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "manager: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "manager: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "manager: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "editor: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "viewer: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "otherViewer: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "pending: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "blocked: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: approve": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: approve with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: approve with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: reject without a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: reject with a bad note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "auditor: reject with a note": [
     "42501",
     {
-      "status": "pending",
-      "decided_by": null,
+      "created_by": null,
       "decided": false,
+      "decided_by": null,
       "decision_note": null,
       "has_threshold": false,
       "is_official": null,
-      "created_by": null,
-      "month_end": null
+      "month_end": null,
+      "status": "pending"
     }
   ],
   "proposal missing": "reason:already_decided",

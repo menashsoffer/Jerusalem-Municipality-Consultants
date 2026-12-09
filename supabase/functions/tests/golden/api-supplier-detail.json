@@ -1,0 +1,2592 @@
+{
+  "admin: 40000000-0000-0000-0000-000000000001": {
+    "audit": [
+      {
+        "changes": {
+          "checked_at": {
+            "new": "day+0",
+            "old": null
+          },
+          "registrar_status": {
+            "new": "active",
+            "old": null
+          },
+          "registry_details": {
+            "new": {
+              "a": 1
+            },
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 167,
+        "operation": "UPDATE",
+        "row_id": "id-1",
+        "table_name": "supplier_identifiers"
+      },
+      {
+        "changes": {
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "dates_source": {
+            "new": "unknown",
+            "old": null
+          },
+          "engagement_started_on": {
+            "new": null,
+            "old": null
+          },
+          "id": {
+            "new": "id-2",
+            "old": null
+          },
+          "import_row_id": {
+            "new": null,
+            "old": null
+          },
+          "name_as_published": {
+            "new": null,
+            "old": null
+          },
+          "note": {
+            "new": null,
+            "old": null
+          },
+          "registered_from": {
+            "new": null,
+            "old": null
+          },
+          "registered_until": {
+            "new": null,
+            "old": null
+          },
+          "registry_field_id": {
+            "new": "31000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "registry_version_id": {
+            "new": "30000000-0000-0000-0000-000000000002",
+            "old": null
+          },
+          "review_status": {
+            "new": "needs_review",
+            "old": null
+          },
+          "source_page": {
+            "new": null,
+            "old": null
+          },
+          "supplier_id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "verified_at": {
+            "new": null,
+            "old": null
+          },
+          "verified_by": {
+            "new": null,
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 166,
+        "operation": "INSERT",
+        "row_id": "id-2",
+        "table_name": "memberships"
+      },
+      {
+        "changes": {
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "id": {
+            "new": "id-3",
+            "old": null
+          },
+          "is_primary": {
+            "new": false,
+            "old": null
+          },
+          "is_valid": {
+            "new": true,
+            "old": null
+          },
+          "kind": {
+            "new": "phone",
+            "old": null
+          },
+          "normalized_value": {
+            "new": "020000000",
+            "old": null
+          },
+          "source_document_id": {
+            "new": null,
+            "old": null
+          },
+          "status": {
+            "new": "outdated",
+            "old": null
+          },
+          "supplier_id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "value": {
+            "new": "02-0000000",
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 165,
+        "operation": "INSERT",
+        "row_id": "id-3",
+        "table_name": "supplier_contacts"
+      },
+      {
+        "changes": {
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "id": {
+            "new": "42000000-0000-0000-0000-0000000000d1",
+            "old": null
+          },
+          "is_primary": {
+            "new": false,
+            "old": null
+          },
+          "is_valid": {
+            "new": true,
+            "old": null
+          },
+          "kind": {
+            "new": "address",
+            "old": null
+          },
+          "normalized_value": {
+            "new": "יפו 1, ירושלים",
+            "old": null
+          },
+          "source_document_id": {
+            "new": null,
+            "old": null
+          },
+          "status": {
+            "new": "current",
+            "old": null
+          },
+          "supplier_id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "value": {
+            "new": "יפו 1, ירושלים",
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 164,
+        "operation": "INSERT",
+        "row_id": "42000000-0000-0000-0000-0000000000d1",
+        "table_name": "supplier_contacts"
+      },
+      {
+        "changes": {
+          "checked_at": {
+            "new": null,
+            "old": null
+          },
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "id": {
+            "new": "id-4",
+            "old": null
+          },
+          "registrar_name": {
+            "new": null,
+            "old": null
+          },
+          "registrar_status": {
+            "new": null,
+            "old": null
+          },
+          "registry_details": {
+            "new": null,
+            "old": null
+          },
+          "review_status": {
+            "new": "needs_review",
+            "old": null
+          },
+          "scheme": {
+            "new": "personal_id",
+            "old": null
+          },
+          "source": {
+            "new": "manual",
+            "old": null
+          },
+          "supplier_id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "value": "[hidden]",
+          "verified_at": {
+            "new": null,
+            "old": null
+          },
+          "verified_by": {
+            "new": null,
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 156,
+        "operation": "INSERT",
+        "row_id": "id-4",
+        "table_name": "supplier_identifiers"
+      },
+      {
+        "changes": {
+          "checked_at": {
+            "new": null,
+            "old": null
+          },
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "id": {
+            "new": "id-1",
+            "old": null
+          },
+          "registrar_name": {
+            "new": null,
+            "old": null
+          },
+          "registrar_status": {
+            "new": null,
+            "old": null
+          },
+          "registry_details": {
+            "new": null,
+            "old": null
+          },
+          "review_status": {
+            "new": "needs_review",
+            "old": null
+          },
+          "scheme": {
+            "new": "company",
+            "old": null
+          },
+          "source": {
+            "new": "manual",
+            "old": null
+          },
+          "supplier_id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "value": "[hidden]",
+          "verified_at": {
+            "new": null,
+            "old": null
+          },
+          "verified_by": {
+            "new": null,
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 155,
+        "operation": "INSERT",
+        "row_id": "id-1",
+        "table_name": "supplier_identifiers"
+      },
+      {
+        "changes": {
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "display_name": {
+            "new": "ספק",
+            "old": null
+          },
+          "entity_kind": {
+            "new": "unknown",
+            "old": null
+          },
+          "id": {
+            "new": "40000000-0000-0000-0000-000000000001",
+            "old": null
+          },
+          "merged_into_id": {
+            "new": null,
+            "old": null
+          },
+          "normalized_name": {
+            "new": "ספק",
+            "old": null
+          },
+          "note": {
+            "new": null,
+            "old": null
+          },
+          "review_status": {
+            "new": "needs_review",
+            "old": null
+          },
+          "status": {
+            "new": "active",
+            "old": null
+          },
+          "status_changed_on": {
+            "new": null,
+            "old": null
+          },
+          "status_reason": {
+            "new": null,
+            "old": null
+          },
+          "status_source": {
+            "new": null,
+            "old": null
+          },
+          "verified_at": {
+            "new": null,
+            "old": null
+          },
+          "verified_by": {
+            "new": null,
+            "old": null
+          },
+          "website": {
+            "new": null,
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 154,
+        "operation": "INSERT",
+        "row_id": "40000000-0000-0000-0000-000000000001",
+        "table_name": "suppliers"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      },
+      {
+        "checked_at": null,
+        "id": "id-4",
+        "registrar_status": null,
+        "registry_details": null,
+        "review_status": "needs_review",
+        "scheme": "personal_id",
+        "source": "manual",
+        "value": "012345678"
+      }
+    ]
+  },
+  "admin: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": [
+      {
+        "changes": {
+          "created_by": {
+            "new": null,
+            "old": null
+          },
+          "display_name": {
+            "new": "ספק שנסגר",
+            "old": null
+          },
+          "entity_kind": {
+            "new": "unknown",
+            "old": null
+          },
+          "id": {
+            "new": "41000000-0000-0000-0000-0000000000d1",
+            "old": null
+          },
+          "merged_into_id": {
+            "new": null,
+            "old": null
+          },
+          "normalized_name": {
+            "new": "ספק שנסגר",
+            "old": null
+          },
+          "note": {
+            "new": null,
+            "old": null
+          },
+          "review_status": {
+            "new": "needs_review",
+            "old": null
+          },
+          "status": {
+            "new": "inactive",
+            "old": null
+          },
+          "status_changed_on": {
+            "new": "day-342",
+            "old": null
+          },
+          "status_reason": {
+            "new": "סגר",
+            "old": null
+          },
+          "status_source": {
+            "new": null,
+            "old": null
+          },
+          "verified_at": {
+            "new": null,
+            "old": null
+          },
+          "verified_by": {
+            "new": null,
+            "old": null
+          },
+          "website": {
+            "new": null,
+            "old": null
+          }
+        },
+        "created_at": "day+0",
+        "id": 161,
+        "operation": "INSERT",
+        "row_id": "41000000-0000-0000-0000-0000000000d1",
+        "table_name": "suppliers"
+      }
+    ],
+    "contacts": [],
+    "identifiers": []
+  },
+  "admin: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": [],
+    "contacts": [],
+    "identifiers": []
+  },
+  "manager: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      },
+      {
+        "checked_at": null,
+        "id": "id-2",
+        "registrar_status": null,
+        "registry_details": null,
+        "review_status": "needs_review",
+        "scheme": "personal_id",
+        "source": "manual",
+        "value": "012345678"
+      }
+    ]
+  },
+  "manager: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "manager: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "editor: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      },
+      {
+        "checked_at": null,
+        "id": "id-2",
+        "registrar_status": null,
+        "registry_details": null,
+        "review_status": "needs_review",
+        "scheme": "personal_id",
+        "source": "manual",
+        "value": "012345678"
+      }
+    ]
+  },
+  "editor: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "editor: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "viewer: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      }
+    ]
+  },
+  "viewer: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "viewer: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "otherViewer: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      }
+    ]
+  },
+  "otherViewer: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "otherViewer: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "pending: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "pending: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "pending: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "blocked: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "blocked: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "blocked: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "auditor: 40000000-0000-0000-0000-000000000001": {
+    "audit": null,
+    "contacts": [
+      {
+        "id": "42000000-0000-0000-0000-0000000000d1",
+        "is_valid": true,
+        "kind": "address",
+        "map": {
+          "label": "יפו 1",
+          "result": "found"
+        },
+        "source_document_id": null,
+        "status": "current",
+        "value": "יפו 1, ירושלים"
+      }
+    ],
+    "identifiers": [
+      {
+        "checked_at": "day+0",
+        "id": "id-1",
+        "registrar_status": "active",
+        "registry_details": {
+          "a": 1
+        },
+        "review_status": "needs_review",
+        "scheme": "company",
+        "source": "manual",
+        "value": "512345678"
+      }
+    ]
+  },
+  "auditor: 41000000-0000-0000-0000-0000000000d1": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "auditor: 41000000-0000-0000-0000-0000000000ff": {
+    "audit": null,
+    "contacts": [],
+    "identifiers": []
+  },
+  "1 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "2 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "3 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "4 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "5 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "6 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "7 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "8 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "9 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "10 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "11 10000000-0000-0000-0000-000000000011": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "12 10000000-0000-0000-0000-000000000011": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "13 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "14 10000000-0000-0000-0000-000000000011": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "15 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "16 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "17 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "18 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "19 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "20 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "21 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "22 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "23 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "24 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "25 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "26 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "27 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "28 10000000-0000-0000-0000-000000000010": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "29 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "30 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "31 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "32 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "33 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "34 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "35 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "36 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "37 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "38 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "39 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "40 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "41 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "42 10000000-0000-0000-0000-00000000000f": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "43 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "44 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "45 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "46 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "47 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "48 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "49 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "50 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "51 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "52 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "53 10000000-0000-0000-0000-00000000000e": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "54 10000000-0000-0000-0000-00000000000e": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "55 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "56 10000000-0000-0000-0000-00000000000e": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "57 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "58 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "59 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "60 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "61 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "62 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "63 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "64 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "65 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "66 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "67 10000000-0000-0000-0000-00000000000d": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "68 10000000-0000-0000-0000-00000000000d": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "69 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "70 10000000-0000-0000-0000-00000000000d": {
+    "answer": "42501",
+    "left": [
+      [
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "71 10000000-0000-0000-0000-00000000000c": {
+    "answer": "יועץ חדש",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "72 10000000-0000-0000-0000-00000000000c": {
+    "answer": "invalid:bad_check_digit",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "73 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_taken",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "74 10000000-0000-0000-0000-00000000000c": {
+    "answer": "23505",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "75 10000000-0000-0000-0000-00000000000c": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "76 10000000-0000-0000-0000-00000000000c": {
+    "answer": "22023",
+    "left": [
+      [
+        "{\"display_name\":\"יועץ חדש\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק אחר\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק שנסגר\",\"entity_kind\":\"unknown\",\"status\":\"inactive\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"entity_kind\":\"unknown\",\"status\":\"active\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"ספק אחר\",\"scheme\":\"nonprofit\",\"value\":\"580000001\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"company\",\"value\":\"512345678\",\"review_status\":\"needs_review\"}",
+        "{\"display_name\":\"ספק\",\"scheme\":\"personal_id\",\"value\":\"012345678\",\"review_status\":\"needs_review\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"internal_registry\"}",
+        "{\"display_name\":\"ספק\",\"registry_version_id\":\"30000000-0000-0000-0000-000000000002\",\"registry_field_id\":\"31000000-0000-0000-0000-000000000001\",\"registered_from\":null,\"registered_until\":null,\"engagement_started_on\":null,\"dates_source\":\"unknown\"}"
+      ],
+      [
+        "{\"display_name\":\"יועץ חדש\",\"kind\":\"phone\",\"value\":\"02-1111111\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"address\",\"value\":\"יפו 1, ירושלים\",\"status\":\"current\"}",
+        "{\"display_name\":\"ספק\",\"kind\":\"phone\",\"value\":\"02-0000000\",\"status\":\"outdated\"}"
+      ]
+    ]
+  },
+  "77 10000000-0000-0000-0000-00000000000c": {
+    "answer": "ספק אחר",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "78 10000000-0000-0000-0000-00000000000c": {
+    "answer": "23505",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "79 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "80 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "81 10000000-0000-0000-0000-00000000000c": {
+    "answer": "22023",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "82 10000000-0000-0000-0000-00000000000c": {
+    "answer": "22023",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "83 10000000-0000-0000-0000-00000000000c": {
+    "answer": "42501",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "84 10000000-0000-0000-0000-00000000000c": {
+    "answer": "invalid:too_short",
+    "left": [["sha256:67ac26c1d90c4d62a28e48fd608205dd8beec4b2b038965ba85be38edf3c4b32"]]
+  },
+  "85 10000000-0000-0000-0000-00000000000b": {
+    "answer": "יועץ חדש",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "86 10000000-0000-0000-0000-00000000000b": {
+    "answer": "invalid:bad_check_digit",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "87 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_taken",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "88 10000000-0000-0000-0000-00000000000b": {
+    "answer": "23505",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "89 10000000-0000-0000-0000-00000000000b": {
+    "answer": "22023",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "90 10000000-0000-0000-0000-00000000000b": {
+    "answer": "22023",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "91 10000000-0000-0000-0000-00000000000b": {
+    "answer": "23505",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "92 10000000-0000-0000-0000-00000000000b": {
+    "answer": "23505",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "93 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "94 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "95 10000000-0000-0000-0000-00000000000b": {
+    "answer": "22023",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "96 10000000-0000-0000-0000-00000000000b": {
+    "answer": "22023",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "97 10000000-0000-0000-0000-00000000000b": {
+    "answer": "42501",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "98 10000000-0000-0000-0000-00000000000b": {
+    "answer": "invalid:too_short",
+    "left": [["sha256:3fd3d9898c751b936707c45fa0cf74f0b095270449cc973649d4da2d38214a2b"]]
+  },
+  "99 10000000-0000-0000-0000-00000000000a": {
+    "answer": "יועץ חדש",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "100 10000000-0000-0000-0000-00000000000a": {
+    "answer": "invalid:bad_check_digit",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "101 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_taken",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "102 10000000-0000-0000-0000-00000000000a": {
+    "answer": "23505",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "103 10000000-0000-0000-0000-00000000000a": {
+    "answer": "22023",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "104 10000000-0000-0000-0000-00000000000a": {
+    "answer": "22023",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "105 10000000-0000-0000-0000-00000000000a": {
+    "answer": "23505",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "106 10000000-0000-0000-0000-00000000000a": {
+    "answer": "23505",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "107 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "108 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "109 10000000-0000-0000-0000-00000000000a": {
+    "answer": "22023",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "110 10000000-0000-0000-0000-00000000000a": {
+    "answer": "22023",
+    "left": [["sha256:4f2c31c8a6c4edbe461fb0c3958842ef4342c7062720006d258ecaac0de2e474"]]
+  },
+  "111 10000000-0000-0000-0000-00000000000a": {
+    "answer": "ספק פתוח",
+    "left": [["sha256:341e07dc4ca77579aa93a2f99ffa43b3c156c90597dd77c302d619efcd77fd56"]]
+  },
+  "112 10000000-0000-0000-0000-00000000000a": {
+    "answer": "invalid:too_short",
+    "left": [["sha256:341e07dc4ca77579aa93a2f99ffa43b3c156c90597dd77c302d619efcd77fd56"]]
+  }
+}
