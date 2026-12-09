@@ -3,24 +3,23 @@ import { after, before, describe, it } from 'node:test';
 
 import { USERS } from '../../tests/access-fixture.ts';
 import { READS_FIXTURE } from './api-admin-queue-reads-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// addresses_to_check, load_control and error_cases against the new GET routes, for every role:
-// the old function and the route answer the same, from the same data (server-layer guide,
-// section 4). Deleted with the old functions a week after the site switch.
+// The admin queue GET routes for every role, against what the dropped addresses_to_check,
+// load_control and error_cases answered from the same data (api-parity-support.ts, recorded()).
 
 const ROUND_TRIP = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
 const ERRORS = (days: string) =>
   `select coalesce(jsonb_agg(to_jsonb(e)), '[]'::jsonb) as v from public.error_cases(${days}) e`;
 
-describe('admin queue reads match the SQL functions', () => {
+describe('admin queue reads answer as the SQL functions did', () => {
   let h: Harness;
-  let compare: ReturnType<typeof parity>;
+  let compare: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness();
     await h.pg.exec(READS_FIXTURE);
-    compare = parity(h, [], '/admin-queues');
+    compare = recorded('api-admin-queue-reads', parity(h, [], '/admin-queues'));
   });
   after(async () => {
     await h.close();

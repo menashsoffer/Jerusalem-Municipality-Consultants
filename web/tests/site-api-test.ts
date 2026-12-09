@@ -82,7 +82,7 @@ describe('session renewal requests', () => {
       return Promise.resolve();
     });
     try {
-      await assert.rejects(site.data(TOKEN).rpc('load_control', {}));
+      await assert.rejects(site.data(TOKEN).rpc('error_summary', {}));
     } finally {
       site.setUnauthorizedHandler(() => site.clearCatalog());
     }
@@ -204,17 +204,17 @@ describe('admin RPC helpers', () => {
   it('validates RPC and table answers with the given schema', async () => {
     signIn();
     stubFetch((url) => (url.includes('/rpc/') ? Response.json(3) : Response.json([{ id: 'a' }])));
-    assert.equal(await rpc.rpc('load_control', {}, z.number()), 3);
+    assert.equal(await rpc.rpc('error_summary', {}, z.number()), 3);
     const rows = await rpc.rows('org_units', {}, z.array(z.object({ id: z.string() })));
     assert.deepEqual(rows, [{ id: 'a' }]);
-    await assert.rejects(rpc.rpc('load_control', {}, z.string()));
+    await assert.rejects(rpc.rpc('error_summary', {}, z.string()));
   });
 
   it('forgets the session and the catalog when the server says it expired', async () => {
     signIn();
     stubFetch(snapshotOr(() => new Response(null, { status: 401 })));
     await site.loadSnapshot(TOKEN);
-    await assert.rejects(rpc.rpc('load_control', {}, z.unknown()), /פג תוקף/);
+    await assert.rejects(rpc.rpc('error_summary', {}, z.unknown()), /פג תוקף/);
     assert.equal(site.getAccess(), null);
     assert.throws(() => rpc.sessionToken(), DataError);
   });
