@@ -3,15 +3,18 @@ import { after, before, describe, it } from 'node:test';
 
 import { companyNumber, SUPPLIER, USERS } from '../../tests/access-fixture.ts';
 import { harness, routeOutcome, sqlOutcome, type Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
-// decide_identifier_candidate and decide_threshold_proposal against the new routes: the old
-// function on one row and the route on an identical one, for every role. Same outcome, same
-// row (server-layer guide, section 4). Deleted with the old functions a week after the switch.
+// The identifier candidate and threshold proposal routes for every role, against what the
+// dropped decide_identifier_candidate and decide_threshold_proposal did to an identical row:
+// same outcome, same row (golden-support.ts, recording()).
+
+const g = recording('api-admin-queues');
 
 const MISSING = '40000000-0000-0000-0000-0000000000ff';
 const BASE = '/admin-queues';
 
-describe('identifier candidate decisions match the SQL function', () => {
+describe('identifier candidate decisions answer as the SQL function did', () => {
   let h: Harness;
   let serial = 0;
   before(async () => {
@@ -59,17 +62,18 @@ describe('identifier candidate decisions match the SQL function', () => {
       for (const accept of [true, false]) {
         const [a, b] = [await candidate(), await candidate()];
         const label = `${role}, accept ${String(accept)}`;
-        assert.equal(await route(user, b, accept), await old(user, a, accept), label);
-        assert.deepEqual(await row(b), await row(a), label);
+        const before = await g.was(label, async () => [await old(user, a, accept), await row(a)]);
+        assert.deepEqual(stable([await route(user, b, accept), await row(b)]), before, label);
       }
     }
   });
 
   it('answers 404 for a missing or already decided candidate, like the function', async () => {
     const decided = await candidate();
-    await old(USERS.admin, decided, false);
-    for (const id of [MISSING, decided]) {
-      assert.equal(await route(USERS.admin, id, true), await old(USERS.admin, id, true));
+    assert.equal(await route(USERS.admin, decided, false), 'ok');
+    for (const [name, id] of Object.entries({ missing: MISSING, decided })) {
+      const before = await g.was(`candidate ${name}`, () => old(USERS.admin, id, true));
+      assert.equal(await route(USERS.admin, id, true), before);
       assert.equal(await route(USERS.admin, id, true), 'reason:already_decided');
     }
   });
@@ -84,7 +88,7 @@ describe('identifier candidate decisions match the SQL function', () => {
       ('${other}', 'company', '${taken}')`);
     const [a, b] = [await candidate(taken), await candidate(taken, second)];
     const refused = await route(USERS.admin, b, true);
-    assert.equal(refused, await old(USERS.admin, a, true));
+    assert.equal(refused, await g.was('candidate taken', () => old(USERS.admin, a, true)));
     assert.equal(refused, 'reason:identifier_taken');
     assert.equal((await row(b))?.status, 'pending');
   });
@@ -116,7 +120,7 @@ describe('identifier candidate decisions match the SQL function', () => {
   });
 });
 
-describe('threshold proposal decisions match the SQL function', () => {
+describe('threshold proposal decisions answer as the SQL function did', () => {
   let h: Harness;
   let serial = 0;
   before(async () => {
@@ -178,8 +182,8 @@ describe('threshold proposal decisions match the SQL function', () => {
         const [a, b] = [await proposal(), await proposal()];
         const label = `${role}: ${name}`;
         const choice = { approve, note };
-        assert.equal(await route(user, b, choice), await old(user, a, choice), label);
-        assert.deepEqual(await row(b), await row(a), label);
+        const before = await g.was(label, async () => [await old(user, a, choice), await row(a)]);
+        assert.deepEqual(stable([await route(user, b, choice), await row(b)]), before, label);
       }
     }
   });
@@ -187,10 +191,10 @@ describe('threshold proposal decisions match the SQL function', () => {
   it('answers 404 for a missing or already decided proposal, like the function', async () => {
     const decided = await proposal();
     const approve = { approve: true, note: null };
-    await old(USERS.admin, decided, approve);
-    for (const id of [MISSING, decided]) {
+    assert.equal(await route(USERS.admin, decided, approve), 'ok');
+    for (const [name, id] of Object.entries({ missing: MISSING, decided })) {
       const refused = await route(USERS.admin, id, approve);
-      assert.equal(refused, await old(USERS.admin, id, approve));
+      assert.equal(refused, await g.was(`proposal ${name}`, () => old(USERS.admin, id, approve)));
       assert.equal(refused, 'reason:already_decided');
     }
   });

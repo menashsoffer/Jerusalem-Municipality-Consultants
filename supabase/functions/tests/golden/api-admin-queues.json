@@ -1,0 +1,887 @@
+{
+  "admin, accept true": [
+    "ok",
+    {
+      "status": "accepted",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "has_identifier": true,
+      "scheme": "company",
+      "source": "companies_registrar",
+      "review_status": "needs_review",
+      "created_by": "10000000-0000-0000-0000-00000000000a",
+      "registrar_name": "חברה בע\"מ",
+      "registrar_status": "פעילה",
+      "checked_at_kept": true
+    }
+  ],
+  "admin, accept false": [
+    "ok",
+    {
+      "status": "dismissed",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "manager, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "manager, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "editor, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "editor, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "viewer, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "viewer, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "otherViewer, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "otherViewer, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "pending, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "pending, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "blocked, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "blocked, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "auditor, accept true": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "auditor, accept false": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "has_identifier": false,
+      "scheme": null,
+      "source": null,
+      "review_status": null,
+      "created_by": null,
+      "registrar_name": null,
+      "registrar_status": null,
+      "checked_at_kept": null
+    }
+  ],
+  "candidate missing": "reason:already_decided",
+  "candidate decided": "reason:already_decided",
+  "candidate taken": "reason:identifier_taken",
+  "admin: approve": [
+    "ok",
+    {
+      "status": "approved",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": null,
+      "has_threshold": true,
+      "is_official": false,
+      "created_by": "10000000-0000-0000-0000-00000000000a",
+      "month_end": true
+    }
+  ],
+  "admin: approve with a note": [
+    "ok",
+    {
+      "status": "approved",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": "אושר בתנאי",
+      "has_threshold": true,
+      "is_official": false,
+      "created_by": "10000000-0000-0000-0000-00000000000a",
+      "month_end": true
+    }
+  ],
+  "admin: approve with a bad note": [
+    "invalid:too_short",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "admin: reject without a note": [
+    "invalid:required",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "admin: reject with a bad note": [
+    "invalid:too_short",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "admin: reject with a note": [
+    "ok",
+    {
+      "status": "rejected",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": "סיבה טובה",
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "manager: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "editor: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "viewer: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "otherViewer: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "pending: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "blocked: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: approve": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: approve with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: approve with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: reject without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: reject with a bad note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "auditor: reject with a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_threshold": false,
+      "is_official": null,
+      "created_by": null,
+      "month_end": null
+    }
+  ],
+  "proposal missing": "reason:already_decided",
+  "proposal decided": "reason:already_decided"
+}

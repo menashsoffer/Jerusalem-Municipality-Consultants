@@ -1,0 +1,868 @@
+{
+  "admin: approved": [
+    "ok",
+    {
+      "status": "approved",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": "נדרש",
+      "has_category": true,
+      "is_new": true,
+      "is_chosen": false
+    }
+  ],
+  "admin: approved without a note": [
+    "23514",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: rejected": [
+    "ok",
+    {
+      "status": "rejected",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": "סיבה טובה",
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: rejected without a note": [
+    "reason:reason_required",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: rejected with a short note": [
+    "reason:reason_required",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: linked": [
+    "ok",
+    {
+      "status": "linked",
+      "decided_by": "10000000-0000-0000-0000-00000000000a",
+      "decided": true,
+      "decision_note": "קיים כבר",
+      "has_category": true,
+      "is_new": false,
+      "is_chosen": true
+    }
+  ],
+  "admin: linked to an inactive category": [
+    "reason:choose_active_category",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: linked to a missing category": [
+    "reason:choose_active_category",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "admin: linked without a category": [
+    "reason:choose_active_category",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "manager: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "editor: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "viewer: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "otherViewer: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "pending: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "blocked: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: approved": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: approved without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: rejected": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: rejected without a note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: rejected with a short note": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: linked": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: linked to an inactive category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: linked to a missing category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "auditor: linked without a category": [
+    "42501",
+    {
+      "status": "pending",
+      "decided_by": null,
+      "decided": false,
+      "decision_note": null,
+      "has_category": false,
+      "is_new": null,
+      "is_chosen": null
+    }
+  ],
+  "missing": "reason:already_decided",
+  "decided": "reason:already_decided"
+}

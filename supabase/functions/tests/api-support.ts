@@ -51,6 +51,11 @@ export interface Harness {
 export async function harness(fixture = ACCESS_FIXTURE): Promise<Harness> {
   const pg = await migratedDatabase();
   await pg.exec(fixture);
+  return harnessOn(pg);
+}
+
+/** The app over a database a test already holds (its close() closes that database too). */
+export async function harnessOn(pg: PGlite): Promise<Harness> {
   const keys = await signer();
   const logged: Harness['logged'] = [];
   const db = new Kysely<Database>({ dialect: new PGliteDialect({ pglite: pg }) });
@@ -107,4 +112,20 @@ export async function routeOutcome(h: Harness, user: string, call: RouteCall) {
   if (response.ok) return 'ok';
   const { code, message } = (await response.json()) as { code: string; message: string };
   return KEYED.test(message) ? message : code;
+}
+
+/**
+ * Posts to a route as `user` (null: no token) and answers its body. A refusal throws as the
+ * old SQL function did, with the answer's message and SQL code, so SQL tests that moved to
+ * the route keep their assertions.
+ */
+export async function post(h: Harness, user: string | null, call: RouteCall) {
+  const init = { method: 'POST', body: JSON.stringify(call.body) };
+  const token = user === null ? undefined : await h.token(user);
+  const response = await h.request(call.path, token, init);
+  if (response.status === 204) return null;
+  const answer: unknown = await response.json();
+  if (response.ok) return answer;
+  const { code, message } = answer as { code: string; message: string };
+  throw Object.assign(new Error(message), { code });
 }
