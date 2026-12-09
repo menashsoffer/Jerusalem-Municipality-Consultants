@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, UNIT_1, USERS, VERSION } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
@@ -29,13 +30,13 @@ async function setStatus(db: PGlite, user: string, change: string) {
   );
 }
 
+// POST /catalog/snapshot, which replaced catalog_snapshot.
 async function catalogRow(db: PGlite, user: string): Promise<unknown[] | undefined> {
-  return as(db, user, async () => {
-    const result = await db.query<{ value: { catalog: { suppliers: unknown[][] } } }>(
-      'select public.catalog_snapshot() as value',
-    );
-    return result.rows[0]?.value.catalog.suppliers.find((row) => row[0] === SUPPLIER);
-  });
+  const call = { path: '/catalog/snapshot', body: {} };
+  const value = (await post(await harnessOn(db), user, call)) as {
+    catalog: { suppliers: unknown[][] };
+  };
+  return value.catalog.suppliers.find((row) => row[0] === SUPPLIER);
 }
 
 describe('supplier status', () => {

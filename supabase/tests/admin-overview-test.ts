@@ -3,18 +3,15 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, UNIT_2, USERS } from './access-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { migratedDatabase } from './pglite.ts';
 
 const OTHER_PENDING = '10000000-0000-0000-0000-000000000099';
 
-function overview(db: PGlite, user: string) {
-  return as(db, user, async () => {
-    const result = await db.query<{ value: Record<string, number> }>(
-      'select public.admin_overview() as value',
-    );
-    return result.rows[0]?.value ?? {};
-  });
+// GET /overview/admin, which replaced admin_overview.
+async function overview(db: PGlite, user: string) {
+  return (await get(await harnessOn(db), user, '/overview/admin')) as Record<string, number>;
 }
 
 describe('admin overview counters', () => {
@@ -59,9 +56,8 @@ describe('admin overview counters', () => {
   });
 
   it('is not open to anonymous callers', async () => {
-    const result = await db.query<{ allowed: boolean }>(
-      `select has_function_privilege('anon', 'public.admin_overview()', 'execute') as allowed`,
-    );
-    assert.equal(result.rows[0]?.allowed, false);
+    await assert.rejects(get(await harnessOn(db), null, '/overview/admin'), {
+      code: 'unauthorized',
+    });
   });
 });

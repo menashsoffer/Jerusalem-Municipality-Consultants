@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS } from './access-fixture.ts';
 import { VITAL_BUDGETS } from '../../web/src/lib/vitals-model.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -93,17 +94,15 @@ describe('anonymous web monitoring', () => {
     );
   });
   it('does not invalidate the catalog cache when recording measurements', async () => {
-    await as(db, USERS.viewer, async () => {
-      const first = await db.query<{ version: string }>(
-        "select public.catalog_snapshot(null)->>'version' as version",
-      );
-      await send([{ name: 'CLS', value: 0 }]);
-      const next = await db.query<{ unchanged: boolean }>(
-        "select (public.catalog_snapshot($1)->>'unchanged')::boolean as unchanged",
-        [first.rows[0]?.version],
-      );
-      assert.equal(next.rows[0]?.unchanged, true);
-    });
+    // POST /catalog/snapshot, which replaced catalog_snapshot.
+    const snapshot = async (known_version: string | null) =>
+      (await post(await harnessOn(db), USERS.viewer, {
+        path: '/catalog/snapshot',
+        body: { known_version },
+      })) as { version: string; unchanged?: boolean };
+    const first = await snapshot(null);
+    await as(db, USERS.viewer, () => send([{ name: 'CLS', value: 0 }]));
+    assert.equal((await snapshot(first.version)).unchanged, true);
   });
   it('limits reporting per caller', async () => {
     await db.query(

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
+import { harnessOn } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, REGISTRY, USERS, VERSION } from './access-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { migratedDatabase } from './pglite.ts';
 
 it('keeps a synthetic 533-supplier catalog below 300KB before compression', async () => {
   const db = await migratedDatabase();
@@ -34,21 +35,20 @@ it('keeps a synthetic 533-supplier catalog below 300KB before compression', asyn
           case when i <= 533 then '0501234567' else 'supplier@example.test' end,
           md5('document')::uuid from generate_series(1, 841) i;
     `);
-    await as(db, USERS.admin, async () => {
-      const result = await db.query<{
-        bytes: number;
-        snapshot: { catalog: { suppliers: unknown[] } };
-      }>(`
-        select octet_length(value::text) as bytes, value as snapshot
-        from (select public.catalog_snapshot() as value) s`);
-      const row = result.rows[0];
-      assert.ok(row);
-      assert.equal(row.snapshot.catalog.suppliers.length, 534);
-      assert.ok(row.bytes < 300_000, `Synthetic response: ${String(row.bytes)} bytes`);
-      console.info(
-        `Synthetic catalog JSON (including PostgreSQL whitespace): ${String(row.bytes)} bytes`,
-      );
-    });
+    {
+      // POST /catalog/snapshot, which replaced catalog_snapshot.
+      const api = await harnessOn(db);
+      const response = await api.request('/catalog/snapshot', await api.token(USERS.admin), {
+        method: 'POST',
+        body: '{}',
+      });
+      const text = await response.text();
+      const bytes = Buffer.byteLength(text);
+      const snapshot = JSON.parse(text) as { catalog: { suppliers: unknown[] } };
+      assert.equal(snapshot.catalog.suppliers.length, 534);
+      assert.ok(bytes < 300_000, `Synthetic response: ${String(bytes)} bytes`);
+      console.info(`Synthetic catalog JSON: ${String(bytes)} bytes`);
+    }
   } finally {
     await db.close();
   }
