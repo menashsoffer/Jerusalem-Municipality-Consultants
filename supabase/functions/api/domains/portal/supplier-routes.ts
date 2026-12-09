@@ -5,6 +5,7 @@ import { asUser } from '../../server/db.ts';
 import { output } from '../../server/errors.ts';
 import { input } from '../../server/input.ts';
 import {
+  cancelChangeSchema,
   changesSchema,
   documentSchema,
   documentsSchema,
@@ -15,6 +16,7 @@ import {
   supplierSchema,
 } from './supplier-schemas.ts';
 import {
+  cancelChange,
   changesOf,
   documentsOf,
   proposeChange,
@@ -22,8 +24,8 @@ import {
   supplierOf,
 } from './supplier-service.ts';
 
-// /api/portal/supplier, changes, changes/propose, documents and documents/save: the supplier's
-// own file, its change proposals and its documents.
+// /api/portal/supplier, changes, changes/propose, changes/cancel, documents and
+// documents/save: the supplier's own file, its change proposals and its documents.
 
 export function supplierRoutes(deps: AppDeps): Hono<ApiEnv> {
   const routes = new Hono<ApiEnv>();
@@ -41,6 +43,11 @@ export function supplierRoutes(deps: AppDeps): Hono<ApiEnv> {
     const request = await input(c.req.raw, proposeSchema);
     const body = await asUser(deps.db, c.get('caller'), (db) => proposeChange({ db }, request));
     return c.json(output(proposedSchema, body));
+  });
+  routes.post('/changes/cancel', async (c) => {
+    const { request_id: request } = await input(c.req.raw, cancelChangeSchema);
+    await asUser(deps.db, c.get('caller'), (db) => cancelChange({ db }, request));
+    return c.body(null, 204);
   });
   routes.post('/documents', async (c) => {
     const { supplier_id: supplier } = await input(c.req.raw, supplierBodySchema);
