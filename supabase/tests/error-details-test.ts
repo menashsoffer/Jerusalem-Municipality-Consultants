@@ -38,7 +38,7 @@ describe('error details', () => {
   const send = (events: unknown) =>
     db.query('select public.record_web_telemetry($1::jsonb)', [JSON.stringify(events)]);
   const cases = (days: number | null = 7) =>
-    db.query<Case>('select * from public.error_cases($1)', [days]);
+    db.query<Case>('select * from private.error_cases($1)', [days]);
 
   it('records the cause, request, device and version, and reads the role in the database', async () => {
     await as(db, USERS.editor, async () => {
