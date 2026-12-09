@@ -31,11 +31,8 @@ interface AdminRpc extends RegistryRpc {
     target: string;
     change: { active: boolean; reason?: string; source?: string; changedOn?: string };
   };
-  load_control: Record<string, never>;
   error_summary: Record<string, never>;
-  error_cases: { days: number | null };
   usage_summary: { from_day: string; to_day: string; only_role: string | null };
-  addresses_to_check: Record<string, never>;
   request_access_change: {
     change_kind: 'add_role' | 'remove_role' | 'move_unit' | 'details';
     why: string;
@@ -90,11 +87,8 @@ declare module '../database.types.ts' {
     decide_kind_suggestion: { Args: AdminRpc['decide_kind_suggestion']; Returns: string };
     suggest_supplier_kinds: { Args: AdminRpc['suggest_supplier_kinds']; Returns: unknown };
     set_supplier_status: { Args: AdminRpc['set_supplier_status']; Returns: null };
-    load_control: { Args: AdminRpc['load_control']; Returns: unknown };
     error_summary: { Args: AdminRpc['error_summary']; Returns: unknown };
-    error_cases: { Args: AdminRpc['error_cases']; Returns: unknown };
     usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
-    addresses_to_check: { Args: AdminRpc['addresses_to_check']; Returns: unknown };
     request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
     cancel_access_change: { Args: AdminRpc['cancel_access_change']; Returns: null };
     decide_access_change: { Args: AdminRpc['decide_access_change']; Returns: null };

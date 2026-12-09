@@ -27,7 +27,7 @@ function errorCase(id: number, overrides: Partial<ErrorCase> = {}): ErrorCase {
     ...overrides,
   };
 }
-// Newest first, as error_cases returns them.
+// Newest first, as GET /admin-queues/errors returns them.
 const CASES = [
   errorCase(9, { kind: 'offline', cause: 'network', screen: 'catalog', request: null }),
   errorCase(8, { kind: 'offline', cause: 'network', screen: 'catalog', request: null }),
