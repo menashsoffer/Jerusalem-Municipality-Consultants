@@ -24,3 +24,24 @@ export async function updateValidity(db: Db, version: string, validUntil: string
     where id = ${version}::uuid`.execute(db);
   return Number(result.numAffectedRows);
 }
+
+/** Whether the caller reviews the registry of this membership (false when it is unknown). */
+export async function reviewsMembership(db: Db, membership: string): Promise<boolean> {
+  const result = await sql<{ v: boolean }>`
+    select private.reviews_registry((select v.registry_id from public.memberships m
+      join public.registry_versions v on v.id = m.registry_version_id
+      where m.id = ${membership}::uuid)) as v`.execute(db);
+  return result.rows[0]?.v === true;
+}
+
+/** Verifies or rejects a membership; a removed one stays as it is. */
+export async function updateMembership(
+  db: Db,
+  membership: string,
+  change: { readonly status: string; readonly note: string | null },
+): Promise<void> {
+  await sql`
+    update public.memberships m
+    set review_status = ${change.status}, note = coalesce(${change.note}, m.note)
+    where m.id = ${membership}::uuid and m.review_status <> 'removed'`.execute(db);
+}
