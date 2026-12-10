@@ -1,5 +1,5 @@
 // Calls to the api Edge Function (decision 0007, server-layer guide). The same token, error
-// answers (`invalid:<key>`, `reason:<key>`) and read retry as rpc() through PostgREST.
+// answers (`invalid:<key>`, `reason:<key>`) and read retry as the PostgREST reads in client.ts.
 import type { ZodType } from 'zod';
 import { tagRequest } from '../lib/telemetry.ts';
 import {
@@ -44,6 +44,12 @@ export type ApiPath =
   | 'access/grants/revoke'
   | 'access/changes/decide'
   | 'access/changes/cancel'
+  | 'access/profiles/approve'
+  | 'access/changes/request'
+  | 'registries/memberships/decide'
+  | 'identifiers/kinds/suggest'
+  | 'identifiers/kinds/decide'
+  | 'usage/summary'
   | 'admin-queues/addresses'
   | 'admin-queues/load-control'
   | 'admin-queues/error-cases'
@@ -94,6 +100,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'supplier-accounts/area',
   'suppliers/detail',
   'registries/review',
+  'usage/summary',
   'portal/find-supplier',
   'portal/supplier',
   'portal/changes',

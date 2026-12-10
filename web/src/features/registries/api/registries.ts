@@ -1,7 +1,6 @@
 // Verifying a registry against its document (stage B, 25.11): the registries this user
 // reviews, one registry's suppliers, its "valid until", and one decision per supplier.
 import { api } from '../../../data/api.ts';
-import { rpc } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
@@ -82,9 +81,11 @@ export const saveValidity = (version: string, until: string | null) =>
 
 export const decideMember = (version: string, decision: { id: string; note: string | null }) =>
   changed(version, () =>
-    rpc(
-      'decide_membership',
-      { membership: decision.id, approve: decision.note === null, note: decision.note },
+    api(
+      {
+        path: 'registries/memberships/decide',
+        body: { membership: decision.id, approve: decision.note === null, note: decision.note },
+      },
       z.null(),
     ),
   );

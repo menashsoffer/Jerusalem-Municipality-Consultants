@@ -848,12 +848,11 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "decide_kind_suggestion",
-          "suggest_supplier_kinds"
-        ],
+        "rpc": [],
         "api": [
-          "admin-queues/identifier-candidates/decide"
+          "admin-queues/identifier-candidates/decide",
+          "identifiers/kinds/decide",
+          "identifiers/kinds/suggest"
         ]
       },
       "assistant": {
@@ -866,11 +865,11 @@
           }
         },
         "missing": {
-          "rpc": [
-            "decide_kind_suggestion",
-            "suggest_supplier_kinds"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "identifiers/kinds/decide",
+            "identifiers/kinds/suggest"
+          ]
         }
       },
       "tests": {
@@ -1365,10 +1364,9 @@
       ],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "decide_membership"
-        ],
+        "rpc": [],
         "api": [
+          "registries/memberships/decide",
           "registries/review",
           "registries/reviews",
           "registries/validity"
@@ -1380,10 +1378,9 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "decide_membership"
-          ],
+          "rpc": [],
           "api": [
+            "registries/memberships/decide",
             "registries/review",
             "registries/reviews",
             "registries/validity"
@@ -1459,13 +1456,12 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "approve_profile"
-        ],
+        "rpc": [],
         "api": [
           "access/changes/decide",
           "access/grants",
           "access/grants/revoke",
+          "access/profiles/approve",
           "access/profiles/decide"
         ]
       },
@@ -1475,13 +1471,12 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "approve_profile"
-          ],
+          "rpc": [],
           "api": [
             "access/changes/decide",
             "access/grants",
             "access/grants/revoke",
+            "access/profiles/approve",
             "access/profiles/decide"
           ]
         }
@@ -1662,10 +1657,10 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "usage_summary"
-        ],
-        "api": []
+        "rpc": [],
+        "api": [
+          "usage/summary"
+        ]
       },
       "assistant": {
         "covered": {
@@ -1673,10 +1668,10 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "usage_summary"
-          ],
-          "api": []
+          "rpc": [],
+          "api": [
+            "usage/summary"
+          ]
         }
       },
       "tests": {
@@ -1742,11 +1737,10 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "request_access_change"
-        ],
+        "rpc": [],
         "api": [
-          "access/changes/cancel"
+          "access/changes/cancel",
+          "access/changes/request"
         ]
       },
       "assistant": {
@@ -1755,11 +1749,10 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "request_access_change"
-          ],
+          "rpc": [],
           "api": [
-            "access/changes/cancel"
+            "access/changes/cancel",
+            "access/changes/request"
           ]
         }
       },

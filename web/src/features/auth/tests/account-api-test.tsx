@@ -20,7 +20,6 @@ vi.mock('../../../data/api.ts', () => ({ api: vi.fn(() => Promise.resolve(null))
 vi.mock('../../../data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   rows: vi.fn(() => Promise.resolve([])),
-  rpc: vi.fn(() => Promise.resolve(null)),
   insertProfile: vi.fn(() => Promise.resolve()),
   sessionToken: vi.fn(() => 'token'),
 }));
@@ -117,7 +116,7 @@ describe('account writes', () => {
     await askChange({ ...base, kind: 'move_unit' });
     await askChange({ ...base, kind: 'remove_role' });
     await askChange({ ...base, role: '', unit_id: '', kind: 'add_role' });
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call[1])).toEqual([
+    expect(vi.mocked(apiModule.api).mock.calls.map((call) => call[0].body)).toEqual([
       {
         change_kind: 'add_role',
         why: 'סיבה טובה',
@@ -148,19 +147,16 @@ describe('account writes', () => {
       },
     ]);
   });
-  it('asks for details through the database and cancels through the api', async () => {
+  it('asks for details and cancels through the api', async () => {
     await askDetails({ phone: '02-6297777' }, 'מספר חדש');
     await cancelChange('c1');
-    expect(vi.mocked(rpc.rpc).mock.calls.map((call) => call.slice(0, 2))).toEqual([
-      [
-        'request_access_change',
-        { change_kind: 'details', why: 'מספר חדש', new_details: { phone: '02-6297777' } },
-      ],
+    expect(vi.mocked(apiModule.api).mock.calls.map((call) => call[0])).toEqual([
+      {
+        path: 'access/changes/request',
+        body: { change_kind: 'details', why: 'מספר חדש', new_details: { phone: '02-6297777' } },
+      },
+      { path: 'access/changes/cancel', body: { request: 'c1' } },
     ]);
-    expect(vi.mocked(apiModule.api).mock.calls[0]?.[0]).toEqual({
-      path: 'access/changes/cancel',
-      body: { request: 'c1' },
-    });
   });
 });
 

@@ -1,5 +1,5 @@
 import { api } from '../../../data/api.ts';
-import { insertProfile, rows, rpc, sessionToken, type Identity } from '../../../data/rpc.ts';
+import { insertProfile, rows, sessionToken, type Identity } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { tokenEmail } from '../../../data/snapshot.ts';
 import { authUser } from '../../../data/site.ts';
@@ -98,26 +98,22 @@ export async function requestAccess(userId: string, input: AccessInput): Promise
   await insertProfile({ user_id: userId, email, ...input });
 }
 
+const requested = z.object({ request_id: z.string() });
+
 export async function askDetails(details: Record<string, string>, why: string): Promise<void> {
-  await rpc(
-    'request_access_change',
-    { change_kind: 'details', why, new_details: details },
-    z.string(),
-  );
+  const body = { change_kind: 'details', why, new_details: details };
+  await api({ path: 'access/changes/request', body }, requested);
 }
 
 export async function askChange(input: ChangeInput): Promise<void> {
-  await rpc(
-    'request_access_change',
-    {
-      change_kind: input.kind,
-      why: input.reason,
-      wanted_role: input.kind === 'add_role' ? input.role || null : null,
-      target_unit: input.kind === 'remove_role' ? null : input.unit_id || null,
-      target_grant: input.kind === 'remove_role' ? input.grant_id : null,
-    },
-    z.string(),
-  );
+  const body = {
+    change_kind: input.kind,
+    why: input.reason,
+    wanted_role: input.kind === 'add_role' ? input.role || null : null,
+    target_unit: input.kind === 'remove_role' ? null : input.unit_id || null,
+    target_grant: input.kind === 'remove_role' ? input.grant_id : null,
+  };
+  await api({ path: 'access/changes/request', body }, requested);
 }
 
 export async function cancelChange(id: string): Promise<void> {
