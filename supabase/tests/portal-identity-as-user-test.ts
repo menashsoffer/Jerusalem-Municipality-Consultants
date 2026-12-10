@@ -211,12 +211,12 @@ describe('supplier identity as the user', () => {
     await assert.rejects(run(PEOPLE.owner, calls[3] ?? ''), DENIED);
   });
 
-  it('leaves the old functions in place', async () => {
+  it('has dropped the old functions (#487)', async () => {
     const { rows } = await db.query<{ n: number }>(
       `select count(*)::int as n from pg_proc where pronamespace = 'public'::regnamespace
        and proname in ('portal_me', 'portal_find_supplier', 'portal_request_link',
          'portal_accept_invite')`,
     );
-    assert.equal(rows[0]?.n, 4);
+    assert.equal(rows[0]?.n, 0);
   });
 });

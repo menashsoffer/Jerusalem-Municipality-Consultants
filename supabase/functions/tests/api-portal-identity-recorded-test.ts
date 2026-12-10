@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
@@ -9,8 +8,12 @@ import {
   RETIRED_SUPPLIER,
   SUPPLIER_DOCUMENT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay, steadyIds } from './golden-support.ts';
+
+const newId = steadyIds('4c000000');
+replayDay('api-portal-identity');
 
 // portal_me, portal_find_supplier, portal_request_link and portal_accept_invite against the
 // /api/portal routes, for every role and two suppliers. Deleted with the old functions after
@@ -27,12 +30,12 @@ const TABLES = [
     from public.supplier_invites`,
 ];
 
-describe('portal identity routes match the SQL functions', () => {
+describe('portal identity routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_DOCUMENT_FIXTURE);
-    p = parity(h, TABLES, '/portal');
+    p = recorded('api-portal-identity', parity(h, TABLES, '/portal'));
     await h.pg.query(
       "insert into public.supplier_identifiers (supplier_id, scheme, value) values ($1, 'company', '512345679')",
       [OTHER_SUPPLIER],
@@ -43,7 +46,7 @@ describe('portal identity routes match the SQL functions', () => {
   });
 
   async function person(profile = true) {
-    const id = randomUUID();
+    const id = newId();
     await h.pg.query('insert into auth.users (id) values ($1)', [id]);
     if (profile) {
       await h.pg.query(

@@ -3,10 +3,11 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
-import { getAsSession, postAsSession } from '../functions/tests/api-support.ts';
+import { getAsSession, harnessOn, postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
+import { portalMe, portalPost } from './portal-calls.ts';
 
 // People who are not linked yet. MATCH's sign-in email is one OTHER_SUPPLIER already has.
 const MATCH = '10000000-0000-0000-0000-0000000000b1';
@@ -27,14 +28,13 @@ function account(db: PGlite, action: 'decide' | 'revoke', body: object) {
   return postAsSession(db, { path: `/supplier-accounts/${action}`, body });
 }
 
-async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
-  const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
-  return rows[0]?.v ?? {};
+function link(db: PGlite, supplier: string, proof?: string): Promise<Row> {
+  return portalPost(db, '/link-request', { supplier_id: supplier, proof_path: proof });
 }
 
-function link(db: PGlite, supplier: string, proof?: string): Promise<Row> {
-  const request = JSON.stringify({ supplier_id: supplier, proof_path: proof });
-  return one(db, 'public.portal_request_link($1::jsonb)', [request]);
+/** POST /portal/find-supplier, which replaced portal_find_supplier. */
+function find(db: PGlite, scheme: string, value: string) {
+  return portalPost(db, '/find-supplier', { scheme, value });
 }
 
 function upload(db: PGlite, name: string): Promise<unknown> {
@@ -63,7 +63,7 @@ describe('linking a person to a supplier', () => {
   });
 
   it('describes a new person with no links', async () => {
-    const me = await as(db, NAMELESS, () => one(db, 'public.portal_me()'));
+    const me = await as(db, NAMELESS, () => portalMe(db));
     assert.deepEqual(me, {
       email: `${NAMELESS}@example.test`,
       person: null,
@@ -74,19 +74,11 @@ describe('linking a person to a supplier', () => {
 
   it('finds a supplier only by a full, valid number, and only its name', async () => {
     await as(db, MATCH, async () => {
-      const found = await one(db, `public.portal_find_supplier('company', '${OTHER_NUMBER}')`);
+      const found = await find(db, 'company', OTHER_NUMBER);
       assert.deepEqual(found, { supplier_id: OTHER_SUPPLIER, name: 'ספק אחר' });
-      await assert.rejects(
-        one(db, `public.portal_find_supplier('company', '512345678')`),
-        /identifier_invalid/,
-      );
-      await assert.rejects(
-        one(db, `public.portal_find_supplier('personal_id', '${OTHER_NUMBER}')`),
-        /identifier_invalid/,
-      );
-      const missing = await db.query(`select public.portal_find_supplier('nonprofit',
-        '${OTHER_NUMBER}') as v`);
-      assert.deepEqual(missing.rows, [{ v: null }]);
+      await assert.rejects(find(db, 'company', '512345678'), /identifier_invalid/);
+      await assert.rejects(find(db, 'personal_id', OTHER_NUMBER), /identifier_invalid/);
+      assert.equal(await find(db, 'nonprofit', OTHER_NUMBER), null);
     });
   });
 
@@ -100,7 +92,7 @@ describe('linking a person to a supplier', () => {
     await as(db, MATCH, async () => {
       assert.equal((await link(db, OTHER_SUPPLIER)).status, 'active');
       await assert.rejects(link(db, OTHER_SUPPLIER), /already_linked/);
-      const me = await one(db, 'public.portal_me()');
+      const me = await portalMe(db);
       const accounts = me.accounts as Row[];
       assert.equal(accounts[0]?.method, 'email_match');
       assert.equal((me.person as Row).first_name, 'נעם');
@@ -172,7 +164,7 @@ describe('linking a person to a supplier', () => {
     await as(db, USERS.admin, () =>
       account(db, 'decide', { account: waiting, approve: false, note: 'אין הוכחה' }),
     );
-    const me = await as(db, PEOPLE.waiting, () => one(db, 'public.portal_me()'));
+    const me = await as(db, PEOPLE.waiting, () => portalMe(db));
     assert.equal((me.accounts as Row[])[0]?.decision_note, 'אין הוכחה');
   });
 
@@ -189,7 +181,7 @@ describe('linking a person to a supplier', () => {
     });
     await as(db, MATCH, async () => {
       await assert.rejects(
-        one(db, `public.portal_supplier('${OTHER_SUPPLIER}')`),
+        portalPost(db, '/supplier', { supplier_id: OTHER_SUPPLIER }),
         /supplier_unavailable/,
       );
     });
@@ -198,22 +190,20 @@ describe('linking a person to a supplier', () => {
   it('stops after 10 attempts an hour', async () => {
     await as(db, NAMELESS, async () => {
       for (let i = 0; i < 10; i += 1) {
-        await one(db, `public.portal_find_supplier('company', '${OTHER_NUMBER}')`);
+        await find(db, 'company', OTHER_NUMBER);
       }
-      await assert.rejects(
-        one(db, `public.portal_find_supplier('company', '${OTHER_NUMBER}')`),
-        /too_many_attempts/,
-      );
+      await assert.rejects(find(db, 'company', OTHER_NUMBER), /too_many_attempts/);
       await assert.rejects(link(db, OTHER_SUPPLIER), /too_many_attempts/);
     });
   });
 
   it('refuses an anonymous sign-in', async () => {
-    await db.query(`select set_config('request.jwt.claims', $1, false)`, [
-      JSON.stringify({ sub: NAMELESS, role: 'authenticated', is_anonymous: true }),
-    ]);
-    await db.exec('set role authenticated');
-    await assert.rejects(db.query('select public.portal_me()'), /sign_in_required/);
-    await db.exec('reset role');
+    const api = await harnessOn(db);
+    const response = await api.request(
+      '/portal/me',
+      await api.token(NAMELESS, { is_anonymous: true }),
+    );
+    assert.equal(response.status, 403);
+    assert.match(((await response.json()) as { message: string }).message, /sign_in_required/);
   });
 });

@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, UNIT_1, USERS } from '../../tests/access-fixture.ts';
@@ -8,8 +7,12 @@ import {
   PEOPLE,
   SUPPLIER_ACCOUNT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity, type Outcome } from './api-parity-support.ts';
+import { parity, recorded, type Outcome } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay, steadyIds } from './golden-support.ts';
+
+const newId = steadyIds('4a000000');
+replayDay('api-portal-answer');
 
 // portal_answer_approach and portal_withdraw_answer against POST /api/portal/approaches/answer
 // and /withdraw, for every role and two suppliers. Deleted with the old functions after the
@@ -32,19 +35,19 @@ const same = (answer: unknown) =>
     : answer;
 const masked = (o: Outcome) => ({ ...o, answer: same(o.answer) });
 
-describe('portal answer routes match the SQL functions', () => {
+describe('portal answer routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_ACCOUNT_FIXTURE);
-    p = parity(h, TABLES, '/portal/approaches');
+    p = recorded('api-portal-answer', parity(h, TABLES, '/portal/approaches'));
   });
   after(async () => {
     await h.close();
   });
 
   async function approach(supplier: string, offset = 5, status = 'draft') {
-    const request = randomUUID();
+    const request = newId();
     await h.pg.query(
       `insert into public.engagement_requests (id, unit_id, subject, subject_key,
          estimated_value, value_includes_vat, status) values ($1, $2, 'ייעוץ', 'consulting',
@@ -52,10 +55,10 @@ describe('portal answer routes match the SQL functions', () => {
       [request, UNIT_1, status],
     );
     const { rows } = await h.pg.query<{ id: string }>(
-      `insert into public.supplier_approaches (request_id, supplier_id, approached_on, channel,
-         respond_by) values ($1, $2, current_date - 30, 'portal', current_date + $3::int)
-         returning id`,
-      [request, supplier, offset],
+      `insert into public.supplier_approaches (id, request_id, supplier_id, approached_on,
+         channel, respond_by) values ($4, $1, $2, current_date - 30, 'portal',
+         current_date + $3::int) returning id`,
+      [request, supplier, offset, newId()],
     );
     return rows[0]?.id ?? '';
   }
@@ -209,7 +212,7 @@ describe('portal answer routes match the SQL functions', () => {
   });
 
   it('stops the 31st answer of a day', async () => {
-    const user = randomUUID();
+    const user = newId();
     await h.pg.query('insert into auth.users (id) values ($1)', [user]);
     await h.pg.query(
       `insert into public.supplier_accounts (user_id, supplier_id, role, status, method, decided_at)

@@ -8,22 +8,22 @@ import type { PGlite } from '@electric-sql/pglite';
 import { SUPPLIER } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
+import { portalMe, portalPost } from './portal-calls.ts';
 
 type Row = Record<string, unknown>;
 
+// A refused address or last owner (22023 in SQL) reaches the route as 22023 without its text.
+const REFUSED = { code: '22023', message: 'Request refused' };
+
 const COLLEAGUE = '10000000-0000-0000-0000-0000000000b1';
 
-async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
-  const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
-  return rows[0]?.v ?? {};
+/** Answers the invite id, as portal_invite_member did. */
+async function invite(db: PGlite, email: string, more: { role?: string; supplier?: string } = {}) {
+  const body = { supplier_id: more.supplier ?? SUPPLIER, email, role: more.role ?? 'member' };
+  return (await portalPost(db, '/members/invite', body)).invite_id;
 }
 
-const invite = (db: PGlite, email: string, more: { role?: string; supplier?: string } = {}) =>
-  one(db, 'public.portal_invite_member($1::jsonb)', [
-    JSON.stringify({ supplier_id: more.supplier ?? SUPPLIER, email, role: more.role ?? 'member' }),
-  ]);
-
-const members = (db: PGlite) => one(db, 'public.portal_members($1)', [SUPPLIER]);
+const members = (db: PGlite) => portalPost(db, '/members', { supplier_id: SUPPLIER });
 
 async function accountOf(db: PGlite, user: string) {
   const { rows } = await db.query<{ id: string; status: string; decision_note: string | null }>(
@@ -53,7 +53,7 @@ describe('supplier members', () => {
     const again = await as(db, PEOPLE.owner, () => invite(db, email, { role: 'owner' }));
     assert.equal(again, first, 'the open invite is reused, with the new role');
     await as(db, PEOPLE.owner, async () => {
-      await assert.rejects(invite(db, 'not-an-email'), /Invalid email/);
+      await assert.rejects(invite(db, 'not-an-email'), REFUSED);
       await assert.rejects(invite(db, 'a@b.co', { role: 'admin' }), /bad_choice/);
       await assert.rejects(invite(db, 'a@b.co', { supplier: OTHER_SUPPLIER }), /Not authorized/);
     });
@@ -69,9 +69,9 @@ describe('supplier members', () => {
 
   it('links the invitee as soon as they accept with that email', async () => {
     await as(db, COLLEAGUE, async () => {
-      const me = await one(db, 'public.portal_me()');
+      const me = await portalMe(db);
       const [open = {}] = me.invites as Row[];
-      await one(db, 'public.portal_accept_invite($1)', [open.id]);
+      await portalPost(db, '/invites/accept', { invite_id: open.id });
     });
     const listed = await as(db, PEOPLE.owner, () => members(db));
     assert.deepEqual(
@@ -87,11 +87,14 @@ describe('supplier members', () => {
   it('lets an owner withdraw an open invite', async () => {
     const id = await as(db, PEOPLE.owner, () => invite(db, 'later@example.co.il'));
     await as(db, PEOPLE.otherOwner, () =>
-      assert.rejects(one(db, 'public.portal_cancel_invite($1)', [id]), /Not authorized/),
+      assert.rejects(portalPost(db, '/members/cancel-invite', { invite_id: id }), /Not authorized/),
     );
     await as(db, PEOPLE.owner, async () => {
-      await one(db, 'public.portal_cancel_invite($1)', [id]);
-      await assert.rejects(one(db, 'public.portal_cancel_invite($1)', [id]), /already_decided/);
+      await portalPost(db, '/members/cancel-invite', { invite_id: id });
+      await assert.rejects(
+        portalPost(db, '/members/cancel-invite', { invite_id: id }),
+        /already_decided/,
+      );
       assert.deepEqual((await members(db)).invites, []);
     });
   });
@@ -100,16 +103,21 @@ describe('supplier members', () => {
     const colleague = await accountOf(db, COLLEAGUE);
     const owner = await accountOf(db, PEOPLE.owner);
     await as(db, PEOPLE.otherOwner, () =>
-      assert.rejects(one(db, 'public.portal_remove_member($1)', [colleague.id]), /Not authorized/),
+      assert.rejects(
+        portalPost(db, '/members/remove', { account_id: colleague.id }),
+        /Not authorized/,
+      ),
     );
-    await as(db, PEOPLE.owner, () => one(db, 'public.portal_remove_member($1)', [colleague.id]));
+    await as(db, PEOPLE.owner, () =>
+      portalPost(db, '/members/remove', { account_id: colleague.id }),
+    );
     const removed = await accountOf(db, COLLEAGUE);
     assert.equal(removed.status, 'revoked');
     assert.equal(removed.decision_note, 'הוסר בידי מורשה של הספק');
     await as(db, PEOPLE.owner, async () => {
-      await assert.rejects(one(db, 'public.portal_remove_member($1)', [owner.id]), /Last owner/);
+      await assert.rejects(portalPost(db, '/members/remove', { account_id: owner.id }), REFUSED);
       await assert.rejects(
-        one(db, 'public.portal_remove_member($1)', [colleague.id]),
+        portalPost(db, '/members/remove', { account_id: colleague.id }),
         /already_decided/,
       );
     });

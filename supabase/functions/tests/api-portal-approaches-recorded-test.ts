@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, UNIT_1, USERS } from '../../tests/access-fixture.ts';
@@ -8,8 +7,12 @@ import {
   PEOPLE,
   SUPPLIER_ACCOUNT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay, steadyIds } from './golden-support.ts';
+
+const newId = steadyIds('4b000000');
+replayDay('api-portal-approaches');
 
 // portal_approaches against POST /api/portal/approaches, for every role and two suppliers.
 // Deleted with the old function after the site switch.
@@ -18,10 +21,10 @@ const ROLES = { ...USERS, supplier: PEOPLE.owner, otherSupplier: PEOPLE.otherOwn
 
 describe('portal approaches route matches the SQL function', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_ACCOUNT_FIXTURE);
-    p = parity(h, [], '/portal/approaches');
+    p = recorded('api-portal-approaches', parity(h, [], '/portal/approaches'));
     await seed();
   });
   after(async () => {
@@ -34,7 +37,7 @@ describe('portal approaches route matches the SQL function', () => {
     when: { offset: number; offer: boolean },
   ) {
     const { offset, offer } = when;
-    const request = randomUUID();
+    const request = newId();
     await h.pg.query(
       `insert into public.engagement_requests (id, unit_id, subject, subject_key,
          estimated_value, value_includes_vat) values ($1, $2, $3, 'consulting', 1000, true)`,

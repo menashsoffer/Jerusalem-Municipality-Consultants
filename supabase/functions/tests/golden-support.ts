@@ -72,7 +72,8 @@ export function replayDay(name: string): void {
     get: (target, key) => (key === 'now' ? now : (Reflect.get(target, key) as unknown)),
   });
 }
-const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
+export const RANDOM_ID =
+  /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
 // The time of day of a timestamp, which now() makes differ on every run.
 const TIME = /(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}(:\d{2})?|Z)?/gu;
 
@@ -97,6 +98,15 @@ export function stable(value: unknown): unknown {
       return ids.get(id) ?? id;
     }),
   );
+}
+
+/**
+ * Ids made in a recorded test, the same on every run: a random id in a recording's key or row
+ * order would match nothing the next time. `prefix` is eight hex digits no fixture uses.
+ */
+export function steadyIds(prefix: string): () => string {
+  let count = 0;
+  return () => `${prefix}-0000-4000-8000-${String((count += 1)).padStart(12, '0')}`;
 }
 
 // One book per golden file, shared by every recording() of it in a test file.

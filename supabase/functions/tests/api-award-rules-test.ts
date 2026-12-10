@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { after, before, beforeEach, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
-import { as } from '../../tests/pglite.ts';
 import {
   OTHER_SUPPLIER,
   PEOPLE,
@@ -13,7 +12,7 @@ import {
   SUPPLIER_ACCOUNT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
 import { israelDay as day } from './golden-support.ts';
-import { harness, type Harness } from './api-support.ts';
+import { harness, post, type Harness } from './api-support.ts';
 
 const WIN = '70000000-0000-0000-0000-000000000001';
 const LOSE = '70000000-0000-0000-0000-000000000002';
@@ -98,12 +97,11 @@ describe('awarding a request through the route', () => {
 
   it('tells the winner it was chosen and the other bidder it was not', async () => {
     const result = async (person: string, supplier: string) => {
-      const { rows } = await as(h.pg, person, () =>
-        h.pg.query<{ v: { result: string | null }[] }>('select public.portal_approaches($1) as v', [
-          supplier,
-        ]),
-      );
-      return rows[0]?.v[0]?.result ?? null;
+      const body = { supplier_id: supplier };
+      const list = (await post(h, person, { path: '/portal/approaches', body })) as {
+        result: string | null;
+      }[];
+      return list[0]?.result ?? null;
     };
     assert.equal(await result(PEOPLE.owner, SUPPLIER), null);
     assert.equal(await award(USERS.editor, WIN), 'ok');

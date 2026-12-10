@@ -10,7 +10,7 @@ import {
   SUPPLIER_ACCOUNT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
 import { israelDay as day } from './golden-support.ts';
-import { harness, type Harness } from './api-support.ts';
+import { harness, post, type Harness } from './api-support.ts';
 
 // The staff side of approaches that supabase/tests checked through the old SQL functions
 // that recorded, listed, answered, extended and dated approaches (approach-responses-test.ts,
@@ -71,20 +71,20 @@ describe('approach rules through the routes', () => {
     const email = { suppliers: [OTHER_SUPPLIER], channel: 'email' };
     assert.equal(await record(USERS.editor, null, email), 'ok 1');
     approach = await approachOf(SUPPLIER);
-    await as(h.pg, PEOPLE.owner, async () => {
-      await h.pg.query(
+    await as(h.pg, PEOPLE.owner, () =>
+      h.pg.query(
         "insert into storage.objects (bucket_id, name) values ('supplier-documents', $1)",
         [offerFile()],
-      );
-      const offer = {
-        approach_id: approach,
-        answer: 'offer',
-        offer_amount: '120000.50',
-        offer_includes_vat: true,
-        file_path: offerFile(),
-      };
-      await h.pg.query('select public.portal_answer_approach($1::jsonb)', [JSON.stringify(offer)]);
-    });
+      ),
+    );
+    const offer = {
+      approach_id: approach,
+      answer: 'offer',
+      offer_amount: '120000.50',
+      offer_includes_vat: true,
+      file_path: offerFile(),
+    };
+    await post(h, PEOPLE.owner, { path: '/portal/approaches/answer', body: offer });
   });
 
   it('keeps the offer sealed from staff until the deadline', async () => {
