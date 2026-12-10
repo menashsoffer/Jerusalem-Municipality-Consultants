@@ -2,7 +2,7 @@
 // portal_* database function or the api layer's /portal routes; the browser never reads a
 // staff table for a supplier.
 import { api } from '../../../data/api.ts';
-import { rpc, freshToken, sessionToken, savePortalPerson } from '../../../data/rpc.ts';
+import { freshToken, sessionToken, savePortalPerson } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { tokenUserId } from '../../../data/snapshot.ts';
 import { DataError, failedResponse } from '../../../data/client.ts';
@@ -114,7 +114,7 @@ export const proposeChange = (change: ProposalInput) =>
   );
 
 export const cancelProposal = (id: string) =>
-  rpc('cancel_supplier_change', { request_id: id }, z.null());
+  api({ path: 'portal/changes/cancel', body: { request_id: id } }, z.null());
 
 export const acceptInvite = (inviteId: string) =>
   api({ path: 'portal/invites/accept', body: { invite_id: inviteId } }, linkSchema);

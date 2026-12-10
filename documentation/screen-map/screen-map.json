@@ -249,14 +249,13 @@
       "links": [],
       "dynamicLinks": 0,
       "server": {
-        "rpc": [
-          "cancel_supplier_change"
-        ],
+        "rpc": [],
         "api": [
           "portal/approaches",
           "portal/approaches/answer",
           "portal/approaches/withdraw",
           "portal/changes",
+          "portal/changes/cancel",
           "portal/changes/propose",
           "portal/documents",
           "portal/documents/save",
@@ -277,14 +276,13 @@
           "api": {}
         },
         "missing": {
-          "rpc": [
-            "cancel_supplier_change"
-          ],
+          "rpc": [],
           "api": [
             "portal/approaches",
             "portal/approaches/answer",
             "portal/approaches/withdraw",
             "portal/changes",
+            "portal/changes/cancel",
             "portal/changes/propose",
             "portal/documents",
             "portal/documents/save",

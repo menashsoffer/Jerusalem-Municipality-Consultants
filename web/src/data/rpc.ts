@@ -31,7 +31,6 @@ interface AdminRpc extends RegistryRpc {
     target_grant?: string | null;
     new_details?: Record<string, string> | null;
   };
-  cancel_supplier_change: { request_id: string };
   // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
 }
 // Existing SQL RPCs not yet covered by the snapshot-only generator.
@@ -43,7 +42,6 @@ declare module '../database.types.ts' {
     error_summary: { Args: AdminRpc['error_summary']; Returns: unknown };
     usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
     request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
-    cancel_supplier_change: { Args: AdminRpc['cancel_supplier_change']; Returns: null };
   }
 }
 const accessSchema = z.object({
