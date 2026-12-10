@@ -50,7 +50,7 @@ const DAY_KEY = '(recorded on)';
 let replaying: string | undefined;
 
 /**
- * Runs this test process on the day golden/<name>.json was recorded, time of day kept: the
+ * Runs this test process at midday of the day golden/<name>.json was recorded: the
  * clock moves for Date and so for the database. Call it at the top of the test file, before
  * any database exists. Recording (RECORD_GOLDEN=1) runs on the real day.
  */
@@ -62,9 +62,12 @@ export function replayDay(name: string): void {
   if (replaying === day) return;
   assert.equal(replaying, undefined, `one test file replays recordings of two days`);
   replaying = day;
-  const shift = Date.parse(day) - Date.parse(israelDay());
+  // Midday of that day, then running on: Israel and UTC (the database's clock) share the date
+  // then, which they do not for two hours each night (#492).
   const RealDate = Date;
-  const now = () => RealDate.now() + shift;
+  const started = RealDate.now();
+  const midday = Date.parse(`${day}T10:00:00Z`);
+  const now = () => midday + (RealDate.now() - started);
   globalThis.Date = new Proxy(RealDate, {
     construct: (target, args) =>
       Reflect.construct(target, args.length > 0 ? args : [now()]) as object,
