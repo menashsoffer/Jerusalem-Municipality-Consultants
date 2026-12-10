@@ -5,6 +5,9 @@ import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
 import { PEOPLE, SUPPLIER_DOCUMENT_FIXTURE } from '../../tests/supplier-account-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-supplier-documents');
 
 // supplier_document_queue and decide_supplier_document against the new routes, for every role.
 // Deleted with the old functions a week after the site switch.

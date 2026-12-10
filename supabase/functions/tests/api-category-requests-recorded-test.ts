@@ -3,7 +3,9 @@ import { after, before, describe, it } from 'node:test';
 
 import { USERS } from '../../tests/access-fixture.ts';
 import { harness, routeOutcome, sqlOutcome, type Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { recording, stable, replayDay } from './golden-support.ts';
+
+replayDay('api-category-requests');
 
 // The category request route for every role, against what the dropped decide_category_request
 // did to an identical row: same outcome, same row (golden-support.ts, recording()). Also the

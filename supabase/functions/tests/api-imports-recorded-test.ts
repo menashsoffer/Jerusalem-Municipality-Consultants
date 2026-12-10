@@ -4,6 +4,9 @@ import { after, before, describe, it } from 'node:test';
 import { REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-imports');
 
 // stage_excel_import, decide_import_rows and apply_import_batch against the routes: the old
 // function from a state (rolled back), then the route from the same state, for every role.

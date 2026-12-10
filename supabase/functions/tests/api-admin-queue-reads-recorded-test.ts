@@ -5,6 +5,9 @@ import { USERS } from '../../tests/access-fixture.ts';
 import { READS_FIXTURE } from './api-admin-queue-reads-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-admin-queue-reads');
 
 // The admin queue GET routes for every role, against what the dropped addresses_to_check,
 // load_control and error_cases answered from the same data (api-parity-support.ts, recorded()).

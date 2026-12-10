@@ -12,6 +12,9 @@ import {
 } from '../../tests/access-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-overview');
 
 // The overview routes (#344) for every role, against what the dropped home_overview,
 // admin_overview and record_search answered and left in the same state (recorded()).
