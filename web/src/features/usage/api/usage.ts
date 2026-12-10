@@ -1,5 +1,5 @@
-// The admin usage dashboard reads one summary function (usage-analytics-spec-he.md 4.3).
-import { rpc } from '../../../data/rpc.ts';
+// The admin usage dashboard reads one summary route (usage-analytics-spec-he.md 4.3).
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { israelToday } from '../../../lib/dates.ts';
 import { rangeOf, type Range } from '../model/range.ts';
@@ -22,10 +22,7 @@ export interface UsageData {
 
 export async function loadUsage({ request }: { request: Request }): Promise<UsageData> {
   const range = rangeOf(new URL(request.url).searchParams, israelToday());
-  const summary = await rpc(
-    'usage_summary',
-    { from_day: range.from, to_day: range.to, only_role: range.role },
-    summarySchema,
-  );
+  const body = { from_day: range.from, to_day: range.to, only_role: range.role };
+  const summary = await api({ path: 'usage/summary', body }, summarySchema);
   return { range, summary };
 }

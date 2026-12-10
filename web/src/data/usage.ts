@@ -2,7 +2,7 @@
 // site starts, so it never counts toward the initial bundle. A visit is one stretch with the
 // page in the foreground: hiding the tab ends it, showing the tab again starts a new one.
 import { getAdminSession } from './rpc.ts';
-import { eventRpcRequest } from './site.ts';
+import { eventApiRequest } from './site.ts';
 import type { EventBatcher } from '../lib/tracker.ts';
 import {
   actionName,
@@ -131,7 +131,7 @@ export function startUsage(
   const batcher = new Batcher<UsageEvent>(win, (events) => {
     const session = getAdminSession();
     return session && session.exp > Date.now()
-      ? eventRpcRequest('record_usage_events', session.token, events)
+      ? eventApiRequest('usage/events', session.token, events)
       : null;
   });
   const session = new UsageSession({

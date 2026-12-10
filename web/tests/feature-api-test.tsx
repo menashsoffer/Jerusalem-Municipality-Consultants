@@ -25,7 +25,6 @@ vi.mock('../src/data/rpc.ts', async (original) => ({
   ...(await original<typeof RpcModule>()),
   identity: vi.fn(() => Promise.resolve({ userId: 'admin-1', access: {} })),
   rows: vi.fn(() => Promise.resolve([])),
-  rpc: vi.fn(() => Promise.resolve(null)),
 }));
 
 function form(values: Record<string, string>): FormData {
@@ -67,22 +66,14 @@ describe('loaders check the role and read the right rows', () => {
     expect((await loadUsers()).changes).toBeNull();
   });
 
-  it('approves with a role in one step, or the old way while that is not deployed', async () => {
+  it('approves with a role in one step through the api', async () => {
     const viewer = { userId: 'u', role: 'viewer' as const, unit: 'a', requestUnit: 'a' };
     await approveProfile({ ...viewer, role: 'editor' });
-    expect(vi.mocked(rpc.rpc).mock.calls.at(-1)?.slice(0, 2)).toEqual([
-      'approve_profile',
-      { target_user: 'u', wanted_role: 'editor', target_unit: 'a', note: null },
-    ]);
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
-    await approveProfile(viewer);
     expect(vi.mocked(apiModule.api).mock.calls.at(-1)?.[0]).toEqual({
-      path: 'access/profiles/decide',
-      body: { user: 'u', decision: 'active', note: null },
+      path: 'access/profiles/approve',
+      body: { user: 'u', role: 'editor', unit: 'a', note: null },
     });
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(404));
-    await expect(approveProfile({ ...viewer, role: 'editor' })).rejects.toThrow();
-    vi.mocked(rpc.rpc).mockRejectedValueOnce(new DataError(403));
+    vi.mocked(apiModule.api).mockRejectedValueOnce(new DataError(403));
     await expect(approveProfile(viewer)).rejects.toThrow();
   });
 

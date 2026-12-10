@@ -1,4 +1,4 @@
-import type { PublicFunctions, PublicSchema } from '../database.types.ts';
+import type { PublicSchema } from '../database.types.ts';
 import { databaseRuleMessage } from '../lib/rules/messages.ts';
 import { reasonMessage } from '../lib/errors/reasons.ts';
 import { tagRequest } from '../lib/telemetry.ts';
@@ -184,16 +184,6 @@ export class DataClient {
     const init = { method: 'POST', body: JSON.stringify(body) };
     return this.request(`api/${path}`, init, true).catch((error: unknown) => {
       throw tagRequest(error, path);
-    });
-  }
-
-  async rpc<K extends keyof PublicFunctions>(
-    name: K,
-    args: PublicFunctions[K]['Args'],
-  ): Promise<unknown> {
-    const init = { method: 'POST', body: JSON.stringify(args) };
-    return this.request(`rpc/${name}`, init).catch((error: unknown) => {
-      throw tagRequest(error, name);
     });
   }
 

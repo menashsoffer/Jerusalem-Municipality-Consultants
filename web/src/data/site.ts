@@ -184,10 +184,14 @@ export async function saveMembership(payload: Record<string, string>): Promise<s
   return (await import('./supplier-api.ts')).saveMembership(payload);
 }
 
-/** A batch of monitoring or usage events, sent to a function that checks every field. */
-export function eventRpcRequest(name: string, token: string, events: unknown[]): EventRequest {
+/** A batch of usage events or telemetry, sent to an api route that checks every field. */
+export function eventApiRequest(
+  path: 'usage/events' | 'usage/telemetry',
+  token: string,
+  events: unknown[],
+): EventRequest {
   return {
-    url: `${BASE}/rest/v1/rpc/${name}`,
+    url: `${BASE}/functions/v1/api/${path}`,
     init: { method: 'POST', headers: authHeaders(token), body: JSON.stringify({ events }) },
   };
 }

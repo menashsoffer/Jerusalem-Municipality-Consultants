@@ -82,7 +82,7 @@ describe('session renewal requests', () => {
       return Promise.resolve();
     });
     try {
-      await assert.rejects(site.data(TOKEN).rpc('error_summary', {}));
+      await assert.rejects(site.data(TOKEN).apiRead('overview/search', {}));
     } finally {
       site.setUnauthorizedHandler(() => site.clearCatalog());
     }
@@ -93,11 +93,11 @@ describe('session renewal requests', () => {
 
 describe('request builders', () => {
   it('builds the monitoring and usage requests with the token', () => {
-    const usage = site.eventRpcRequest('record_usage_events', 'tok', []);
-    assert.match(usage.url, /\/rpc\/record_usage_events$/);
+    const usage = site.eventApiRequest('usage/events', 'tok', []);
+    assert.match(usage.url, /\/functions\/v1\/api\/usage\/events$/);
     assert.equal((usage.init.headers as Record<string, string>).Authorization, 'Bearer tok');
-    const telemetry = site.eventRpcRequest('record_web_telemetry', 'tok', []);
-    assert.match(telemetry.url, /\/rpc\/record_web_telemetry$/);
+    const telemetry = site.eventApiRequest('usage/telemetry', 'tok', []);
+    assert.match(telemetry.url, /\/functions\/v1\/api\/usage\/telemetry$/);
     assert.deepEqual(requestBody(telemetry.init), { events: [] });
   });
 });
@@ -201,20 +201,19 @@ describe('admin RPC helpers', () => {
     assert.equal(rpc.permitted(access({ state: 'blocked', admin: true }), ['viewer']), false);
   });
 
-  it('validates RPC and table answers with the given schema', async () => {
+  it('validates table answers with the given schema', async () => {
     signIn();
-    stubFetch((url) => (url.includes('/rpc/') ? Response.json(3) : Response.json([{ id: 'a' }])));
-    assert.equal(await rpc.rpc('error_summary', {}, z.number()), 3);
+    stubFetch(() => Response.json([{ id: 'a' }]));
     const rows = await rpc.rows('org_units', {}, z.array(z.object({ id: z.string() })));
     assert.deepEqual(rows, [{ id: 'a' }]);
-    await assert.rejects(rpc.rpc('error_summary', {}, z.string()));
+    await assert.rejects(rpc.rows('org_units', {}, z.array(z.object({ id: z.number() }))));
   });
 
   it('forgets the session and the catalog when the server says it expired', async () => {
     signIn();
     stubFetch(snapshotOr(() => new Response(null, { status: 401 })));
     await site.loadSnapshot(TOKEN);
-    await assert.rejects(rpc.rpc('error_summary', {}, z.unknown()), /פג תוקף/);
+    await assert.rejects(rpc.rows('org_units', {}, z.unknown()), /פג תוקף/);
     assert.equal(site.getAccess(), null);
     assert.throws(() => rpc.sessionToken(), DataError);
   });

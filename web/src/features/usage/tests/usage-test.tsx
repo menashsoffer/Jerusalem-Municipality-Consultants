@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import type { UsageData, UsageSummary } from '../api/usage.ts';
 import { actionLabel, roleLabel, screenLabel } from '../model/labels.ts';
 import { addDays, rangeOf } from '../model/range.ts';
@@ -76,11 +76,14 @@ describe('usage dashboard', () => {
   });
 
   it('loads with the period and role from the address', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue(summary);
+    const call = vi.spyOn(apiModule, 'api').mockResolvedValue(summary);
     const request = new Request('https://site.test/usage?days=90&role=supplier');
     const data = await loader({ request });
     expect(data.range.days).toBe(90);
-    expect(call.mock.calls[0]?.[1]).toMatchObject({ only_role: 'supplier' });
+    expect(call.mock.calls[0]?.[0]).toMatchObject({
+      path: 'usage/summary',
+      body: { only_role: 'supplier' },
+    });
   });
 });
 

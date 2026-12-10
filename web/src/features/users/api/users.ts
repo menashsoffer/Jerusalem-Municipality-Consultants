@@ -1,6 +1,5 @@
-import { DataError } from '../../../data/client.ts';
 import { api } from '../../../data/api.ts';
-import { identity, rows, rpc } from '../../../data/rpc.ts';
+import { identity, rows } from '../../../data/rpc.ts';
 import { z } from '../../../data/zod.ts';
 import { loadChanges } from './changes.ts';
 import { invalidate } from '../../../data/screen-data.ts';
@@ -74,21 +73,9 @@ export interface Approval {
   unit: string | null;
   requestUnit: string | null;
 }
-/**
- * Approves and grants the chosen role in one database step (decision 4). Where that function is
- * not deployed yet, a plain viewer approval of the request's unit still works the old way.
- */
-export async function approveProfile({ userId, role, unit, requestUnit }: Approval) {
-  try {
-    await rpc(
-      'approve_profile',
-      { target_user: userId, wanted_role: role, target_unit: unit, note: null },
-      z.null(),
-    );
-    await changed();
-  } catch (error) {
-    const missing = error instanceof DataError && error.status === 404;
-    if (!missing || role !== 'viewer' || unit !== requestUnit) throw error;
-    await reviewProfile(userId, 'active', '');
-  }
+/** Approves and grants the chosen role in one step (decision 4). */
+export async function approveProfile({ userId, role, unit }: Approval) {
+  const body = { user: userId, role, unit, note: null };
+  await api({ path: 'access/profiles/approve', body }, z.null());
+  await changed();
 }

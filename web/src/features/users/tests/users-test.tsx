@@ -7,7 +7,6 @@ import * as api from '../api/users.ts';
 import * as changes from '../api/changes.ts';
 import { DataError } from '../../../data/client.ts';
 import * as apiModule from '../../../data/api.ts';
-import * as rpc from '../../../data/rpc.ts';
 const target: api.Profile = {
   user_id: 'target',
   first_name: 'משתמש',
@@ -55,17 +54,9 @@ function page(value: ReturnType<typeof data>) {
   render(<RouterProvider router={router} />);
 }
 /**
- * The real write function runs against a stubbed database; `change` is what the database does.
+ * The real write function runs against a stubbed api; `change` is what the database does.
  * The screen then reloads through the screen data, which reads `value` again.
  */
-function database(value: ReturnType<typeof data>, change: () => void) {
-  vi.spyOn(api, 'loadUsers').mockImplementation(() => Promise.resolve(value));
-  return vi.spyOn(rpc, 'rpc').mockImplementation(() => {
-    change();
-    return Promise.resolve(null);
-  });
-}
-/** The same, for a write that goes through the api function. */
 function apiDatabase(value: ReturnType<typeof data>, change: () => void) {
   vi.spyOn(api, 'loadUsers').mockImplementation(() => Promise.resolve(value));
   return vi.spyOn(apiModule, 'api').mockImplementation(() => {
@@ -176,7 +167,7 @@ describe('access requests', () => {
   it('approves with the chosen role and the request unit in one step', async () => {
     const value = data();
     page(value);
-    const approve = database(value, () => {
+    const approve = apiDatabase(value, () => {
       value.profiles = value.profiles.map((p) => ({ ...p, status: 'active' }));
     });
     await userEvent.click(await screen.findByRole('button', { name: 'אישור הגישה' }));
@@ -190,8 +181,10 @@ describe('access requests', () => {
     );
     await userEvent.click(within(dialog).getByRole('button', { name: 'אישור ומתן התפקיד' }));
     expect(approve).toHaveBeenCalledWith(
-      'approve_profile',
-      { target_user: 'target', wanted_role: 'editor', target_unit: 'own', note: null },
+      {
+        path: 'access/profiles/approve',
+        body: { user: 'target', role: 'editor', unit: 'own', note: null },
+      },
       expect.anything(),
     );
     expect(await screen.findByRole('link', { name: 'בקשות ממתינות (0)' })).toBeDefined();

@@ -121,7 +121,7 @@ it('sends a read once more after a failure that may pass, and a write never', as
     calls += 1;
     return Promise.resolve(new Response(null, { status: 503 }));
   });
-  await assert.rejects(failing.rpc('decide_membership', {} as never));
+  await assert.rejects(failing.update('suppliers', { id: 'eq.x' }, { display_name: 'שם' }));
   assert.equal(calls, 1, 'a write is not sent twice');
   calls = 0;
   const broken = api(() => {
@@ -138,7 +138,7 @@ it('reports a network failure and a body that is not JSON as status 0', async ()
     (error: unknown) => error instanceof DataError && error.status === 0,
   );
   await assert.rejects(
-    api(() => Promise.resolve(new Response('<html>'))).rpc('error_summary', {}),
+    api(() => Promise.resolve(new Response('<html>'))).apiRead('overview/search', {}),
     (error: unknown) => error instanceof DataError && error.status === 0,
   );
   await assert.rejects(api(() => Promise.resolve(Response.json({}))).list('suppliers'), DataError);
@@ -159,10 +159,10 @@ it('calls the unauthorized handler on 401 and returns nothing for 204', async ()
   await assert.rejects(expired.list('suppliers'), /פג תוקף/);
   assert.equal(cleared, 1);
   const empty = api((input) => {
-    assert.equal(url(input), 'https://db.test/rest/v1/rpc/error_summary');
+    assert.equal(url(input), 'https://db.test/functions/v1/api/overview/search');
     return Promise.resolve(new Response(null, { status: 204 }));
   });
-  assert.equal(await empty.rpc('error_summary', {}), null);
+  assert.equal(await empty.apiRead('overview/search', {}), null);
 });
 
 it('reads every page of a long list and orders profiles by user', async () => {
@@ -192,7 +192,7 @@ it('shows the Hebrew reason a database function gave, and keeps its status', asy
       Response.json({ code: 'P0002', message: 'reason:already_decided' }, { status: 404 }),
     ),
   );
-  await assert.rejects(refused.rpc('error_summary', {}), {
+  await assert.rejects(refused.apiRead('overview/search', {}), {
     kind: 'reason',
     status: 404,
     message: /כבר הוחלט/,

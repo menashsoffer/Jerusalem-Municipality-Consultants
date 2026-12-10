@@ -9,41 +9,7 @@ import { SessionKeeper } from './auth-session.ts';
 import { MemoryStorage } from './memory-storage.ts';
 import type { Access, Role } from './access.ts';
 import { DataError } from './client.ts';
-import { tagRequest } from '../lib/telemetry.ts';
-import type { RegistryRpc } from './registry-rpc.ts';
 
-interface AdminRpc extends RegistryRpc {
-  approve_profile: {
-    target_user: string;
-    wanted_role: Role;
-    target_unit: string | null;
-    note: string | null;
-  };
-  decide_kind_suggestion: { target: string; accept: boolean };
-  suggest_supplier_kinds: Record<string, never>;
-  error_summary: Record<string, never>;
-  usage_summary: { from_day: string; to_day: string; only_role: string | null };
-  request_access_change: {
-    change_kind: 'add_role' | 'remove_role' | 'move_unit' | 'details';
-    why: string;
-    wanted_role?: Role | null;
-    target_unit?: string | null;
-    target_grant?: string | null;
-    new_details?: Record<string, string> | null;
-  };
-  // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
-}
-// Existing SQL RPCs not yet covered by the snapshot-only generator.
-declare module '../database.types.ts' {
-  interface PublicFunctions {
-    approve_profile: { Args: AdminRpc['approve_profile']; Returns: null };
-    decide_kind_suggestion: { Args: AdminRpc['decide_kind_suggestion']; Returns: string };
-    suggest_supplier_kinds: { Args: AdminRpc['suggest_supplier_kinds']; Returns: unknown };
-    error_summary: { Args: AdminRpc['error_summary']; Returns: unknown };
-    usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
-    request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
-  }
-}
 const accessSchema = z.object({
   state: z.enum(['active', 'pending', 'rejected', 'blocked', 'unregistered']),
   member: z.boolean(),
@@ -128,17 +94,6 @@ export async function requireRoles(roles: readonly Role[]): Promise<Identity> {
   const who = await identity();
   if (!permitted(who.access, roles)) throw new DataError(403);
   return who;
-}
-export async function rpc<K extends keyof AdminRpc, T>(
-  name: K,
-  args: AdminRpc[K],
-  schema: ZodType<T>,
-): Promise<T> {
-  try {
-    return schema.parse(await authorized((token) => data(token).rpc(name, args)));
-  } catch (error) {
-    throw tagRequest(error, name);
-  }
 }
 /** A signed-in person's own access request (RLS policy profiles_signup). */
 export async function insertProfile(row: PublicSchema['profiles']['Insert']): Promise<void> {

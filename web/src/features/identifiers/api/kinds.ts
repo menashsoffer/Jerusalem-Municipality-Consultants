@@ -1,4 +1,4 @@
-import { rpc } from '../../../data/rpc.ts';
+import { api } from '../../../data/api.ts';
 import { z } from '../../../data/zod.ts';
 import { DataError } from '../../../data/client.ts';
 import { errorText } from '../../../data/errors.ts';
@@ -25,10 +25,10 @@ export async function decideKind(id: string, form: FormData) {
   }
   let message: string;
   try {
-    const status = await rpc(
-      'decide_kind_suggestion',
-      { target: id, accept: decision === 'accept' },
-      z.string(),
+    const body = { target: id, accept: decision === 'accept' };
+    const { status } = await api(
+      { path: 'identifiers/kinds/decide', body },
+      z.object({ status: z.string() }),
     );
     message = DECISION_TEXT[status] ?? 'ההחלטה נשמרה.';
   } catch (error) {
@@ -43,9 +43,8 @@ export async function decideKind(id: string, form: FormData) {
 /** Admin only: suggests a kind for every supplier whose kind is still unknown. */
 export async function suggestKinds() {
   try {
-    const result = await rpc(
-      'suggest_supplier_kinds',
-      {},
+    const result = await api(
+      { path: 'identifiers/kinds/suggest', body: {} },
       z.object({ created: z.number(), unknown: z.number() }),
     );
     const created = String(result.created);

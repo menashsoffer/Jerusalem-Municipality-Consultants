@@ -70,17 +70,14 @@ function settle<T>(run: () => T): Promise<T> {
     return Promise.reject(error instanceof Error ? error : new Error(String(error)));
   }
 }
-/** Answers both rpc names (portal_*) and api paths (portal/*) with one handler. */
+/** Answers api paths (portal/*) with one handler. */
 function answer(handler: Rpc) {
-  const called = vi
-    .spyOn(rpc, 'rpc')
-    .mockImplementation((name, args, schema) => settle(() => schema.parse(handler(name, args))));
   const sent = vi
     .spyOn(apiModule, 'api')
     .mockImplementation(({ path, body }, schema) =>
       settle(() => schema.parse(handler(path, body))),
     );
-  return { called, sent };
+  return { called: sent, sent };
 }
 afterEach(() => {
   cleanup();

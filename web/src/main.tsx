@@ -7,7 +7,7 @@ import { prepareAdmin } from './features/auth/api/bootstrap.ts';
 import { PageLoader } from './ui/logo-dots.tsx';
 import { setAdminSession, getAdminSession, installKeeper } from './data/rpc.ts';
 import { browserKeeper, endedStart, watchSession } from './app-shell/session-watch.ts';
-import { eventRpcRequest, getAccess } from './data/site.ts';
+import { eventApiRequest, getAccess } from './data/site.ts';
 import { signalBootFailed, signalBootReady } from './lib/boot-signal.ts';
 import { EventBatcher } from './lib/tracker.ts';
 import { setTelemetryReporter, reportBoundaryError } from './lib/telemetry.ts';
@@ -25,7 +25,7 @@ const batcher = new EventBatcher<TelemetryEvent>(window, (events) => {
   const session = getAdminSession(),
     access = getAccess();
   return session && session.exp > Date.now() && access?.member && access.state === 'active'
-    ? eventRpcRequest('record_web_telemetry', session.token, events)
+    ? eventApiRequest('usage/telemetry', session.token, events)
     : null;
 });
 // Errors wait for the monitoring chunk, which adds their details; without it they go as is.

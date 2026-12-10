@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 
-import * as rpc from '../../../data/rpc.ts';
+import * as apiModule from '../../../data/api.ts';
 import * as screenData from '../../../data/screen-data.ts';
 import { DataError } from '../../../data/client.ts';
 import { KindSuggestions, type KindRow } from '../components/kind-suggestions.tsx';
@@ -37,7 +37,7 @@ describe('kind suggestions', () => {
   });
 
   it('accepts a suggestion and says what happened', async () => {
-    const call = vi.spyOn(rpc, 'rpc').mockResolvedValue('pending');
+    const call = vi.spyOn(apiModule, 'api').mockResolvedValue({ status: 'pending' });
     vi.spyOn(screenData, 'refreshScreen').mockResolvedValue(undefined);
     render(<KindSuggestions rows={[row]} />);
     expect(screen.getByRole('heading', { name: 'הצעות סוג ישות (1)' })).toBeDefined();
@@ -46,15 +46,14 @@ describe('kind suggestions', () => {
     await userEvent.click(screen.getByRole('button', { name: 'קבלת הסוג' }));
     expect(await screen.findByText('השינוי נשלח לאישור של מנהל מערכת.')).toBeDefined();
     expect(call).toHaveBeenCalledWith(
-      'decide_kind_suggestion',
-      { target: 'k1', accept: true },
+      { path: 'identifiers/kinds/decide', body: { target: 'k1', accept: true } },
       expect.anything(),
     );
   });
 
   it('shows "שומר…" only on the pressed button while it saves', async () => {
-    let finish: (value: string) => void = () => undefined;
-    vi.spyOn(rpc, 'rpc').mockImplementation(
+    let finish: (value: { status: string }) => void = () => undefined;
+    vi.spyOn(apiModule, 'api').mockImplementation(
       () =>
         new Promise((resolve) => {
           finish = resolve;
@@ -68,11 +67,11 @@ describe('kind suggestions', () => {
     expect(screen.getByRole<HTMLButtonElement>('button', { name: 'קבלת הסוג' }).disabled).toBe(
       true,
     );
-    finish('rejected');
+    finish({ status: 'rejected' });
   });
 
   it('treats a suggestion someone else decided as done, and shows other errors', async () => {
-    vi.spyOn(rpc, 'rpc').mockRejectedValueOnce(new DataError(404));
+    vi.spyOn(apiModule, 'api').mockRejectedValueOnce(new DataError(404));
     vi.spyOn(screenData, 'refreshScreen').mockRejectedValue(new Error('offline'));
     render(<KindSuggestions rows={[row]} />);
     await userEvent.click(screen.getByText('אור לציון'));
@@ -81,7 +80,7 @@ describe('kind suggestions', () => {
   });
 
   it('runs the suggestions for an admin and reports the counts', async () => {
-    vi.spyOn(rpc, 'rpc').mockResolvedValue({ created: 299, unknown: 1004 });
+    vi.spyOn(apiModule, 'api').mockResolvedValue({ created: 299, unknown: 1004 });
     vi.spyOn(screenData, 'refreshScreen').mockResolvedValue(undefined);
     render(<KindSuggestions rows={[]} />);
     expect(screen.getByText('אין הצעות סוג ממתינות')).toBeDefined();
@@ -94,7 +93,7 @@ describe('kind suggestions', () => {
   });
 
   it('shows a refusal when the run fails', async () => {
-    vi.spyOn(rpc, 'rpc').mockRejectedValue(new DataError(403));
+    vi.spyOn(apiModule, 'api').mockRejectedValue(new DataError(403));
     render(<KindSuggestions rows={[]} />);
     await userEvent.click(
       screen.getByRole('button', { name: 'הצעת סוג לספקים שהסוג שלהם לא ידוע' }),

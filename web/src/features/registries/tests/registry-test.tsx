@@ -3,7 +3,6 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import * as apiModule from '../../../data/api.ts';
-import * as rpc from '../../../data/rpc.ts';
 import { RegistryPage } from '../registry-page.tsx';
 import { RegistriesPage } from '../registries-page.tsx';
 import type { RegistryDetail, RegistryReview } from '../api/registries.ts';
@@ -47,17 +46,14 @@ function show(Component: () => React.ReactNode, data: unknown) {
   render(<RouterProvider router={router} />);
   for (const dialog of document.querySelectorAll('dialog')) dialog.setAttribute('open', '');
 }
-/** Membership decisions still go through rpc; registry reads and validity through the api. */
+/** Registry reads, validity and membership decisions all go through the api. */
 function answer(handler: (name: string, args: unknown) => unknown) {
   const sent = vi
     .spyOn(apiModule, 'api')
     .mockImplementation(({ path, body }, schema) =>
       Promise.resolve(schema.parse(handler(path, body))),
     );
-  const called = vi
-    .spyOn(rpc, 'rpc')
-    .mockImplementation((name, args, schema) => Promise.resolve(schema.parse(handler(name, args))));
-  return { sent, called };
+  return { sent, called: sent };
 }
 beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, 'close', {
@@ -86,8 +82,10 @@ describe('registry verification', () => {
     show(RegistryPage, { version: 'v', registry: REGISTRY });
     await userEvent.click(screen.getByRole('button', { name: 'מופיע במסמך' }));
     expect(call.called).toHaveBeenCalledWith(
-      'decide_membership',
-      { membership: 'm1', approve: true, note: null },
+      {
+        path: 'registries/memberships/decide',
+        body: { membership: 'm1', approve: true, note: null },
+      },
       expect.anything(),
     );
   });
@@ -101,8 +99,10 @@ describe('registry verification', () => {
     await userEvent.type(within(dialog).getByLabelText(/סיבה/), 'לא מופיע במסמך');
     await userEvent.click(within(dialog).getByRole('button', { name: 'דחייה' }));
     expect(call.called).toHaveBeenCalledWith(
-      'decide_membership',
-      { membership: 'm1', approve: false, note: 'לא מופיע במסמך' },
+      {
+        path: 'registries/memberships/decide',
+        body: { membership: 'm1', approve: false, note: 'לא מופיע במסמך' },
+      },
       expect.anything(),
     );
   });
