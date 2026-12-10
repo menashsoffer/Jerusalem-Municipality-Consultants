@@ -58,3 +58,32 @@ export async function cancelChangeRow(db: Db, request: string): Promise<number> 
     where id = ${request}::uuid and status = 'pending'`.execute(db);
   return Number(result.numAffectedRows ?? 0);
 }
+
+/** The unit of a waiting profile the caller may see: undefined when missing or hidden. */
+export async function pendingUnit(
+  db: Db,
+  user: string,
+): Promise<{ unit: string | null } | undefined> {
+  const result = await sql<{ unit: string | null }>`
+    select unit_id as unit from public.profiles
+    where user_id = ${user}::uuid and status = 'pending'`.execute(db);
+  return result.rows[0];
+}
+
+export interface NewChange {
+  readonly kind: string;
+  readonly why: string;
+  readonly role: string | null;
+  readonly unit: string | null;
+  readonly grant: string | null;
+  readonly details: Readonly<Record<string, string>> | null;
+}
+
+/** The new request's id. The private function checks the caller and the rules itself. */
+export async function insertChangeRequest(db: Db, change: NewChange): Promise<string> {
+  const details = change.details === null ? null : JSON.stringify(change.details);
+  const result = await sql<{ id: string }>`
+    select private.request_access_change(${change.kind}, ${change.why}, ${change.role},
+      ${change.unit}::uuid, ${change.grant}::uuid, ${details}::text::jsonb) as id`.execute(db);
+  return result.rows[0]?.id ?? '';
+}

@@ -7,6 +7,7 @@ import { adminQueueRoutes } from './domains/admin-queues/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { catalogRoutes } from './domains/catalog/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
+import { identifierRoutes } from './domains/identifiers/routes.ts';
 import { importRoutes } from './domains/imports/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
 import { portalRoutes } from './domains/portal/routes.ts';
@@ -14,6 +15,7 @@ import { registryRoutes } from './domains/registries/routes.ts';
 import { supplierAccountRoutes } from './domains/supplier-accounts/routes.ts';
 import { overviewRoutes } from './domains/overview/routes.ts';
 import { supplierRoutes } from './domains/suppliers/routes.ts';
+import { usageRoutes } from './domains/usage/routes.ts';
 import { bearer } from './server/auth.ts';
 import type { ApiEnv, AppDeps } from './server/context.ts';
 import { toFailure } from './server/errors.ts';
@@ -71,6 +73,8 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/registries', registryRoutes(deps));
   app.route('/imports', importRoutes(deps));
   app.route('/catalog', catalogRoutes(deps));
+  app.route('/identifiers', identifierRoutes(deps));
+  app.route('/usage', usageRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);

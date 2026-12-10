@@ -4,8 +4,14 @@ import type { ApiEnv, AppDeps } from '../../server/context.ts';
 import { asUser } from '../../server/db.ts';
 import { output } from '../../server/errors.ts';
 import { input } from '../../server/input.ts';
-import { reviewDetailSchema, reviewSchema, reviewsSchema, validitySchema } from './schemas.ts';
-import { listReviews, readReview, setValidity } from './service.ts';
+import {
+  membershipDecisionSchema,
+  reviewDetailSchema,
+  reviewSchema,
+  reviewsSchema,
+  validitySchema,
+} from './schemas.ts';
+import { decideMembership, listReviews, readReview, setValidity } from './service.ts';
 
 // Registry verification for an admin or a unit manager.
 
@@ -23,6 +29,11 @@ export function registryRoutes(deps: AppDeps): Hono<ApiEnv> {
   routes.post('/validity', async (c) => {
     const body = await input(c.req.raw, validitySchema);
     await asUser(deps.db, c.get('caller'), (db) => setValidity({ db }, body));
+    return c.body(null, 204);
+  });
+  routes.post('/memberships/decide', async (c) => {
+    const body = await input(c.req.raw, membershipDecisionSchema);
+    await asUser(deps.db, c.get('caller'), (db) => decideMembership({ db }, body));
     return c.body(null, 204);
   });
   return routes;
