@@ -1,0 +1,181 @@
+{
+  "(recorded on)": "2026-12-10",
+  "1 portal_approaches 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "2 portal_approaches 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "3 portal_approaches 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "4 portal_approaches 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "5 portal_approaches 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "6 portal_approaches 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "7 portal_approaches 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "8 portal_approaches 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "9 portal_approaches 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "10 portal_approaches 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "11 portal_approaches 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "12 portal_approaches 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "13 portal_approaches 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "14 portal_approaches 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "15 portal_approaches 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "16 portal_approaches 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "17 portal_approaches 10000000-0000-0000-0000-0000000000a1": {
+    "answer": [
+      {
+        "answer": null,
+        "approached_on": "day-10",
+        "cancelled": false,
+        "id": "id-1",
+        "needed_by": null,
+        "open": true,
+        "respond_by": "day+9",
+        "result": null,
+        "subject": "בקשה draft",
+        "unit_name": "אגף 1"
+      },
+      {
+        "answer": {
+          "answer": "offer",
+          "created_at": "day+0",
+          "decline_reason": null,
+          "file_path": null,
+          "id": "id-2",
+          "note": "x",
+          "offer_amount": 777.25,
+          "offer_includes_vat": true,
+          "received_on": null,
+          "source": "portal",
+          "withdrawn_at": null
+        },
+        "approached_on": "day-10",
+        "cancelled": false,
+        "id": "id-3",
+        "needed_by": null,
+        "open": true,
+        "respond_by": "day+5",
+        "result": null,
+        "subject": "בקשה draft",
+        "unit_name": "אגף 1"
+      },
+      {
+        "answer": null,
+        "approached_on": "day-10",
+        "cancelled": true,
+        "id": "id-4",
+        "needed_by": null,
+        "open": false,
+        "respond_by": "day-2",
+        "result": null,
+        "subject": "בקשה cancelled",
+        "unit_name": "אגף 1"
+      },
+      {
+        "answer": {
+          "answer": "offer",
+          "created_at": "day+0",
+          "decline_reason": null,
+          "file_path": null,
+          "id": "id-5",
+          "note": "x",
+          "offer_amount": 777.25,
+          "offer_includes_vat": true,
+          "received_on": null,
+          "source": "portal",
+          "withdrawn_at": null
+        },
+        "approached_on": "day-10",
+        "cancelled": false,
+        "id": "id-6",
+        "needed_by": null,
+        "open": false,
+        "respond_by": "day-3",
+        "result": "selected",
+        "subject": "בקשה draft",
+        "unit_name": "אגף 1"
+      }
+    ],
+    "left": []
+  },
+  "18 portal_approaches 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "19 portal_approaches 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": []
+  },
+  "20 portal_approaches 10000000-0000-0000-0000-0000000000a3": {
+    "answer": [
+      {
+        "answer": {
+          "answer": "offer",
+          "created_at": "day+0",
+          "decline_reason": null,
+          "file_path": null,
+          "id": "id-1",
+          "note": "x",
+          "offer_amount": 777.25,
+          "offer_includes_vat": true,
+          "received_on": null,
+          "source": "portal",
+          "withdrawn_at": null
+        },
+        "approached_on": "day-10",
+        "cancelled": false,
+        "id": "id-2",
+        "needed_by": null,
+        "open": true,
+        "respond_by": "day+4",
+        "result": null,
+        "subject": "בקשה draft",
+        "unit_name": "אגף 1"
+      }
+    ],
+    "left": []
+  }
+}

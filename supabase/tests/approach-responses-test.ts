@@ -5,6 +5,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import {
   OTHER_SUPPLIER,
@@ -16,13 +17,16 @@ import { as, migratedDatabase } from './pglite.ts';
 
 type Row = Record<string, unknown>;
 
-async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
-  const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
-  return rows[0]?.v ?? {};
-}
-
+// The routes of /api/portal/approaches, as the user that as() set (they replaced
+// portal_approaches, portal_answer_approach and portal_withdraw_answer).
 const answer = (db: PGlite, body: Row) =>
-  one(db, 'public.portal_answer_approach($1::jsonb)', [JSON.stringify(body)]);
+  postAsSession(db, { path: '/portal/approaches/answer', body }) as Promise<Row>;
+const approaches = (db: PGlite, supplier: string) =>
+  postAsSession(db, { path: '/portal/approaches', body: { supplier_id: supplier } });
+const withdraw = (db: PGlite, response: unknown) =>
+  postAsSession(db, { path: '/portal/approaches/withdraw', body: { response_id: response } });
+// A whole answer, so a refusal comes from the rules and not from the shape check.
+const DECLINE = { answer: 'declined', decline_reason: 'too_short' };
 
 const upload = (db: PGlite, name: string) =>
   db.query("insert into storage.objects (bucket_id, name) values ('supplier-documents', $1)", [
@@ -71,10 +75,8 @@ describe('approaches and answers', () => {
   });
 
   it('shows the supplier its approach and nothing about the request', async () => {
-    const list = await as(db, PEOPLE.owner, () =>
-      one(db, 'public.portal_approaches($1)', [SUPPLIER]),
-    );
-    const [first = {}] = list as unknown as Row[];
+    const list = await as(db, PEOPLE.owner, () => approaches(db, SUPPLIER));
+    const [first = {}] = list as Row[];
     assert.deepEqual(Object.keys(first).sort(), [
       'answer',
       'approached_on',
@@ -89,15 +91,13 @@ describe('approaches and answers', () => {
     ]);
     assert.equal(first.open, true);
     await as(db, PEOPLE.otherOwner, async () => {
+      await assert.rejects(approaches(db, SUPPLIER), /supplier_unavailable/);
       await assert.rejects(
-        one(db, 'public.portal_approaches($1)', [SUPPLIER]),
+        answer(db, { approach_id: approach, ...DECLINE }),
         /supplier_unavailable/,
       );
-      await assert.rejects(answer(db, { approach_id: approach }), /supplier_unavailable/);
     });
-    const other = await as(db, PEOPLE.otherOwner, () =>
-      one(db, 'public.portal_approaches($1)', [OTHER_SUPPLIER]),
-    );
+    const other = await as(db, PEOPLE.otherOwner, () => approaches(db, OTHER_SUPPLIER));
     assert.deepEqual(other, [], 'an approach without a deadline is not shown');
   });
 
@@ -106,9 +106,10 @@ describe('approaches and answers', () => {
     await as(db, PEOPLE.owner, async () => {
       await assert.rejects(answer(db, { ...offer, offer_amount: '0' }), /approach_amount/);
       await assert.rejects(answer(db, { ...offer, offer_amount: '1.234' }), /approach_amount/);
+      // A VAT flag that is no boolean is now refused by the route's shape check.
       await assert.rejects(
         answer(db, { ...offer, offer_amount: '100', offer_includes_vat: 'yes' }),
-        /approach_amount/,
+        /invalid:input/,
       );
       await assert.rejects(
         answer(db, { ...offer, offer_amount: '100', file_path: offerFile }),
@@ -120,11 +121,8 @@ describe('approaches and answers', () => {
         answer(db, { approach_id: approach, answer: 'declined', decline_reason: 'too_short' }),
         /approach_answered/,
       );
-      await db.query('select public.portal_withdraw_answer($1)', [first.id]);
-      await assert.rejects(
-        db.query('select public.portal_withdraw_answer($1)', [first.id]),
-        /already_decided/,
-      );
+      await withdraw(db, first.id);
+      await assert.rejects(withdraw(db, first.id), /already_decided/);
       await assert.rejects(
         answer(db, { approach_id: approach, answer: 'declined', decline_reason: 'other' }),
         /reason_required/,
@@ -132,7 +130,11 @@ describe('approaches and answers', () => {
       await answer(db, { ...offer, offer_amount: '120000.50', file_path: offerFile, note: 'x' });
     });
     await as(db, PEOPLE.waiting, () =>
-      assert.rejects(answer(db, offer), /supplier_unavailable/, 'a waiting link is no answer'),
+      assert.rejects(
+        answer(db, { ...offer, offer_amount: '100' }),
+        /supplier_unavailable/,
+        'a waiting link is no answer',
+      ),
     );
   });
 
@@ -155,7 +157,7 @@ describe('approaches and answers', () => {
       set approached_on = current_date - 9, respond_by = current_date - 1
       where id = '${approach}'`);
     await as(db, PEOPLE.owner, () =>
-      assert.rejects(answer(db, { approach_id: approach }), /approach_closed/),
+      assert.rejects(answer(db, { approach_id: approach, ...DECLINE }), /approach_closed/),
     );
     for (const user of [USERS.editor, USERS.auditor]) {
       const seen = await as(db, user, () => files(db));

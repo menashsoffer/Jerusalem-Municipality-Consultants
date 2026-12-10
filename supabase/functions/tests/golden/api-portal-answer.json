@@ -1,0 +1,631 @@
+{
+  "(recorded on)": "2026-12-10",
+  "1 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "answer": "offer",
+      "created_at": "day+0",
+      "decline_reason": null,
+      "file_path": "40000000-0000-0000-0000-000000000001/offers/id-1/offer.pdf",
+      "id": "id-2",
+      "note": "הערה",
+      "offer_amount": 1500.5,
+      "offer_includes_vat": true,
+      "received_on": null,
+      "source": "portal",
+      "withdrawn_at": null
+    },
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-1/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "2 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_answered",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-1/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "3 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "answer": "declined",
+      "created_at": "day+0",
+      "decline_reason": "other",
+      "file_path": null,
+      "id": "id-1",
+      "note": "לא רלוונטי",
+      "offer_amount": null,
+      "offer_includes_vat": null,
+      "received_on": null,
+      "source": "portal",
+      "withdrawn_at": null
+    },
+    "left": [
+      [
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "4 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "answer": "declined",
+      "created_at": "day+0",
+      "decline_reason": "too_short",
+      "file_path": null,
+      "id": "id-1",
+      "note": null,
+      "offer_amount": null,
+      "offer_includes_vat": null,
+      "received_on": null,
+      "source": "portal",
+      "withdrawn_at": null
+    },
+    "left": [
+      [
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-4\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-4/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "5 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "6 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "7 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "8 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "9 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "10 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "11 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_amount",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "12 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "13 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "14 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "15 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:reason_required",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "16 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "23514",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "17 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "23514",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "18 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "19 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_closed",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "20 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_closed",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "21 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "22 portal_answer_approach 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "23 portal_answer_approach 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "24 portal_answer_approach 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "25 portal_answer_approach 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "26 portal_answer_approach 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "27 portal_answer_approach 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "28 portal_answer_approach 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "29 portal_answer_approach 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "30 portal_answer_approach 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "31 portal_answer_approach 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "32 portal_answer_approach 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "33 portal_answer_approach 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "34 portal_answer_approach 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "35 portal_answer_approach 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "36 portal_answer_approach 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "37 portal_answer_approach 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "38 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "39 portal_answer_approach 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"approach_id\":\"id-1\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-3/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "40 portal_answer_approach 10000000-0000-0000-0000-0000000000a3": {
+    "answer": {
+      "answer": "declined",
+      "created_at": "day+0",
+      "decline_reason": "too_short",
+      "file_path": null,
+      "id": "id-1",
+      "note": null,
+      "offer_amount": null,
+      "offer_includes_vat": null,
+      "received_on": null,
+      "source": "portal",
+      "withdrawn_at": null
+    },
+    "left": [
+      [
+        "{\"approach_id\":\"id-2\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"other\",\"note\":\"לא רלוונטי\",\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-3\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-4\",\"answer\":\"declined\",\"offer_amount\":null,\"offer_includes_vat\":null,\"decline_reason\":\"too_short\",\"note\":null,\"file_path\":null,\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}",
+        "{\"approach_id\":\"id-5\",\"answer\":\"offer\",\"offer_amount\":\"1500.50\",\"offer_includes_vat\":true,\"decline_reason\":null,\"note\":\"הערה\",\"file_path\":\"40000000-0000-0000-0000-000000000001/offers/id-5/offer.pdf\",\"source\":\"portal\",\"linked\":true,\"withdrawn\":false}"
+      ]
+    ]
+  },
+  "41 portal_answer_approach 4a000000-0000-4000-8000-000000000019": {
+    "answer": "reason:too_many_attempts",
+    "left": [["sha256:61ecf3a62f89f3909b3e18f229f57b67b6a0516efb025ec4d95910da912b9221"]]
+  },
+  "42 portal_withdraw_answer 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "43 portal_withdraw_answer 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "44 portal_withdraw_answer 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "45 portal_withdraw_answer 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "46 portal_withdraw_answer 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "47 portal_withdraw_answer 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "48 portal_withdraw_answer 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "49 portal_withdraw_answer 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "50 portal_withdraw_answer 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "51 portal_withdraw_answer 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "52 portal_withdraw_answer 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "53 portal_withdraw_answer 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "54 portal_withdraw_answer 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "55 portal_withdraw_answer 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "56 portal_withdraw_answer 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "57 portal_withdraw_answer 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "58 portal_withdraw_answer 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "59 portal_withdraw_answer 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "60 portal_withdraw_answer 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "61 portal_withdraw_answer 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "62 portal_withdraw_answer 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "63 portal_withdraw_answer 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "64 portal_withdraw_answer 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "65 portal_withdraw_answer 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "66 portal_withdraw_answer 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "67 portal_withdraw_answer 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "68 portal_withdraw_answer 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "69 portal_withdraw_answer 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "70 portal_withdraw_answer 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "71 portal_withdraw_answer 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "72 portal_withdraw_answer 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "73 portal_withdraw_answer 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "74 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "75 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "76 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "77 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "78 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "79 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [["sha256:2cfb6f66de46b2efce312ec95bfde00396cfae3501776d908ddb6ddf27fadcf0"]]
+  },
+  "80 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "",
+    "left": [["sha256:1c1d152e523d456b44e7513daa3b48c98753bd534c6d1e1012112b6adfdcaa78"]]
+  },
+  "81 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:already_decided",
+    "left": [["sha256:1c1d152e523d456b44e7513daa3b48c98753bd534c6d1e1012112b6adfdcaa78"]]
+  },
+  "82 portal_answer_approach 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "answer": "declined",
+      "created_at": "day+0",
+      "decline_reason": "too_short",
+      "file_path": null,
+      "id": "id-1",
+      "note": null,
+      "offer_amount": null,
+      "offer_includes_vat": null,
+      "received_on": null,
+      "source": "portal",
+      "withdrawn_at": null
+    },
+    "left": [["sha256:c93128e117afcffa34c7fb5fdc3f22b8e1264aa58d231fe1ff3cca8933681dec"]]
+  },
+  "83 portal_withdraw_answer 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:approach_closed",
+    "left": [["sha256:6625dbb67ff10bcaf2055e1f6fe146690534a0a63d22dd420dfdc7b6a8b3099c"]]
+  }
+}

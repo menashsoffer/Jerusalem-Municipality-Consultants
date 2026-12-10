@@ -10,20 +10,20 @@ import { as, migratedDatabase } from './pglite.ts';
 
 type Row = Record<string, unknown>;
 
-async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
-  const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
-  return rows[0]?.v ?? {};
-}
-
 const upload = (db: PGlite, name: string) =>
   db.query("insert into storage.objects (bucket_id, name) values ('supplier-documents', $1)", [
     name,
   ]);
 
+// POST /portal/documents/save and /portal/documents, which replaced portal_save_document and
+// portal_documents, as the user that as() set.
 const save = (db: PGlite, document: Row) =>
-  one(db, 'public.portal_save_document($1::jsonb)', [
-    JSON.stringify({ supplier_id: SUPPLIER, kind: 'insurance', ...document }),
-  ]);
+  postAsSession(db, {
+    path: '/portal/documents/save',
+    body: { supplier_id: SUPPLIER, kind: 'insurance', ...document },
+  }) as Promise<Row>;
+const documentsOf = (db: PGlite, supplier: string) =>
+  postAsSession(db, { path: '/portal/documents', body: { supplier_id: supplier } }) as Promise<Row>;
 
 interface Decision {
   id: unknown;
@@ -58,16 +58,14 @@ describe('supplier documents', () => {
   });
 
   it('asks a company for three kinds and a nonprofit also for proper management', async () => {
-    const own = await as(db, PEOPLE.owner, () => one(db, `public.portal_documents('${SUPPLIER}')`));
+    const own = await as(db, PEOPLE.owner, () => documentsOf(db, SUPPLIER));
     assert.deepEqual(own, {
       kinds: ['bookkeeping', 'tax_withholding', 'insurance'],
       documents: [],
     });
     await db.exec(`update public.suppliers set entity_kind = 'nonprofit'
       where id = '${OTHER_SUPPLIER}'`);
-    const other = await as(db, PEOPLE.otherOwner, () =>
-      one(db, `public.portal_documents('${OTHER_SUPPLIER}')`),
-    );
+    const other = await as(db, PEOPLE.otherOwner, () => documentsOf(db, OTHER_SUPPLIER));
     assert.deepEqual(other.kinds, [
       'bookkeeping',
       'tax_withholding',
@@ -75,7 +73,7 @@ describe('supplier documents', () => {
       'proper_management',
     ]);
     await as(db, PEOPLE.otherOwner, () =>
-      assert.rejects(one(db, `public.portal_documents('${SUPPLIER}')`), /supplier_unavailable/),
+      assert.rejects(documentsOf(db, SUPPLIER), /supplier_unavailable/),
     );
   });
 
@@ -178,9 +176,7 @@ describe('supplier documents', () => {
       await decide(db, { id: id('c.pdf'), approve: true });
       await decide(db, { id: id('d.pdf'), approve: false, note: 'הקובץ לא קריא' });
     });
-    const shown = await as(db, PEOPLE.owner, () =>
-      one(db, `public.portal_documents('${SUPPLIER}')`),
-    );
+    const shown = await as(db, PEOPLE.owner, () => documentsOf(db, SUPPLIER));
     const documents = shown.documents as Row[];
     assert.deepEqual(
       documents.map((d) => [d.kind, d.status, d.review_note]),

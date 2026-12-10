@@ -8,8 +8,11 @@ import {
   PEOPLE,
   SUPPLIER_DOCUMENT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-portal-supplier');
 
 // portal_supplier, portal_changes, portal_propose_change, portal_documents and
 // portal_save_document against the /api/portal routes, for every role and two suppliers.
@@ -26,12 +29,12 @@ const TABLES = [
     from public.supplier_documents`,
 ];
 
-describe('portal supplier routes match the SQL functions', () => {
+describe('portal supplier routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_DOCUMENT_FIXTURE);
-    p = parity(h, TABLES, '/portal');
+    p = recorded('api-portal-supplier', parity(h, TABLES, '/portal'));
     await h.pg.query(
       `insert into storage.objects (bucket_id, name) values ('supplier-documents', $1),
         ('supplier-documents', $2), ('supplier-documents', $3)`,

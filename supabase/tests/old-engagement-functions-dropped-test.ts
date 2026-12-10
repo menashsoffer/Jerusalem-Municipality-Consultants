@@ -7,6 +7,8 @@ import { migratedDatabase } from './pglite.ts';
 
 // #456: the engagement request and approach functions that the api routes replaced are gone,
 // with the private helpers only they used. A later migration that brings one back fails here.
+// save_answer stayed for portal_answer_approach until #487 dropped both
+// (old-portal-functions-dropped-test.ts).
 
 const DROPPED = [
   'public.create_engagement_request',
@@ -47,11 +49,11 @@ describe('old engagement functions', () => {
     const { rows } = await db.query<{ name: string }>(
       `select p.proname as name from pg_proc p
        where p.pronamespace = 'private'::regnamespace and p.proname = any($1) order by 1`,
-      [['approach_sealed', 'request_closed', 'request_unit', 'save_answer']],
+      [['approach_sealed', 'request_closed', 'request_unit']],
     );
     assert.deepEqual(
       rows.map((row) => row.name),
-      ['approach_sealed', 'request_closed', 'request_unit', 'save_answer'],
+      ['approach_sealed', 'request_closed', 'request_unit'],
     );
   });
 });

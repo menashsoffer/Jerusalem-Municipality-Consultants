@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
@@ -8,8 +7,12 @@ import {
   PEOPLE,
   SUPPLIER_ACCOUNT_FIXTURE,
 } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay, steadyIds } from './golden-support.ts';
+
+const newId = steadyIds('4c100000');
+replayDay('api-portal-members');
 
 // portal_members, portal_invite_member, portal_cancel_invite and portal_remove_member against
 // the /api/portal/members routes, for every role and two suppliers. Deleted with the old
@@ -23,12 +26,12 @@ const TABLES = [
     decision_note from public.supplier_accounts`,
 ];
 
-describe('portal members routes match the SQL functions', () => {
+describe('portal members routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_ACCOUNT_FIXTURE);
-    p = parity(h, TABLES, '/portal/members');
+    p = recorded('api-portal-members', parity(h, TABLES, '/portal/members'));
   });
   after(async () => {
     await h.close();
@@ -41,7 +44,7 @@ describe('portal members routes match the SQL functions', () => {
   // A new invite id differs per run, and a void function answers an empty text, a route 204.
   const kind = (answer: unknown) => {
     if (typeof answer === 'object' && answer !== null && 'invite_id' in answer) return 'id';
-    if (typeof answer === 'string' && /^[0-9a-f-]{36}$/u.test(answer)) return 'id';
+    if (typeof answer === 'string' && /^([0-9a-f-]{36}|id-\d+)$/u.test(answer)) return 'id';
     return answer === '' ? 'ok' : answer;
   };
   async function insertInvite(supplier: string, email: string, role = 'member') {
@@ -52,7 +55,7 @@ describe('portal members routes match the SQL functions', () => {
     return rows[0]?.id ?? '';
   }
   async function colleague(supplier: string, role = 'member') {
-    const id = randomUUID();
+    const id = newId();
     await h.pg.query('insert into auth.users (id) values ($1)', [id]);
     const { rows } = await h.pg.query<{ id: string }>(
       `insert into public.supplier_accounts (user_id, supplier_id, role, status, method, decided_at)
@@ -120,9 +123,13 @@ describe('portal members routes match the SQL functions', () => {
       email: 'AGAIN@example.test',
       role: 'owner',
     });
-    assert.equal(before.answer, first);
-    assert.deepEqual(after.answer, { invite_id: first });
-    assert.deepEqual(after.left, before.left);
+    assert.deepEqual(after, { ...before, answer: { invite_id: before.answer } });
+    // Read raw: a recorded answer numbers its ids (golden-support.ts, stable()).
+    const again = await h.request('/portal/members/invite', await h.token(PEOPLE.owner), {
+      method: 'POST',
+      body: JSON.stringify({ supplier_id: SUPPLIER, email: 'again@example.test', role: 'owner' }),
+    });
+    assert.deepEqual(await again.json(), { invite_id: first });
   });
 
   it('stops the 21st new invite of a day but not a repeated one', async () => {

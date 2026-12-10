@@ -7,6 +7,7 @@ import { postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
+import { portalMe, portalPost } from './portal-calls.ts';
 
 // INVITED signs in with the supplier's own office address; STRANGER with another one.
 const INVITED = '10000000-0000-0000-0000-0000000000c1';
@@ -14,11 +15,6 @@ const STRANGER = '10000000-0000-0000-0000-0000000000c2';
 const OFFICE = `${INVITED}@example.test`;
 
 type Row = Record<string, unknown>;
-
-async function value<T = Row>(db: PGlite, sql: string): Promise<T> {
-  const { rows } = await db.query<{ v: T }>(`select ${sql} as v`);
-  return rows[0]?.v as T;
-}
 
 // POST /supplier-accounts/invite, which replaced invite_supplier_account; answers the invite id.
 async function invite(db: PGlite, supplier: string, email: string): Promise<string> {
@@ -70,22 +66,25 @@ describe('invites and the supplier’s own file', () => {
   });
 
   it('shows the invite only to its own email, and lets only that person accept', async () => {
-    const theirs = await as(db, INVITED, () => value(db, 'public.portal_me()'));
+    const theirs = await as(db, INVITED, () => portalMe(db));
     assert.deepEqual(
       (theirs.invites as Row[]).map((i) => i.supplier_name),
       ['ספק'],
     );
     await as(db, STRANGER, async () => {
-      assert.deepEqual((await value(db, 'public.portal_me()')).invites, []);
+      assert.deepEqual((await portalMe(db)).invites, []);
       await assert.rejects(
-        value(db, `public.portal_accept_invite('${invited}')`),
+        portalPost(db, '/invites/accept', { invite_id: invited }),
         /invite_unavailable/,
       );
     });
     await as(db, INVITED, async () => {
-      assert.equal((await value(db, `public.portal_accept_invite('${invited}')`)).status, 'active');
+      assert.equal(
+        (await portalPost(db, '/invites/accept', { invite_id: invited })).status,
+        'active',
+      );
       await assert.rejects(
-        value(db, `public.portal_accept_invite('${invited}')`),
+        portalPost(db, '/invites/accept', { invite_id: invited }),
         /invite_unavailable/,
       );
     });
@@ -99,7 +98,7 @@ describe('invites and the supplier’s own file', () => {
     const second = await as(db, USERS.manager, () =>
       invite(db, SUPPLIER, `${PEOPLE.waiting}@example.test`),
     );
-    await as(db, PEOPLE.waiting, () => value(db, `public.portal_accept_invite('${second}')`));
+    await as(db, PEOPLE.waiting, () => portalPost(db, '/invites/accept', { invite_id: second }));
     const ids = await as(db, PEOPLE.waiting, () =>
       db.query('select private.my_supplier_ids() as id'),
     );
@@ -107,7 +106,9 @@ describe('invites and the supplier’s own file', () => {
   });
 
   it('gives the supplier its file without internal data', async () => {
-    const file = await as(db, INVITED, () => value(db, `public.portal_supplier('${SUPPLIER}')`));
+    const file = await as(db, INVITED, () =>
+      portalPost(db, '/supplier', { supplier_id: SUPPLIER }),
+    );
     assert.equal(file.name, 'ספק');
     assert.equal(file.role, 'owner');
     assert.equal('note' in file || 'review_status' in file || 'audit' in file, false);
@@ -136,7 +137,9 @@ describe('invites and the supplier’s own file', () => {
   it('shows a member only the last 4 digits of a personal ID', async () => {
     await db.exec(`update public.supplier_accounts set role = 'member'
       where user_id = '${INVITED}'`);
-    const file = await as(db, INVITED, () => value(db, `public.portal_supplier('${SUPPLIER}')`));
+    const file = await as(db, INVITED, () =>
+      portalPost(db, '/supplier', { supplier_id: SUPPLIER }),
+    );
     assert.deepEqual((file.identifiers as Row[])[1], {
       scheme: 'personal_id',
       value: '*****5678',
@@ -147,11 +150,11 @@ describe('invites and the supplier’s own file', () => {
   it('refuses another supplier’s file', async () => {
     await as(db, PEOPLE.otherOwner, async () => {
       await assert.rejects(
-        value(db, `public.portal_supplier('${SUPPLIER}')`),
+        portalPost(db, '/supplier', { supplier_id: SUPPLIER }),
         /supplier_unavailable/,
       );
       assert.equal(
-        (await value(db, `public.portal_supplier('${OTHER_SUPPLIER}')`)).name,
+        (await portalPost(db, '/supplier', { supplier_id: OTHER_SUPPLIER })).name,
         'ספק אחר',
       );
     });

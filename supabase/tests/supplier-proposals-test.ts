@@ -7,16 +7,13 @@ import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
+import { portalPost } from './portal-calls.ts';
 
 type Row = Record<string, unknown>;
 
-async function one(db: PGlite, sql: string, params: unknown[] = []): Promise<Row> {
-  const { rows } = await db.query<{ v: Row }>(`select ${sql} as v`, params);
-  return rows[0]?.v ?? {};
-}
-
-const propose = (db: PGlite, change: Row) =>
-  one(db, 'public.portal_propose_change($1::jsonb)', [JSON.stringify(change)]);
+const propose = (db: PGlite, change: Row) => portalPost(db, '/changes/propose', change);
+const changesOf = async (db: PGlite, supplier: string) =>
+  (await portalPost(db, '/changes', { supplier_id: supplier })) as unknown as Row[];
 
 async function contactId(db: PGlite, value: string): Promise<string> {
   const { rows } = await db.query<{ id: string }>(
@@ -39,7 +36,9 @@ describe('a supplier proposes a fix to its details', () => {
   });
 
   it('gives the file each contact id, to name the one to fix', async () => {
-    const file = await as(db, PEOPLE.owner, () => one(db, `public.portal_supplier('${SUPPLIER}')`));
+    const file = await as(db, PEOPLE.owner, () =>
+      portalPost(db, '/supplier', { supplier_id: SUPPLIER }),
+    );
     const contacts = file.contacts as Row[];
     assert.ok(contacts.length > 0 && contacts.every((c) => typeof c.id === 'string'));
   });
@@ -59,7 +58,7 @@ describe('a supplier proposes a fix to its details', () => {
     await as(db, PEOPLE.owner, async () => {
       const own = await db.query('select * from public.supplier_change_requests');
       assert.equal(own.rows.length, 0, 'a supplier cannot read the row and its checks');
-      const list = (await one(db, `public.portal_changes('${SUPPLIER}')`)) as unknown as Row[];
+      const list = await changesOf(db, SUPPLIER);
       assert.equal(list.length, 1);
       const [first = {}] = list;
       assert.equal(first.mine, true);
@@ -113,10 +112,7 @@ describe('a supplier proposes a fix to its details', () => {
     for (const user of [PEOPLE.owner, PEOPLE.waiting]) {
       await as(db, user, async () => {
         await assert.rejects(propose(db, change), /reason:supplier_unavailable/, user);
-        await assert.rejects(
-          one(db, `public.portal_changes('${OTHER_SUPPLIER}')`),
-          /reason:supplier_unavailable/,
-        );
+        await assert.rejects(changesOf(db, OTHER_SUPPLIER), /reason:supplier_unavailable/);
       });
     }
     await as(db, USERS.editor, async () => {
@@ -139,7 +135,7 @@ describe('a supplier proposes a fix to its details', () => {
     await decide(USERS.editor, { request: pending[0]?.id, approve: true, note: null });
     await decide(USERS.admin, { request: pending[1]?.id, approve: false, note: 'לא תואם לרשם' });
     const list = await as(db, PEOPLE.owner, async () => {
-      return (await one(db, `public.portal_changes('${SUPPLIER}')`)) as unknown as Row[];
+      return changesOf(db, SUPPLIER);
     });
     const seen = list.map(
       (r) => `${String(r.kind)} ${String(r.status)} ${String(r.decision_note)}`,
@@ -157,8 +153,8 @@ describe('a supplier proposes a fix to its details', () => {
         contact_kind: 'website',
         value: 'https://example.co.il',
       });
-      await db.query('select public.cancel_supplier_change($1)', [sent.request_id]);
-      const list = (await one(db, `public.portal_changes('${SUPPLIER}')`)) as unknown as Row[];
+      await portalPost(db, '/changes/cancel', { request_id: sent.request_id });
+      const list = await changesOf(db, SUPPLIER);
       assert.equal(list.find((r) => r.id === sent.request_id)?.status, 'cancelled');
     });
   });

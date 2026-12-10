@@ -4,7 +4,7 @@
 import { createHash } from 'node:crypto';
 
 import type { Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { RANDOM_ID, recording, stable } from './golden-support.ts';
 
 const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
 const SQL_CODE = /^[0-9A-Z]{5}$/u;
@@ -79,6 +79,13 @@ export function compact(outcome: Outcome): Outcome {
   return { ...outcome, left: [[`sha256:${createHash('sha256').update(rows).digest('hex')}`]] };
 }
 
+/** Each select's rows sorted as if their random ids were blank, so the order holds on every run. */
+function steady(outcome: Outcome): Outcome {
+  const key = (row: string) => row.replace(RANDOM_ID, '');
+  const left = outcome.left.map((rows) => rows.toSorted((a, b) => key(a).localeCompare(key(b))));
+  return { ...outcome, left };
+}
+
 /**
  * A parity() for a domain whose old SQL functions are dropped: old() gives back what the
  * function answered, from golden/<name>.json (recording() in golden-support.ts), numbered in
@@ -94,11 +101,11 @@ export function recorded(name: string, live: ReturnType<typeof parity>) {
     const fn = /public\.(\w+)/u.exec(sql)?.[1] ?? sql;
     const key = `${String(book.next())} ${fn} ${user}`;
     return (await book.was(key, async () =>
-      compact(await live.old(user, sql, ...rest)),
+      compact(steady(await live.old(user, sql, ...rest))),
     )) as Outcome;
   }
   async function route(...args: Parameters<typeof live.route>): Promise<Outcome> {
-    return stable(compact(await live.route(...args))) as Outcome;
+    return stable(compact(steady(await live.route(...args)))) as Outcome;
   }
   return { old, route };
 }

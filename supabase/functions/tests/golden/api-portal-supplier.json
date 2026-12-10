@@ -1,0 +1,1361 @@
+{
+  "(recorded on)": "2026-12-10",
+  "1 portal_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "2 portal_changes 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "3 portal_documents 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "4 portal_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "5 portal_changes 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "6 portal_documents 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "7 portal_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "8 portal_changes 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "9 portal_documents 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "10 portal_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "11 portal_changes 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "12 portal_documents 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "13 portal_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "14 portal_changes 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "15 portal_documents 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "16 portal_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "17 portal_changes 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "18 portal_documents 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "19 portal_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "20 portal_changes 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "21 portal_documents 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "22 portal_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "23 portal_changes 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "24 portal_documents 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "25 portal_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "26 portal_changes 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "27 portal_documents 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "28 portal_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "29 portal_changes 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "30 portal_documents 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "31 portal_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "32 portal_changes 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "33 portal_documents 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "34 portal_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "35 portal_changes 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "36 portal_documents 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "37 portal_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "38 portal_changes 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "39 portal_documents 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "40 portal_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "41 portal_changes 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "42 portal_documents 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "43 portal_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "44 portal_changes 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "45 portal_documents 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "46 portal_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "47 portal_changes 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "48 portal_documents 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "49 portal_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "50 portal_changes 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "51 portal_documents 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "52 portal_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "53 portal_changes 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "54 portal_documents 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "55 portal_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "56 portal_changes 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "57 portal_documents 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "58 portal_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "59 portal_changes 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "60 portal_documents 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "61 portal_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "62 portal_changes 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "63 portal_documents 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "64 portal_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "65 portal_changes 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "66 portal_documents 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "67 portal_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "68 portal_changes 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "69 portal_documents 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "70 portal_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "71 portal_changes 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "72 portal_documents 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "73 portal_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "contacts": [
+        {
+          "id": "id-1",
+          "kind": "email",
+          "value": "office@example.co.il"
+        }
+      ],
+      "entity_kind": "unknown",
+      "id": "40000000-0000-0000-0000-000000000001",
+      "identifiers": [
+        {
+          "scheme": "company",
+          "value": "512345678",
+          "verified": false
+        },
+        {
+          "scheme": "personal_id",
+          "value": "012345678",
+          "verified": false
+        }
+      ],
+      "memberships": [],
+      "name": "ספק",
+      "other_names": [],
+      "role": "owner",
+      "website": null
+    },
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "74 portal_changes 10000000-0000-0000-0000-0000000000a1": {
+    "answer": [],
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "75 portal_documents 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "documents": [
+        {
+          "created_at": "day+0",
+          "id": "60000000-0000-0000-0000-000000000001",
+          "kind": "insurance",
+          "review_note": null,
+          "reviewed_at": "day+0",
+          "status": "approved",
+          "storage_path": "40000000-0000-0000-0000-000000000001/old.pdf",
+          "valid_until": "day+1118"
+        },
+        {
+          "created_at": "day+0",
+          "id": "60000000-0000-0000-0000-000000000002",
+          "kind": "insurance",
+          "review_note": null,
+          "reviewed_at": null,
+          "status": "pending",
+          "storage_path": "40000000-0000-0000-0000-000000000001/new.pdf",
+          "valid_until": "day+1269"
+        },
+        {
+          "created_at": "day+0",
+          "id": "60000000-0000-0000-0000-000000000003",
+          "kind": "bookkeeping",
+          "review_note": null,
+          "reviewed_at": null,
+          "status": "pending",
+          "storage_path": "40000000-0000-0000-0000-000000000001/book.pdf",
+          "valid_until": "day+1269"
+        }
+      ],
+      "kinds": ["bookkeeping", "tax_withholding", "insurance"]
+    },
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "76 portal_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "77 portal_changes 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "78 portal_documents 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "79 portal_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "80 portal_changes 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "81 portal_documents 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "82 portal_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "83 portal_changes 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "84 portal_documents 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "85 portal_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": {
+      "contacts": [],
+      "entity_kind": "unknown",
+      "id": "40000000-0000-0000-0000-000000000002",
+      "identifiers": [],
+      "memberships": [],
+      "name": "ספק אחר",
+      "other_names": [],
+      "role": "owner",
+      "website": null
+    },
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "86 portal_changes 10000000-0000-0000-0000-0000000000a3": {
+    "answer": [],
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "87 portal_documents 10000000-0000-0000-0000-0000000000a3": {
+    "answer": {
+      "documents": [],
+      "kinds": ["bookkeeping", "tax_withholding", "insurance"]
+    },
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "88 portal_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "89 portal_changes 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "90 portal_documents 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "91 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "request_id": "id-1",
+      "status": "pending"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"change_kind\":\"rename\",\"contact_kind\":null,\"old_value\":\"ספק\",\"new_value\":\"חברת הניסוי בע\\\"מ\",\"reason\":\"שם חדש לאחר מיזוג\",\"outcome\":\"yellow\",\"status\":\"pending\",\"origin\":\"supplier\",\"checks\":[{\"check\":\"change_size\",\"outcome\":\"yellow\"}],\"account\":true}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "92 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:change_reason_required",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "93 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "request_id": "id-1",
+      "status": "pending"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"change_kind\":\"entity_kind\",\"contact_kind\":null,\"old_value\":\"unknown\",\"new_value\":\"nonprofit\",\"reason\":null,\"outcome\":\"yellow\",\"status\":\"pending\",\"origin\":\"supplier\",\"checks\":[{\"check\":\"identifier_kind\",\"scheme\":\"company\",\"outcome\":\"yellow\",\"verified\":false}],\"account\":true}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "94 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "request_id": "id-1",
+      "status": "pending"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"change_kind\":\"contact\",\"contact_kind\":\"phone\",\"old_value\":null,\"new_value\":\"0527654321\",\"reason\":null,\"outcome\":\"green\",\"status\":\"pending\",\"origin\":\"supplier\",\"checks\":[{\"check\":\"contact_rule\",\"outcome\":\"green\"}],\"account\":true}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "95 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "96 portal_propose_change 10000000-0000-0000-0000-0000000000a2": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "97 portal_propose_change 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "98 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "99 portal_propose_change 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:proposal_pending",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"change_kind\":\"rename\",\"contact_kind\":null,\"old_value\":\"ספק\",\"new_value\":\"שם ראשון\",\"reason\":\"שם חדש לאחר מיזוג\",\"outcome\":\"yellow\",\"status\":\"pending\",\"origin\":\"supplier\",\"checks\":[{\"check\":\"change_size\",\"outcome\":\"yellow\"}],\"account\":true}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "100 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "created_at": "day+0",
+      "id": "id-1",
+      "kind": "insurance",
+      "review_note": null,
+      "reviewed_at": null,
+      "status": "pending",
+      "storage_path": "40000000-0000-0000-0000-000000000001/fresh.pdf",
+      "valid_until": "day+1118"
+    },
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "101 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:bad_choice",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "102 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:bad_choice",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "103 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:date_invalid",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "104 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:date_invalid",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "105 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:date_invalid",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "106 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:date_invalid",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "107 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "108 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "109 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:file_required",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "110 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "111 portal_save_document 10000000-0000-0000-0000-0000000000a2": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "112 portal_save_document 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  },
+  "113 portal_save_document 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "23505",
+    "left": [
+      [],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"bookkeeping\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/book.pdf\",\"valid_until\":\"day+1269\",\"status\":\"pending\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/again.pdf\",\"valid_until\":\"day+1118\",\"status\":\"pending\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/fresh.pdf\",\"valid_until\":\"day+1118\",\"status\":\"replaced\",\"account\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/new.pdf\",\"valid_until\":\"day+1269\",\"status\":\"replaced\",\"account\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"kind\":\"insurance\",\"storage_path\":\"40000000-0000-0000-0000-000000000001/old.pdf\",\"valid_until\":\"day+1118\",\"status\":\"approved\",\"account\":false}"
+      ]
+    ]
+  }
+}

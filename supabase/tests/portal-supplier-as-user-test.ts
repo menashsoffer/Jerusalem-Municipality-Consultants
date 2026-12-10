@@ -206,12 +206,12 @@ describe('the supplier area as the user', () => {
     }
   });
 
-  it('leaves the old functions in place', async () => {
+  it('has dropped the old functions (#487)', async () => {
     const { rows } = await db.query<{ n: number }>(
       `select count(*)::int as n from pg_proc where pronamespace = 'public'::regnamespace
        and proname in ('portal_supplier', 'portal_changes', 'portal_propose_change',
          'portal_documents', 'portal_save_document')`,
     );
-    assert.equal(rows[0]?.n, 5);
+    assert.equal(rows[0]?.n, 0);
   });
 });

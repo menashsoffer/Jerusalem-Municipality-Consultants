@@ -1,0 +1,1229 @@
+{
+  "(recorded on)": "2026-12-10",
+  "1 portal_me 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000a@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "2 portal_me 10000000-0000-0000-0000-00000000000b": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000b@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "3 portal_me 10000000-0000-0000-0000-00000000000c": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000c@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "4 portal_me 10000000-0000-0000-0000-00000000000d": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000d@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "5 portal_me 10000000-0000-0000-0000-00000000000e": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000e@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "6 portal_me 10000000-0000-0000-0000-00000000000f": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-00000000000f@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "7 portal_me 10000000-0000-0000-0000-000000000010": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-000000000010@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "8 portal_me 10000000-0000-0000-0000-000000000011": {
+    "answer": {
+      "accounts": [],
+      "email": "10000000-0000-0000-0000-000000000011@example.test",
+      "invites": [],
+      "person": null
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "9 portal_me 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "accounts": [
+        {
+          "created_at": "day+0",
+          "decided_at": "day+0",
+          "decision_note": null,
+          "id": "id-1",
+          "method": "email_match",
+          "role": "owner",
+          "status": "active",
+          "supplier_id": "40000000-0000-0000-0000-000000000001",
+          "supplier_name": "ספק"
+        }
+      ],
+      "email": "10000000-0000-0000-0000-0000000000a1@example.test",
+      "invites": [],
+      "person": {
+        "first_name": "דנה",
+        "job_title": null,
+        "last_name": "כהן",
+        "phone": null,
+        "user_id": "10000000-0000-0000-0000-0000000000a1"
+      }
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "10 portal_me 10000000-0000-0000-0000-0000000000a3": {
+    "answer": {
+      "accounts": [
+        {
+          "created_at": "day+0",
+          "decided_at": "day+0",
+          "decision_note": null,
+          "id": "id-1",
+          "method": "invite",
+          "role": "owner",
+          "status": "active",
+          "supplier_id": "40000000-0000-0000-0000-000000000002",
+          "supplier_name": "ספק אחר"
+        }
+      ],
+      "email": "10000000-0000-0000-0000-0000000000a3@example.test",
+      "invites": [],
+      "person": {
+        "first_name": "רון",
+        "job_title": null,
+        "last_name": "לוי",
+        "phone": null,
+        "user_id": "10000000-0000-0000-0000-0000000000a3"
+      }
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      []
+    ]
+  },
+  "11 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "12 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "13 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "14 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "15 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "16 portal_find_supplier 10000000-0000-0000-0000-00000000000a": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "17 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "18 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "19 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "20 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "21 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "22 portal_find_supplier 10000000-0000-0000-0000-00000000000b": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "23 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "24 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "25 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "26 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "27 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "28 portal_find_supplier 10000000-0000-0000-0000-00000000000c": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "29 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "30 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "31 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "32 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "33 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "34 portal_find_supplier 10000000-0000-0000-0000-00000000000d": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "35 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "36 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "37 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "38 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "39 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "40 portal_find_supplier 10000000-0000-0000-0000-00000000000e": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "41 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "42 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "43 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "44 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "45 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "46 portal_find_supplier 10000000-0000-0000-0000-00000000000f": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "47 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "48 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "49 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "50 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "51 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "52 portal_find_supplier 10000000-0000-0000-0000-000000000010": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "53 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "54 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "55 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "56 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "57 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "58 portal_find_supplier 10000000-0000-0000-0000-000000000011": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "59 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "60 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "61 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "62 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "63 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "64 portal_find_supplier 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "65 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "66 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "67 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": {
+      "name": "ספק אחר",
+      "supplier_id": "40000000-0000-0000-0000-000000000002"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "68 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "69 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "70 portal_find_supplier 10000000-0000-0000-0000-0000000000a3": {
+    "answer": "reason:identifier_invalid",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "71 portal_request_link 4c000000-0000-4000-8000-000000000003": {
+    "answer": {
+      "account_id": "id-1",
+      "status": "active"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "72 portal_request_link 4c000000-0000-4000-8000-000000000004": {
+    "answer": "reason:proof_required",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-1@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "73 portal_request_link 4c000000-0000-4000-8000-000000000005": {
+    "answer": {
+      "account_id": "id-1",
+      "status": "pending"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-2/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-3@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "74 portal_request_link 4c000000-0000-4000-8000-000000000006": {
+    "answer": "reason:proof_required",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "75 portal_request_link 4c000000-0000-4000-8000-000000000007": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "76 portal_request_link 4c000000-0000-4000-8000-000000000008": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "77 portal_request_link 4c000000-0000-4000-8000-000000000009": {
+    "answer": "reason:person_required",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "78 portal_request_link 4c000000-0000-4000-8000-000000000010": {
+    "answer": "reason:already_linked",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "79 portal_request_link 4c000000-0000-4000-8000-000000000010": {
+    "answer": "reason:supplier_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "80 portal_accept_invite 4c000000-0000-4000-8000-000000000011": {
+    "answer": {
+      "account_id": "id-1",
+      "status": "active"
+    },
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-2/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"member\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"email\":\"id-3@example.test\",\"role\":\"owner\",\"accepted\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-3@example.test\",\"role\":\"member\",\"accepted\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-4@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "81 portal_accept_invite 4c000000-0000-4000-8000-000000000011": {
+    "answer": "reason:invite_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"member\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"member\",\"accepted\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-3@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "82 portal_accept_invite 10000000-0000-0000-0000-0000000000a1": {
+    "answer": "reason:invite_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"member\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"member\",\"accepted\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-3@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  },
+  "83 portal_accept_invite 4c000000-0000-4000-8000-000000000011": {
+    "answer": "reason:invite_unavailable",
+    "left": [
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"email_match\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/id-1/proof.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"role\":\"owner\",\"status\":\"pending\",\"method\":\"document\",\"decided_by\":null,\"decided\":false,\"proof_path\":\"link-proofs/a.pdf\"}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"member\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"role\":\"owner\",\"status\":\"active\",\"method\":\"invite\",\"decided_by\":null,\"decided\":true,\"proof_path\":null}"
+      ],
+      [
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000001\",\"email\":\"id-2@example.test\",\"role\":\"owner\",\"accepted\":false}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-2@example.test\",\"role\":\"member\",\"accepted\":true}",
+        "{\"supplier_id\":\"40000000-0000-0000-0000-000000000002\",\"email\":\"id-3@example.test\",\"role\":\"owner\",\"accepted\":false}"
+      ]
+    ]
+  }
+}

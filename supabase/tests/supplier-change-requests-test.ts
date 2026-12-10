@@ -4,6 +4,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { postAsSession } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 import {
@@ -25,6 +26,10 @@ async function supplier(db: PGlite, id: string) {
   );
   return rows[0];
 }
+
+// POST /suppliers/cancel-change, which replaced cancel_supplier_change for staff.
+const cancelChange = (db: PGlite, request: unknown) =>
+  postAsSession(db, { path: '/suppliers/cancel-change', body: { request } });
 
 describe('supplier change requests', () => {
   let db: PGlite;
@@ -134,9 +139,7 @@ describe('supplier change requests', () => {
       submitChange(db, { supplier_id: NEIGHBOUR, kind: 'rename', value: 'אורבן', reason: 'קיצור' }),
     );
     assert.match(
-      await as(db, USERS.editor, () =>
-        failure(db.query('select public.cancel_supplier_change($1)', [waiting.request_id])),
-      ),
+      await as(db, USERS.editor, () => failure(cancelChange(db, waiting.request_id))),
       /reason:already_decided/,
     );
     await as(db, USERS.admin, () =>
@@ -164,9 +167,7 @@ describe('supplier change requests', () => {
       ),
       /reason:change_outdated/,
     );
-    await as(db, USERS.manager, () =>
-      db.query('select public.cancel_supplier_change($1)', [late.request_id]),
-    );
+    await as(db, USERS.manager, () => cancelChange(db, late.request_id));
   });
 
   it('shows requests to their owner, the deciders and the auditor only', async () => {

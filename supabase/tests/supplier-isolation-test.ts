@@ -39,10 +39,6 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 const REJECT = new Set([
   'assistant_quota()',
   'decide_membership(uuid,boolean,text)',
-  'portal_request_link(jsonb)',
-  'portal_find_supplier(text,text)',
-  'portal_accept_invite(uuid)',
-  'cancel_supplier_change(uuid)',
   'error_summary()',
   'identifier_lookup_input(uuid)',
   'import_identifier_candidates(jsonb)',
@@ -60,16 +56,6 @@ const REJECT = new Set([
   'decide_kind_suggestion(uuid,boolean)',
   'route_check_preview_input(jsonb,date)',
   'submit_supplier_change(jsonb)',
-  // A linked supplier may propose or record a file; null input fails on its shape first.
-  'portal_propose_change(jsonb)',
-  'portal_save_document(jsonb)',
-  // An owner manages the supplier's people; null input finds no supplier, invite or link.
-  'portal_invite_member(jsonb)',
-  'portal_cancel_invite(uuid)',
-  'portal_remove_member(uuid)',
-  // Approaches: null input finds no approach.
-  'portal_answer_approach(jsonb)',
-  'portal_withdraw_answer(uuid)',
 ]);
 
 // Calls that need real arguments: with nulls they would fail on input before the access check.
@@ -79,43 +65,6 @@ const CALLS: Record<string, [string, Expect]> = {
     'reject',
   ],
   'calculate_thresholds(numeric)': ['100', () => undefined], // arithmetic on public amounts
-  // The supplier side: the caller's own links and own supplier only.
-  'portal_me()': [
-    '',
-    (v) => {
-      assert.equal(((v as Json).accounts as Json[]).length, 1);
-    },
-  ],
-  'portal_changes(uuid)': [
-    `'${SUPPLIER}'`,
-    (v) => {
-      assert.deepEqual(v, []);
-    },
-  ],
-  'portal_documents(uuid)': [
-    `'${SUPPLIER}'`,
-    (v) => {
-      assert.deepEqual((v as Json).documents, []);
-    },
-  ],
-  'portal_members(uuid)': [
-    `'${SUPPLIER}'`,
-    (v) => {
-      assert.equal(((v as Json).members as Json[]).length, 1);
-    },
-  ],
-  'portal_supplier(uuid)': [
-    `'${SUPPLIER}'`,
-    (v) => {
-      assert.equal((v as Json).name, 'ספק');
-    },
-  ],
-  'portal_approaches(uuid)': [
-    `'${SUPPLIER}'`,
-    (v) => {
-      assert.deepEqual(v, []);
-    },
-  ],
   'my_access()': [
     '',
     (v) => {
@@ -137,7 +86,7 @@ const CALLS: Record<string, [string, Expect]> = {
   'route_check_input(uuid,date)': [`'${REQUEST}', null`, 'reject'],
 };
 
-// The api routes that replaced staff functions (#299): a refusal, or nothing for a supplier.
+// The api routes that replaced the old functions (#299): a refusal, or nothing for a supplier.
 const ANY = '00000000-0000-4000-8000-000000000001';
 const ROUTES: [string, unknown, Expect][] = [
   ['GET /overview/home', null, 'reject'],
@@ -207,6 +156,66 @@ const ROUTES: [string, unknown, Expect][] = [
   ['/imports/excel/stage', { batch: { batch_id: ANY } }, 'reject'],
   ['/imports/excel/decide', { decisions: [] }, 'reject'],
   ['/imports/excel/apply', { batch: ANY }, 'reject'],
+  ['/suppliers/cancel-change', { request: ANY }, 'reject'],
+  // The supplier side (#487): the caller's own links and own supplier only, and no other
+  // supplier's request, invite, link, approach or answer.
+  [
+    'GET /portal/me',
+    null,
+    (v) => {
+      assert.equal(((v as Json).accounts as Json[]).length, 1);
+    },
+  ],
+  [
+    '/portal/changes',
+    { supplier_id: SUPPLIER },
+    (v) => {
+      assert.deepEqual(v, []);
+    },
+  ],
+  [
+    '/portal/documents',
+    { supplier_id: SUPPLIER },
+    (v) => {
+      assert.deepEqual((v as Json).documents, []);
+    },
+  ],
+  [
+    '/portal/members',
+    { supplier_id: SUPPLIER },
+    (v) => {
+      assert.equal(((v as Json).members as Json[]).length, 1);
+    },
+  ],
+  [
+    '/portal/supplier',
+    { supplier_id: SUPPLIER },
+    (v) => {
+      assert.equal((v as Json).name, 'ספק');
+    },
+  ],
+  [
+    '/portal/approaches',
+    { supplier_id: SUPPLIER },
+    (v) => {
+      assert.deepEqual(v, []);
+    },
+  ],
+  ['/portal/link-request', { supplier_id: ANY }, 'reject'],
+  ['/portal/find-supplier', { scheme: 'company', value: '1' }, 'reject'],
+  ['/portal/invites/accept', { invite_id: ANY }, 'reject'],
+  ['/portal/changes/cancel', { request_id: ANY }, 'reject'],
+  ['/portal/changes/propose', { supplier_id: ANY, kind: 'rename', value: 'x' }, 'reject'],
+  ['/portal/documents/save', { supplier_id: ANY, kind: 'insurance' }, 'reject'],
+  ['/portal/members/invite', { supplier_id: ANY, email: 'a@example.co.il' }, 'reject'],
+  ['/portal/members/cancel-invite', { invite_id: ANY }, 'reject'],
+  ['/portal/members/remove', { account_id: ANY }, 'reject'],
+  [
+    '/portal/approaches/answer',
+    { approach_id: ANY, answer: 'declined', decline_reason: 'too_short' },
+    'reject',
+  ],
+  ['/portal/approaches/withdraw', { response_id: ANY }, 'reject'],
 ];
 
 const RELATIONS = `select c.relname as name from pg_class c
@@ -269,7 +278,7 @@ describe('a supplier account and the staff side', () => {
     });
   });
 
-  it('gets a refusal or nothing from the staff routes', async () => {
+  it('gets a refusal, nothing, or only its own supplier from the routes', async () => {
     const api = await harnessOn(db);
     for (const [route, body, expect] of ROUTES) {
       const path = route.replace(/^GET /u, '');
