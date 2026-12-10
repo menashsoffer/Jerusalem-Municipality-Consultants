@@ -4,6 +4,9 @@ import { after, before, describe, it } from 'node:test';
 import { UNIT_1, UNIT_2, USERS } from '../../tests/access-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-access');
 
 // The access routes for every role, against what the dropped decide_profile, grant_role and
 // revoke_role answered on identical rows (api-parity-support.ts, recorded()).

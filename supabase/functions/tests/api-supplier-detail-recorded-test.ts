@@ -4,7 +4,9 @@ import { after, before, describe, it } from 'node:test';
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
 import { compact, type Outcome } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { recording, stable, replayDay } from './golden-support.ts';
+
+replayDay('api-supplier-detail');
 
 // The supplier page and membership routes for every role, against what the dropped
 // supplier_detail and save_supplier_membership answered and left in the same state

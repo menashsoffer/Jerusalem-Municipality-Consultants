@@ -3,8 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 // Expected answers of routes whose old SQL functions were dropped (#455, #456). Each answer
 // was recorded while the parity tests still showed the route and the old function agreeing,
-// so a recording is what the old function answered. Dates are kept as days from today, so a
-// recording holds on any day. Never re-record to make a test pass: fix the route instead.
+// so a recording is what the old function answered. Dates are kept as days from today. A
+// recording() also keeps the day it was made, and its test replays on that day (replayDay()):
+// a date the fixtures fix (2026-01-01) is a different number of days away on every other day.
+// Never re-record to make a test pass: fix the route instead.
 
 const DAY_MS = 86_400_000;
 const DATE = /\b\d{4}-\d{2}-\d{2}\b/gu;
@@ -44,6 +46,32 @@ export function golden(name: string): Golden {
 }
 
 const RECORD = process.env.RECORD_GOLDEN === '1';
+const DAY_KEY = '(recorded on)';
+let replaying: string | undefined;
+
+/**
+ * Runs this test process on the day golden/<name>.json was recorded, time of day kept: the
+ * clock moves for Date and so for the database. Call it at the top of the test file, before
+ * any database exists. Recording (RECORD_GOLDEN=1) runs on the real day.
+ */
+export function replayDay(name: string): void {
+  if (RECORD) return;
+  const file = new URL(`./golden/${name}.json`, import.meta.url);
+  const day = (JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>)[DAY_KEY];
+  assert.ok(typeof day === 'string', `${name}.json does not say the day it was recorded on`);
+  if (replaying === day) return;
+  assert.equal(replaying, undefined, `one test file replays recordings of two days`);
+  replaying = day;
+  const shift = Date.parse(day) - Date.parse(israelDay());
+  const RealDate = Date;
+  const now = () => RealDate.now() + shift;
+  globalThis.Date = new Proxy(RealDate, {
+    construct: (target, args) =>
+      Reflect.construct(target, args.length > 0 ? args : [now()]) as object,
+    apply: () => new RealDate(now()).toString(),
+    get: (target, key) => (key === 'now' ? now : (Reflect.get(target, key) as unknown)),
+  });
+}
 const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
 // The time of day of a timestamp, which now() makes differ on every run.
 const TIME = /(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}(:\d{2})?|Z)?/gu;
@@ -83,10 +111,14 @@ const books = new Map<string, { saved: Record<string, unknown>; count: number }>
 export function recording(name: string) {
   const file = new URL(`./golden/${name}.json`, import.meta.url);
   const book = books.get(name) ?? {
-    saved: (RECORD ? {} : JSON.parse(readFileSync(file, 'utf8'))) as Record<string, unknown>,
+    saved: (RECORD ? { [DAY_KEY]: israelDay() } : JSON.parse(readFileSync(file, 'utf8'))) as Record<
+      string,
+      unknown
+    >,
     count: 0,
   };
   books.set(name, book);
+  if (!RECORD) assert.equal(israelDay(), book.saved[DAY_KEY], `replayDay('${name}') first`);
   return {
     next: () => (book.count += 1),
     async was(key: string, live: () => Promise<unknown>): Promise<unknown> {

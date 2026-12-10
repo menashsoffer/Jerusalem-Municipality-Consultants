@@ -5,6 +5,9 @@ import { USERS } from '../../tests/access-fixture.ts';
 import { REGISTRIES_FIXTURE, UNKNOWN_VERSION, VERSION } from './api-registries-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-registries');
 
 // The registry routes for every role, against what the dropped registry_reviews,
 // registry_review and set_registry_validity answered on the same version
