@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { SUPPLIER, USERS } from '../../tests/access-fixture.ts';
 import { PEOPLE, SUPPLIER_DOCUMENT_FIXTURE } from '../../tests/supplier-account-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
 // supplier_document_queue and decide_supplier_document against the new routes, for every role.
@@ -29,17 +28,19 @@ const DECISIONS = [
   { approve: null, note: 'בדוק', correctedUntil: null },
 ];
 
-describe('supplier document routes match the SQL functions', () => {
+describe('supplier document routes answer as the SQL functions did', () => {
   let h: Harness;
-  let p: ReturnType<typeof parity>;
+  let p: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness(SUPPLIER_DOCUMENT_FIXTURE);
-    p = parity(h, TABLES);
+    p = recorded('api-supplier-documents', parity(h, TABLES));
   });
   after(async () => {
     await h.close();
   });
 
+  // Fixed file names keep the recorded row order the same in every run.
+  let files = 0;
   /** A waiting insurance document of SUPPLIER, or one already decided. */
   async function fresh(status: 'pending' | 'rejected') {
     const { rows } = await h.pg.query<{ id: string }>(
@@ -47,7 +48,7 @@ describe('supplier document routes match the SQL functions', () => {
         reviewed_at, review_note) values ($1, 'insurance', $2, '2030-06-01', $3,
         case when $3 = 'pending' then null else now() end,
         case when $3 = 'pending' then null else 'לא תקין' end) returning id`,
-      [SUPPLIER, `${SUPPLIER}/${randomUUID()}.pdf`, status],
+      [SUPPLIER, `${SUPPLIER}/file-${String(++files)}.pdf`, status],
     );
     return rows[0]?.id ?? '';
   }

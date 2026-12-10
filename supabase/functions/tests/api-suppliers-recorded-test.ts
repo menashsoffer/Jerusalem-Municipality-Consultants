@@ -4,10 +4,13 @@ import { after, before, describe, it } from 'node:test';
 import { USERS } from '../../tests/access-fixture.ts';
 import { as } from '../../tests/pglite.ts';
 import { harness, type Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
-// set_supplier_status and cancel_supplier_change against the new routes: the old function on
-// one row and the route on an identical one, for every role. Same outcome, same row
-// (server-layer guide, section 4). Deleted with the old functions a week after the switch.
+// The supplier status and cancel routes for every role, against what the dropped
+// set_supplier_status and cancel_supplier_change did to an identical row: same outcome, same
+// row (golden-support.ts, recording()).
+
+const g = recording('api-suppliers');
 
 const OLD = '40000000-0000-0000-0000-0000000000c1';
 const NEW = '40000000-0000-0000-0000-0000000000c2';
@@ -34,7 +37,7 @@ const CHANGES: [string, Change][] = [
   ['active again', { active: true, reason: 'נשאר', changedOn: today }],
 ];
 
-describe('supplier status and change cancel routes match the SQL functions', () => {
+describe('supplier status and change cancel routes answer as the SQL functions did', () => {
   let h: Harness;
   before(async () => {
     h = await harness();
@@ -75,25 +78,26 @@ describe('supplier status and change cancel routes match the SQL functions', () 
   it('changes a status the same way for every role', async () => {
     for (const [role, user] of Object.entries(USERS)) {
       for (const [name, change] of CHANGES) {
-        const before = await old(user, 'select public.set_supplier_status($1, $2::jsonb)', [
-          OLD,
-          JSON.stringify(change),
-        ]);
+        const sql = 'select public.set_supplier_status($1, $2::jsonb)';
+        const [before, row] = (await g.was(`${role}: ${name}`, async () => [
+          await old(user, sql, [OLD, JSON.stringify(change)]),
+          await statusRow(OLD),
+        ])) as [string, unknown];
         const after = await now(user, 'status', { supplier: NEW, ...change });
         assert.equal(after, before, `${role}: ${name}`);
-        assert.deepEqual(await statusRow(NEW), await statusRow(OLD), `${role}: ${name}`);
+        assert.deepEqual(stable(await statusRow(NEW)), row, `${role}: ${name}`);
       }
     }
   });
 
   it('refuses a merged or unknown supplier the same way', async () => {
     const missing = '40000000-0000-0000-0000-0000000000ff';
-    for (const target of [MERGED, missing]) {
+    for (const [name, target] of Object.entries({ merged: MERGED, missing })) {
       const change = { active: true };
-      const before = await old(USERS.admin, 'select public.set_supplier_status($1, $2::jsonb)', [
-        target,
-        JSON.stringify(change),
-      ]);
+      const sql = 'select public.set_supplier_status($1, $2::jsonb)';
+      const before = await g.was(name, () =>
+        old(USERS.admin, sql, [target, JSON.stringify(change)]),
+      );
       assert.equal(await now(USERS.admin, 'status', { supplier: target, ...change }), before);
     }
     assert.equal((await statusRow(MERGED))?.status, 'merged');
@@ -118,14 +122,21 @@ describe('supplier status and change cancel routes match the SQL functions', () 
 
   it('cancels a staff change the same way for every role and owner', async () => {
     for (const [role, user] of Object.entries(USERS)) {
-      for (const owner of [user, USERS.admin]) {
+      for (const [mine, owner] of [
+        ['self', user],
+        ['admin', USERS.admin],
+      ] as const) {
         for (const status of ['pending', 'approved']) {
           const [a, b] = [await changeRequest(owner, status), await changeRequest(owner, status)];
-          const before = await old(user, 'select public.cancel_supplier_change($1)', [a]);
+          const label = `${role}, owner ${mine}, ${status}`;
+          const sql = 'select public.cancel_supplier_change($1)';
+          const [before, left] = (await g.was(label, async () => [
+            await old(user, sql, [a]),
+            await requestStatus(a),
+          ])) as [string, string];
           const after = await now(user, 'cancel-change', { request: b });
-          const label = `${role}, owner ${owner === user ? 'self' : 'admin'}, ${status}`;
           assert.equal(after, before, label);
-          assert.equal(await requestStatus(b), await requestStatus(a), label);
+          assert.equal(await requestStatus(b), left, label);
         }
       }
     }

@@ -10,32 +10,19 @@ import { MemoryStorage } from './memory-storage.ts';
 import type { Access, Role } from './access.ts';
 import { DataError } from './client.ts';
 import { tagRequest } from '../lib/telemetry.ts';
-import type { SupplierChange } from './supplier-changes.ts';
 import type { RegistryRpc } from './registry-rpc.ts';
 
 interface AdminRpc extends RegistryRpc {
-  decide_threshold_proposal: { proposal: string; approve: boolean; note?: string | null };
-  decide_profile: { target_user: string; decision: 'active' | 'rejected'; note: string | null };
   approve_profile: {
     target_user: string;
     wanted_role: Role;
     target_unit: string | null;
     note: string | null;
   };
-  grant_role: { target_user: string; wanted_role: Role; target_unit: string | null };
-  revoke_role: { grant_id: string };
-  decide_identifier_candidate: { candidate: string; accept: boolean };
   decide_kind_suggestion: { target: string; accept: boolean };
   suggest_supplier_kinds: Record<string, never>;
-  set_supplier_status: {
-    target: string;
-    change: { active: boolean; reason?: string; source?: string; changedOn?: string };
-  };
-  load_control: Record<string, never>;
   error_summary: Record<string, never>;
-  error_cases: { days: number | null };
   usage_summary: { from_day: string; to_day: string; only_role: string | null };
-  addresses_to_check: Record<string, never>;
   request_access_change: {
     change_kind: 'add_role' | 'remove_role' | 'move_unit' | 'details';
     why: string;
@@ -44,69 +31,17 @@ interface AdminRpc extends RegistryRpc {
     target_grant?: string | null;
     new_details?: Record<string, string> | null;
   };
-  cancel_access_change: { request_id: string };
-  decide_access_change: { request_id: string; approve: boolean; note: string | null };
-  decide_category_request: {
-    request_id: string;
-    decision: 'approved' | 'rejected' | 'linked';
-    note: string;
-    category_id: string | null;
-  };
-  // The supplier personal area (supplier-portal-spec-he.md 7.2).
-  supplier_link_queue: Record<string, never>;
-  decide_supplier_account: { account_id: string; approve: boolean; note: string | null };
-  revoke_supplier_account: { account_id: string; note: string };
-  invite_supplier_account: { supplier_id: string; email: string };
-  supplier_area_accounts: { target: string };
-  supplier_document_queue: Record<string, never>;
-  decide_supplier_document: {
-    document_id: string;
-    approve: boolean;
-    note: string | null;
-    corrected_until: string | null;
-  };
-  check_supplier_change: { change: SupplierChange };
-  submit_supplier_change: { change: SupplierChange };
-  decide_supplier_change: { request_id: string; approve: boolean; note: string | null };
   // Supplier import from Excel (supplier-excel-import-spec-he.md, section 10).
 }
 // Existing SQL RPCs not yet covered by the snapshot-only generator.
 declare module '../database.types.ts' {
   interface PublicFunctions {
-    decide_threshold_proposal: {
-      Args: AdminRpc['decide_threshold_proposal'];
-      Returns: string | null;
-    };
-    decide_profile: { Args: AdminRpc['decide_profile']; Returns: null };
     approve_profile: { Args: AdminRpc['approve_profile']; Returns: null };
-    grant_role: { Args: AdminRpc['grant_role']; Returns: string };
-    revoke_role: { Args: AdminRpc['revoke_role']; Returns: null };
-    decide_identifier_candidate: {
-      Args: AdminRpc['decide_identifier_candidate'];
-      Returns: string | null;
-    };
-    decide_category_request: { Args: AdminRpc['decide_category_request']; Returns: string | null };
     decide_kind_suggestion: { Args: AdminRpc['decide_kind_suggestion']; Returns: string };
     suggest_supplier_kinds: { Args: AdminRpc['suggest_supplier_kinds']; Returns: unknown };
-    set_supplier_status: { Args: AdminRpc['set_supplier_status']; Returns: null };
-    load_control: { Args: AdminRpc['load_control']; Returns: unknown };
     error_summary: { Args: AdminRpc['error_summary']; Returns: unknown };
-    error_cases: { Args: AdminRpc['error_cases']; Returns: unknown };
     usage_summary: { Args: AdminRpc['usage_summary']; Returns: unknown };
-    addresses_to_check: { Args: AdminRpc['addresses_to_check']; Returns: unknown };
     request_access_change: { Args: AdminRpc['request_access_change']; Returns: string };
-    cancel_access_change: { Args: AdminRpc['cancel_access_change']; Returns: null };
-    decide_access_change: { Args: AdminRpc['decide_access_change']; Returns: null };
-    check_supplier_change: { Args: AdminRpc['check_supplier_change']; Returns: unknown };
-    submit_supplier_change: { Args: AdminRpc['submit_supplier_change']; Returns: unknown };
-    decide_supplier_change: { Args: AdminRpc['decide_supplier_change']; Returns: null };
-    supplier_link_queue: { Args: AdminRpc['supplier_link_queue']; Returns: unknown };
-    invite_supplier_account: { Args: AdminRpc['invite_supplier_account']; Returns: string };
-    decide_supplier_account: { Args: AdminRpc['decide_supplier_account']; Returns: null };
-    revoke_supplier_account: { Args: AdminRpc['revoke_supplier_account']; Returns: null };
-    supplier_area_accounts: { Args: AdminRpc['supplier_area_accounts']; Returns: unknown };
-    supplier_document_queue: { Args: AdminRpc['supplier_document_queue']; Returns: unknown };
-    decide_supplier_document: { Args: AdminRpc['decide_supplier_document']; Returns: null };
   }
 }
 const accessSchema = z.object({

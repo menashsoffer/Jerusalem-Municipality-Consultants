@@ -8,7 +8,7 @@ import type { Identifier } from './registry.ts';
 // POST { supplier_id } with the caller's token, before an edit of the supplier is checked
 // (documentation/supplier-edit-checks-spec-he.md, 6.3). Asks the registries about the
 // supplier's own numbers that were not checked in the last day, and stores the answers with
-// the service key. public.check_supplier_change then reads them, so the browser never
+// the service key. POST /api/suppliers/check-change then reads them, so the browser never
 // carries a registry result.
 
 declare const Deno: {

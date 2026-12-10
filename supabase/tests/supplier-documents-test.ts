@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn, postAsSession } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -30,13 +31,12 @@ interface Decision {
   note?: string;
   until?: string;
 }
+// POST /supplier-accounts/documents/decide, which replaced decide_supplier_document.
 const decide = (db: PGlite, { id, approve, note, until }: Decision) =>
-  db.query('select public.decide_supplier_document($1, $2, $3, $4)', [
-    id,
-    approve,
-    note ?? null,
-    until ?? null,
-  ]);
+  postAsSession(db, {
+    path: '/supplier-accounts/documents/decide',
+    body: { document: id, approve, note: note ?? null, correctedUntil: until ?? null },
+  });
 
 const statuses = async (db: PGlite) =>
   (
@@ -136,15 +136,12 @@ describe('supplier documents', () => {
   });
 
   it('lets only an admin list and decide, with a reason to reject', async () => {
-    await as(db, USERS.editor, () =>
-      assert.rejects(one(db, 'public.supplier_document_queue()'), /Not authorized/),
-    );
-    const queue = await as(db, USERS.admin, () =>
-      db.query<{ v: Row[] }>('select public.supplier_document_queue() as v'),
-    );
-    const [waiting = {}] = queue.rows[0]?.v ?? [];
+    const api = await harnessOn(db);
+    const queuePath = '/supplier-accounts/documents/queue';
+    await assert.rejects(get(api, USERS.editor, queuePath), /Not authorized/);
+    const [waiting = {}] = (await get(api, USERS.admin, queuePath)) as Row[];
     assert.equal(waiting.supplier_name, 'ספק');
-    const overview = await as(db, USERS.admin, () => one(db, 'public.admin_overview()'));
+    const overview = (await get(await harnessOn(db), USERS.admin, '/overview/admin')) as Row;
     assert.equal(overview.supplier_links_pending, 3, 'two links to check and one document');
     await as(db, USERS.admin, async () => {
       await assert.rejects(

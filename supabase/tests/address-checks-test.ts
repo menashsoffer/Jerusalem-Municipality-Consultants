@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from './access-fixture.ts';
 import { as, count, migratedDatabase } from './pglite.ts';
 
@@ -55,21 +56,20 @@ interface Listed {
 
 async function listed(db: PGlite, user: string): Promise<Listed> {
   return as(db, user, async () => {
-    const rows = await db.query<{ value: Listed }>('select public.addresses_to_check() as value');
+    const rows = await db.query<{ value: Listed }>('select private.addresses_to_check() as value');
     const value = rows.rows[0]?.value;
     if (!value) throw new Error('No answer');
     return value;
   });
 }
 
+// POST /suppliers/detail, which replaced supplier_detail.
 async function detailMap(db: PGlite, contact: string): Promise<unknown> {
-  return as(db, USERS.viewer, async () => {
-    const rows = await db.query<{ value: { contacts: { id: string; map: unknown }[] } }>(
-      'select public.supplier_detail($1) as value',
-      [SUPPLIER],
-    );
-    return rows.rows[0]?.value.contacts.find((item) => item.id === contact)?.map;
-  });
+  const call = { path: '/suppliers/detail', body: { supplier: SUPPLIER } };
+  const value = (await post(await harnessOn(db), USERS.viewer, call)) as {
+    contacts: { id: string; map: unknown }[];
+  };
+  return value.contacts.find((item) => item.id === contact)?.map;
 }
 
 describe('address checks', () => {

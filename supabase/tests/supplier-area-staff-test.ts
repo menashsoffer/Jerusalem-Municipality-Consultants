@@ -3,19 +3,17 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn, post } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { migratedDatabase } from './pglite.ts';
 
 type Row = Record<string, unknown>;
 
-function accounts(db: PGlite, user: string, supplier = SUPPLIER): Promise<Row[]> {
-  return as(db, user, async () => {
-    const { rows } = await db.query<{ v: Row[] }>('select public.supplier_area_accounts($1) as v', [
-      supplier,
-    ]);
-    return rows[0]?.v ?? [];
-  });
+// POST /supplier-accounts/area, which replaced supplier_area_accounts.
+async function accounts(db: PGlite, user: string, supplier = SUPPLIER): Promise<Row[]> {
+  const call = { path: '/supplier-accounts/area', body: { supplier } };
+  return (await post(await harnessOn(db), user, call)) as Row[];
 }
 
 describe('the supplier area for staff', () => {
@@ -50,11 +48,8 @@ describe('the supplier area for staff', () => {
   });
 
   it('counts the links to check for the admin only', async () => {
-    const counters = (user: string) =>
-      as(db, user, async () => {
-        const { rows } = await db.query<{ v: Row }>('select public.admin_overview() as v');
-        return rows[0]?.v ?? {};
-      });
+    const counters = async (user: string) =>
+      (await get(await harnessOn(db), user, '/overview/admin')) as Row;
     assert.equal((await counters(USERS.admin)).supplier_links_pending, 2);
     assert.equal((await counters(USERS.manager)).supplier_links_pending, undefined);
   });

@@ -6,6 +6,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn, post } from '../functions/tests/api-support.ts';
 import { SUPPLIER, UNIT_1, USERS, VERSION } from './access-fixture.ts';
 import { PEOPLE, REQUEST, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -37,55 +38,27 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 
 const REJECT = new Set([
   'assistant_quota()',
-  'home_overview()',
-  'record_search(text)',
-  'registry_reviews()',
-  'registry_review(uuid)',
-  'set_registry_validity(uuid,date)',
   'decide_membership(uuid,boolean,text)',
-  'supplier_link_queue()',
-  'supplier_area_accounts(uuid)',
-  'supplier_document_queue()',
-  'decide_supplier_document(uuid,boolean,text,text)',
-  'revoke_supplier_account(uuid,text)',
   'portal_request_link(jsonb)',
   'portal_find_supplier(text,text)',
   'portal_accept_invite(uuid)',
-  'invite_supplier_account(uuid,text)',
-  'decide_supplier_account(uuid,boolean,text)',
-  'addresses_to_check()',
-  'cancel_access_change(uuid)',
   'cancel_supplier_change(uuid)',
-  'check_supplier_change(jsonb)',
-  'decide_access_change(uuid,boolean,text)',
-  'decide_category_request(uuid,text,text,uuid)',
-  'decide_identifier_candidate(uuid,boolean)',
-  'decide_supplier_change(uuid,boolean,text)',
-  'decide_threshold_proposal(uuid,boolean,text)',
-  'error_cases(integer)',
   'error_summary()',
-  'grant_role(uuid,text,uuid)',
   'identifier_lookup_input(uuid)',
   'import_identifier_candidates(jsonb)',
   'import_pool_contacts(jsonb)',
   'import_pool_registry(jsonb)',
   'import_venue_specs(jsonb)',
-  'apply_import_batch(uuid)',
-  'decide_import_rows(jsonb)',
-  'stage_excel_import(jsonb)',
   'import_batch_candidates(uuid)',
   'promote_import_row(bigint)',
-  'load_control()',
   'merge_suppliers(uuid,uuid)',
   'record_threshold(numeric,date,text)',
   'record_web_telemetry(jsonb)',
   'request_access_change(text,text,text,uuid,uuid,jsonb)',
-  'revoke_role(uuid)',
   'registry_check_input(uuid)',
   'suggest_supplier_kinds()',
   'decide_kind_suggestion(uuid,boolean)',
   'route_check_preview_input(jsonb,date)',
-  'set_supplier_status(uuid,jsonb)',
   'submit_supplier_change(jsonb)',
   // A linked supplier may propose or record a file; null input fails on its shape first.
   'portal_propose_change(jsonb)',
@@ -101,24 +74,11 @@ const REJECT = new Set([
 
 // Calls that need real arguments: with nulls they would fail on input before the access check.
 const CALLS: Record<string, [string, Expect]> = {
-  'admin_overview()': [
-    '',
-    (v) => {
-      assert.deepEqual(v, {});
-    },
-  ],
   'approve_profile(uuid,text,uuid,text)': [
     `'${PEOPLE.owner}', 'viewer', '${UNIT_1}', null`,
     'reject',
   ],
   'calculate_thresholds(numeric)': ['100', () => undefined], // arithmetic on public amounts
-  'catalog_snapshot(text)': [
-    'null',
-    (v) => {
-      assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
-    },
-  ],
-  'decide_profile(uuid,text,text)': [`'${PEOPLE.owner}', 'active', null`, 'reject'],
   // The supplier side: the caller's own links and own supplier only.
   'portal_me()': [
     '',
@@ -175,17 +135,79 @@ const CALLS: Record<string, [string, Expect]> = {
     'reject',
   ],
   'route_check_input(uuid,date)': [`'${REQUEST}', null`, 'reject'],
-  'save_supplier_membership(jsonb)': [
-    json({ supplier_id: SUPPLIER, registry_version_id: VERSION }),
+};
+
+// The api routes that replaced staff functions (#299): a refusal, or nothing for a supplier.
+const ANY = '00000000-0000-4000-8000-000000000001';
+const ROUTES: [string, unknown, Expect][] = [
+  ['GET /overview/home', null, 'reject'],
+  [
+    'GET /overview/admin',
+    null,
+    (v) => {
+      assert.deepEqual(v, {});
+    },
+  ],
+  ['GET /admin-queues/addresses', null, 'reject'],
+  ['GET /admin-queues/load-control', null, 'reject'],
+  ['GET /admin-queues/error-cases', null, 'reject'],
+  ['GET /registries/reviews', null, 'reject'],
+  ['/registries/review', { version: VERSION }, 'reject'],
+  ['/overview/search', { query: 'ספק' }, 'reject'],
+  [
+    '/catalog/snapshot',
+    {},
+    (v) => {
+      assert.deepEqual(Object.keys(v as Json).sort(), ['access', 'user_id', 'version']);
+    },
+  ],
+  ['/admin-queues/identifier-candidates/decide', { candidate: ANY, accept: true }, 'reject'],
+  [
+    '/admin-queues/threshold-proposals/decide',
+    { proposal: ANY, approve: true, note: null },
     'reject',
   ],
-  'supplier_detail(uuid)': [
-    `'${SUPPLIER}'`,
+  ['/access/profiles/decide', { user: PEOPLE.owner, decision: 'active', note: null }, 'reject'],
+  ['/access/grants/revoke', { grant: ANY }, 'reject'],
+  ['/suppliers/status', { supplier: SUPPLIER, active: true }, 'reject'],
+  [
+    '/suppliers/check-change',
+    { change: { supplier_id: SUPPLIER, kind: 'rename', value: 'x' } },
+    'reject',
+  ],
+  ['/suppliers/decide-change', { request: ANY, approve: true, note: null }, 'reject'],
+  [
+    '/suppliers/detail',
+    { supplier: SUPPLIER },
     (v) => {
       assert.deepEqual(v, { audit: null, contacts: [], identifiers: [] });
     },
   ],
-};
+  ['/suppliers/save-membership', { supplier_id: SUPPLIER, registry_version_id: VERSION }, 'reject'],
+  ['GET /supplier-accounts/link-queue', null, 'reject'],
+  ['GET /supplier-accounts/documents/queue', null, 'reject'],
+  ['/supplier-accounts/area', { supplier: SUPPLIER }, 'reject'],
+  ['/supplier-accounts/invite', { supplier: SUPPLIER, email: 'office@example.co.il' }, 'reject'],
+  // The fixture's waiting link and the owner's own link (supplier-account-fixture.ts).
+  [
+    '/supplier-accounts/decide',
+    { account: '4f000000-0000-4000-8000-000000000003', approve: true, note: null },
+    'reject',
+  ],
+  [
+    '/supplier-accounts/revoke',
+    { account: '4f000000-0000-4000-8000-000000000001', note: 'סיבה' },
+    'reject',
+  ],
+  [
+    '/supplier-accounts/documents/decide',
+    { document: ANY, approve: true, note: null, correctedUntil: null },
+    'reject',
+  ],
+  ['/imports/excel/stage', { batch: { batch_id: ANY } }, 'reject'],
+  ['/imports/excel/decide', { decisions: [] }, 'reject'],
+  ['/imports/excel/apply', { batch: ANY }, 'reject'],
+];
 
 const RELATIONS = `select c.relname as name from pg_class c
   where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'v', 'm', 'p')
@@ -245,6 +267,17 @@ describe('a supplier account and the staff side', () => {
         else expect((await call).rows[0]?.v);
       }
     });
+  });
+
+  it('gets a refusal or nothing from the staff routes', async () => {
+    const api = await harnessOn(db);
+    for (const [route, body, expect] of ROUTES) {
+      const path = route.replace(/^GET /u, '');
+      const call =
+        path === route ? post(api, PEOPLE.owner, { path, body }) : get(api, PEOPLE.owner, path);
+      if (expect === 'reject') await assert.rejects(call, Error, route);
+      else expect(await call);
+    }
   });
 
   it('still lets staff use what the supplier is refused', async () => {

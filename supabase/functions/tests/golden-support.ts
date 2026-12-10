@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 // Expected answers of routes whose old SQL functions were dropped (#455, #456). Each answer
 // was recorded while the parity tests still showed the route and the old function agreeing,
@@ -39,6 +39,64 @@ export function golden(name: string): Golden {
     check(key, actual) {
       assert.ok(key in saved, `nothing recorded for ${key}`);
       assert.equal(relativeDates(actual), saved[key], key);
+    },
+  };
+}
+
+const RECORD = process.env.RECORD_GOLDEN === '1';
+const RANDOM_ID = /\b[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\b/gu;
+// The time of day of a timestamp, which now() makes differ on every run.
+const TIME = /(?<=\d{4}-\d{2}-\d{2})[T ]\d{2}:\d{2}:\d{2}(\.\d+)?([+-]\d{2}(:\d{2})?|Z)?/gu;
+
+/** Object keys in order, so ids are numbered the same whatever order the keys came in. */
+function sortedKeys(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(sortedKeys);
+  if (value === null || typeof value !== 'object') return value;
+  const entries = Object.entries(value).sort(([a], [b]) => a.localeCompare(b));
+  return Object.fromEntries(entries.map(([key, item]) => [key, sortedKeys(item)]));
+}
+
+/**
+ * A value as it holds on any run: keys sorted, dates as `day+N`, no time of day, random ids
+ * numbered in order. Recording compares the full values first, so this only loosens the replay.
+ */
+export function stable(value: unknown): unknown {
+  const ids = new Map<string, string>();
+  const text = relativeDates(JSON.stringify(sortedKeys(value)).replace(TIME, ''));
+  return JSON.parse(
+    text.replace(RANDOM_ID, (id) => {
+      if (!ids.has(id)) ids.set(id, `id-${String(ids.size + 1)}`);
+      return ids.get(id) ?? id;
+    }),
+  );
+}
+
+// One book per golden file, shared by every recording() of it in a test file.
+const books = new Map<string, { saved: Record<string, unknown>; count: number }>();
+
+/**
+ * What a dropped SQL function answered, kept in golden/<name>.json. was(key, live) gives back
+ * the stable() answer recorded under key. RECORD_GOLDEN=1 runs live() and records it, which
+ * is only for moving a domain off its old functions while they still exist, never to make a
+ * failing test pass. next() numbers calls that have no name of their own.
+ */
+export function recording(name: string) {
+  const file = new URL(`./golden/${name}.json`, import.meta.url);
+  const book = books.get(name) ?? {
+    saved: (RECORD ? {} : JSON.parse(readFileSync(file, 'utf8'))) as Record<string, unknown>,
+    count: 0,
+  };
+  books.set(name, book);
+  return {
+    next: () => (book.count += 1),
+    async was(key: string, live: () => Promise<unknown>): Promise<unknown> {
+      if (RECORD) {
+        assert.ok(!(key in book.saved), `recorded twice: ${key}`);
+        book.saved[key] = stable(await live());
+        writeFileSync(file, `${JSON.stringify(book.saved, null, 2)}\n`);
+      }
+      assert.ok(key in book.saved, `nothing recorded for ${key}`);
+      return book.saved[key];
     },
   };
 }

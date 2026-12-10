@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { SUPPLIER, USERS } from './access-fixture.ts';
 import { OTHER_SUPPLIER, PEOPLE, SUPPLIER_ACCOUNT_FIXTURE } from './supplier-account-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -132,14 +133,11 @@ describe('a supplier proposes a fix to its details', () => {
       return rows;
     });
     assert.equal(pending.length, 2);
-    await as(db, USERS.editor, async () => {
-      await db.query('select public.decide_supplier_change($1, true, null)', [pending[0]?.id]);
-    });
-    await as(db, USERS.admin, async () => {
-      await db.query("select public.decide_supplier_change($1, false, 'לא תואם לרשם')", [
-        pending[1]?.id,
-      ]);
-    });
+    const api = await harnessOn(db);
+    const decide = (user: string, body: object) =>
+      post(api, user, { path: '/suppliers/decide-change', body });
+    await decide(USERS.editor, { request: pending[0]?.id, approve: true, note: null });
+    await decide(USERS.admin, { request: pending[1]?.id, approve: false, note: 'לא תואם לרשם' });
     const list = await as(db, PEOPLE.owner, async () => {
       return (await one(db, `public.portal_changes('${SUPPLIER}')`)) as unknown as Row[];
     });

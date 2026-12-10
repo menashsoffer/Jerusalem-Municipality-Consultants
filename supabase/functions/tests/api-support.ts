@@ -51,6 +51,24 @@ export interface Harness {
 export async function harness(fixture = ACCESS_FIXTURE): Promise<Harness> {
   const pg = await migratedDatabase();
   await pg.exec(fixture);
+  return harnessOn(pg);
+}
+
+const apps = new WeakMap<PGlite, Promise<Harness>>();
+
+/**
+ * The app over a database a test already holds, made once per database (its close() closes
+ * that database too).
+ */
+export function harnessOn(pg: PGlite): Promise<Harness> {
+  const known = apps.get(pg);
+  if (known) return known;
+  const made = newHarness(pg);
+  apps.set(pg, made);
+  return made;
+}
+
+async function newHarness(pg: PGlite): Promise<Harness> {
   const keys = await signer();
   const logged: Harness['logged'] = [];
   const db = new Kysely<Database>({ dialect: new PGliteDialect({ pglite: pg }) });
@@ -107,4 +125,48 @@ export async function routeOutcome(h: Harness, user: string, call: RouteCall) {
   if (response.ok) return 'ok';
   const { code, message } = (await response.json()) as { code: string; message: string };
   return KEYED.test(message) ? message : code;
+}
+
+/**
+ * Posts to a route as `user` (null: no token) and answers its body. A refusal throws as the
+ * old SQL function did, with the answer's message and SQL code, so SQL tests that moved to
+ * the route keep their assertions.
+ */
+export async function post(h: Harness, user: string | null, call: RouteCall) {
+  const init = { method: 'POST', body: JSON.stringify(call.body) };
+  const token = user === null ? undefined : await h.token(user);
+  return answerOf(await h.request(call.path, token, init));
+}
+
+/**
+ * Posts as the user that as() (supabase/tests/pglite.ts) set on this connection, or with no
+ * token when none is, so a SQL test's `as(db, user, ...)` blocks keep their meaning.
+ */
+export async function postAsSession(pg: PGlite, call: RouteCall) {
+  return post(await harnessOn(pg), await sessionUser(pg), call);
+}
+
+/** A GET route as the user that as() set, answered like postAsSession(). */
+export async function getAsSession(pg: PGlite, path: string) {
+  return get(await harnessOn(pg), await sessionUser(pg), path);
+}
+
+async function sessionUser(pg: PGlite): Promise<string | null> {
+  const { rows } = await pg.query<{ sub: string | null }>(
+    "select nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub' as sub",
+  );
+  return rows[0]?.sub ?? null;
+}
+
+/** A GET route as `user`, answered like post(). */
+export async function get(h: Harness, user: string | null, path: string) {
+  return answerOf(await h.request(path, user === null ? undefined : await h.token(user)));
+}
+
+async function answerOf(response: Response): Promise<unknown> {
+  if (response.status === 204) return null;
+  const answer: unknown = await response.json();
+  if (response.ok) return answer;
+  const { code, message } = answer as { code: string; message: string };
+  throw Object.assign(new Error(message), { code });
 }

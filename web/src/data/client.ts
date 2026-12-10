@@ -110,9 +110,6 @@ export interface ClientOptions {
   pause?: (ms: number) => Promise<void>;
 }
 
-/** Database functions that only read, so a failed call may be sent again. */
-const READ_RPCS: ReadonlySet<string> = new Set(['load_control', 'addresses_to_check']);
-
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -195,7 +192,7 @@ export class DataClient {
     args: PublicFunctions[K]['Args'],
   ): Promise<unknown> {
     const init = { method: 'POST', body: JSON.stringify(args) };
-    return this.request(`rpc/${name}`, init, READ_RPCS.has(name)).catch((error: unknown) => {
+    return this.request(`rpc/${name}`, init).catch((error: unknown) => {
       throw tagRequest(error, name);
     });
   }

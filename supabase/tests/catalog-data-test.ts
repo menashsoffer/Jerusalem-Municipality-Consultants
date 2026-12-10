@@ -8,20 +8,18 @@ import { compactCatalog } from '../../web/src/data/compact-catalog.ts';
 import { object } from '../../web/src/data/parse.ts';
 import { supplierDetail } from '../../web/src/data/supplier-detail.ts';
 import { DataClient } from '../../web/src/data/client.ts';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, SUPPLIER, USERS, VERSION } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
-function clientFor(db: PGlite): DataClient {
+/** The catalog and a supplier's details come from the api routes, as `user`. */
+function clientFor(db: PGlite, user: string): DataClient {
   const fetcher: typeof fetch = async (input, init) => {
     const url = new URL(input instanceof Request ? input.url : input);
-    const name = url.pathname.split('/').at(-1);
-    if (name !== 'catalog_snapshot' && name !== 'supplier_detail')
-      return new Response(null, { status: 404 });
-    if (typeof init?.body !== 'string') throw new Error('Missing request body');
-    const args = object(JSON.parse(init.body) as unknown);
-    const arg = name === 'catalog_snapshot' ? null : args.supplier_id;
-    const result = await db.query<{ value: unknown }>(`select public.${name}($1) as value`, [arg]);
-    return Response.json(result.rows[0]?.value);
+    const path = /\/api(\/(catalog\/snapshot|suppliers\/detail))$/u.exec(url.pathname)?.[1];
+    if (!path) return new Response(null, { status: 404 });
+    const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : {};
+    return Response.json(await post(await harnessOn(db), user, { path, body }));
   };
   return new DataClient({
     baseUrl: 'https://test.invalid',
@@ -50,7 +48,7 @@ describe('new catalog respects database visibility', () => {
     ] as const) {
       await as(db, user, async () => {
         const rows = buildCatalog(
-          compactCatalog(object(await clientFor(db).rpc('catalog_snapshot', {})).catalog),
+          compactCatalog(object(await clientFor(db, user).apiRead('catalog/snapshot', {})).catalog),
         );
         assert.equal(rows.length, expected);
         if (expected) assert.equal(rows[0]?.memberships.length, 1);
@@ -64,13 +62,13 @@ describe('new catalog respects database visibility', () => {
       ('${SUPPLIER}', 'phone', '0502222222', 'current'),
       ('${SUPPLIER}', 'email', 'disputed@example.test', 'disputed')`);
     await as(db, USERS.editor, async () => {
-      const client = clientFor(db);
-      const cached = compactCatalog(object(await client.rpc('catalog_snapshot', {})).catalog);
+      const client = clientFor(db, USERS.editor);
+      const cached = compactCatalog(object(await client.apiRead('catalog/snapshot', {})).catalog);
       // The catalog carries only the kinds; values come with the supplier's details.
       assert.deepEqual(buildCatalog(cached)[0]?.contactKinds, ['phone']);
       assert.equal(JSON.stringify(cached).includes('0502222222'), false);
       const detail = await supplierDetail(cached, SUPPLIER, (id) =>
-        client.rpc('supplier_detail', { supplier_id: id }),
+        client.apiRead('suppliers/detail', { supplier: id }),
       );
       assert.deepEqual(
         detail.contacts.map((contact) => contact.value),
@@ -85,11 +83,11 @@ describe('new catalog respects database visibility', () => {
       [USERS.editor, ['company', 'personal_id']],
     ] as const) {
       await as(db, user, async () => {
-        const result = await db.query<{ value: { identifiers: { scheme: string }[] } }>(
-          'select public.supplier_detail($1) as value',
-          [SUPPLIER],
-        );
-        const schemes = result.rows[0]?.value.identifiers.map((row) => row.scheme).sort();
+        const call = { path: '/suppliers/detail', body: { supplier: SUPPLIER } };
+        const value = (await post(await harnessOn(db), user, call)) as {
+          identifiers: { scheme: string }[];
+        };
+        const schemes = value.identifiers.map((row) => row.scheme).sort();
         assert.deepEqual(schemes, expected);
       });
     }

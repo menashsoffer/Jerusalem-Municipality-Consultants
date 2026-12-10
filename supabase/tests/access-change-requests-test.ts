@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
+import { get, harnessOn, post, type Harness } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS, UNIT_1, UNIT_2 } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
@@ -20,10 +21,11 @@ async function ask(db: PGlite, who: string, [args, params = []]: Call) {
 
 type Decision = [id: string, approve: boolean, note?: string];
 
-async function decide(db: PGlite, who: string, [id, approve, note]: Decision) {
-  await as(db, who, async () => {
-    await db.query('select public.decide_access_change($1,$2,$3)', [id, approve, note ?? null]);
-  });
+// Through POST /access/changes/decide and /cancel, which replaced decide_access_change and
+// cancel_access_change.
+async function decide(api: Harness, who: string, [id, approve, note]: Decision) {
+  const body = { request: id, approve, note: note ?? null };
+  await post(api, who, { path: '/access/changes/decide', body });
 }
 
 async function grants(db: PGlite, user: string) {
@@ -37,8 +39,10 @@ async function grants(db: PGlite, user: string) {
 
 describe('access change requests (screens-spec 4.1)', () => {
   let db: PGlite;
+  let api: Harness;
   before(async () => {
     db = await migratedDatabase();
+    api = await harnessOn(db);
     await db.exec(ACCESS_FIXTURE);
   });
   after(async () => {
@@ -117,32 +121,28 @@ describe('access change requests (screens-spec 4.1)', () => {
         assert.equal(rows.rows.length, sees, who);
       });
     }
-    await as(db, USERS.manager, async () => {
-      const overview = await db.query<{ counters: { users_pending: number } }>(
-        'select public.admin_overview() as counters',
-      );
-      assert.equal(overview.rows[0]?.counters.users_pending, 2);
-    });
-    await assert.rejects(decide(db, USERS.viewer, [id, true]), /not authorized/);
-    await assert.rejects(decide(db, USERS.editor, [id, true]), /not authorized/);
-    await decide(db, USERS.manager, [id, true]);
+    const overview = await get(api, USERS.manager, '/overview/admin');
+    assert.equal((overview as { users_pending: number }).users_pending, 2);
+    await assert.rejects(decide(api, USERS.viewer, [id, true]), /not authorized/i);
+    await assert.rejects(decide(api, USERS.editor, [id, true]), /not authorized/i);
+    await decide(api, USERS.manager, [id, true]);
     const profile = await db.query<{ job_title: string; phone: string }>(
       'select job_title, phone from public.profiles where user_id = $1',
       [USERS.viewer],
     );
     assert.deepEqual(profile.rows[0], { job_title: 'מהנדסת בכירה', phone: '02-6297777' });
-    await assert.rejects(decide(db, USERS.admin, [id, true]), /not authorized/);
+    await assert.rejects(decide(api, USERS.admin, [id, true]), /not authorized/i);
   });
 
   it('needs a reason to reject, and lets the owner cancel their own request', async () => {
     const id = await ask(db, USERS.viewer, [`'add_role', $1, 'editor', $2`, [REASON, UNIT_1]]);
-    await assert.rejects(decide(db, USERS.manager, [id, false]), /invalid:required/);
-    await decide(db, USERS.manager, [id, false, 'אין צורך כרגע']);
+    await assert.rejects(decide(api, USERS.manager, [id, false]), /invalid:required/);
+    await decide(api, USERS.manager, [id, false, 'אין צורך כרגע']);
     const again = await ask(db, USERS.viewer, [`'add_role', $1, 'editor', $2`, [REASON, UNIT_1]]);
-    await assert.rejects(
-      as(db, USERS.editor, () => db.query('select public.cancel_access_change($1)', [again])),
-    );
-    await as(db, USERS.viewer, () => db.query('select public.cancel_access_change($1)', [again]));
+    const cancel = (who: string) =>
+      post(api, who, { path: '/access/changes/cancel', body: { request: again } });
+    await assert.rejects(cancel(USERS.editor));
+    await cancel(USERS.viewer);
     const rows = await db.query<{ status: string }>(
       'select status from public.access_change_requests where id = any($1) order by created_at',
       [[id, again]],
@@ -158,20 +158,20 @@ describe('access change requests (screens-spec 4.1)', () => {
       `'add_role', $1, 'unit_manager', $2`,
       [REASON, UNIT_1],
     ]);
-    await assert.rejects(decide(db, USERS.manager, [id, true]), /not authorized/);
-    await decide(db, USERS.admin, [id, true]);
+    await assert.rejects(decide(api, USERS.manager, [id, true]), /not authorized/i);
+    await decide(api, USERS.admin, [id, true]);
     assert.deepEqual(await grants(db, USERS.editor), [
       { role: 'editor', unit_id: UNIT_1 },
       { role: 'unit_manager', unit_id: UNIT_1 },
     ]);
     const own = await ask(db, USERS.manager, [`'add_role', $1, 'editor', $2`, [REASON, UNIT_1]]);
-    await assert.rejects(decide(db, USERS.manager, [own, true]), /not authorized/);
+    await assert.rejects(decide(api, USERS.manager, [own, true]), /not authorized/i);
   });
 
   it('moves a person with their viewer and editor roles in one step', async () => {
     const id = await ask(db, USERS.viewer, [`'move_unit', $1, null, $2`, [REASON, UNIT_2]]);
-    await assert.rejects(decide(db, USERS.manager, [id, true]), /not authorized/);
-    await decide(db, USERS.admin, [id, true]);
+    await assert.rejects(decide(api, USERS.manager, [id, true]), /not authorized/i);
+    await decide(api, USERS.admin, [id, true]);
     const unit = await db.query<{ unit_id: string }>(
       'select unit_id from public.profiles where user_id = $1',
       [USERS.viewer],

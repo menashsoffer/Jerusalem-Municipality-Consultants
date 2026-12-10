@@ -3,6 +3,7 @@ import { after, before, describe, it } from 'node:test';
 
 import type { PGlite } from '@electric-sql/pglite';
 
+import { get, harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS } from './access-fixture.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
@@ -11,17 +12,14 @@ interface Popular {
   count: number;
 }
 
-function search(db: PGlite, user: string | null, term: string): Promise<unknown> {
-  return as(db, user, () => db.query('select public.record_search($1)', [term]));
+// POST /overview/search and GET /overview/home, which replaced record_search and home_overview.
+async function search(db: PGlite, user: string | null, query: string): Promise<unknown> {
+  return post(await harnessOn(db), user, { path: '/overview/search', body: { query } });
 }
 
-function popular(db: PGlite): Promise<Popular[] | undefined> {
-  return as(db, USERS.viewer, async () => {
-    const result = await db.query<{ value: Popular[] }>(
-      "select public.home_overview()->'popular_searches' as value",
-    );
-    return result.rows[0]?.value;
-  });
+async function popular(db: PGlite): Promise<Popular[] | undefined> {
+  const home = await get(await harnessOn(db), USERS.viewer, '/overview/home');
+  return (home as { popular_searches: Popular[] }).popular_searches;
 }
 
 async function stored(db: PGlite): Promise<{ term: string; hits: number }[]> {
@@ -93,7 +91,7 @@ describe('popular searches', () => {
 
   it('refuses visitors and users who are not active', async () => {
     for (const user of [null, USERS.pending, USERS.blocked]) {
-      await assert.rejects(search(db, user, 'הנדסה'), /Only active members|permission denied/);
+      await assert.rejects(search(db, user, 'הנדסה'), /Sign in required|Not authorized/);
     }
   });
 

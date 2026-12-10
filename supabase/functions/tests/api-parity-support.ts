@@ -1,7 +1,10 @@
 // Parity helpers: an old SQL function runs in a transaction that is rolled back after its
 // answer and the rows are read; the route then runs from the same state (server-layer guide,
 // section 4). Used by the api-*-parity tests of #339.
+import { createHash } from 'node:crypto';
+
 import type { Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
 const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
 const SQL_CODE = /^[0-9A-Z]{5}$/u;
@@ -66,5 +69,36 @@ export function parity(h: Harness, tables: string[], prefix = '/supplier-account
     return { answer, left: await rows() };
   }
 
+  return { old, route };
+}
+
+/** Rows left behind, as a hash once they are too many to keep in a recording file. */
+export function compact(outcome: Outcome): Outcome {
+  const rows = JSON.stringify(stable(outcome.left));
+  if (rows.length <= 2000) return outcome;
+  return { ...outcome, left: [[`sha256:${createHash('sha256').update(rows).digest('hex')}`]] };
+}
+
+/**
+ * A parity() for a domain whose old SQL functions are dropped: old() gives back what the
+ * function answered, from golden/<name>.json (recording() in golden-support.ts), numbered in
+ * call order; route() still calls the route. Both sides are compared as stable().
+ */
+export function recorded(name: string, live: ReturnType<typeof parity>) {
+  const book = recording(name);
+  async function old(
+    user: string,
+    sql: string,
+    ...rest: [args: unknown[], email?: string]
+  ): Promise<Outcome> {
+    const fn = /public\.(\w+)/u.exec(sql)?.[1] ?? sql;
+    const key = `${String(book.next())} ${fn} ${user}`;
+    return (await book.was(key, async () =>
+      compact(await live.old(user, sql, ...rest)),
+    )) as Outcome;
+  }
+  async function route(...args: Parameters<typeof live.route>): Promise<Outcome> {
+    return stable(compact(await live.route(...args))) as Outcome;
+  }
   return { old, route };
 }

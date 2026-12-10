@@ -3,24 +3,24 @@ import { after, before, describe, it } from 'node:test';
 
 import { USERS } from '../../tests/access-fixture.ts';
 import { REGISTRIES_FIXTURE, UNKNOWN_VERSION, VERSION } from './api-registries-fixture.ts';
-import { parity } from './api-parity-support.ts';
+import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
 
-// registry_reviews, registry_review and set_registry_validity against the new routes, for every
-// role: the old function and the route answer the same, on the same version (server-layer
-// guide, section 4). Deleted with the old functions a week after the site switch.
+// The registry routes for every role, against what the dropped registry_reviews,
+// registry_review and set_registry_validity answered on the same version
+// (api-parity-support.ts, recorded()).
 
 const ROUND_TRIP = (value: unknown) => JSON.parse(JSON.stringify(value)) as unknown;
 const VALIDITY = `select valid_until::text as valid_until from public.registry_versions
   where id = '${VERSION}'`;
 
-describe('registry verification routes match the SQL functions', () => {
+describe('registry verification routes answer as the SQL functions did', () => {
   let h: Harness;
-  let compare: ReturnType<typeof parity>;
+  let compare: ReturnType<typeof recorded>;
   before(async () => {
     h = await harness();
     await h.pg.exec(REGISTRIES_FIXTURE);
-    compare = parity(h, [VALIDITY], '/registries');
+    compare = recorded('api-registries', parity(h, [VALIDITY], '/registries'));
   });
   after(async () => {
     await h.close();

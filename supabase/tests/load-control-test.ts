@@ -27,7 +27,7 @@ async function errorCode(action: Promise<unknown>): Promise<string | undefined> 
 
 function control(db: PGlite, user: string) {
   return as(db, user, async () => {
-    const result = await db.query<{ value: Control }>('select public.load_control() as value');
+    const result = await db.query<{ value: Control }>('select private.load_control() as value');
     return result.rows[0]?.value;
   });
 }

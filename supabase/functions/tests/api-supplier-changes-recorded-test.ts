@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 
 import { ACCESS_FIXTURE, SUPPLIER, USERS } from '../../tests/access-fixture.ts';
@@ -12,12 +11,15 @@ import {
   TRADER,
   type ChangeInput,
 } from '../../tests/supplier-change-fixture.ts';
+import { compact, type Outcome } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { recording, stable } from './golden-support.ts';
 
-// check_, submit_ and decide_supplier_change against the new routes, for every role. Each old
-// call runs in a transaction that is rolled back after its outcome and the rows are read; the
-// route then runs from the same state and must leave the same rows (server-layer guide,
-// section 4). Deleted with the old functions a week after the site switch.
+// The supplier change routes for every role, against what the dropped check_, submit_ and
+// decide_supplier_change answered and left in the same state (golden-support.ts, recording();
+// each old call ran in a transaction that was rolled back after its rows were read).
+
+const g = recording('api-supplier-changes');
 
 const STATUS_CODE: Record<number, string> = { 400: '22023', 403: '42501', 404: 'P0002' };
 const MISSING = '41000000-0000-0000-0000-0000000000ff';
@@ -52,7 +54,7 @@ const CHANGES: [string, ChangeInput][] = [
   ['unknown supplier', { supplier_id: MISSING, kind: 'rename', value: 'ספק', reason: 'כתיב' }],
 ];
 
-describe('supplier change routes match the SQL functions', () => {
+describe('supplier change routes answer as the SQL functions did', () => {
   let h: Harness;
   before(async () => {
     h = await harness(ACCESS_FIXTURE + CHANGE_FIXTURE);
@@ -60,6 +62,8 @@ describe('supplier change routes match the SQL functions', () => {
   after(async () => {
     await h.close();
   });
+
+  let contacts = 0;
 
   /** Suppliers, contacts and change requests, without ids and times. */
   async function rows() {
@@ -83,7 +87,11 @@ describe('supplier change routes match the SQL functions', () => {
   }
 
   /** The old function's answer and the rows it leaves, then everything rolled back. */
-  async function old(user: string, sql: string, args: unknown[]) {
+  async function old(user: string, sql: string, args: unknown[]): Promise<Outcome> {
+    const key = `${String(g.next())} ${user}`;
+    return (await g.was(key, async () => compact(await liveOld(user, sql, args)))) as Outcome;
+  }
+  async function liveOld(user: string, sql: string, args: unknown[]) {
     await h.pg.exec('begin');
     await h.pg.query("select set_config('request.jwt.claims', $1, true)", [
       JSON.stringify({ sub: user, role: 'authenticated', email: `${user}@example.test` }),
@@ -103,7 +111,10 @@ describe('supplier change routes match the SQL functions', () => {
     await h.pg.exec('rollback');
     return { answer, left };
   }
-  async function now(user: string, path: string, body: unknown) {
+  async function now(user: string, path: string, body: unknown): Promise<Outcome> {
+    return stable(compact(await liveNow(user, path, body))) as Outcome;
+  }
+  async function liveNow(user: string, path: string, body: unknown) {
     const init = { method: 'POST', body: JSON.stringify(body) };
     const response = await h.request(`/suppliers/${path}`, await h.token(user), init);
     let answer: unknown;
@@ -159,10 +170,11 @@ describe('supplier change routes match the SQL functions', () => {
       );
       return found[0]?.id ?? '';
     }
-    const contact = randomUUID();
+    // A fixed id, so the recorded rows keep their order on every run.
+    const contact = `4b000000-0000-0000-0000-${String(++contacts).padStart(12, '0')}`;
     await h.pg.query(
       `insert into public.supplier_contacts (id, supplier_id, kind, value) values ($1, $2, 'email', $3)`,
-      [contact, SUPPLIER, `${contact.slice(0, 8)}@example.test`],
+      [contact, SUPPLIER, `${contact.slice(-8)}@example.test`],
     );
     const { rows: found } = await h.pg.query<{ id: string }>(
       `insert into public.supplier_change_requests (supplier_id, change_kind, contact_kind,
