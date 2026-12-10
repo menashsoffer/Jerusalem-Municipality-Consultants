@@ -13,7 +13,9 @@ import {
 } from '../../tests/supplier-change-fixture.ts';
 import { compact, type Outcome } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { recording, stable, replayDay } from './golden-support.ts';
+
+replayDay('api-supplier-changes');
 
 // The supplier change routes for every role, against what the dropped check_, submit_ and
 // decide_supplier_change answered and left in the same state (golden-support.ts, recording();

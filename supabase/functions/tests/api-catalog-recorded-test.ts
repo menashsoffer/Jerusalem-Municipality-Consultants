@@ -4,6 +4,9 @@ import { after, before, describe, it } from 'node:test';
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, USERS, VERSION } from '../../tests/access-fixture.ts';
 import { parity, recorded } from './api-parity-support.ts';
 import { harness, type Harness } from './api-support.ts';
+import { replayDay } from './golden-support.ts';
+
+replayDay('api-catalog');
 
 // POST /catalog/snapshot (#344) for every role, against what the dropped catalog_snapshot
 // answered: the same access, version and catalog rows, and the same `unchanged` answer for a

@@ -4,7 +4,9 @@ import { after, before, describe, it } from 'node:test';
 import { USERS } from '../../tests/access-fixture.ts';
 import { as } from '../../tests/pglite.ts';
 import { harness, type Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { recording, stable, replayDay } from './golden-support.ts';
+
+replayDay('api-suppliers');
 
 // The supplier status and cancel routes for every role, against what the dropped
 // set_supplier_status and cancel_supplier_change did to an identical row: same outcome, same

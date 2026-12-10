@@ -3,7 +3,9 @@ import { after, before, describe, it } from 'node:test';
 
 import { companyNumber, SUPPLIER, USERS } from '../../tests/access-fixture.ts';
 import { harness, routeOutcome, sqlOutcome, type Harness } from './api-support.ts';
-import { recording, stable } from './golden-support.ts';
+import { recording, stable, replayDay } from './golden-support.ts';
+
+replayDay('api-admin-queues');
 
 // The identifier candidate and threshold proposal routes for every role, against what the
 // dropped decide_identifier_candidate and decide_threshold_proposal did to an identical row:
