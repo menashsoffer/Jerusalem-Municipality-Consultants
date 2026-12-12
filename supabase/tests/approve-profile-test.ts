@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
 import { describe, it, type TestContext } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
 import { ACCESS_FIXTURE, USERS, UNIT_1, UNIT_2 } from './access-fixture.ts';
-import { as, migratedDatabase } from './pglite.ts';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
+import { migratedDatabase } from './pglite.ts';
 
 type Approval = [role: string, unit: string | null];
 
+// Through POST /access/profiles/approve, which replaced approve_profile (#489).
 async function approve(db: PGlite, who: string, [role, unit]: Approval) {
-  await as(db, who, async () => {
-    await db.query('select public.approve_profile($1, $2, $3)', [USERS.pending, role, unit]);
-  });
+  const body = { user: USERS.pending, role, unit };
+  await post(await harnessOn(db), who, { path: '/access/profiles/approve', body });
 }
 
 async function state(db: PGlite) {
@@ -45,9 +46,9 @@ describe('approve an access request with its role (decision 4)', () => {
 
   it('keeps a unit manager to viewer and editor of units they manage', async (t) => {
     const db = await fresh(t);
-    await assert.rejects(approve(db, USERS.manager, ['unit_manager', null]), /not authorized/);
-    await assert.rejects(approve(db, USERS.manager, ['viewer', UNIT_2]), /not authorized/);
-    await assert.rejects(approve(db, USERS.editor, ['viewer', null]), /not authorized/);
+    await assert.rejects(approve(db, USERS.manager, ['unit_manager', null]), /not authorized/i);
+    await assert.rejects(approve(db, USERS.manager, ['viewer', UNIT_2]), /not authorized/i);
+    await assert.rejects(approve(db, USERS.editor, ['viewer', null]), /not authorized/i);
     assert.equal((await state(db)).status, 'pending');
   });
 
@@ -62,9 +63,9 @@ describe('approve an access request with its role (decision 4)', () => {
     await db.query("insert into public.role_grants (user_id, role) values ($1, 'admin')", [
       USERS.pending,
     ]);
-    await assert.rejects(approve(db, USERS.pending, ['viewer', null]), /not authorized/);
+    await assert.rejects(approve(db, USERS.pending, ['viewer', null]), /not authorized/i);
     await assert.rejects(approve(db, USERS.admin, ['owner', null]), /invalid:bad_choice/);
     await approve(db, USERS.admin, ['viewer', null]);
-    await assert.rejects(approve(db, USERS.admin, ['viewer', null]), /not authorized/);
+    await assert.rejects(approve(db, USERS.admin, ['viewer', null]), /not authorized/i);
   });
 });

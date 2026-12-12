@@ -36,7 +36,7 @@ describe('error details', () => {
     await db.close();
   });
   const send = (events: unknown) =>
-    db.query('select public.record_web_telemetry($1::jsonb)', [JSON.stringify(events)]);
+    db.query('select private.record_web_telemetry($1::jsonb)', [JSON.stringify(events)]);
   const cases = (days: number | null = 7) =>
     db.query<Case>('select * from private.error_cases($1)', [days]);
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
-import { harnessOn, post } from '../functions/tests/api-support.ts';
+import { get, harnessOn, post } from '../functions/tests/api-support.ts';
 import { ACCESS_FIXTURE, USERS } from './access-fixture.ts';
 import { VITAL_BUDGETS } from '../../web/src/lib/vitals-model.ts';
 import { as, migratedDatabase } from './pglite.ts';
@@ -15,7 +15,7 @@ describe('anonymous web monitoring', () => {
     await db.close();
   });
   const send = (events: unknown) =>
-    db.query('select public.record_web_telemetry($1::jsonb)', [JSON.stringify(events)]);
+    db.query('select private.record_web_telemetry($1::jsonb)', [JSON.stringify(events)]);
   it('accepts batches from each active member, without recording its identity', async () => {
     for (const user of [USERS.viewer, USERS.editor, USERS.manager, USERS.admin, USERS.auditor])
       await as(db, user, async () => {
@@ -159,17 +159,18 @@ describe('anonymous web monitoring', () => {
     });
   });
 
-  it('shows the 7-day error summary to administrators only', async () => {
+  // Through GET /admin-queues/error-cases; the unused error_summary was dropped (#489).
+  it('shows the 7-day errors to administrators only', async () => {
+    const api = await harnessOn(db);
     for (const user of [USERS.viewer, USERS.editor, USERS.manager, USERS.auditor])
-      await as(db, user, async () => {
-        await assert.rejects(db.query('select * from public.error_summary()'), { code: '42501' });
-      });
-    await as(db, USERS.admin, async () => {
-      const rows = await db.query<{ kind: string; screen: string; failures: number }>(
-        'select kind, screen, failures::int as failures from public.error_summary()',
-      );
-      assert.deepEqual(rows.rows[0], { kind: 'system', screen: 'engagement', failures: 2 });
-      assert.ok(rows.rows.some((r) => r.kind === 'offline' && r.screen === 'catalog'));
-    });
+      await assert.rejects(get(api, user, '/admin-queues/error-cases'), { code: '42501' });
+    const cases = (await get(api, USERS.admin, '/admin-queues/error-cases')) as {
+      kind: string;
+      screen: string;
+    }[];
+    const count = (kind: string, screen: string) =>
+      cases.filter((c) => c.kind === kind && c.screen === screen).length;
+    assert.equal(count('system', 'engagement'), 2);
+    assert.ok(count('offline', 'catalog') > 0);
   });
 });

@@ -37,7 +37,7 @@ interface Suggestion {
 async function run(db: PGlite, user: string) {
   return as(db, user, async () => {
     const { rows } = await db.query<{ v: { created: number; unknown: number } }>(
-      'select public.suggest_supplier_kinds() as v',
+      'select private.suggest_supplier_kinds() as v',
     );
     return rows[0]?.v;
   });
@@ -54,7 +54,7 @@ async function suggestionFor(db: PGlite, supplier: string): Promise<Suggestion |
 function decide(db: PGlite, user: string, choice: { id: string; accept: boolean }) {
   return as(db, user, async () => {
     const { rows } = await db.query<{ v: string }>(
-      'select public.decide_kind_suggestion($1, $2) as v',
+      'select private.decide_kind_suggestion($1, $2) as v',
       [choice.id, choice.accept],
     );
     return rows[0]?.v;
@@ -72,7 +72,7 @@ describe('kind suggestions', () => {
   after(async () => db.close());
 
   it('lets only an admin run the suggestions', async () => {
-    assert.match(await failure(run(db, USERS.editor)), /PT403/u);
+    assert.match(await failure(run(db, USERS.editor)), /42501/u);
   });
 
   it('suggests from the registry, a waiting number or the name, and never on a clash', async () => {
@@ -117,7 +117,7 @@ describe('kind suggestions', () => {
     assert.equal(rows[0]?.new_value, 'nonprofit');
     assert.match(rows[0].reason, /מספר עמותה ממתין/u);
     const again = decide(db, USERS.editor, { id: suggestion.id, accept: true });
-    assert.match(await failure(again), /PT404/u);
+    assert.match(await failure(again), /P0002/u);
   });
 
   it('remembers a rejection and drops a suggestion once the kind is known', async () => {
@@ -135,7 +135,7 @@ describe('kind suggestions', () => {
     assert.equal(await decide(db, USERS.admin, { id: registered.id, accept: true }), 'outdated');
     assert.match(
       await failure(decide(db, USERS.viewer, { id: registered.id, accept: false })),
-      /PT403/u,
+      /42501/u,
     );
   });
 });
