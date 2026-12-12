@@ -15,7 +15,7 @@ const isoDay = (offset: number) =>
 const start = { visit_id: VISIT, kind: 'visit_start', screen: 'catalog', device: 'desktop' };
 
 function send(db: PGlite, events: unknown) {
-  return db.query('select public.record_usage_events($1::jsonb)', [JSON.stringify(events)]);
+  return db.query('select private.record_usage_events($1::jsonb)', [JSON.stringify(events)]);
 }
 
 async function rows(db: PGlite) {
@@ -28,7 +28,7 @@ async function rows(db: PGlite) {
 async function summary(db: PGlite, user: string, [from, to] = [isoDay(-1), isoDay(1)]) {
   return as(db, user, async () => {
     const result = await db.query<{ s: Record<string, unknown> }>(
-      'select public.usage_summary($1, $2) as s',
+      'select private.usage_summary($1, $2) as s',
       [from, to],
     );
     return result.rows[0]?.s ?? {};

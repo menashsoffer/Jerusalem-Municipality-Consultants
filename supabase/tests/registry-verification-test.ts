@@ -4,6 +4,7 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 import type { PGlite } from '@electric-sql/pglite';
 
 import { ACCESS_FIXTURE, REGISTRY, SUPPLIER, UNIT_2, USERS, VERSION } from './access-fixture.ts';
+import { harnessOn, post } from '../functions/tests/api-support.ts';
 import { as, migratedDatabase } from './pglite.ts';
 
 const FIELD = '30000000-0000-0000-0000-000000000003';
@@ -30,11 +31,11 @@ async function call<T>(db: PGlite, user: string, query: Query) {
 const reviews = (db: PGlite, user: string) =>
   call<Review[]>(db, user, 'select private.registry_reviews() as value');
 
-const decide = (db: PGlite, user: string, args: [string, boolean, string?]) =>
-  call(db, user, [
-    'select public.decide_membership($1, $2, $3) as value',
-    [args[0], args[1], args[2] ?? null],
-  ]);
+// Through POST /registries/memberships/decide, which replaced decide_membership (#489).
+const decide = async (db: PGlite, user: string, args: [string, boolean, string?]) => {
+  const body = { membership: args[0], approve: args[1], note: args[2] ?? null };
+  await post(await harnessOn(db), user, { path: '/registries/memberships/decide', body });
+};
 
 async function enteredBy(db: PGlite, user: string): Promise<string> {
   const result = await as(db, user, () =>
@@ -129,8 +130,8 @@ describe('registry verification', () => {
   it('verifies one supplier at a time, and rejects only with a reason', async () => {
     const [first = '', second = ''] = MEMBER;
     await decide(db, USERS.manager, [first, true]);
-    await assert.rejects(decide(db, USERS.manager, [second, false]), /reason/);
-    await assert.rejects(decide(db, USERS.manager, [second, false, ' ']), /reason/);
+    await assert.rejects(decide(db, USERS.manager, [second, false]), { code: '22023' });
+    await assert.rejects(decide(db, USERS.manager, [second, false, ' ']), { code: '22023' });
     await decide(db, USERS.manager, [second, false, 'לא מופיע במסמך']);
     const rows = await db.query<{ review_status: string; verified_by: string; note: string }>(
       `select review_status, verified_by, note from public.memberships order by id`,
@@ -153,9 +154,9 @@ describe('registry verification', () => {
 
   it('refuses another unit, staff without the role, and changes nothing', async () => {
     const before = await statuses(db);
-    await assert.rejects(decide(db, USERS.manager, [OTHER_MEMBER, true]), /Not permitted/);
-    await assert.rejects(decide(db, USERS.editor, [MEMBER[0] ?? '', true]), /Not permitted/);
-    await assert.rejects(decide(db, USERS.viewer, [MEMBER[0] ?? '', true]), /Not permitted/);
+    await assert.rejects(decide(db, USERS.manager, [OTHER_MEMBER, true]), { code: '42501' });
+    await assert.rejects(decide(db, USERS.editor, [MEMBER[0] ?? '', true]), { code: '42501' });
+    await assert.rejects(decide(db, USERS.viewer, [MEMBER[0] ?? '', true]), { code: '42501' });
     assert.deepEqual(await statuses(db), before);
   });
 
