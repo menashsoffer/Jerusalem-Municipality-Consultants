@@ -141,7 +141,7 @@ export async function as<T>(db: PGlite, user: string | null, action: () => Promi
 
 /**
  * Runs as the database owner with a signed-in user's claims, the way a security definer
- * function (such as submit_supplier_change) calls the functions it uses.
+ * function (such as private.submit_supplier_change) calls the functions it uses.
  */
 export async function asOwnerFor<T>(db: PGlite, user: string, action: () => Promise<T>) {
   const claims = JSON.stringify({

@@ -12,7 +12,7 @@ type Call = [args: string, params?: unknown[]];
 async function ask(db: PGlite, who: string, [args, params = []]: Call) {
   return as(db, who, async () => {
     const row = await db.query<{ id: string }>(
-      `select public.request_access_change(${args}) as id`,
+      `select private.request_access_change(${args}) as id`,
       params,
     );
     return row.rows[0]?.id ?? '';

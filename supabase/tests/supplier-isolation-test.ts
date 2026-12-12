@@ -38,8 +38,6 @@ const READABLE: Record<string, (rows: Json[]) => void> = {
 
 const REJECT = new Set([
   'assistant_quota()',
-  'decide_membership(uuid,boolean,text)',
-  'error_summary()',
   'identifier_lookup_input(uuid)',
   'import_identifier_candidates(jsonb)',
   'import_pool_contacts(jsonb)',
@@ -49,21 +47,12 @@ const REJECT = new Set([
   'promote_import_row(bigint)',
   'merge_suppliers(uuid,uuid)',
   'record_threshold(numeric,date,text)',
-  'record_web_telemetry(jsonb)',
-  'request_access_change(text,text,text,uuid,uuid,jsonb)',
   'registry_check_input(uuid)',
-  'suggest_supplier_kinds()',
-  'decide_kind_suggestion(uuid,boolean)',
   'route_check_preview_input(jsonb,date)',
-  'submit_supplier_change(jsonb)',
 ]);
 
 // Calls that need real arguments: with nulls they would fail on input before the access check.
 const CALLS: Record<string, [string, Expect]> = {
-  'approve_profile(uuid,text,uuid,text)': [
-    `'${PEOPLE.owner}', 'viewer', '${UNIT_1}', null`,
-    'reject',
-  ],
   'calculate_thresholds(numeric)': ['100', () => undefined], // arithmetic on public amounts
   'my_access()': [
     '',
@@ -71,13 +60,6 @@ const CALLS: Record<string, [string, Expect]> = {
       assert.deepEqual(v, NO_ACCESS);
     },
   ],
-  // Suppliers report usage like staff; the server stores their role only.
-  'record_usage_events(jsonb)': [
-    `'[{"visit_id":"70000000-0000-0000-0000-000000000001","kind":"visit_start",` +
-      `"screen":"supplier-area","device":"mobile"}]'::jsonb`,
-    () => undefined,
-  ],
-  'usage_summary(date,date,text)': [`current_date, current_date, null`, 'reject'],
   'rename_supplier(jsonb)': [json({ supplier_id: SUPPLIER, display_name: 'שם אחר' }), 'reject'],
   'replace_supplier_contact(jsonb)': [
     json({ supplier_id: SUPPLIER, kind: 'phone', value: '0527654321' }),
@@ -118,6 +100,34 @@ const ROUTES: [string, unknown, Expect][] = [
   ],
   ['/access/profiles/decide', { user: PEOPLE.owner, decision: 'active', note: null }, 'reject'],
   ['/access/grants/revoke', { grant: ANY }, 'reject'],
+  ['/access/profiles/approve', { user: PEOPLE.owner, role: 'viewer', unit: UNIT_1 }, 'reject'],
+  [
+    '/access/changes/request',
+    { change_kind: 'details', why: 'סיבה טובה מאוד', new_details: { first_name: 'x' } },
+    'reject',
+  ],
+  ['/registries/memberships/decide', { membership: ANY, approve: true }, 'reject'],
+  ['/identifiers/kinds/suggest', {}, 'reject'],
+  ['/identifiers/kinds/decide', { target: ANY, accept: true }, 'reject'],
+  ['/usage/summary', { from_day: '2026-01-01', to_day: '2026-01-02' }, 'reject'],
+  ['/usage/telemetry', { events: [{ name: 'LCP', value: 1 }] }, 'reject'],
+  // Suppliers report usage like staff; the server stores their role only.
+  [
+    '/usage/events',
+    {
+      events: [
+        {
+          visit_id: '70000000-0000-0000-0000-000000000001',
+          kind: 'visit_start',
+          screen: 'supplier-area',
+          device: 'mobile',
+        },
+      ],
+    },
+    (v) => {
+      assert.equal(v, null);
+    },
+  ],
   ['/suppliers/status', { supplier: SUPPLIER, active: true }, 'reject'],
   [
     '/suppliers/check-change',
