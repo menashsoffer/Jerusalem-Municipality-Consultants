@@ -16,5 +16,7 @@ test('the guide opens with its pictures, and a pick leads to the next screen', a
   await expect(page).toHaveURL(/path=/);
   await expect(page.getByText('הבחירות שלך:')).toBeVisible();
   await expect(page.locator('[data-scene] svg').first()).toBeVisible();
+  await page.getByRole('link', { name: 'חזרה' }).click();
+  await expect(page.getByRole('heading', { name: 'מה הסכום?' })).toBeVisible();
   expect(errors).toEqual([]);
 });

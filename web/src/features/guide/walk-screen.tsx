@@ -7,7 +7,15 @@ import { Icon } from '../../ui/icon.tsx';
 import type { GuideIndex, GuideProcess, GuideStep } from './api/guide.ts';
 import { Scene } from './art/scene.tsx';
 import { asksAmount, coverOf, sceneOf } from './model/scenes.ts';
-import { buildWalk, optionsAfter, picksOf, readPath, stepsAhead } from './model/walk.ts';
+import {
+  buildWalk,
+  optionsAfter,
+  pathBefore,
+  picksOf,
+  readPath,
+  startPath,
+  stepsAhead,
+} from './model/walk.ts';
 import type { Option } from './model/walk.ts';
 import { Explanation, Marks, Party, StepLinks } from './step-details.tsx';
 import { GOING_BACK, useWalkMotion } from './use-walk-motion.ts';
@@ -29,8 +37,9 @@ function headline(step: GuideStep | undefined): string {
   return step.kind === 'end' ? step.body.split('\n').slice(0, END_LINES).join(', ') : step.body;
 }
 
-function BackLink({ path }: { path: readonly number[] }) {
-  const to = path.length > 1 ? { search: walkSearch(path.slice(0, -1)) } : '/guide';
+function BackLink({ walk, path }: Pick<WalkState, 'walk' | 'path'>) {
+  const opening = path.length <= startPath(walk).length;
+  const to = opening ? '/guide' : { search: walkSearch(pathBefore(walk, path)) };
   return (
     <Link to={to} state={GOING_BACK} className={styles.back}>
       <Icon name="back" />
@@ -55,7 +64,7 @@ function Stage({ current }: { current: Current }) {
       />
       {over && <Confetti />}
       <div className={styles.bar}>
-        <BackLink path={path} />
+        <BackLink walk={walk} path={path} />
         <span className={styles.name}>{process.title}</span>
       </div>
       <Progress done={done} total={path.length + stepsAhead(walk, path)} />

@@ -69,6 +69,18 @@ describe('guide walk', () => {
     expect(move()).toBeUndefined();
   });
 
+  it('goes back from the first pick to the choice of where to start (#509)', async () => {
+    const transitions = [
+      { from: 1, to: 3, verification: 'extracted' },
+      { from: 2, to: 3, verification: 'extracted' },
+    ] as const;
+    const steps = [step(1, [1, 5], { popup: 'הסבר' }), step(2, [1, 2]), step(3, [3, 3])];
+    const router = walk('?path=1', { ...PAYMENT, steps, transitions: [...transitions] });
+    await userEvent.click(screen.getByRole('link', { name: 'חזרה' }));
+    expect(router.state.location.pathname).toBe(PATH);
+    expect(title().textContent).toBe('מאיפה מתחילים?');
+  });
+
   it('marks what was not checked, with its links and explanation', () => {
     walk('?path=1.2');
     expect(screen.getByText('סכום מ-2023, לא אומת')).toBeDefined();
