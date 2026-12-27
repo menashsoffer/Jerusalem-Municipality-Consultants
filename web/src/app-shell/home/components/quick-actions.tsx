@@ -23,6 +23,10 @@ export function QuickActions({ access }: { access: Access }) {
           <Icon name="check" />
           איזה הליך מתאים לסכום?
         </Link>
+        <Link to="/guide" className={controls.secondary}>
+          <Icon name="sheet" />
+          לומדת התהליכים
+        </Link>
         {editor && (
           <Link to="/supplier/new" className={controls.secondary}>
             <Icon name="personPlus" />

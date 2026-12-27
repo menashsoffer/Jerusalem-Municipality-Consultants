@@ -22,6 +22,14 @@
       line-height: var(--line-height-heading);
     }
   }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    & a {
+      text-decoration: none;
+    }
+  }
   /* מנש's opening message: the urgent items, then quick questions to start from. */
   .greeting {
     display: grid;

@@ -1,6 +1,8 @@
 - main:
     - region "בוקר טוב, מנהלת":
         - heading "בוקר טוב, מנהלת" [level=1]
+        - link "לומדת התהליכים":
+            - /url: '#/guide'
         - button "תצוגת עמודים"
         - paragraph: 'מה שמחכה לך עכשיו:'
         - list:

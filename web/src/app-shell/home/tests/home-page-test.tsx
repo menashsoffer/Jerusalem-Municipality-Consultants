@@ -95,6 +95,13 @@ describe('home screen', () => {
     expect(screen.getByRole('region', { name: 'מצב המאגרים' }).textContent).toContain('1,276');
   });
 
+  it('leads every member of staff to the procurement guide', async () => {
+    signIn({ ...ACCESS, admin: false }, HOME);
+    open();
+    const guide = await screen.findByRole('link', { name: 'לומדת התהליכים' });
+    expect(guide.getAttribute('href')).toBe('/guide');
+  });
+
   it('opens the catalog with the search typed on the home screen', async () => {
     signIn(ACCESS, HOME);
     const router = open();

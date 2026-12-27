@@ -19,6 +19,8 @@
             - /url: '#/engagement'
         - link "איזה הליך מתאים לסכום?":
             - /url: '#/route-check'
+        - link "לומדת התהליכים":
+            - /url: '#/guide'
         - link "הוספת ספק למאגר":
             - /url: '#/supplier/new'
         - link "איך מתחילים":
