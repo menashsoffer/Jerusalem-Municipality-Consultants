@@ -46,6 +46,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/screens/screens-test.ts",
           "e2e/tests/access-test.ts",
           "e2e/tests/boot-failure-test.ts",
@@ -217,6 +218,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/tests/approach-test.ts"
         ],
         "unit": [
@@ -226,7 +228,210 @@
       "spec": [
         "supplier-portal-spec-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "עמותת דמה לייעוץ",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "מה חסר לי",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "דחוף: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לתשובה: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "להשלים: 2",
+            "level": 3
+          },
+          {
+            "role": "button",
+            "name": "מעבר: חסרים 4 מסמכים"
+          },
+          {
+            "role": "button",
+            "name": "מעבר: חסרים טלפון ודוא\"ל ליצירת קשר"
+          },
+          {
+            "role": "heading",
+            "name": "פניות",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "הפרטים שלי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "הצעת תיקון: שם הספק"
+          },
+          {
+            "role": "button",
+            "name": "הוספת פרט קשר"
+          },
+          {
+            "role": "heading",
+            "name": "המאגרים שלי",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "מסמך המאגר",
+            "url": "https://example.test/registry-a.pdf"
+          },
+          {
+            "role": "heading",
+            "name": "המסמכים שלי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "heading",
+            "name": "המשתמשים שלנו",
+            "level": 2
+          },
+          {
+            "role": "textbox",
+            "name": "דוא\"ל"
+          },
+          {
+            "role": "combobox",
+            "name": "הרשאה"
+          },
+          {
+            "role": "button",
+            "name": "הזמנת עובד"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "עמותת דמה לייעוץ",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "מה חסר לי",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "דחוף: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "מחכה לתשובה: 0",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "להשלים: 2",
+            "level": 3
+          },
+          {
+            "role": "button",
+            "name": "מעבר: חסרים 4 מסמכים"
+          },
+          {
+            "role": "button",
+            "name": "מעבר: חסרים טלפון ודוא\"ל ליצירת קשר"
+          },
+          {
+            "role": "heading",
+            "name": "פניות",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "הפרטים שלי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "הצעת תיקון: שם הספק"
+          },
+          {
+            "role": "button",
+            "name": "הוספת פרט קשר"
+          },
+          {
+            "role": "heading",
+            "name": "המאגרים שלי",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "מסמך המאגר",
+            "url": "https://example.test/registry-a.pdf"
+          },
+          {
+            "role": "heading",
+            "name": "המסמכים שלי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "button",
+            "name": "העלאה"
+          },
+          {
+            "role": "heading",
+            "name": "המשתמשים שלנו",
+            "level": 2
+          },
+          {
+            "role": "textbox",
+            "name": "דוא\"ל"
+          },
+          {
+            "role": "combobox",
+            "name": "הרשאה"
+          },
+          {
+            "role": "button",
+            "name": "הזמנת עובד"
+          }
+        ]
+      }
     },
     {
       "id": "supplier-area-login",
@@ -693,6 +898,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/screens/screens-test.ts"
         ],
         "unit": [
@@ -702,7 +908,142 @@
       "spec": [
         "supplier-page-spec-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "link",
+            "name": "לאיתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "button",
+            "name": "ממתין לאימות"
+          },
+          {
+            "role": "heading",
+            "name": "יועץ דמה",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "עריכה"
+          },
+          {
+            "role": "button",
+            "name": "הוספה לבקשת התקשרות"
+          },
+          {
+            "role": "heading",
+            "name": "לבדוק",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "רישום במאגרים",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "רשימת ספקים לדוגמה",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "יצירת קשר",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "פרטי זיהוי",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "האזור האישי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "העתקת הקישור לאזור האישי"
+          },
+          {
+            "role": "heading",
+            "name": "היסטוריית שינויים",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": ""
+          }
+        ],
+        "phone": [
+          {
+            "role": "link",
+            "name": "לאיתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "button",
+            "name": "ממתין לאימות"
+          },
+          {
+            "role": "heading",
+            "name": "יועץ דמה",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "עריכה"
+          },
+          {
+            "role": "button",
+            "name": "הוספה לבקשת התקשרות"
+          },
+          {
+            "role": "heading",
+            "name": "לבדוק",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "רישום במאגרים",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "רשימת ספקים לדוגמה",
+            "level": 3
+          },
+          {
+            "role": "heading",
+            "name": "יצירת קשר",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "פרטי זיהוי",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "האזור האישי",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "העתקת הקישור לאזור האישי"
+          },
+          {
+            "role": "heading",
+            "name": "היסטוריית שינויים",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": ""
+          }
+        ]
+      }
     },
     {
       "id": "categories",
@@ -742,13 +1083,48 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/categories/tests"
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "בקשות קטגוריה (0)",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין בקשות קטגוריה ממתינות",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "בקשות קטגוריה (0)",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין בקשות קטגוריה ממתינות",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "identifiers",
@@ -1216,13 +1592,48 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/addresses/tests"
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "כתובות לבדיקה",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין כתובות לבדיקה",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "כתובות לבדיקה",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין כתובות לבדיקה",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "start",
@@ -1254,7 +1665,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/start/tests"
         ]
@@ -1262,7 +1675,142 @@
       "spec": [
         "alignment-review-2026-11-25-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "איך מתחילים",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "מחפשים ספק",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לאיתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "בודקים אם מותר להתקשר",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לדף ספק מתוך האיתור",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "פותחים בקשת התקשרות",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשה חדשה",
+            "url": "#/engagement"
+          },
+          {
+            "role": "heading",
+            "name": "פונים לספקים עם מועד לתשובה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשות השמורות",
+            "url": "#/engagement"
+          },
+          {
+            "role": "heading",
+            "name": "בוחרים זוכה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשות השמורות",
+            "url": "#/engagement"
+          },
+          {
+            "role": "link",
+            "name": "תהליכי התקשרות ותשלום",
+            "url": "#/guide"
+          },
+          {
+            "role": "link",
+            "name": "אימות מאגרים",
+            "url": "#/registries"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "איך מתחילים",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "מחפשים ספק",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לאיתור ספקים",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "בודקים אם מותר להתקשר",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לדף ספק מתוך האיתור",
+            "url": "#/catalog"
+          },
+          {
+            "role": "heading",
+            "name": "פותחים בקשת התקשרות",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשה חדשה",
+            "url": "#/engagement"
+          },
+          {
+            "role": "heading",
+            "name": "פונים לספקים עם מועד לתשובה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשות השמורות",
+            "url": "#/engagement"
+          },
+          {
+            "role": "heading",
+            "name": "בוחרים זוכה",
+            "level": 2
+          },
+          {
+            "role": "link",
+            "name": "לבקשות השמורות",
+            "url": "#/engagement"
+          },
+          {
+            "role": "link",
+            "name": "תהליכי התקשרות ותשלום",
+            "url": "#/guide"
+          },
+          {
+            "role": "link",
+            "name": "אימות מאגרים",
+            "url": "#/registries"
+          }
+        ]
+      }
     },
     {
       "id": "registries",
@@ -1306,13 +1854,58 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/registries/tests"
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "אימות מאגרים",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "מאגר יועצים לדוגמה",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000001"
+          },
+          {
+            "role": "link",
+            "name": "רשימת ספקים לדוגמה",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "אימות מאגרים",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "מאגר יועצים לדוגמה",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000001"
+          },
+          {
+            "role": "link",
+            "name": "רשימת ספקים לדוגמה",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          }
+        ]
+      }
     },
     {
       "id": "load-control",
@@ -1350,13 +1943,56 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/load-control/tests"
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "בקרת טעינה",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "מועמדים ממתינים",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש מאגר"
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "בקרת טעינה",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "מועמדים ממתינים",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש מאגר"
+          }
+        ]
+      }
     },
     {
       "id": "users",
@@ -1401,6 +2037,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/tests/access-test.ts"
         ],
         "unit": [
@@ -1408,7 +2045,98 @@
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "משתמשים ותפקידים",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד"
+          },
+          {
+            "role": "link",
+            "name": "בקשות ממתינות (0)",
+            "url": "#/users?tab=requests"
+          },
+          {
+            "role": "link",
+            "name": "משתמשים (2)",
+            "url": "#/users?tab=users"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש לפי שם או דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "הסרת התפקיד מנהל מערכת ממנהלת בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד למנהלת בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "הסרת התפקיד עורך · אגף בדיקות א מעורך בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד לעורך בדיקות"
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "משתמשים ותפקידים",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד"
+          },
+          {
+            "role": "link",
+            "name": "בקשות ממתינות (0)",
+            "url": "#/users?tab=requests"
+          },
+          {
+            "role": "link",
+            "name": "משתמשים (2)",
+            "url": "#/users?tab=users"
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש לפי שם או דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "הסרת התפקיד מנהל מערכת ממנהלת בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד למנהלת בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "הסרת התפקיד עורך · אגף בדיקות א מעורך בדיקות"
+          },
+          {
+            "role": "button",
+            "name": "מתן תפקיד לעורך בדיקות"
+          }
+        ]
+      }
     },
     {
       "id": "supplier-links",
@@ -1453,13 +2181,48 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/supplier-links/tests"
         ]
       },
       "spec": [],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שיוכים ומסמכים לבדיקה",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין שיוכים ומסמכים לבדיקה",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שיוכים ומסמכים לבדיקה",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "אין שיוכים ומסמכים לבדיקה",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "thresholds",
@@ -1500,6 +2263,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/screens/screens-test.ts"
         ],
         "unit": [
@@ -1509,7 +2273,50 @@
       "spec": [
         "threshold-history-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "אישור הסף החודשי",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "הספים בתוקף היום",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "אין הצעות ממתינות",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "אישור הסף החודשי",
+            "level": 1
+          },
+          {
+            "role": "heading",
+            "name": "הספים בתוקף היום",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "אין הצעות ממתינות",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "import",
@@ -1550,7 +2357,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/excel-import/tests"
         ]
@@ -1558,7 +2367,72 @@
       "spec": [
         "supplier-excel-import-spec-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "קליטת ספקים מאקסל",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "הורדת תבנית"
+          },
+          {
+            "role": "heading",
+            "name": "בחירת קובץ",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "קובץ ספקים"
+          },
+          {
+            "role": "combobox",
+            "name": "מאגר"
+          },
+          {
+            "role": "button",
+            "name": "המשך"
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "קליטת ספקים מאקסל",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "הורדת תבנית"
+          },
+          {
+            "role": "heading",
+            "name": "בחירת קובץ",
+            "level": 2
+          },
+          {
+            "role": "button",
+            "name": "קובץ ספקים"
+          },
+          {
+            "role": "combobox",
+            "name": "מאגר"
+          },
+          {
+            "role": "button",
+            "name": "המשך"
+          }
+        ]
+      }
     },
     {
       "id": "usage",
@@ -1593,7 +2467,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/usage/tests"
         ]
@@ -1601,7 +2477,76 @@
       "spec": [
         "usage-analytics-spec-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שימוש באתר",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "תקופה"
+          },
+          {
+            "role": "combobox",
+            "name": "תפקיד"
+          },
+          {
+            "role": "heading",
+            "name": "כניסות לפי יום",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "מסכים ונקודות עזיבה",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "איפה לוחצים",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שימוש באתר",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "תקופה"
+          },
+          {
+            "role": "combobox",
+            "name": "תפקיד"
+          },
+          {
+            "role": "heading",
+            "name": "כניסות לפי יום",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "מסכים ונקודות עזיבה",
+            "level": 2
+          },
+          {
+            "role": "heading",
+            "name": "איפה לוחצים",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "errors",
@@ -1632,7 +2577,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/errors/tests"
         ]
@@ -1640,7 +2587,56 @@
       "spec": [
         "error-details-spec-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שגיאות באתר",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "תקופה"
+          },
+          {
+            "role": "checkbox",
+            "name": "רק מה שדורש טיפול"
+          },
+          {
+            "role": "heading",
+            "name": "אין שגיאות בתקופה הזו",
+            "level": 2
+          }
+        ],
+        "phone": [
+          {
+            "role": "button",
+            "name": "ניהול, פתיחת תפריט הניהול"
+          },
+          {
+            "role": "heading",
+            "name": "שגיאות באתר",
+            "level": 1
+          },
+          {
+            "role": "combobox",
+            "name": "תקופה"
+          },
+          {
+            "role": "checkbox",
+            "name": "רק מה שדורש טיפול"
+          },
+          {
+            "role": "heading",
+            "name": "אין שגיאות בתקופה הזו",
+            "level": 2
+          }
+        ]
+      }
     },
     {
       "id": "guide",
@@ -1679,6 +2675,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/tests/guide-test.ts"
         ],
         "unit": [
@@ -1688,7 +2685,80 @@
       "spec": [
         "guide-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "מה תרצה לבצע?",
+            "level": 1
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש תהליך לפי שם"
+          },
+          {
+            "role": "link",
+            "name": "רכישת טובין (קניית ציוד/ נכס מוחשי)",
+            "url": "#/guide/process/2"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם מינהלים קהילתיים",
+            "url": "#/guide/process/4"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם שאר ספקים",
+            "url": "#/guide/other-suppliers"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם תאגידים עירוניים",
+            "url": "#/guide/process/3"
+          },
+          {
+            "role": "link",
+            "name": "רכישת טובין",
+            "url": "#/guide/process/1"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "מה תרצה לבצע?",
+            "level": 1
+          },
+          {
+            "role": "searchbox",
+            "name": "חיפוש תהליך לפי שם"
+          },
+          {
+            "role": "link",
+            "name": "רכישת טובין (קניית ציוד/ נכס מוחשי)",
+            "url": "#/guide/process/2"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם מינהלים קהילתיים",
+            "url": "#/guide/process/4"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם שאר ספקים",
+            "url": "#/guide/other-suppliers"
+          },
+          {
+            "role": "link",
+            "name": "התקשרות עם תאגידים עירוניים",
+            "url": "#/guide/process/3"
+          },
+          {
+            "role": "link",
+            "name": "רכישת טובין",
+            "url": "#/guide/process/1"
+          }
+        ]
+      }
     },
     {
       "id": "guide-process",
@@ -1728,7 +2798,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/screens/more-screens-test.ts"
+        ],
         "unit": [
           "web/src/features/guide/tests"
         ]
@@ -1736,7 +2808,52 @@
       "spec": [
         "guide-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "link",
+            "name": "חזרה",
+            "url": "#/guide"
+          },
+          {
+            "role": "heading",
+            "name": "רפרנט רכש באגף פותח דרישת רכש במערכת הלוגיסטית",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "ממשיכים",
+            "url": "#/guide/process/1?path=1.2"
+          },
+          {
+            "role": "link",
+            "name": "כל השלבים ברשימה",
+            "url": "#/guide/process/1?view=all"
+          }
+        ],
+        "phone": [
+          {
+            "role": "link",
+            "name": "חזרה",
+            "url": "#/guide"
+          },
+          {
+            "role": "heading",
+            "name": "רפרנט רכש באגף פותח דרישת רכש במערכת הלוגיסטית",
+            "level": 1
+          },
+          {
+            "role": "link",
+            "name": "ממשיכים",
+            "url": "#/guide/process/1?path=1.2"
+          },
+          {
+            "role": "link",
+            "name": "כל השלבים ברשימה",
+            "url": "#/guide/process/1?view=all"
+          }
+        ]
+      }
     },
     {
       "id": "auth",
@@ -1772,6 +2889,7 @@
       },
       "tests": {
         "e2e": [
+          "e2e/screens/more-screens-test.ts",
           "e2e/tests/access-test.ts"
         ],
         "unit": [
@@ -1781,7 +2899,46 @@
       "spec": [
         "change-approvals-he.md"
       ],
-      "runtime": null
+      "runtime": {
+        "desktop": [
+          {
+            "role": "heading",
+            "name": "כניסה והרשאות",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "כניסה באמצעות Google"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "שליחת קישור כניסה"
+          }
+        ],
+        "phone": [
+          {
+            "role": "heading",
+            "name": "כניסה והרשאות",
+            "level": 1
+          },
+          {
+            "role": "button",
+            "name": "כניסה באמצעות Google"
+          },
+          {
+            "role": "textbox",
+            "name": "דוא״ל"
+          },
+          {
+            "role": "button",
+            "name": "שליחת קישור כניסה"
+          }
+        ]
+      }
     }
   ],
   "states": {

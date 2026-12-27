@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 // The page's own code runs as text, since the browser tests are typed without the DOM library.
 const WIDTHS = '[document.documentElement.scrollWidth, document.documentElement.clientWidth]';
@@ -48,6 +48,24 @@ export async function expectAccessible(page: Page, within?: string): Promise<voi
 }
 
 /**
+ * The whole page against its approved picture. The window grows to the page's height instead of
+ * Playwright's `fullPage`, which on a phone leaves a short page scrolled to its end every second
+ * picture, and a scrolled page draws the מנש button small.
+ */
+async function expectWholePage(
+  page: Page,
+  picture: string,
+  options: { mask: Locator[] },
+): Promise<void> {
+  const size = page.viewportSize();
+  if (!size) throw new Error('the page has no viewport');
+  const height = await page.evaluate<number>('document.documentElement.scrollHeight');
+  await page.setViewportSize({ ...size, height: Math.max(size.height, height) });
+  await expect(page).toHaveScreenshot(picture, options);
+  await page.setViewportSize(size);
+}
+
+/**
  * All the checks, then the accessibility tree and the picture compared with the approved ones in
  * e2e/screens/baseline. The tree (`*.aria.yml`) feeds the screen map's buttons and fields
  * (documentation/screen-map-spec-he.md). `within` is the CSS selector of an open dialog, to
@@ -63,5 +81,5 @@ export async function checkScreen(page: Page, name: string, within?: string): Pr
   await expect(tree).toMatchAriaSnapshot({ name: `${name}.aria.yml` });
   const options = { mask: [page.locator('[data-volatile]')] };
   if (within) await expect(page.locator(within)).toHaveScreenshot(`${name}.png`, options);
-  else await expect(page).toHaveScreenshot(`${name}.png`, { ...options, fullPage: true });
+  else await expectWholePage(page, `${name}.png`, options);
 }

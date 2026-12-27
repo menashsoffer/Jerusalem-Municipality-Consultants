@@ -60,6 +60,7 @@ const DATA = 'web/src/data/';
 const PRODUCT_MAP = 'documentation/product-map-he.md';
 const HELP_PACK = 'documentation/assistant/help-pack-he.md';
 const E2E = 'e2e';
+const SCREENS = 'e2e/screens';
 
 type Matcher = (path: string) => string | undefined;
 
@@ -168,6 +169,11 @@ export function buildMap(
     .filter((r) => ![...listed].some((path) => match(path) === r.id))
     .map((r) => `${r.path} (${r.id}) has no row in ${PRODUCT_MAP}`);
   const deadHelp = helpPackPaths(repo.read(HELP_PACK)).filter((path) => !match(path));
+  // Every screen has an approved tree, so a new one cannot go out unopened (#516).
+  if (extra.trees) {
+    const unseen = routes.filter((r) => !trees.has(r.id));
+    problems.push(...unseen.map((r) => `${r.path} (${r.id}) is opened by no check in ${SCREENS}`));
+  }
   problems.push(...deadHelp.map((path) => `${HELP_PACK} sends people to #${path}, no screen`));
   return { screens: routes.map((r) => screenFor(r, ctx)), states, problems };
 }
