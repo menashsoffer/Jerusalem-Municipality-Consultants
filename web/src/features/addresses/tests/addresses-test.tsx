@@ -52,7 +52,7 @@ describe('addresses to check', () => {
     expect(screen.getByRole('cell', { name: 'לא נמצאה' })).toBeDefined();
     expect(screen.getByRole('cell', { name: 'נמצאה רק העיר' })).toBeDefined();
     expect(screen.getByText('מכמורת, מועצה אזורית עמק חפר')).toBeDefined();
-    expect(screen.getByText(/ממתינות לבדיקה/u).textContent).toContain('3');
+    expect(screen.getByText(/ממתינות לבדיקה/u).closest('li')?.textContent).toContain('3');
   });
 
   it('says so when every checked address was found', () => {

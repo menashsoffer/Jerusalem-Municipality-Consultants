@@ -9,6 +9,7 @@ import {
   GROUP_ORDER,
   type GuidedOption,
 } from '../model/guided-options.ts';
+import { Icon } from '../../../ui/icon.tsx';
 import styles from './guided.module.css';
 
 export interface GuidedPick {
@@ -101,12 +102,16 @@ export function GuidedBox(props: Props) {
   const activeId = box.options[box.active]?.domId;
   return (
     <div className={styles.box}>
+      <span className={styles.lens} aria-hidden="true">
+        <Icon name="search" />
+      </span>
       <input
         ref={ref}
         type="text"
         role="combobox"
         className={styles.input}
         aria-label="חיפוש ספק, תחום, יחידה או ח.פ."
+        placeholder="למשל: יועץ תנועה"
         aria-expanded={box.shown}
         aria-controls={`${listId}-list`}
         aria-autocomplete="list"

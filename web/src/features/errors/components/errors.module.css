@@ -35,9 +35,6 @@
     align-items: center;
     min-block-size: 2.75rem;
   }
-  .apply {
-    min-block-size: 2.75rem;
-  }
   .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));

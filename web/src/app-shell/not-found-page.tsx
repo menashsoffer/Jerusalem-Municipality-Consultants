@@ -2,8 +2,7 @@ import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { getAccess } from '../data/site.ts';
 import { reportAction } from '../lib/usage-signal.ts';
-import { Button } from '../ui/button.tsx';
-import controls from '../ui/control.module.css';
+import { Button, buttonClass } from '../ui/button.tsx';
 import { NotFoundScreen } from '../ui/not-found-screen.tsx';
 
 /** The general staff 404 (router-spec-he.md 4.4). The path is shown, never sent anywhere. */
@@ -22,14 +21,15 @@ export function NotFoundPage() {
       path={pathname + search}
       actions={
         <>
-          <Link to="/catalog" className={controls.button}>
-            לאיתור ספקים
-          </Link>
+          {/* One primary action (UX review #513): home when signed in, else the catalog. */}
           {active ? (
-            <Link to="/" className={controls.button}>
+            <Link to="/" className={buttonClass('primary')}>
               למסך הבית
             </Link>
           ) : null}
+          <Link to="/catalog" className={buttonClass(active ? 'secondary' : 'primary')}>
+            לאיתור ספקים
+          </Link>
           {canGoBack ? (
             <Button
               variant="quiet"

@@ -168,6 +168,8 @@ export function mainRole(access: Access | null | undefined): string | null {
   return role ? ROLE_LABELS[role] : null;
 }
 
+export const IDLE = 'אין ממתינים';
+
 /** "2 בקשות ממתינות", "בקשה ממתינה אחת" or "אין ממתינים"; null when the count is unknown. */
 export function waitingText(
   screen: AdminScreen,
@@ -176,8 +178,21 @@ export function waitingText(
   const waiting = screen.waiting;
   const count = waiting ? counts[waiting.key] : undefined;
   if (!waiting || count === undefined) return null;
-  if (count === 0) return 'אין ממתינים';
+  if (count === 0) return IDLE;
   return count === 1 ? waiting.one : `${count.toLocaleString('he-IL')} ${waiting.many}`;
+}
+
+type Counts = Partial<Record<OverviewKey, number | undefined>>;
+
+/** Has work waiting: a known count above zero. */
+export function busy(screen: AdminScreen, counts: Counts): boolean {
+  const text = waitingText(screen, counts);
+  return text !== null && text !== IDLE;
+}
+
+/** Screens with work waiting come first and stand out (UX review #513); each part keeps order. */
+export function busyFirst(screens: readonly AdminScreen[], counts: Counts): AdminScreen[] {
+  return [...screens.filter((s) => busy(s, counts)), ...screens.filter((s) => !busy(s, counts))];
 }
 
 /** The waiting count of each screen this user may open, and their sum for the tab badge. */

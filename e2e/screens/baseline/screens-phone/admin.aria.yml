@@ -5,6 +5,10 @@
         - heading "ממתין לטיפול" [level=2]
         - list:
             - listitem:
+                - link "מועמדי מזהה ספק":
+                    - /url: '#/identifiers'
+                - text: אישור ח.פ. שנמצא לספק 2 מועמדים ממתינים
+            - listitem:
                 - link "משתמשים ותפקידים":
                     - /url: '#/users'
                 - text: מי נכנס לאתר ובאיזו הרשאה אין ממתינים
@@ -12,10 +16,6 @@
                 - link "אימות מאגרים":
                     - /url: '#/registries'
                 - text: כל ספק מול מסמך המאגר
-            - listitem:
-                - link "מועמדי מזהה ספק":
-                    - /url: '#/identifiers'
-                - text: אישור ח.פ. שנמצא לספק 2 מועמדים ממתינים
             - listitem:
                 - link "בקשות קטגוריה":
                     - /url: '#/categories'

@@ -4,6 +4,8 @@ import { Dialog } from '../../ui/dialog.tsx';
 import { useCatalogSnapshot } from '../../data/react-catalog.ts';
 import { ask } from './api/ask.ts';
 import { AssistantChat, AVATAR } from './assistant-chat.tsx';
+import { Starter } from './starter.tsx';
+import { useRoomForLauncher, useScrolledAway } from './use-scrolled.ts';
 import styles from './assistant.module.css';
 
 const DIALOG_ID = 'assistant-chat';
@@ -46,18 +48,25 @@ function Face() {
 
 /** Phones and narrow windows: the chat opens as a dialog over the page. */
 function DialogChat({ asker }: { asker: typeof ask }) {
+  useRoomForLauncher();
+  const compact = useScrolledAway();
   return (
     <>
       <Button
         variant="plain"
         className={styles.launcher}
+        data-compact={compact || undefined}
         command={{ target: DIALOG_ID, action: 'show-modal' }}
         aria-label={LABEL}
       >
         <Face />
       </Button>
       <Dialog id={DIALOG_ID} title="מנש, העוזר של האתר">
-        <AssistantChat asker={asker} className={styles.inDialog} />
+        <AssistantChat
+          asker={asker}
+          className={styles.inDialog}
+          starter={(onAsk) => <Starter ask={onAsk} />}
+        />
       </Dialog>
     </>
   );
@@ -66,6 +75,8 @@ function DialogChat({ asker }: { asker: typeof ask }) {
 /** Wide screens: the button opens מנש as a side panel beside the page (Menash, 27.12.2026). */
 function PanelChat({ asker }: { asker: typeof ask }) {
   const [open, setOpen] = useState(false);
+  const compact = useScrolledAway();
+  useRoomForLauncher();
   if (open)
     return (
       <Suspense>
@@ -81,6 +92,7 @@ function PanelChat({ asker }: { asker: typeof ask }) {
     <Button
       variant="plain"
       className={styles.launcher}
+      data-compact={compact || undefined}
       aria-label={LABEL}
       onClick={() => {
         setOpen(true);

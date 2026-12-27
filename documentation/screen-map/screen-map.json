@@ -911,6 +911,11 @@
           },
           {
             "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
             "name": "משתמשים ותפקידים",
             "url": "#/users"
           },
@@ -918,11 +923,6 @@
             "role": "link",
             "name": "אימות מאגרים",
             "url": "#/registries"
-          },
-          {
-            "role": "link",
-            "name": "מועמדי מזהה ספק",
-            "url": "#/identifiers"
           },
           {
             "role": "link",
@@ -988,6 +988,11 @@
           },
           {
             "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
             "name": "משתמשים ותפקידים",
             "url": "#/users"
           },
@@ -995,11 +1000,6 @@
             "role": "link",
             "name": "אימות מאגרים",
             "url": "#/registries"
-          },
-          {
-            "role": "link",
-            "name": "מועמדי מזהה ספק",
-            "url": "#/identifiers"
           },
           {
             "role": "link",
@@ -1136,7 +1136,7 @@
           },
           {
             "role": "link",
-            "name": "איתור ספקים",
+            "name": "לאיתור ספקים",
             "url": "#/catalog"
           },
           {
@@ -1163,7 +1163,7 @@
           },
           {
             "role": "link",
-            "name": "איתור ספקים",
+            "name": "לאיתור ספקים",
             "url": "#/catalog"
           },
           {

@@ -1,0 +1,33 @@
+@layer features {
+  /* The same page rhythm and number cards as the other admin screens, e.g. /load-control
+     (UX review #513). */
+  .page {
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stat {
+    display: grid;
+    gap: var(--space-xs);
+    align-content: start;
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-panel);
+  }
+  .value {
+    font-size: var(--font-title);
+    font-weight: var(--font-weight-title);
+    font-variant-numeric: tabular-nums;
+  }
+  .label {
+    font-weight: var(--font-weight-strong);
+  }
+}

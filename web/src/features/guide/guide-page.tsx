@@ -100,6 +100,8 @@ export function GuidePage() {
         lead="בוחרים תהליך התקשרות או תשלום, ואנחנו מלווים אותך שלב אחר שלב עד הסוף."
         {...(key === 'home' ? {} : { back: { to: '/guide', label: 'כל התהליכים' } })}
       />
+      {/* Above the cards: whoever knows the process's name finds it first (UX review #513). */}
+      {key === 'home' && <Search processes={index.processes} />}
       <ul className={styles.cards} aria-label="אפשרויות">
         {[...cards, ...tabs].map((item, at) => (
           <li key={item.id} style={cardDelay(at)}>
@@ -107,7 +109,6 @@ export function GuidePage() {
           </li>
         ))}
       </ul>
-      {key === 'home' && <Search processes={index.processes} />}
     </GuideFrame>
   );
 }

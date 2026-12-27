@@ -23,6 +23,11 @@
       --lane-surface: var(--color-badge-warning-surface);
       --lane-text: var(--color-badge-warning-text);
     }
+    /* An empty lane keeps its place but stays one line tall, not a big block of colour beside a
+       full lane (UX review #513). */
+    &:not(:has(.list)) {
+      align-self: start;
+    }
   }
   .head {
     display: flex;
