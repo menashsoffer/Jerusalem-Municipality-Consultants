@@ -537,6 +537,182 @@ export interface PublicSchema {
       "award_note"?: string | null;
     };
   };
+  "guide_links": {
+    Row: {
+      "id": number;
+      "step_id": number;
+      "kind": string;
+      "url": string | null;
+      "target_process_id": number | null;
+    };
+    Insert: {
+      "id": number;
+      "step_id": number;
+      "kind": string;
+      "url"?: string | null;
+      "target_process_id"?: number | null;
+    };
+    Update: {
+      "id"?: number;
+      "step_id"?: number;
+      "kind"?: string;
+      "url"?: string | null;
+      "target_process_id"?: number | null;
+    };
+  };
+  "guide_menu_items": {
+    Row: {
+      "id": number;
+      "menu": string;
+      "label": string;
+      "sort": number;
+      "process_id": number | null;
+      "target_menu": string | null;
+      "url": string | null;
+    };
+    Insert: {
+      "id": number;
+      "menu": string;
+      "label": string;
+      "sort": number;
+      "process_id"?: number | null;
+      "target_menu"?: string | null;
+      "url"?: string | null;
+    };
+    Update: {
+      "id"?: number;
+      "menu"?: string;
+      "label"?: string;
+      "sort"?: number;
+      "process_id"?: number | null;
+      "target_menu"?: string | null;
+      "url"?: string | null;
+    };
+  };
+  "guide_parties": {
+    Row: {
+      "id": number;
+      "name": string;
+      "color": string;
+    };
+    Insert: {
+      "id": number;
+      "name": string;
+      "color": string;
+    };
+    Update: {
+      "id"?: number;
+      "name"?: string;
+      "color"?: string;
+    };
+  };
+  "guide_processes": {
+    Row: {
+      "id": number;
+      "title": string;
+      "subtitle": string | null;
+      "hidden_in_source": boolean;
+    };
+    Insert: {
+      "id": number;
+      "title": string;
+      "subtitle"?: string | null;
+      "hidden_in_source"?: boolean;
+    };
+    Update: {
+      "id"?: number;
+      "title"?: string;
+      "subtitle"?: string | null;
+      "hidden_in_source"?: boolean;
+    };
+  };
+  "guide_steps": {
+    Row: {
+      "id": number;
+      "process_id": number;
+      "source_shape": string;
+      "source_row": number;
+      "source_col": number;
+      "kind": string;
+      "body": string;
+      "party_id": number | null;
+      "popup": string | null;
+      "has_amount": boolean;
+      "verification": string;
+    };
+    Insert: {
+      "id": number;
+      "process_id": number;
+      "source_shape": string;
+      "source_row": number;
+      "source_col": number;
+      "kind": string;
+      "body": string;
+      "party_id"?: number | null;
+      "popup"?: string | null;
+      "has_amount"?: boolean;
+      "verification": string;
+    };
+    Update: {
+      "id"?: number;
+      "process_id"?: number;
+      "source_shape"?: string;
+      "source_row"?: number;
+      "source_col"?: number;
+      "kind"?: string;
+      "body"?: string;
+      "party_id"?: number | null;
+      "popup"?: string | null;
+      "has_amount"?: boolean;
+      "verification"?: string;
+    };
+  };
+  "guide_supplier_documents": {
+    Row: {
+      "id": number;
+      "requirement": string;
+      "licensed_dealer": boolean;
+      "exempt_dealer": boolean;
+      "nonprofit": boolean;
+    };
+    Insert: {
+      "id": number;
+      "requirement": string;
+      "licensed_dealer": boolean;
+      "exempt_dealer": boolean;
+      "nonprofit": boolean;
+    };
+    Update: {
+      "id"?: number;
+      "requirement"?: string;
+      "licensed_dealer"?: boolean;
+      "exempt_dealer"?: boolean;
+      "nonprofit"?: boolean;
+    };
+  };
+  "guide_transitions": {
+    Row: {
+      "id": number;
+      "process_id": number;
+      "from_step": number | null;
+      "to_step": number | null;
+      "verification": string;
+    };
+    Insert: {
+      "id": number;
+      "process_id": number;
+      "from_step"?: number | null;
+      "to_step"?: number | null;
+      "verification": string;
+    };
+    Update: {
+      "id"?: number;
+      "process_id"?: number;
+      "from_step"?: number | null;
+      "to_step"?: number | null;
+      "verification"?: string;
+    };
+  };
   "identifier_candidates": {
     Row: {
       "id": string;

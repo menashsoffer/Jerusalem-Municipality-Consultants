@@ -7,6 +7,7 @@ import { adminQueueRoutes } from './domains/admin-queues/routes.ts';
 import { approachRoutes } from './domains/approaches/routes.ts';
 import { catalogRoutes } from './domains/catalog/routes.ts';
 import { engagementRoutes } from './domains/engagements/routes.ts';
+import { guideRoutes } from './domains/guide/routes.ts';
 import { identifierRoutes } from './domains/identifiers/routes.ts';
 import { importRoutes } from './domains/imports/routes.ts';
 import { meRoutes } from './domains/me/routes.ts';
@@ -75,6 +76,7 @@ export function createApp(deps: AppDeps): Hono<ApiEnv> {
   app.route('/catalog', catalogRoutes(deps));
   app.route('/identifiers', identifierRoutes(deps));
   app.route('/usage', usageRoutes(deps));
+  app.route('/guide', guideRoutes(deps));
   app.notFound((c) => c.json({ code: 'not_found', message: 'Not found' }, 404));
   app.onError((error, c) => {
     const failure = toFailure(error);
