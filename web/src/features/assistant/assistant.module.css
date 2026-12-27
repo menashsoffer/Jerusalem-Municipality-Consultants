@@ -45,9 +45,12 @@
   }
   .starter {
     min-block-size: 0;
+    padding-inline: var(--chat-gutter, 0);
     overflow-y: auto;
   }
   .log {
+    /* The lines' offsets are measured from here (assistant-chat.tsx). */
+    position: relative;
     display: grid;
     align-content: start;
     gap: var(--space-sm);
@@ -55,13 +58,16 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     margin: 0;
-    padding: 0 0 var(--space-xs);
+    padding: 0 var(--chat-gutter, 0) var(--space-xs);
     list-style: none;
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
   /* Always one line tall, so "מנש חושב…" appearing and going does not move the box below it. */
   .thinking {
     min-block-size: 1lh;
-    margin: 0;
+    margin: 0 var(--chat-gutter, 0);
     color: var(--color-muted);
     font-size: var(--font-small);
   }
@@ -229,6 +235,7 @@
   }
   .form {
     position: relative;
+    margin-inline: var(--chat-gutter, 0);
   }
   /* Spoken only: the box shows its own hint, and the label still names it. */
   .label {
@@ -255,6 +262,36 @@
     position: absolute;
     inset-inline-end: var(--space-xs);
     inset-block-end: var(--space-xs);
+  }
+  /* Until the answer a spinner takes the arrow's place, instead of the stripe other buttons show
+     along their edge (Menash, 27.12.2026). */
+  .send [data-pending] svg {
+    display: none;
+  }
+  .send [data-pending]::after {
+    position: static;
+    inset: auto;
+    box-sizing: border-box;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border: 0.1875rem solid var(--color-brand-line);
+    border-block-start-color: var(--color-brand);
+    border-radius: 50%;
+    background: none;
+    animation: send-spin var(--duration-loader) linear infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation: send-breathe var(--duration-breathe) ease-in-out infinite alternate;
+    }
+  }
+  @keyframes send-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+  @keyframes send-breathe {
+    to {
+      opacity: var(--skeleton-opacity-min);
+    }
   }
   /* The arrow points up and towards the start of a Hebrew line. */
   .send svg {

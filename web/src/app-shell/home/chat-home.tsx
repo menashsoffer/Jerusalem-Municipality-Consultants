@@ -92,10 +92,7 @@ export function ChatHome({ items }: { items: readonly WaitingItem[] }) {
           תצוגת עמודים
         </Button>
       </div>
-      <AssistantChat
-        className={styles.chat}
-        starter={(ask) => <Greeting items={items} ask={ask} />}
-      />
+      <AssistantChat starter={(ask) => <Greeting items={items} ask={ask} />} />
     </section>
   );
 }

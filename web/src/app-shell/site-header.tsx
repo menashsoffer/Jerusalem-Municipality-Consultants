@@ -35,7 +35,7 @@ function Brand() {
 }
 
 /**
- * Top bar with the brand, the section tabs the user may open and the account menu, then the
+ * One-row top bar: the brand, the section tabs the user may open, the account menu; then the
  * logo color stripe, whose colors flow while a screen loads (DESIGN.md 6.8). Below 48rem the
  * tabs move to a bar fixed at the bottom of the screen (nav/nav.module.css).
  */
@@ -49,33 +49,29 @@ export function SiteHeader({ busy = false }: { busy?: boolean }) {
     <header className="shell-header">
       <div className={styles.upper}>
         <Brand />
+        <nav aria-label="ניווט ראשי" className={styles.tabs}>
+          {sections.map((section) =>
+            section.key === 'admin' ? (
+              <AdminMenu
+                key={section.key}
+                access={access}
+                current={current === 'admin'}
+                icon={<Icon path={ICONS.admin} />}
+              />
+            ) : (
+              <Link
+                key={section.key}
+                to={section.to}
+                {...preloadHandlers(section.to)}
+                aria-current={section.key === current ? 'page' : undefined}
+              >
+                <Icon path={ICONS[section.key]} />
+                {section.label}
+              </Link>
+            ),
+          )}
+        </nav>
         <AccountMenu />
-      </div>
-      <div className={styles.lowerBand}>
-        <div className={styles.lower}>
-          <nav aria-label="ניווט ראשי" className={styles.tabs}>
-            {sections.map((section) =>
-              section.key === 'admin' ? (
-                <AdminMenu
-                  key={section.key}
-                  access={access}
-                  current={current === 'admin'}
-                  icon={<Icon path={ICONS.admin} />}
-                />
-              ) : (
-                <Link
-                  key={section.key}
-                  to={section.to}
-                  {...preloadHandlers(section.to)}
-                  aria-current={section.key === current ? 'page' : undefined}
-                >
-                  <Icon path={ICONS[section.key]} />
-                  {section.label}
-                </Link>
-              ),
-            )}
-          </nav>
-        </div>
       </div>
       <div className="shell-stripe" aria-hidden="true" data-busy={busy || undefined} />
     </header>

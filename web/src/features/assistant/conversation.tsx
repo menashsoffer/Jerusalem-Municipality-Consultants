@@ -46,6 +46,11 @@ export function ConversationProvider({
   return <Shared.Provider value={conversation}>{children}</Shared.Provider>;
 }
 
+/** True while מנש works on an answer in the shared conversation. */
+export function useThinking(): boolean {
+  return useContext(Shared)?.waiting ?? false;
+}
+
 /** The shared conversation, or one of this chat's own outside a provider (as in tests). */
 export function useConversation(asker: typeof ask): Conversation {
   const own = useLines(asker);

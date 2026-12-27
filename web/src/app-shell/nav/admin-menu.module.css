@@ -35,10 +35,10 @@
   .panel {
     box-sizing: border-box;
     position: fixed;
-    inset: 7.25rem auto auto 50%;
+    inset: 4.25rem auto auto 50%;
     translate: -50% 0;
     inline-size: min(34rem, 100vw - 2 * var(--space-lg));
-    max-block-size: calc(100dvh - 8rem);
+    max-block-size: calc(100dvh - 5rem);
     overflow: auto;
     margin: 0;
     padding: var(--space-md);

@@ -11,10 +11,12 @@ import { AssistantChat } from '../assistant-chat.tsx';
 import { AssistantLauncher } from '../assistant-launcher.tsx';
 
 afterEach(cleanup);
-// jsdom has no layout; the chat shows each new line from its start.
-const scrolled = vi.fn();
+// jsdom has no layout: every line reports this offset, and the page must never be scrolled.
+const LINE_OFFSET = 240;
+const pageScrolled = vi.fn();
 beforeEach(() => {
-  Element.prototype.scrollIntoView = scrolled;
+  Element.prototype.scrollIntoView = pageScrolled;
+  vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(LINE_OFFSET);
 });
 
 function signedInAs(role: Role | null): void {
@@ -95,10 +97,8 @@ describe('the chat', () => {
     expect(document.querySelector('script')).toBeNull();
     expect(screen.getByRole('log').textContent).toContain('<script>x</script>');
     expect((box as HTMLTextAreaElement).value).toBe('');
-    expect(scrolled).toHaveBeenLastCalledWith({
-      block: 'start',
-      behavior: 'smooth',
-    });
+    expect(screen.getByRole('log').scrollTop).toBe(LINE_OFFSET);
+    expect(pageScrolled).not.toHaveBeenCalled();
   });
 
   it('shows one supplier as a card with its registries and a button to its page', async () => {

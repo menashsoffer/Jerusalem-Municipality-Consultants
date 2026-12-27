@@ -13,7 +13,7 @@ import type { RouteHandle } from './routes.tsx';
 import { SiteHeader } from './site-header.tsx';
 import { OfflineBanner } from './offline-banner.tsx';
 import { AssistantLauncher } from '../features/assistant/assistant-launcher.tsx';
-import { ConversationProvider } from '../features/assistant/conversation.tsx';
+import { ConversationProvider, useThinking } from '../features/assistant/conversation.tsx';
 import { useHomeView } from './home/model/home-view.ts';
 
 const SITE_NAME = 'איתור ספקים';
@@ -44,10 +44,20 @@ function useBusy(): { moving: boolean; busy: boolean } {
   };
 }
 
-/** Shared frame: skip link, header, one main region. Moves focus to the new screen's h1. */
+/** Shared frame of every staff page, around one conversation with מנש. */
 export function Layout() {
+  return (
+    <ConversationProvider>
+      <Frame />
+    </ConversationProvider>
+  );
+}
+
+/** Skip link, header, one main region. Moves focus to the new screen's h1. */
+function Frame() {
   const title = useRouteTitle();
   const { moving, busy } = useBusy();
+  const thinking = useThinking();
   const { pathname } = useLocation();
   const main = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
@@ -68,7 +78,7 @@ export function Layout() {
   const chatHome = useHomeView() === 'chat' && pathname === '/';
 
   return (
-    <ConversationProvider>
+    <>
       <ScrollRestoration getKey={getScrollKey} />
       <a
         className="skip-link"
@@ -80,7 +90,7 @@ export function Layout() {
       >
         דילוג לתוכן
       </a>
-      <SiteHeader busy={busy} />
+      <SiteHeader busy={busy || thinking} />
       <p className="shell-busy" role="status">
         {busy ? 'טוען את המסך…' : ''}
       </p>
@@ -91,10 +101,11 @@ export function Layout() {
         className="shell-main"
         tabIndex={-1}
         data-pending={moving || undefined}
+        data-fill={chatHome || undefined}
       >
         <Outlet />
       </main>
       <AssistantLauncher hidden={chatHome} />
-    </ConversationProvider>
+    </>
   );
 }
