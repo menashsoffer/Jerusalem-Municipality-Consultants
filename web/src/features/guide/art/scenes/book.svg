@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#b9b3dc">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#dcd8f0"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="150" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(240 238)">
+<g data-move="pop1">
+<path d="M0 0q-54-30-132-14V-128q78-16 132 14z" fill="#fffdf8"/>
+<path d="M0 0q54-30 132-14V-128Q54-144 0-114z" fill="#ece5d8"/>
+<path d="M-140-8q80-18 140 14 60-32 140-14v14q-80-16-140 14-60-30-140-14z" fill="#2d2b55"/>
+<path d="M-112 -106q46-6 92 8" fill="none" stroke="#b9b3dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 -106q-46-6-92 8" fill="none" stroke="#cfc6b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-112 -86q46-6 92 8" fill="none" stroke="#b9b3dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 -86q-46-6-92 8" fill="none" stroke="#cfc6b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-112 -66q46-6 92 8" fill="none" stroke="#b9b3dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 -66q-46-6-92 8" fill="none" stroke="#cfc6b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-112 -46q46-6 92 8" fill="none" stroke="#b9b3dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 -46q-46-6-92 8" fill="none" stroke="#cfc6b4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M64-139h22v58l-11-10-11 10z" fill="#e6007e"/>
+</g>
+</g>
+<g transform="translate(240 60)">
+<g data-move="float">
+<circle cx="0" cy="0" r="20" fill="#f2c14e"/>
+<path d="M-7 18h14v10H-7z" fill="#8f88c0"/>
+<path d="M-30-14-40-20M30-14l10-6M0-30v-12" fill="none" stroke="#d49e25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

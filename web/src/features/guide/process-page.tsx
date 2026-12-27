@@ -1,36 +1,25 @@
-// One process of the procurement guide (issue #496): its steps in reading order, who is
-// responsible for each, and for "פתיחת ספק חדש" the documents a new supplier brings.
-import { useLoaderData } from 'react-router';
+// One process of the procurement guide (issues #496, #504). It opens as a walk, one screen per
+// step; "כל השלבים ברשימה" shows the whole process at once. For "פתיחת ספק חדש" it also shows the
+// documents a new supplier brings.
+import { Link, useLoaderData, useSearchParams } from 'react-router';
+import type { ShouldRevalidateFunctionArgs } from 'react-router';
 import { DataTable } from '../../ui/data-table.tsx';
 import { PageHeader } from '../../ui/page-header.tsx';
-import { loadGuideProcess, type GuideIndex, type GuideProcess } from './api/guide.ts';
-import { GuideSource } from './guide-source.tsx';
-import { flow } from './model/flow.ts';
-import { StepCard } from './step-card.tsx';
-import styles from './guide.module.css';
+import { loadGuideProcess, type GuideIndex } from './api/guide.ts';
+import { GuideFrame } from './guide-frame.tsx';
+import { ProcessList } from './process-list.tsx';
+import { WalkScreen } from './walk-screen.tsx';
 
 export const loader = loadGuideProcess;
 
-const NEW_SUPPLIER = 'פתיחת ספק חדש';
-
-function Legend({ index, process }: { index: GuideIndex; process: GuideProcess }) {
-  const used = new Set(process.steps.map((s) => s.party_id));
-  const parties = index.parties.filter((p) => used.has(p.id));
-  if (parties.length === 0) return null;
-  return (
-    <section aria-labelledby="guide-legend" className={styles.legend}>
-      <h2 id="guide-legend">מי אחראי</h2>
-      <ul>
-        {parties.map((p) => (
-          <li key={p.id} className={styles.party}>
-            <span className={styles.dot} style={{ background: p.color }} aria-hidden="true" />
-            {p.name}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+/** A step of the walk changes only the address's search, and the whole process is already here. */
+export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
+  const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
+  const walking = currentUrl.pathname === nextUrl.pathname && currentUrl.search !== nextUrl.search;
+  return !walking && defaultShouldRevalidate;
 }
+
+const NEW_SUPPLIER = 'פתיחת ספק חדש';
 
 function SupplierDocuments({ rows }: { rows: GuideIndex['supplier_documents'] }) {
   const mark = (needed: boolean) => (needed ? 'נדרש' : '—');
@@ -58,33 +47,29 @@ function SupplierDocuments({ rows }: { rows: GuideIndex['supplier_documents'] })
 
 export function ProcessPage() {
   const { index, process } = useLoaderData<typeof loader>();
-  const items = flow(process);
-  const names = new Map(process.steps.map((s) => [s.id, s.body]));
+  const [search] = useSearchParams();
+  const all = search.get('view') === 'all';
   // The chart's own title is shown as a heading above its steps, so it is not repeated as lead.
   const hasTitle = process.steps.some((s) => s.kind === 'title');
   return (
-    <div className={styles.page}>
-      <PageHeader
-        title={process.title}
-        {...(process.subtitle && !hasTitle ? { lead: process.subtitle } : {})}
-        back={{ to: '/guide', label: 'כל התהליכים' }}
-      />
-      <GuideSource />
-      <Legend index={index} process={process} />
-      <ol className={styles.steps} aria-label="שלבי התהליך">
-        {items.map((item) => (
-          <StepCard
-            key={item.step.id}
-            item={item}
-            context={{
-              index,
-              names,
-              links: process.links.filter((link) => link.step_id === item.step.id),
-            }}
+    <GuideFrame>
+      {all ? (
+        <>
+          <PageHeader
+            title={process.title}
+            {...(process.subtitle && !hasTitle ? { lead: process.subtitle } : {})}
+            back={{ to: '/guide', label: 'כל התהליכים' }}
           />
-        ))}
-      </ol>
+          <Link to={{ search: '' }}>מעבר למסלול, שלב אחר שלב</Link>
+          <ProcessList index={index} process={process} />
+        </>
+      ) : (
+        <>
+          <WalkScreen index={index} process={process} path={search.get('path')} />
+          <Link to={{ search: '?view=all' }}>כל השלבים ברשימה</Link>
+        </>
+      )}
       {process.title === NEW_SUPPLIER && <SupplierDocuments rows={index.supplier_documents} />}
-    </div>
+    </GuideFrame>
   );
 }

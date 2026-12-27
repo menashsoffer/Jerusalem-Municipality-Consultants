@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#c1b9e4">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#e4e0f5"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="160" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(100 112) rotate(-8)">
+<g data-move="pop1">
+<rect x="4" y="5" width="86" height="116" rx="8" fill="#2d2b55" opacity=".12"/>
+<rect x="0" y="0" width="86" height="116" rx="8" fill="#fffdf8"/>
+<path d="M64 0 L86 22 V8 Q86 0 78 0Z" fill="#ece5d8"/>
+<rect x="12" y="22" width="62" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="37" width="50.839999999999996" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="52" width="57.04" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="67" width="37.199999999999996" height="5" rx="2.5" fill="#b9b3dc"/>
+<g transform="translate(66 98)">
+<g>
+<circle cx="0" cy="3" r="13" fill="#d49e25"/>
+<circle cx="0" cy="0" r="13" fill="#f2c14e"/>
+<circle cx="0" cy="0" r="9.62" fill="none" stroke="#d49e25" stroke-width="2"/>
+<text x="0" y="4.94" text-anchor="middle" font-size="13.65" font-weight="800" fill="#8a5d0c" font-family="Arial">₪</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(194 92)">
+<g data-move="pop2">
+<rect x="4" y="5" width="92" height="126" rx="8" fill="#2d2b55" opacity=".12"/>
+<rect x="0" y="0" width="92" height="126" rx="8" fill="#fffdf8"/>
+<path d="M70 0 L92 22 V8 Q92 0 84 0Z" fill="#ece5d8"/>
+<rect x="12" y="22" width="68" height="5" rx="2.5" fill="#8fb39f"/>
+<rect x="12" y="37" width="55.76" height="5" rx="2.5" fill="#8fb39f"/>
+<rect x="12" y="52" width="62.56" height="5" rx="2.5" fill="#8fb39f"/>
+<rect x="12" y="67" width="40.8" height="5" rx="2.5" fill="#8fb39f"/>
+<rect x="12" y="82" width="54.400000000000006" height="5" rx="2.5" fill="#8fb39f"/>
+<g transform="translate(74 112)">
+<g data-move="blink">
+<circle cx="0" cy="0" r="17" fill="#66907a"/>
+<path d="M-7.14 0.68 -1.7000000000000002 6.12 7.82 -5.1" fill="none" stroke="#ffffff" stroke-width="3.74" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(300 100) rotate(8)">
+<g data-move="pop3">
+<rect x="4" y="5" width="86" height="116" rx="8" fill="#2d2b55" opacity=".12"/>
+<rect x="0" y="0" width="86" height="116" rx="8" fill="#fffdf8"/>
+<path d="M64 0 L86 22 V8 Q86 0 78 0Z" fill="#ece5d8"/>
+<rect x="12" y="22" width="62" height="5" rx="2.5" fill="#f3cba5"/>
+<rect x="12" y="37" width="50.839999999999996" height="5" rx="2.5" fill="#f3cba5"/>
+<rect x="12" y="52" width="57.04" height="5" rx="2.5" fill="#f3cba5"/>
+<rect x="12" y="67" width="37.199999999999996" height="5" rx="2.5" fill="#f3cba5"/>
+<g transform="translate(20 98)">
+<g>
+<circle cx="0" cy="3" r="13" fill="#d49e25"/>
+<circle cx="0" cy="0" r="13" fill="#f2c14e"/>
+<circle cx="0" cy="0" r="9.62" fill="none" stroke="#d49e25" stroke-width="2"/>
+<text x="0" y="4.94" text-anchor="middle" font-size="13.65" font-weight="800" fill="#8a5d0c" font-family="Arial">₪</text>
+</g>
+</g>
+</g>
+</g>
+<g transform="translate(322 92)">
+<g data-move="float">
+<circle cx="0" cy="0" r="28" fill="#ffffff" opacity=".55"/>
+<circle cx="0" cy="0" r="28" fill="none" stroke="#2d2b55" stroke-width="7"/>
+<path d="M20 21 40 42" fill="none" stroke="#2d2b55" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#c1b9e4">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#e4e0f5"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="150" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(165 34)">
+<g data-move="pop1">
+<rect x="4" y="5" width="150" height="128" rx="8" fill="#2d2b55" opacity=".12"/>
+<rect x="0" y="0" width="150" height="128" rx="8" fill="#fffdf8"/>
+<path d="M128 0 L150 22 V8 Q150 0 142 0Z" fill="#ece5d8"/>
+<rect x="12" y="22" width="126" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="37" width="103.32" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="52" width="115.92" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="67" width="75.6" height="5" rx="2.5" fill="#b9b3dc"/>
+<rect x="12" y="82" width="100.80000000000001" height="5" rx="2.5" fill="#b9b3dc"/>
+</g>
+</g>
+<g transform="translate(240 200)">
+<g data-move="pop2">
+<path d="M-126-26h62v58h-62z" fill="#2d2b55"/>
+<path d="M-64-20q34-16 62 4l34 26q8 10-2 16-6 4-14-2l-22-14 18 18q4 10-4 13-6 2-12-4l-16-16 10 14q2 8-5 10-6 1-10-4L-64 18z" fill="#eab58d"/>
+<path d="M126-26H64v58h62z" fill="#f4a261"/>
+<path d="M64-20Q34-34 8-18L-14 2q-4 10 6 12 8 0 14-8l8-6q30 16 50 18z" fill="#c98a5e"/>
+</g>
+</g>
+</svg>

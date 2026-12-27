@@ -31,7 +31,7 @@
 | בקשות התקשרות | `/engagement` | ספקים לבקשה, פרטים, בדיקת מסלול לפי הספים, רישום פנייה, פניות ותשובות, בחירת זוכה וסגירה, בקשות שמורות | [procurement-engine-he.md](procurement-engine-he.md), [supplier-approaches-spec-he.md](supplier-approaches-spec-he.md) |
 | איך מתחילים | `/start` | המסלול של בקשה אחת, מחיפוש ספק ועד בחירת זוכה | [alignment-review-2026-11-25-he.md](alignment-review-2026-11-25-he.md) |
 | תהליכי התקשרות ותשלום | `/guide`, `/guide/:menu` | הלומדה של החשבות ("חשבות בקליק"): תפריט התהליכים וחיפוש לפי שם | [guide-he.md](guide-he.md) |
-| תהליך התקשרות ותשלום | `/guide/process/:id` | שלבי תהליך אחד, מי אחראי, קישורים והסברים, וסימון "לא אומת" | [guide-he.md](guide-he.md) |
+| תהליך התקשרות ותשלום | `/guide/process/:id` | תהליך אחד מסך אחר מסך עם בחירות ואיורים, או כל השלבים ברשימה: מי אחראי, קישורים והסברים, וסימון "לא אומת" | [guide-he.md](guide-he.md) |
 | כניסה והרשאות | `/auth` | כניסה, בקשת גישה, הפרטים והתפקידים שלי | [change-approvals-he.md](change-approvals-he.md) |
 
 ### ניהול

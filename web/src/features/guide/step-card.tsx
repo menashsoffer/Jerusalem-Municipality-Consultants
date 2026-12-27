@@ -1,9 +1,9 @@
-// One step of a guide process (issue #496): its text as in the Excel tool, who is responsible,
-// its links, the popup text as an explanation, and a mark on what was not checked.
-import { Link } from 'react-router';
+// One step in the full list of a guide process (issue #496): its text as in the Excel tool, who
+// is responsible, its links, the popup text as an explanation, and where it continues.
 import type { GuideIndex, GuideLink } from './api/guide.ts';
 import type { FlowItem } from './model/flow.ts';
-import { LINK_LABELS, processPath, safeUrl, stepAnchor } from './model/links.ts';
+import { stepAnchor } from './model/links.ts';
+import { Explanation, Marks, Party, StepLinks } from './step-details.tsx';
 import styles from './guide.module.css';
 
 const KINDS: Readonly<Record<string, string>> = {
@@ -19,31 +19,6 @@ export interface StepContext {
   readonly index: GuideIndex;
   readonly links: readonly GuideLink[];
   readonly names: ReadonlyMap<number, string>;
-}
-
-function StepLink({ link, index }: { link: GuideLink; index: GuideIndex }) {
-  if (link.kind === 'process' && link.process_id !== null) {
-    const title = index.processes.find((p) => p.id === link.process_id)?.title ?? 'תהליך';
-    return <Link to={processPath(link.process_id)}>ממשיכים בתהליך: {title}</Link>;
-  }
-  const url = safeUrl(link);
-  const label = LINK_LABELS[link.kind] ?? 'קישור';
-  if (!url) return <span>{label}: הכתובת שמורה במקור בצורה שגויה</span>;
-  return (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      {label}
-    </a>
-  );
-}
-
-function Marks({ item }: { item: FlowItem }) {
-  const { step } = item;
-  return (
-    <>
-      {step.verification === 'unverified' && <span className={styles.unverified}>לא אומת</span>}
-      {step.has_amount && <span className={styles.unverified}>סכום מ-2023, לא אומת</span>}
-    </>
-  );
 }
 
 function Jumps({ item, names }: { item: FlowItem; names: ReadonlyMap<number, string> }) {
@@ -64,7 +39,6 @@ function Jumps({ item, names }: { item: FlowItem; names: ReadonlyMap<number, str
 
 export function StepCard({ item, context }: { item: FlowItem; context: StepContext }) {
   const { step } = item;
-  const party = context.index.parties.find((p) => p.id === step.party_id);
   const kind = KINDS[step.kind];
   if (step.kind === 'title') {
     return <h2 id={stepAnchor(step.id)}>{step.body}</h2>;
@@ -76,29 +50,11 @@ export function StepCard({ item, context }: { item: FlowItem; context: StepConte
         {kind && <span className={styles.kind}>{kind}</span>}
         <p className={styles.body}>{step.body}</p>
         <p className={styles.meta}>
-          {party && (
-            <span className={styles.party}>
-              <span className={styles.dot} style={{ background: party.color }} aria-hidden="true" />
-              {party.name}
-            </span>
-          )}
-          <Marks item={item} />
+          <Party index={context.index} id={step.party_id} />
+          <Marks step={step} />
         </p>
-        {step.popup && (
-          <details open={step.kind === 'signatures'}>
-            <summary>{step.kind === 'signatures' ? 'סדר החותמים' : 'הסבר'}</summary>
-            <p className={styles.popup}>{step.popup}</p>
-          </details>
-        )}
-        {context.links.length > 0 && (
-          <ul className={styles.links} aria-label="קישורים">
-            {context.links.map((link, i) => (
-              <li key={i}>
-                <StepLink link={link} index={context.index} />
-              </li>
-            ))}
-          </ul>
-        )}
+        <Explanation step={step} />
+        <StepLinks links={context.links} index={context.index} />
         <Jumps item={item} names={context.names} />
       </div>
     </li>

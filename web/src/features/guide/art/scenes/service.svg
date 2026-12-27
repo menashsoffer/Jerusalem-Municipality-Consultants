@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#a4c3e2">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#d7e6f5"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="230" cy="252" rx="170" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(120 244)">
+<g data-move="drive">
+<rect x="0" y="-92" width="154" height="84" rx="8" fill="#fffdf8"/>
+<rect x="0" y="-34" width="154" height="14" rx="0" fill="#f4a261"/>
+<path d="M154-66h38q8 0 13 8l19 30v20h-70z" fill="#6093cd"/>
+<path d="M166-56h22q5 0 8 5l11 19h-41z" fill="#e7f2fd"/>
+<rect x="-4" y="-12" width="232" height="8" rx="4" fill="#2d2b55"/>
+<g transform="translate(76 -60)">
+<g>
+<circle cx="0" cy="3" r="17" fill="#d49e25"/>
+<circle cx="0" cy="0" r="17" fill="#f2c14e"/>
+<circle cx="0" cy="0" r="12.58" fill="none" stroke="#d49e25" stroke-width="2"/>
+<text x="0" y="6.46" text-anchor="middle" font-size="17.85" font-weight="800" fill="#8a5d0c" font-family="Arial">₪</text>
+</g>
+</g>
+</g>
+</g>
+<circle cx="160" cy="242" r="18" fill="#2d2b55"/>
+<circle cx="160" cy="242" r="8" fill="#ece5d8"/>
+<circle cx="306" cy="242" r="18" fill="#2d2b55"/>
+<circle cx="306" cy="242" r="8" fill="#ece5d8"/>
+<path d="M56 170h36M38 194h46M62 218h28" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" data-move="blink"/>
+</svg>

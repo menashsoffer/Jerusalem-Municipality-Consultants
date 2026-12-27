@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
-import { Navigate, type LoaderFunction, type RouteObject } from 'react-router';
+import { Navigate } from 'react-router';
+import type { LoaderFunction, RouteObject, ShouldRevalidateFunction } from 'react-router';
 
 import { Layout } from './layout.tsx';
 import { ScreenError } from './screen-error.tsx';
@@ -33,7 +34,14 @@ export function screenRoute(row: ScreenRoute): RouteObject {
     errorElement: <ScreenError />,
     lazy: async () => {
       const m = await row.load();
-      return { Component: pickComponent(m), loader: m.loader as LoaderFunction };
+      return {
+        Component: pickComponent(m),
+        loader: m.loader as LoaderFunction,
+        // A screen may keep its data while only its address's search changes (the guide's walk).
+        ...(m.shouldRevalidate
+          ? { shouldRevalidate: m.shouldRevalidate as ShouldRevalidateFunction }
+          : {}),
+      };
     },
   };
 }

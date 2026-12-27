@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<g>
+<g fill="currentColor" opacity=".45">
+<path d="M-420 252V200q90-40 180-16t120-6 80 18q40-26 90-20t96-10q60-22 120 4t110-6q70-20 150 14 90-30 200-4t160 8v70z"/>
+</g>
+<g fill="currentColor">
+<path d="M-40 254v-34h16v-7h9v7h9v-7h9v7h9v-7h9v7h9v-7h9v7h9v-7h9v7h9v-7h9v7h16v34z"/>
+<path d="M92 254v-78h-5v-9h7v5h6v-5h7v5h6v-5h7v9h-5v78z"/>
+<path d="M99 167v-12q7-9 14 0v12z"/>
+<path d="M105 153V137h2v16z"/>
+<path d="M132 254v-28h16v-16q22-28 44 0v16h16v28z"/>
+<path d="M169 197v-16h2v16z"/>
+<path d="M228 254v-22h20v-12h26v12h12v22z"/>
+<path d="M384 254v-10h140v10z"/>
+</g>
+<path d="M430 246 456 128" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g stroke="currentColor" stroke-width="1.6" opacity=".9">
+<path d="M455 134 386 246M453 144 396 246M450 156 406 246M447 168 416 246M455 134 520 246M453 146 510 246M450 160 498 246M447 172 486 246"/>
+</g>
+</g>
+<path d="M-900 252h2300v900h-2300z" fill="currentColor"/>
+<path d="M-900 252h2300v7h-2300z" fill="#fff" opacity=".35"/>
+</svg>
