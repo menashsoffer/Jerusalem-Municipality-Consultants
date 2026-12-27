@@ -67,9 +67,9 @@ describe('home screen', () => {
     signIn(ACCESS, HOME);
     open();
     fireEvent.click(await screen.findByRole('button', { name: 'תצוגת עמודים' }));
-    expect(screen.getByRole('searchbox', { name: 'חיפוש ספק' })).toBeDefined();
+    expect(await screen.findByRole('searchbox', { name: 'חיפוש ספק' })).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: "תצוגת צ'אט" }));
-    expect(screen.getByLabelText('השאלה שלך')).toBeDefined();
+    expect(await screen.findByLabelText('השאלה שלך')).toBeDefined();
   });
 
   it('keeps the pages home for staff without מנש, whatever is remembered', async () => {
