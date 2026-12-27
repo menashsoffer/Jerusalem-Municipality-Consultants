@@ -38,7 +38,7 @@ const SCREENS: Screen[] = [
     morning: true,
     ready: async (page) => {
       await heading(/טוב/)(page);
-      await expect(page.getByRole('heading', { name: 'מחכה לך' })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'מה מחכה לי?', exact: true })).toBeVisible();
     },
   },
   {
@@ -183,4 +183,36 @@ test('a field info bubble stays on the screen and does not push the page sideway
     width,
   );
   await expectNoSidewaysScroll(page);
+});
+
+test('the pages home is one click from the chat home', async ({ page }) => {
+  await page.clock.setFixedTime(morningToday());
+  await page.goto('/#/');
+  await page.getByRole('button', { name: 'תצוגת עמודים' }).click();
+  await expect(page.getByRole('heading', { name: 'מחכה לך' })).toBeVisible();
+  await checkScreen(page, 'home-pages');
+});
+
+test('מנש opens beside the page on a desktop and over it on a phone', async ({ page }) => {
+  await page.goto('/#/thresholds');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'שיחה עם מנש, העוזר של האתר' }).click();
+  await expect(page.getByLabel('השאלה שלך')).toBeVisible();
+  await expectAccessible(page);
+  await expectNoSidewaysScroll(page);
+  const edge = page.getByRole('slider', { name: 'רוחב העוזר' });
+  if ((page.viewportSize()?.width ?? 0) < 1024) {
+    await expect(edge).toHaveCount(0);
+    return;
+  }
+  const before = await page.getByRole('main').boundingBox();
+  const grip = await edge.boundingBox();
+  if (!before || !grip) throw new Error('the page and the edge must be on screen');
+  const x = grip.x + grip.width / 2;
+  await page.mouse.move(x, 300);
+  await page.mouse.down();
+  await page.mouse.move(x + 120, 300, { steps: 4 });
+  await page.mouse.up();
+  const after = await page.getByRole('main').boundingBox();
+  expect(before.width - (after?.width ?? 0)).toBeGreaterThan(100);
 });

@@ -7,7 +7,8 @@ import type { Access, Role } from '../../../data/access.ts';
 import type { CatalogState } from '../../../data/snapshot.ts';
 import type { Supplier } from '../../../catalog-model.ts';
 import type { Reply } from '../api/ask.ts';
-import { AssistantChat, AssistantLauncher } from '../assistant-chat.tsx';
+import { AssistantChat } from '../assistant-chat.tsx';
+import { AssistantLauncher } from '../assistant-launcher.tsx';
 
 afterEach(cleanup);
 // jsdom has no layout; the chat shows each new line from its start.

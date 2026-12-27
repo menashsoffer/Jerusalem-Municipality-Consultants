@@ -1,20 +1,26 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type SyntheticEvent } from 'react';
-import { Button } from '../../ui/button.tsx';
-import { Dialog } from '../../ui/dialog.tsx';
-import { useCatalogSnapshot } from '../../data/react-catalog.ts';
-import { ask, MAX_QUESTION_LENGTH, type Reply } from './api/ask.ts';
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type SyntheticEvent,
+} from 'react';
+import { IconButton } from '../../ui/icon-button.tsx';
+import { ask, MAX_QUESTION_LENGTH } from './api/ask.ts';
 import { AnswerView } from './answer-view.tsx';
-import { ProposalCard } from './proposal-card.tsx';
+import { useConversation, type Line } from './conversation.tsx';
 import styles from './assistant.module.css';
 
-const DIALOG_ID = 'assistant-chat';
-const AVATAR = 'brand/menash-avatar.webp';
+export const AVATAR = 'brand/menash-avatar.webp';
 
-interface Line {
-  id: number;
-  from: 'user' | 'bot';
-  reply: Reply;
-}
+// Loaded with the first proposed action: the first screen does not need it.
+const ProposalCard = lazy(async () => ({
+  default: (await import('./proposal-card.tsx')).ProposalCard,
+}));
 
 type FollowUp = (question: string) => void;
 
@@ -29,31 +35,17 @@ function LineView({ line, onFollowUp }: { line: Line; onFollowUp?: FollowUp | un
       {line.reply.ok ? (
         <>
           <AnswerView className={bubble} text={line.reply.text} onFollowUp={onFollowUp} />
-          {line.reply.proposals?.map((proposal, n) => (
-            <ProposalCard key={n} proposal={proposal} />
-          ))}
+          <Suspense>
+            {line.reply.proposals?.map((proposal, n) => (
+              <ProposalCard key={n} proposal={proposal} />
+            ))}
+          </Suspense>
         </>
       ) : (
         <div className={bubble}>{line.reply.text}</div>
       )}
     </li>
   );
-}
-
-function useConversation(asker: typeof ask) {
-  const [lines, setLines] = useState<Line[]>([]);
-  const [waiting, setWaiting] = useState(false);
-  const next = useRef(0);
-  async function send(question: string): Promise<void> {
-    const id = next.current;
-    next.current += 2;
-    setLines((all) => [...all, { id, from: 'user', reply: { ok: true, text: question } }]);
-    setWaiting(true);
-    const reply = await asker(question);
-    setLines((all) => [...all, { id: id + 1, from: 'bot', reply }]);
-    setWaiting(false);
-  }
-  return { lines, waiting, send };
 }
 
 /** The conversation; only the newest answer's follow-up questions can be asked. */
@@ -84,76 +76,74 @@ function ConversationLog({
   );
 }
 
-/** The chat inside the dialog: the conversation so far, then the question box. */
-export function AssistantChat({ asker = ask }: { asker?: typeof ask }) {
+/** The question box, with the send arrow inside it as in a messaging app (Menash, 27.12.2026). */
+function QuestionBox({ waiting, onAsk }: { waiting: boolean; onAsk: FollowUp }) {
   const inputId = useId();
   const [question, setQuestion] = useState('');
-  const { lines, waiting, send } = useConversation(asker);
-  function submit(event?: SyntheticEvent): void {
-    event?.preventDefault();
+  function submit(event: SyntheticEvent): void {
+    event.preventDefault();
     const text = question.trim();
     if (!text || waiting) return;
     setQuestion('');
-    void send(text);
+    onAsk(text);
   }
   function keyDown(event: KeyboardEvent<HTMLTextAreaElement>): void {
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) submit(event);
   }
   return (
-    <div className={styles.chat}>
-      <ConversationLog
-        lines={lines}
-        onFollowUp={
-          waiting
-            ? undefined
-            : (text) => {
-                void send(text);
-              }
-        }
+    <form className={styles.form} onSubmit={submit}>
+      <label htmlFor={inputId} className={styles.label}>
+        השאלה שלך
+      </label>
+      <textarea
+        id={inputId}
+        className={styles.question}
+        value={question}
+        maxLength={MAX_QUESTION_LENGTH}
+        placeholder="כתבו מה צריך…"
+        rows={2}
+        onChange={(event) => {
+          setQuestion(event.target.value);
+        }}
+        onKeyDown={keyDown}
       />
-      <p className={styles.thinking} role="status">
-        {waiting ? 'מנש חושב…' : ''}
-      </p>
-      <form className={styles.form} onSubmit={submit}>
-        <label htmlFor={inputId}>השאלה שלך</label>
-        <textarea
-          id={inputId}
-          className={styles.question}
-          value={question}
-          maxLength={MAX_QUESTION_LENGTH}
-          onChange={(event) => {
-            setQuestion(event.target.value);
-          }}
-          onKeyDown={keyDown}
+      <div className={styles.send}>
+        <IconButton
+          type="submit"
+          icon="send"
+          label="שליחה"
+          pending={waiting}
+          pendingLabel="שולח…"
         />
-        <Button type="submit" pending={waiting} pendingLabel="שולח…">
-          שליחה
-        </Button>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 }
 
-/** The floating "מנש" button and its chat. Stage 1: administrators only (spec, decision 3). */
-export function AssistantLauncher({ asker = ask }: { asker?: typeof ask }) {
-  const access = useCatalogSnapshot()?.access;
-  if (access?.state !== 'active' || !access.admin) return null;
+interface ChatProps {
+  asker?: typeof ask;
+  /** Shown while the conversation is empty; its argument sends a question as if typed. */
+  starter?: ((onAsk: FollowUp) => ReactNode) | undefined;
+  className?: string | undefined;
+}
+
+/** The chat: the conversation so far, then the question box. */
+export function AssistantChat({ asker = ask, starter, className = '' }: ChatProps) {
+  const { lines, waiting, send } = useConversation(asker);
+  const onAsk: FollowUp = (text) => {
+    if (!waiting) void send(text);
+  };
   return (
-    <>
-      <Button
-        variant="plain"
-        className={styles.launcher}
-        command={{ target: DIALOG_ID, action: 'show-modal' }}
-        aria-label="שיחה עם מנש, העוזר של האתר"
-      >
-        <span className={styles.ring}>
-          <img className={styles.avatar} src={AVATAR} alt="" width={128} height={128} />
-        </span>
-        <span aria-hidden="true">מנש</span>
-      </Button>
-      <Dialog id={DIALOG_ID} title="מנש, העוזר של האתר">
-        <AssistantChat asker={asker} />
-      </Dialog>
-    </>
+    <div className={[styles.chat, className].join(' ')}>
+      {lines.length === 0 && starter ? (
+        <div className={styles.starter}>{starter(onAsk)}</div>
+      ) : (
+        <ConversationLog lines={lines} onFollowUp={waiting ? undefined : onAsk} />
+      )}
+      <p className={styles.thinking} role="status">
+        {waiting ? 'מנש חושב…' : ''}
+      </p>
+      <QuestionBox waiting={waiting} onAsk={onAsk} />
+    </div>
   );
 }

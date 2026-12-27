@@ -1,11 +1,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Access } from '../../../data/access.ts';
 import * as data from '../../../data/api.ts';
 import * as rpc from '../../../data/rpc.ts';
 import { HomePage, loader } from '../home-page.tsx';
+import { setHomeView } from '../model/home-view.ts';
 import type { HomeOverview } from '../model/overview.ts';
 
 const ACCESS: Access = {
@@ -55,7 +56,30 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// An administrator starts at the chat home; these tests cover the pages home they can choose.
+beforeEach(() => {
+  setHomeView('pages');
+});
+
 describe('home screen', () => {
+  it('starts an administrator at the chat, one click from the pages home and back', async () => {
+    setHomeView('chat');
+    signIn(ACCESS, HOME);
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'תצוגת עמודים' }));
+    expect(screen.getByRole('searchbox', { name: 'חיפוש ספק' })).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: "תצוגת צ'אט" }));
+    expect(screen.getByLabelText('השאלה שלך')).toBeDefined();
+  });
+
+  it('keeps the pages home for staff without מנש, whatever is remembered', async () => {
+    setHomeView('chat');
+    signIn({ ...ACCESS, admin: false, editor: true }, HOME);
+    open();
+    expect(await screen.findByRole('searchbox', { name: 'חיפוש ספק' })).toBeDefined();
+    expect(screen.queryByRole('button', { name: "תצוגת צ'אט" })).toBeNull();
+  });
+
   it('shows what waits, the quick actions and the registry numbers', async () => {
     signIn(ACCESS, HOME);
     open();
