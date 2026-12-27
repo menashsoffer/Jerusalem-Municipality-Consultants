@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import { buttonClass } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
 import { Notice } from '../../ui/notice.tsx';
 import { PageHeader } from '../../ui/page-header.tsx';
@@ -73,9 +74,11 @@ export function EngagementPage() {
         <NewRequest data={data} />
       ) : (
         <EmptyState title="לא נבחרו ספקים לבקשה חדשה">
-          <p>
-            בוחרים ספקים ב<Link to="/catalog">איתור ספקים</Link> ולוחצים "הוספה לבקשה".
-          </p>
+          <p>בוחרים ספקים באיתור ספקים ולוחצים "הוספה לבקשה".</p>
+          {/* The way on is a button, not a link inside a sentence (UX review #513). */}
+          <Link to="/catalog" className={buttonClass('primary')}>
+            לאיתור ספקים
+          </Link>
         </EmptyState>
       )}
       {saved.value && (

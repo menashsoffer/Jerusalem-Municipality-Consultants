@@ -30,9 +30,6 @@
       min-inline-size: 11rem;
     }
   }
-  .apply {
-    min-block-size: 2.75rem;
-  }
   .card {
     display: grid;
     gap: var(--space-lg);

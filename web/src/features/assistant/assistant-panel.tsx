@@ -2,6 +2,7 @@ import { useEffect, useState, type KeyboardEvent, type PointerEvent } from 'reac
 import { IconButton } from '../../ui/icon-button.tsx';
 import { ask } from './api/ask.ts';
 import { AssistantChat } from './assistant-chat.tsx';
+import { Starter } from './starter.tsx';
 import {
   MIN_WIDTH,
   maxWidth,
@@ -102,7 +103,7 @@ export function AssistantPanel({
         />
         <IconButton icon="close" label="סגירת העוזר" onClick={onClose} />
       </header>
-      <AssistantChat asker={asker} />
+      <AssistantChat asker={asker} starter={(onAsk) => <Starter ask={onAsk} />} />
     </aside>
   );
 }

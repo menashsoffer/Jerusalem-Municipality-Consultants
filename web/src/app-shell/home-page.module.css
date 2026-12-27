@@ -22,6 +22,11 @@
     &:hover {
       border-color: var(--color-brand-line);
     }
+    /* Work is waiting here: the waiting colour (DESIGN.md 2.3), first in its group. */
+    &[data-busy] {
+      background: var(--color-badge-warning-surface);
+      border-color: var(--color-badge-warning-border);
+    }
     &:has(.link:focus-visible) {
       outline: var(--focus-width) solid var(--color-focus);
       outline-offset: var(--space-xs);

@@ -130,6 +130,14 @@
         calc(var(--space-sm) + 3.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
+  /* The floating מנש button (features/assistant/use-scrolled.ts): the end of every page scrolls
+     clear of it, so its last row or button is never left under it (UX review #513). */
+  :root[data-assistant-launcher] .shell-main:not([data-fill]) {
+    padding-block-end: calc(var(--space-3xl) + 5rem);
+    @media (width < 48rem) {
+      padding-block-end: calc(var(--space-3xl) + 8.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
   /* מנש's side panel is open (features/assistant/assistant-panel.tsx): the page makes room. */
   :root[data-assistant-panel] body {
     padding-inline-end: var(--assistant-panel-size);

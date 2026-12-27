@@ -15,6 +15,24 @@
     font-size: var(--font-small);
     font-weight: var(--font-weight-label);
     cursor: pointer;
+    /* Scrolled down (use-scrolled.ts): a small circle without its name, hiding less of the page. */
+    &[data-compact] {
+      gap: 0;
+      & > span[aria-hidden] {
+        display: none;
+      }
+      & .avatar {
+        inline-size: 2.5rem;
+        block-size: 2.5rem;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      & .avatar {
+        transition:
+          inline-size var(--duration-quick) ease-out,
+          block-size var(--duration-quick) ease-out;
+      }
+    }
   }
   /* The logo colors are decoration only: a ring around the picture (DESIGN.md). */
   .ring {

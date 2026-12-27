@@ -21,10 +21,20 @@
     max-inline-size: 760px;
     text-align: start;
   }
+  /* A search box looks like one at a glance (UX review #513); the icon is decoration only. */
+  .lens {
+    position: absolute;
+    inset-inline-start: var(--space-lg);
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    color: var(--color-muted);
+    pointer-events: none;
+  }
   .input {
     inline-size: 100%;
     min-block-size: 3.25rem;
-    padding-inline: var(--space-lg);
+    padding-inline: calc(var(--space-lg) + 1.75rem) var(--space-lg);
     font: inherit;
     font-size: var(--font-lg);
     color: var(--color-text);

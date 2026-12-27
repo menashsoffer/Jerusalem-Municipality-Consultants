@@ -1,8 +1,10 @@
 import { Link, useLoaderData } from 'react-router';
 import { DataTable } from '../../ui/data-table.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
+import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { when } from '../../lib/dates.ts';
 import { loadAddresses, type AddressesToCheck } from './api/addresses.ts';
+import styles from './addresses.module.css';
 
 export const loader = loadAddresses;
 
@@ -11,21 +13,26 @@ const RESULTS: Record<string, string> = {
   approximate: 'נמצאה רק העיר',
 };
 
+const number = new Intl.NumberFormat('he-IL');
+const LEAD =
+  'כל כתובת של ספק נבדקת מול OpenStreetMap. כתובת שלא נמצאה עדיין מוצגת בעמוד הספק, עם הערה. ' +
+  'לתיקון: פותחים את הספק, עורכים את הכתובת ושומרים, והיא נבדקת שוב.';
+
 function Summary({ counts }: Pick<AddressesToCheck, 'counts'>) {
+  const stats = [
+    { label: 'נמצאו במפה', value: counts.found },
+    { label: 'נמצאה רק העיר', value: counts.approximate },
+    { label: 'לא נמצאו', value: counts.not_found },
+    { label: 'ממתינות לבדיקה', value: counts.waiting },
+  ];
   return (
-    <ul aria-label="סיכום">
-      <li>
-        נמצאו במפה: <bdi>{counts.found}</bdi>
-      </li>
-      <li>
-        נמצאה רק העיר: <bdi>{counts.approximate}</bdi>
-      </li>
-      <li>
-        לא נמצאו: <bdi>{counts.not_found}</bdi>
-      </li>
-      <li>
-        ממתינות לבדיקה: <bdi>{counts.waiting}</bdi>
-      </li>
+    <ul className={styles.stats} aria-label="סיכום">
+      {stats.map((stat) => (
+        <li key={stat.label} className={styles.stat}>
+          <span className={styles.value}>{number.format(stat.value)}</span>
+          <span className={styles.label}>{stat.label}</span>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -59,12 +66,8 @@ function AddressTable({ items }: Pick<AddressesToCheck, 'items'>) {
 export function AddressesPage() {
   const data = useLoaderData<typeof loader>();
   return (
-    <>
-      <h1 tabIndex={-1}>כתובות לבדיקה</h1>
-      <p>
-        כל כתובת של ספק נבדקת מול OpenStreetMap. כתובת שלא נמצאה עדיין מוצגת בעמוד הספק, עם הערה.
-        לתיקון: פותחים את הספק, עורכים את הכתובת ושומרים, והיא נבדקת שוב.
-      </p>
+    <div className={styles.page}>
+      <PageHeader title="כתובות לבדיקה" lead={LEAD} back={ADMIN_BACK} />
       <Summary counts={data.counts} />
       {data.items.length ? (
         <AddressTable items={data.items} />
@@ -73,6 +76,6 @@ export function AddressesPage() {
           <p>כל הכתובות שנבדקו נמצאו במפה.</p>
         </EmptyState>
       )}
-    </>
+    </div>
   );
 }

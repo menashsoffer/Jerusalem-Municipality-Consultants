@@ -6,7 +6,15 @@ import { identity } from '../data/rpc.ts';
 import { z } from '../data/zod.ts';
 import { Notice } from '../ui/notice.tsx';
 import { PageHeader } from '../ui/page-header.tsx';
-import { allowedScreens, waitingText, type AdminScreen, type OverviewKey } from './screens.ts';
+import {
+  allowedScreens,
+  busy,
+  busyFirst,
+  IDLE,
+  waitingText,
+  type AdminScreen,
+  type OverviewKey,
+} from './screens.ts';
 import styles from './home-page.module.css';
 
 type Counts = Partial<Record<OverviewKey, number | undefined>>;
@@ -32,8 +40,8 @@ function Cards({ title, screens, counts }: CardsProps) {
     <section aria-label={title}>
       <h2>{title}</h2>
       <ul className={styles.grid}>
-        {screens.map((screen) => (
-          <li key={screen.to} className={styles.card}>
+        {busyFirst(screens, counts).map((screen) => (
+          <li key={screen.to} className={styles.card} data-busy={busy(screen, counts) || undefined}>
             <Link to={screen.to} className={styles.link}>
               {screen.title}
             </Link>
@@ -48,7 +56,7 @@ function Cards({ title, screens, counts }: CardsProps) {
 
 function Waiting({ text }: { text: string | null }) {
   if (!text) return null;
-  const idle = text === 'אין ממתינים';
+  const idle = text === IDLE;
   return <span className={idle ? styles.idle : styles.waiting}>{text}</span>;
 }
 
