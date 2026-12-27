@@ -8,24 +8,24 @@
 -- (has_amount) date from 19.3.2023 and were not checked against today.
 
 create table public.guide_parties (
-  id smallint primary key,
+  id integer primary key,
   name text not null unique check (length(name) between 1 and 200),
   color text not null check (color ~ '^#[0-9A-F]{6}$')
 );
 
 create table public.guide_processes (
-  id smallint primary key,
+  id integer primary key,
   title text not null unique check (length(title) between 1 and 200),
   subtitle text check (length(subtitle) <= 300),
   hidden_in_source boolean not null default false
 );
 
 create table public.guide_menu_items (
-  id smallint primary key,
+  id integer primary key,
   menu text not null check (menu in ('home', 'other-suppliers', 'expert-consultant', 'tab')),
   label text not null check (length(label) between 1 and 200),
-  sort smallint not null,
-  process_id smallint references public.guide_processes (id),
+  sort integer not null,
+  process_id integer references public.guide_processes (id),
   target_menu text check (target_menu in ('other-suppliers', 'expert-consultant')),
   url text check (url ~ '^https?://' and length(url) <= 1000),
   check (num_nonnulls(process_id, target_menu, url) = 1)
@@ -34,7 +34,7 @@ create index guide_menu_items_process_idx on public.guide_menu_items (process_id
 
 create table public.guide_steps (
   id integer primary key,
-  process_id smallint not null references public.guide_processes (id),
+  process_id integer not null references public.guide_processes (id),
   source_shape text not null check (length(source_shape) <= 50),
   source_row integer not null,
   source_col integer not null,
@@ -42,7 +42,7 @@ create table public.guide_steps (
     check (kind in ('step', 'signatures', 'amount_tier', 'reference', 'entry', 'end', 'note',
       'title')),
   body text not null check (length(body) between 1 and 2000),
-  party_id smallint references public.guide_parties (id),
+  party_id integer references public.guide_parties (id),
   popup text check (length(popup) <= 4000),
   has_amount boolean not null default false,
   verification text not null check (verification in ('extracted', 'decided', 'unverified'))
@@ -53,7 +53,7 @@ create index guide_steps_party_idx on public.guide_steps (party_id);
 -- An arrow or line between two steps. An end the inventory could not attach to a shape is null.
 create table public.guide_transitions (
   id integer primary key,
-  process_id smallint not null references public.guide_processes (id),
+  process_id integer not null references public.guide_processes (id),
   from_step integer references public.guide_steps (id),
   to_step integer references public.guide_steps (id),
   verification text not null check (verification in ('extracted', 'decided', 'unverified'))
@@ -68,7 +68,7 @@ create table public.guide_links (
   step_id integer not null references public.guide_steps (id),
   kind text not null check (kind in ('document', 'internal', 'portal', 'external', 'process')),
   url text check (length(url) <= 1000),
-  target_process_id smallint references public.guide_processes (id),
+  target_process_id integer references public.guide_processes (id),
   check ((kind = 'process') = (target_process_id is not null)),
   check ((kind = 'process') <> (url is not null))
 );
@@ -77,7 +77,7 @@ create index guide_links_process_idx on public.guide_links (target_process_id);
 
 -- The documents a new supplier brings, by supplier kind (process "פתיחת ספק חדש").
 create table public.guide_supplier_documents (
-  id smallint primary key,
+  id integer primary key,
   requirement text not null check (length(requirement) between 1 and 300),
   licensed_dealer boolean not null,
   exempt_dealer boolean not null,
