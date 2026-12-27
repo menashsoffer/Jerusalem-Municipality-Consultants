@@ -3,6 +3,7 @@ import { callApi } from '../http/api.ts';
 import { rest } from '../http/rest.ts';
 import type { Covers } from './coverage.ts';
 import { CUT_NOTE, RESULT_LIMIT } from './messages.ts';
+import { GUIDE_TOOLS, planGuide } from './guide.ts';
 import { PENDING_TOOL, planRead, TOOLS_READ, type ReadRequest } from './tools-read.ts';
 import { shapeCandidates } from './pending-candidates.ts';
 import { searchSuppliers } from './supplier-search.ts';
@@ -66,6 +67,7 @@ export const TOOLS: readonly ToolDefinition[] = [
     input_schema: { type: 'object', properties: {} },
   },
   ...TOOLS_READ,
+  ...GUIDE_TOOLS,
   WAITING_TOOL,
   ...PROPOSAL_TOOLS,
 ];
@@ -103,6 +105,10 @@ function plan(name: string, input: unknown): Request | null {
     const detail = { path: 'suppliers/detail', body: { supplier: id }, api: true } as const;
     return { ...detail, shape: (d) => d };
   }
+  return planGuide(name, input) ?? planOtherRead(name, input);
+}
+
+function planOtherRead(name: string, input: Record<string, unknown>): Request | null {
   const read = planRead(name, input);
   if (!read) return null;
   return { ...read, shape: name === PENDING_TOOL ? shapeCandidates : (d) => d };

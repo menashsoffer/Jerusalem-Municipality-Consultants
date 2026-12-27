@@ -1,6 +1,7 @@
 import type { GuideIndex, GuideProcess, GuideStep } from '../api/guide.ts';
 
-export function step(id: number, row: number, col: number, extra: Partial<GuideStep> = {}) {
+/** A step at [row, column] of the chart. */
+export function step(id: number, [row, col]: [number, number], extra: Partial<GuideStep> = {}) {
   return {
     id,
     row,
@@ -66,12 +67,18 @@ export const PAYMENT: GuideProcess = {
   id: 1,
   title: 'תשלום',
   subtitle: null,
+  parties: [],
   steps: [
-    step(5, 9, 4, { kind: 'end', body: 'סיימת', party_id: null }),
-    step(1, 1, 4, { kind: 'entry', body: 'ביצוע השרות', party_id: null, verification: 'decided' }),
-    step(2, 3, 4, { has_amount: true, popup: 'במידה ויש יתרה שלילית' }),
-    step(3, 5, 2, { kind: 'signatures', popup: 'א. מנהל\nב. חשב', party_id: 2 }),
-    step(4, 5, 6, { verification: 'unverified' }),
+    step(5, [9, 4], { kind: 'end', body: 'סיימת', party_id: null }),
+    step(1, [1, 4], {
+      kind: 'entry',
+      body: 'ביצוע השרות',
+      party_id: null,
+      verification: 'decided',
+    }),
+    step(2, [3, 4], { has_amount: true, popup: 'במידה ויש יתרה שלילית' }),
+    step(3, [5, 2], { kind: 'signatures', popup: 'א. מנהל\nב. חשב', party_id: 2 }),
+    step(4, [5, 6], { verification: 'unverified' }),
   ],
   transitions: [
     { from: 1, to: 2, verification: 'extracted' },

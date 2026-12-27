@@ -130,6 +130,8 @@ describe('runTool validation', () => {
         'load_control',
         'addresses_to_check',
         'pending_identifier_candidates',
+        'guide_search',
+        'guide_process',
         'waiting_for_me',
         'propose_supplier_status',
         'propose_engagement_request',

@@ -52,7 +52,7 @@ describe('loadQuestions', () => {
 
   it('loads the real evaluation set', () => {
     const list = loadQuestions('documentation/assistant/eval-questions.json');
-    assert.equal(list.length, 48);
+    assert.equal(list.length, 50);
   });
 
   it('names only real tools as sources of the real set', () => {

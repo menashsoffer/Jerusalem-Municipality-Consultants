@@ -1318,6 +1318,7 @@
       "redirectsFrom": [],
       "scanned": "web/src/features/start",
       "links": [
+        "guide",
         "registries"
       ],
       "dynamicLinks": 1,
@@ -1746,13 +1747,16 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "guide/process": [
+              "guide_process"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "guide/index",
-            "guide/process"
+            "guide/index"
           ]
         }
       },
@@ -1791,13 +1795,16 @@
       "assistant": {
         "covered": {
           "rpc": {},
-          "api": {}
+          "api": {
+            "guide/process": [
+              "guide_process"
+            ]
+          }
         },
         "missing": {
           "rpc": [],
           "api": [
-            "guide/index",
-            "guide/process"
+            "guide/index"
           ]
         }
       },

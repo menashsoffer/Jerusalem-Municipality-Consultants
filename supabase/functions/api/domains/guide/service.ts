@@ -47,15 +47,18 @@ export async function guideIndex({ db }: Context) {
 export async function guideProcess({ db }: Context, input: ProcessInput) {
   const found = (await processes(db)).find((p) => p.id === input.id);
   if (!found) throw notFound();
-  const [stepRows, moves, refs] = await Promise.all([
+  const [stepRows, moves, refs, legend] = await Promise.all([
     steps(db, input.id),
     transitions(db, input.id),
     links(db, input.id),
+    parties(db),
   ]);
+  const used = new Set(stepRows.map((s) => s.party_id));
   return {
     id: found.id,
     title: found.title,
     subtitle: found.subtitle,
+    parties: legend.filter((p) => used.has(p.id)),
     steps: stepRows.map(({ source_row, source_col, ...step }) => ({
       ...step,
       row: source_row,
