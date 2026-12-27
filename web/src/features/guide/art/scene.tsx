@@ -2,6 +2,7 @@
 // move its parts and stop them for a visitor who asked for less motion. The files are part of
 // this repository, never data, and all share one skyline.
 import { useLayoutEffect, useRef } from 'react';
+import { readSvg } from './read-svg.ts';
 import styles from './scene.module.css';
 
 const FILES: Record<string, string> = import.meta.glob('./scenes/*.svg', {
@@ -12,14 +13,11 @@ const FILES: Record<string, string> = import.meta.glob('./scenes/*.svg', {
 
 const FALLBACK = 'form';
 
-function parse(name: string): SVGSVGElement | null {
-  const text = FILES[`./scenes/${name}.svg`];
-  if (!text) return null;
-  const root = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
-  return document.importNode(root, true) as unknown as SVGSVGElement;
+function parse(name: string): SVGElement | null {
+  return readSvg(FILES[`./scenes/${name}.svg`] ?? '');
 }
 
-function draw(name: string): SVGSVGElement | null {
+function draw(name: string): SVGElement | null {
   const svg = parse(name) ?? parse(FALLBACK);
   const skyline = parse('skyline');
   svg?.querySelector('[data-skyline]')?.replaceWith(...(skyline?.childNodes ?? []));
