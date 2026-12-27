@@ -4,6 +4,8 @@ import { useCatalogSnapshot } from '../data/react-catalog.ts';
 import { api } from '../data/api.ts';
 import { identity } from '../data/rpc.ts';
 import { z } from '../data/zod.ts';
+import { loadInbox, type Inbox as InboxData } from '../features/inbox/api/inbox.ts';
+import { Inbox } from '../features/inbox/components/inbox.tsx';
 import { Notice } from '../ui/notice.tsx';
 import { PageHeader } from '../ui/page-header.tsx';
 import {
@@ -69,29 +71,47 @@ export async function overview(): Promise<Counts> {
   }
 }
 
-/** The cards depend on the user's roles, so they wait for server access and the counters. */
-export async function loader(): Promise<{ counts: Counts }> {
-  const [, counts] = await Promise.all([identity(), overview()]);
-  return { counts };
+/** Null when the list cannot be read; the screen says so and the cards still lead to the work. */
+async function inboxOrNull(): Promise<InboxData | null> {
+  try {
+    return await loadInbox();
+  } catch {
+    return null;
+  }
 }
 
-/** Landing screen of the admin section: only the screens this user may open (spec 8.1). */
+interface HomeData {
+  counts: Counts;
+  inbox?: InboxData | null;
+}
+
+/** The cards depend on the user's roles, so they wait for server access and the counters. */
+export async function loader(): Promise<HomeData> {
+  const [, counts, inbox] = await Promise.all([identity(), overview(), inboxOrNull()]);
+  return { counts, inbox };
+}
+
+/**
+ * Landing screen of the admin section: only the screens this user may open (spec 8.1).
+ * The inbox counts its own types, so beside it the cards count only what it leaves out.
+ */
 export function HomePage() {
   const access = useCatalogSnapshot()?.access;
   const screens = allowedScreens(access);
-  const counts = useLoaderData<Awaited<ReturnType<typeof loader>> | null>()?.counts ?? {};
+  const { counts = {}, inbox } = useLoaderData<HomeData | null>() ?? {};
   return (
     <>
-      <PageHeader title="ניהול" lead="המסכים שמותרים לך, ועבודה שממתינה לטיפול." />
+      <PageHeader title="ניהול" lead="עבודה שממתינה לטיפול, והמסכים שמותרים לך." />
       {access && !screens.length && (
         <Notice tone="info" title="אין לך מסכי ניהול.">
           המסכים כאן מיועדים לעורכים, למנהלי יחידות, למבקרים ולמנהל המערכת.
         </Notice>
       )}
+      {screens.length > 0 && inbox !== undefined && <Inbox inbox={inbox} />}
       <Cards
-        title="ממתין לטיפול"
+        title="מסכי הטיפול"
         screens={screens.filter((s) => s.group === 'work')}
-        counts={counts}
+        counts={inbox ? { addresses_not_found: counts.addresses_not_found } : counts}
       />
       <Cards title="כלים" screens={screens.filter((s) => s.group === 'tools')} counts={counts} />
     </>

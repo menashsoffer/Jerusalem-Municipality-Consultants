@@ -114,6 +114,16 @@ describe('admin home', () => {
     expect(screen.queryByText(/ממתינ(ה|ות) אחת$|לבדיקה$/, { selector: 'span' })).toBeNull();
   });
 
+  it('counts on the cards only what the inbox does not list', async () => {
+    signedIn(['admin']);
+    const counts = { users_pending: 2, addresses_not_found: 3 };
+    const inbox = { types: ['access'], items: [] };
+    at('/admin', <HomePage />, () => ({ counts, inbox }));
+    expect(await screen.findByRole('region', { name: 'ממתין לטיפול' })).toBeDefined();
+    expect(screen.getByText('3 כתובות לבדיקה')).toBeDefined();
+    expect(screen.queryByText('2 בקשות ממתינות')).toBeNull();
+  });
+
   it('explains when there is no admin screen for this user', async () => {
     signedIn(['viewer']);
     at('/admin', <HomePage />);

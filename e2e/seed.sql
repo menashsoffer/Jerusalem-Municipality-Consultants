@@ -93,3 +93,9 @@ from (values
     'mobile', '2026-10-14 11:01+03')
 ) as v(visit, who, role, kind, screen, action, ms, device, at)
 where not exists (select 1 from public.usage_events where visitor_key = repeat('a', 64));
+
+-- The inbox on /admin says since when each item waits, so its picture needs fixed days.
+update public.identifier_candidates set found_at = '2026-10-12 09:00+03'
+where id::text like 'e2e00000-%';
+update public.kind_suggestions set created_at = '2026-10-14 09:00+03'
+where id::text like 'e2e00000-%';

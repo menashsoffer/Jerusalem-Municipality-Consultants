@@ -1,0 +1,100 @@
+@layer features {
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: 0 0 var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-lg);
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    &:hover {
+      background: var(--color-brand-soft);
+    }
+    &[aria-pressed='true'] {
+      color: var(--color-brand);
+      background: var(--color-brand-soft);
+      border-color: var(--color-brand);
+      font-weight: var(--font-weight-label);
+    }
+    &:focus-visible {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: var(--space-xs);
+    }
+  }
+  .count {
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+  .rows {
+    margin: 0 0 var(--space-lg);
+    padding: 0;
+    list-style: none;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-panel);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 7rem minmax(0, 2fr) minmax(0, 1.5fr);
+    gap: var(--space-xs) var(--space-lg);
+    align-items: baseline;
+    padding: var(--space-md) var(--space-xl);
+    overflow-wrap: anywhere;
+    & + & {
+      border-block-start: var(--border-width) solid var(--color-border);
+    }
+    &:hover {
+      background: var(--color-brand-soft);
+    }
+    &:has(.name:focus-visible) {
+      outline: var(--focus-width) solid var(--color-focus);
+      outline-offset: calc(-1 * var(--focus-width));
+    }
+  }
+  /* The link covers the whole row, so the row is one click target. */
+  .name {
+    color: var(--color-brand);
+    font-weight: var(--font-weight-strong);
+    text-decoration: none;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+  }
+  .type,
+  .meta {
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+  .none {
+    margin-block: 0 var(--space-lg);
+    color: var(--color-muted);
+  }
+  @media (width < 48rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-inline: var(--space-lg);
+    }
+    .proposal,
+    .meta {
+      grid-column: 1 / -1;
+    }
+  }
+}
