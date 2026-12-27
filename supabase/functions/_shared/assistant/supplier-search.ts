@@ -12,11 +12,11 @@ export interface SupplierHit {
 
 type Row = unknown[];
 
+// Membership, version and field links in the compact catalog are positions (from 0) in the
+// parallel arrays, not ids: see documentation/catalog-snapshot-contract-he.md.
 interface Lookups {
-  readonly registryName: Map<string, string>;
-  readonly categoryName: Map<string, string>;
-  readonly versionRegistry: Map<string, string>;
-  readonly fieldCats: Map<string, string[]>;
+  readonly versionRegistry: (string | undefined)[];
+  readonly fieldCategories: string[][];
 }
 
 function rows(value: unknown): Row[] {
@@ -27,16 +27,21 @@ function labels(table: Row[]): Map<string, string> {
   return new Map(table.map((row) => [String(row[0]), String(row[1])]));
 }
 
+function at<T>(list: readonly T[], position: unknown): T | undefined {
+  return typeof position === 'number' ? list[position] : undefined;
+}
+
 function lookups(catalog: Record<string, unknown>): Lookups {
-  const fieldCats = new Map<string, string[]>();
+  const registryNames = rows(catalog.registries).map((row) => String(row[1]));
+  const categoryName = labels(rows(catalog.categories));
+  const byField = new Map<string, string[]>();
   for (const [field, category] of rows(catalog.fieldCategories)) {
-    fieldCats.set(String(field), [...(fieldCats.get(String(field)) ?? []), String(category)]);
+    const label = categoryName.get(String(category));
+    if (label) byField.set(String(field), [...(byField.get(String(field)) ?? []), label]);
   }
   return {
-    registryName: labels(rows(catalog.registries)),
-    categoryName: labels(rows(catalog.categories)),
-    versionRegistry: labels(rows(catalog.versions)),
-    fieldCats,
+    versionRegistry: rows(catalog.versions).map((row) => at(registryNames, row[1])),
+    fieldCategories: rows(catalog.fields).map((row) => byField.get(String(row[0])) ?? []),
   };
 }
 
@@ -47,13 +52,9 @@ function describe(row: Row, look: Lookups): { value: SupplierHit; text: string }
   const registries = new Set<string>();
   const categories = new Set<string>();
   for (const m of rows(row[8])) {
-    const registry = look.versionRegistry.get(String(m[0]));
-    const registryName = registry ? look.registryName.get(registry) : undefined;
+    const registryName = at(look.versionRegistry, m[0]);
     if (registryName) registries.add(registryName);
-    for (const cat of look.fieldCats.get(String(m[1])) ?? []) {
-      const label = look.categoryName.get(cat);
-      if (label) categories.add(label);
-    }
+    for (const label of at(look.fieldCategories, m[1]) ?? []) categories.add(label);
   }
   const value: SupplierHit = {
     id,
