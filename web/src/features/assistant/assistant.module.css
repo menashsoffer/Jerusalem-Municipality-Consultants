@@ -278,7 +278,9 @@
     border-block-start-color: var(--color-brand);
     border-radius: 50%;
     background: none;
-    animation: send-spin var(--duration-loader) linear infinite;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: send-spin var(--duration-loader) linear infinite;
+    }
     @media (prefers-reduced-motion: reduce) {
       animation: send-breathe var(--duration-breathe) ease-in-out infinite alternate;
     }
