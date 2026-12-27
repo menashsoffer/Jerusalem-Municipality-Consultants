@@ -18,7 +18,7 @@
         "start",
         "supplier-new"
       ],
-      "dynamicLinks": 1,
+      "dynamicLinks": 2,
       "server": {
         "rpc": [],
         "api": [
@@ -65,85 +65,38 @@
             "level": 1
           },
           {
-            "role": "searchbox",
-            "name": "חיפוש ספק"
+            "role": "button",
+            "name": "תצוגת עמודים"
+          },
+          {
+            "role": "link",
+            "name": "לטיפול",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "לבדיקה",
+            "url": "#/identifiers"
           },
           {
             "role": "button",
-            "name": "חיפוש"
-          },
-          {
-            "role": "link",
-            "name": "מאגר יועצים לדוגמה, 2 ספקים",
-            "url": "#/catalog"
-          },
-          {
-            "role": "link",
-            "name": "רשימת ספקים לדוגמה, 1 ספקים",
-            "url": "#/catalog"
-          },
-          {
-            "role": "heading",
-            "name": "פעולות מהירות",
-            "level": 2
-          },
-          {
-            "role": "link",
-            "name": "בקשת התקשרות חדשה",
-            "url": "#/engagement"
-          },
-          {
-            "role": "link",
-            "name": "איזה הליך מתאים לסכום?",
-            "url": "#/route-check"
-          },
-          {
-            "role": "link",
-            "name": "הוספת ספק למאגר",
-            "url": "#/supplier/new"
-          },
-          {
-            "role": "link",
-            "name": "איך מתחילים",
-            "url": "#/start"
-          },
-          {
-            "role": "link",
-            "name": "קליטת ספקים מאקסל",
-            "url": "#/import"
-          },
-          {
-            "role": "heading",
-            "name": "מחכה לך",
-            "level": 2
-          },
-          {
-            "role": "heading",
-            "name": "דחוף: 0",
-            "level": 3
-          },
-          {
-            "role": "heading",
-            "name": "מחכה לאישור שלך: 2",
-            "level": 3
+            "name": "מה מחכה לי?"
           },
           {
             "role": "button",
-            "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+            "name": "צריך יועץ תנועה, מי במאגר?"
           },
           {
             "role": "button",
-            "name": "לבדיקה: 1 הצעות לסוג ישות"
+            "name": ""
           },
           {
-            "role": "heading",
-            "name": "להשלים: 0",
-            "level": 3
+            "role": "textbox",
+            "name": "השאלה שלך"
           },
           {
-            "role": "heading",
-            "name": "מצב המאגרים",
-            "level": 2
+            "role": "button",
+            "name": "שליחה"
           }
         ],
         "phone": [
@@ -153,85 +106,38 @@
             "level": 1
           },
           {
-            "role": "searchbox",
-            "name": "חיפוש ספק"
+            "role": "button",
+            "name": "תצוגת עמודים"
+          },
+          {
+            "role": "link",
+            "name": "לטיפול",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "לבדיקה",
+            "url": "#/identifiers"
           },
           {
             "role": "button",
-            "name": "חיפוש"
-          },
-          {
-            "role": "link",
-            "name": "מאגר יועצים לדוגמה, 2 ספקים",
-            "url": "#/catalog"
-          },
-          {
-            "role": "link",
-            "name": "רשימת ספקים לדוגמה, 1 ספקים",
-            "url": "#/catalog"
-          },
-          {
-            "role": "heading",
-            "name": "פעולות מהירות",
-            "level": 2
-          },
-          {
-            "role": "link",
-            "name": "בקשת התקשרות חדשה",
-            "url": "#/engagement"
-          },
-          {
-            "role": "link",
-            "name": "איזה הליך מתאים לסכום?",
-            "url": "#/route-check"
-          },
-          {
-            "role": "link",
-            "name": "הוספת ספק למאגר",
-            "url": "#/supplier/new"
-          },
-          {
-            "role": "link",
-            "name": "איך מתחילים",
-            "url": "#/start"
-          },
-          {
-            "role": "link",
-            "name": "קליטת ספקים מאקסל",
-            "url": "#/import"
-          },
-          {
-            "role": "heading",
-            "name": "מחכה לך",
-            "level": 2
-          },
-          {
-            "role": "heading",
-            "name": "דחוף: 0",
-            "level": 3
-          },
-          {
-            "role": "heading",
-            "name": "מחכה לאישור שלך: 2",
-            "level": 3
+            "name": "מה מחכה לי?"
           },
           {
             "role": "button",
-            "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+            "name": "צריך יועץ תנועה, מי במאגר?"
           },
           {
             "role": "button",
-            "name": "לבדיקה: 1 הצעות לסוג ישות"
+            "name": ""
           },
           {
-            "role": "heading",
-            "name": "להשלים: 0",
-            "level": 3
+            "role": "textbox",
+            "name": "השאלה שלך"
           },
           {
-            "role": "heading",
-            "name": "מצב המאגרים",
-            "level": 2
+            "role": "button",
+            "name": "שליחה"
           }
         ]
       }
@@ -1924,6 +1830,192 @@
           "role": "link",
           "name": "כל מסכי הניהול",
           "url": "#/admin"
+        }
+      ]
+    },
+    "home-pages": {
+      "desktop": [
+        {
+          "role": "heading",
+          "name": "בוקר טוב, מנהלת",
+          "level": 1
+        },
+        {
+          "role": "button",
+          "name": "תצוגת צ'אט"
+        },
+        {
+          "role": "searchbox",
+          "name": "חיפוש ספק"
+        },
+        {
+          "role": "button",
+          "name": "חיפוש"
+        },
+        {
+          "role": "link",
+          "name": "מאגר יועצים לדוגמה, 2 ספקים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "link",
+          "name": "רשימת ספקים לדוגמה, 1 ספקים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "heading",
+          "name": "פעולות מהירות",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "בקשת התקשרות חדשה",
+          "url": "#/engagement"
+        },
+        {
+          "role": "link",
+          "name": "איזה הליך מתאים לסכום?",
+          "url": "#/route-check"
+        },
+        {
+          "role": "link",
+          "name": "הוספת ספק למאגר",
+          "url": "#/supplier/new"
+        },
+        {
+          "role": "link",
+          "name": "איך מתחילים",
+          "url": "#/start"
+        },
+        {
+          "role": "link",
+          "name": "קליטת ספקים מאקסל",
+          "url": "#/import"
+        },
+        {
+          "role": "heading",
+          "name": "מחכה לך",
+          "level": 2
+        },
+        {
+          "role": "heading",
+          "name": "דחוף: 0",
+          "level": 3
+        },
+        {
+          "role": "heading",
+          "name": "מחכה לאישור שלך: 2",
+          "level": 3
+        },
+        {
+          "role": "button",
+          "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+        },
+        {
+          "role": "button",
+          "name": "לבדיקה: 1 הצעות לסוג ישות"
+        },
+        {
+          "role": "heading",
+          "name": "להשלים: 0",
+          "level": 3
+        },
+        {
+          "role": "heading",
+          "name": "מצב המאגרים",
+          "level": 2
+        }
+      ],
+      "phone": [
+        {
+          "role": "heading",
+          "name": "בוקר טוב, מנהלת",
+          "level": 1
+        },
+        {
+          "role": "button",
+          "name": "תצוגת צ'אט"
+        },
+        {
+          "role": "searchbox",
+          "name": "חיפוש ספק"
+        },
+        {
+          "role": "button",
+          "name": "חיפוש"
+        },
+        {
+          "role": "link",
+          "name": "מאגר יועצים לדוגמה, 2 ספקים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "link",
+          "name": "רשימת ספקים לדוגמה, 1 ספקים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "heading",
+          "name": "פעולות מהירות",
+          "level": 2
+        },
+        {
+          "role": "link",
+          "name": "בקשת התקשרות חדשה",
+          "url": "#/engagement"
+        },
+        {
+          "role": "link",
+          "name": "איזה הליך מתאים לסכום?",
+          "url": "#/route-check"
+        },
+        {
+          "role": "link",
+          "name": "הוספת ספק למאגר",
+          "url": "#/supplier/new"
+        },
+        {
+          "role": "link",
+          "name": "איך מתחילים",
+          "url": "#/start"
+        },
+        {
+          "role": "link",
+          "name": "קליטת ספקים מאקסל",
+          "url": "#/import"
+        },
+        {
+          "role": "heading",
+          "name": "מחכה לך",
+          "level": 2
+        },
+        {
+          "role": "heading",
+          "name": "דחוף: 0",
+          "level": 3
+        },
+        {
+          "role": "heading",
+          "name": "מחכה לאישור שלך: 2",
+          "level": 3
+        },
+        {
+          "role": "button",
+          "name": "לטיפול: מועמדי מזהה ספק: 2 מועמדים ממתינים"
+        },
+        {
+          "role": "button",
+          "name": "לבדיקה: 1 הצעות לסוג ישות"
+        },
+        {
+          "role": "heading",
+          "name": "להשלים: 0",
+          "level": 3
+        },
+        {
+          "role": "heading",
+          "name": "מצב המאגרים",
+          "level": 2
         }
       ]
     },

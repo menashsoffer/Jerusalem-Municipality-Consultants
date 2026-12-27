@@ -111,4 +111,8 @@
         calc(var(--space-3xl) + 3.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
+  /* מנש's side panel is open (features/assistant/assistant-panel.tsx): the page makes room. */
+  :root[data-assistant-panel] body {
+    padding-inline-end: var(--assistant-panel-size);
+  }
 }

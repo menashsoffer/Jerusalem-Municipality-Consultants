@@ -12,7 +12,9 @@ import { getScrollKey } from './scroll-key.ts';
 import type { RouteHandle } from './routes.tsx';
 import { SiteHeader } from './site-header.tsx';
 import { OfflineBanner } from './offline-banner.tsx';
-import { AssistantLauncher } from '../features/assistant/assistant-chat.tsx';
+import { AssistantLauncher } from '../features/assistant/assistant-launcher.tsx';
+import { ConversationProvider } from '../features/assistant/conversation.tsx';
+import { useHomeView } from './home/model/home-view.ts';
 
 const SITE_NAME = 'איתור ספקים';
 
@@ -62,8 +64,11 @@ export function Layout() {
     main.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
   }, [pathname]);
 
+  // On the chat home the page itself is מנש, so the button and panel step aside.
+  const chatHome = useHomeView() === 'chat' && pathname === '/';
+
   return (
-    <>
+    <ConversationProvider>
       <ScrollRestoration getKey={getScrollKey} />
       <a
         className="skip-link"
@@ -89,7 +94,7 @@ export function Layout() {
       >
         <Outlet />
       </main>
-      <AssistantLauncher />
-    </>
+      <AssistantLauncher hidden={chatHome} />
+    </ConversationProvider>
   );
 }

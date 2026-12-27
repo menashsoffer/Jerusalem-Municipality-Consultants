@@ -21,6 +21,9 @@ import {
 } from './model/overview.ts';
 import { busiestRegistries, greeting } from './model/popular.ts';
 import { useMyName } from '../account-name.ts';
+import { Button } from '../../ui/button.tsx';
+import { ChatHome } from './chat-home.tsx';
+import { setHomeView, useHomeView } from './model/home-view.ts';
 import styles from './home.module.css';
 
 interface HomeData {
@@ -117,13 +120,36 @@ function PopularChips({ popular }: { popular: readonly PopularSearch[] }) {
   );
 }
 
-function Hero({ lead, popular }: { lead: string; popular: readonly PopularSearch[] }) {
+/** Administrators, who have מנש, can go back to the chat home. */
+function ChatSwitch() {
+  return (
+    <Button
+      variant="secondary"
+      onClick={() => {
+        setHomeView('chat');
+      }}
+    >
+      תצוגת צ'אט
+    </Button>
+  );
+}
+
+interface HeroProps {
+  lead: string;
+  popular: readonly PopularSearch[];
+  admin: boolean;
+}
+
+function Hero({ lead, popular, admin }: HeroProps) {
   const firstName = useMyName()?.first;
   return (
     <section className={[styles.panel, styles.hero].join(' ')} aria-labelledby="home-title">
-      <h1 id="home-title" tabIndex={-1} data-volatile>
-        {greeting(new Date(), firstName)}
-      </h1>
+      <div className={styles.heroTop}>
+        <h1 id="home-title" tabIndex={-1} data-volatile>
+          {greeting(new Date(), firstName)}
+        </h1>
+        {admin ? <ChatSwitch /> : null}
+      </div>
       <p className={styles.lead}>{lead}</p>
       <SupplierSearch />
       <PopularChips popular={popular} />
@@ -131,14 +157,20 @@ function Hero({ lead, popular }: { lead: string; popular: readonly PopularSearch
   );
 }
 
-/** The home screen (option B, Menash 26.11.2026): search, the lanes of what waits, the state. */
+/**
+ * The home screen. Administrators start at the chat with מנש (Menash, 27.12.2026) and can switch
+ * to the pages home (option B, 26.11.2026): search, the lanes of what waits, the state.
+ */
 export function HomePage() {
   const { who, home, counts } = useLoaderData<HomeData>();
+  const view = useHomeView();
   const items = waitingItems(home, allowedScreens(who.access), counts);
+  const admin = who.access.state === 'active' && who.access.admin;
+  if (admin && view === 'chat') return <ChatHome items={items} />;
   return (
     <div className={styles.home}>
       <div className={styles.layout}>
-        <Hero lead={waitingLead(items)} popular={home?.popular_searches ?? []} />
+        <Hero lead={waitingLead(items)} popular={home?.popular_searches ?? []} admin={admin} />
         <QuickActions access={who.access} />
         <WaitingList items={items} />
         {home ? (
