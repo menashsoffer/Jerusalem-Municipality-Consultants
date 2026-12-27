@@ -95,9 +95,11 @@ describe('guide tools', () => {
       next: [2],
       unverified: ['השלב לא אומת', 'הסכום מ-2023 ולא אומת', 'חיבור לשלב הבא לא אומת'],
     });
-    assert.deepEqual(shaped.steps[1].links, ['תהליך המשך: process_id 3']);
-    assert.equal(shaped.steps[1].responsible, null);
-    assert.deepEqual(shaped.steps[1].unverified, []);
+    const end = shaped.steps.at(1);
+    assert.ok(end);
+    assert.deepEqual(end.links, ['תהליך המשך: process_id 3']);
+    assert.equal(end.responsible, null);
+    assert.deepEqual(end.unverified, []);
   });
 
   it('call the process route with the id', async () => {
