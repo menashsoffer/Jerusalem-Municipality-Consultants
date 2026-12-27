@@ -11,7 +11,8 @@ export const NOT_YET = 'העוזר עדיין לא זמין';
 export const NO_ANSWER = 'לא התקבלה תשובה מהעוזר, נסו שוב בעוד רגע';
 
 export type Reply =
-  { ok: true; text: string; proposals?: readonly Proposal[] } | { ok: false; text: string };
+  | { ok: true; text: string; proposals?: readonly Proposal[]; turn?: string }
+  | { ok: false; text: string };
 
 /** The function's Hebrew `error`, or nothing when the body is empty or not ours. */
 async function errorText(response: Response): Promise<string> {
@@ -25,12 +26,19 @@ async function errorText(response: Response): Promise<string> {
 
 async function answerOf(response: Response): Promise<Reply> {
   try {
-    const body = (await response.json()) as { answer?: unknown; proposals?: unknown };
+    const body = (await response.json()) as {
+      answer?: unknown;
+      proposals?: unknown;
+      turn?: unknown;
+    };
     if (typeof body.answer === 'string' && body.answer !== '') {
       const proposals = readProposals(body.proposals);
-      return proposals.length
-        ? { ok: true, text: body.answer, proposals }
-        : { ok: true, text: body.answer };
+      return {
+        ok: true,
+        text: body.answer,
+        ...(proposals.length ? { proposals } : {}),
+        ...(typeof body.turn === 'string' ? { turn: body.turn } : {}),
+      };
     }
   } catch {
     /* A broken body is the same as no answer. */
@@ -38,7 +46,12 @@ async function answerOf(response: Response): Promise<Reply> {
   return { ok: false, text: NO_ANSWER };
 }
 
-async function send(question: string, token: string, fetcher: typeof fetch): Promise<Response> {
+interface Asked {
+  question: string;
+  previous?: readonly string[];
+}
+
+async function send(asked: Asked, token: string, fetcher: typeof fetch): Promise<Response> {
   return fetcher(`${SUPABASE_URL}/functions/v1/assistant`, {
     method: 'POST',
     headers: {
@@ -46,19 +59,31 @@ async function send(question: string, token: string, fetcher: typeof fetch): Pro
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ question }),
+    body: JSON.stringify(asked),
     signal: AbortSignal.timeout(ASK_TIMEOUT_MS),
   });
 }
 
-/** Asks "מנש" one question. Never throws: every failure becomes a Hebrew line in the chat. */
-export async function ask(question: string, fetcher: typeof fetch = fetch): Promise<Reply> {
+/**
+ * Asks "מנש" one question. `previous` holds the ids of the turns it continues; the server reads
+ * their text from its own log. Never throws: every failure becomes a Hebrew line in
+ * the chat.
+ */
+export async function ask(
+  question: string,
+  previous: readonly string[] = [],
+  fetcher: typeof fetch = fetch,
+): Promise<Reply> {
   const trimmed = question.trim().slice(0, MAX_QUESTION_LENGTH);
   let token: string;
   let response: Response;
   try {
     token = await freshToken();
-    response = await send(trimmed, token, fetcher);
+    response = await send(
+      { question: trimmed, ...(previous.length ? { previous } : {}) },
+      token,
+      fetcher,
+    );
   } catch {
     return { ok: false, text: NOT_YET };
   }

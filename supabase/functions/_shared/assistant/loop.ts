@@ -9,6 +9,8 @@ export interface LoopOptions {
   readonly apiKey: string;
   readonly system: string;
   readonly question: string;
+  /** Earlier questions and answers of the same conversation, oldest first. */
+  readonly history?: readonly Message[];
   readonly tools: ToolContext;
   /** Defaults to the admin line; the evaluation passes the role it signs in as. */
   readonly roleLine?: string;
@@ -60,6 +62,7 @@ async function results(
 /** Up to MAX_ROUNDS model calls; tools run as the caller, usage is summed over rounds. */
 export async function runLoop(options: LoopOptions, fetcher: typeof fetch): Promise<LoopResult> {
   const messages: Message[] = [
+    ...(options.history ?? []),
     { role: 'user', content: userMessage(options.question, options.roleLine) },
   ];
   let usage: Usage = { input: 0, cachedInput: 0, output: 0 };
