@@ -73,3 +73,23 @@ insert into public.thresholds
 select '2026-11-16', null, 170500, 416400, 832800, 1043.1,
   'CBS CPI 2026-10; e2e seed', false
 where not exists (select 1 from public.thresholds where valid_until is null);
+
+-- Visits of invented people on 12 and 14 October 2026, for the picture of the usage screen.
+insert into public.usage_events
+  (visit_id, visitor_key, role, kind, screen, action, duration_ms, device, created_at)
+select visit::uuid, repeat(who, 64), role, kind, screen, action, ms, device, at::timestamptz
+from (values
+  ('e2e00000-0000-0000-0000-0000000000e1', 'a', 'editor', 'visit_start', 'home', null, null,
+    'desktop', '2026-10-12 09:00+03'),
+  ('e2e00000-0000-0000-0000-0000000000e1', 'a', 'editor', 'screen_view', 'catalog', null, 40000,
+    'desktop', '2026-10-12 09:01+03'),
+  ('e2e00000-0000-0000-0000-0000000000e1', 'a', 'editor', 'action', 'catalog', 'catalog.search',
+    null, 'desktop', '2026-10-12 09:01+03'),
+  ('e2e00000-0000-0000-0000-0000000000e1', 'a', 'editor', 'visit_end', 'catalog', null, 90000,
+    'desktop', '2026-10-12 09:02+03'),
+  ('e2e00000-0000-0000-0000-0000000000e2', 'b', 'admin', 'visit_start', 'admin', null, null,
+    'mobile', '2026-10-14 11:00+03'),
+  ('e2e00000-0000-0000-0000-0000000000e2', 'b', 'admin', 'visit_end', 'admin', null, 30000,
+    'mobile', '2026-10-14 11:01+03')
+) as v(visit, who, role, kind, screen, action, ms, device, at)
+where not exists (select 1 from public.usage_events where visitor_key = repeat('a', 64));

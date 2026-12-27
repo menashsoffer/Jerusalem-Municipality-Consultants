@@ -127,6 +127,13 @@ describe('buildMap', () => {
     ]);
   });
 
+  it('reports a screen that no screen check opens, once there are trees', () => {
+    const result = buildMap(ROUTES, repo, { trees: new Map([['home', { phone: [] }]]) });
+    assert.deepEqual(result.problems, [
+      '/supplier/:id (supplier-detail) is opened by no check in e2e/screens',
+    ]);
+  });
+
   it('reports a help pack page that is no screen', () => {
     const files: Record<string, string> = {
       ...FILES,

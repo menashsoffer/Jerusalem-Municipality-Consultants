@@ -1,0 +1,72 @@
+- main:
+    - heading "עמותת דמה לייעוץ" [level=1]
+    - paragraph: מורשה ספק
+    - region "מה חסר לי":
+        - heading "מה חסר לי" [level=2]
+        - 'region "דחוף: 0"':
+            - 'heading "דחוף: 0" [level=3]'
+        - 'region "מחכה לתשובה: 0"':
+            - 'heading "מחכה לתשובה: 0" [level=3]'
+        - 'region "להשלים: 2"':
+            - 'heading "להשלים: 2" [level=3]'
+            - list:
+                - listitem:
+                    - strong: חסרים 4 מסמכים
+                    - 'button "מעבר: חסרים 4 מסמכים"'
+                - listitem:
+                    - strong: חסרים טלפון ודוא"ל ליצירת קשר
+                    - 'button "מעבר: חסרים טלפון ודוא\"ל ליצירת קשר"'
+    - region "פניות":
+        - heading "פניות" [level=2]
+        - paragraph: אין פניות. כשיחידה בעירייה תפנה אליכם, הפנייה תופיע כאן.
+        - paragraph: העירייה רואה את סכום ההצעה ואת הקובץ רק אחרי המועד. עד אז אפשר לבטל ולהגיש מחדש. ההצעה לא מחליפה דרך הגשה אחרת שנקבעה בפנייה.
+    - region "הפרטים שלי":
+        - heading "הפרטים שלי" [level=2]
+        - term: שם
+        - definition:
+            - text: עמותת דמה לייעוץ
+            - 'button "הצעת תיקון: שם הספק"'
+        - button "הוספת פרט קשר"
+        - paragraph: העירייה בודקת כל תיקון לפני שהוא נשמר. המזהים מתעדכנים רק דרך היחידה שאיתה אתם עובדים.
+    - region "המאגרים שלי":
+        - heading "המאגרים שלי" [level=2]
+        - list:
+            - listitem:
+                - strong: מאגר יועצים לדוגמה
+                - text: · ליווי תהליכים · אגף בדיקות א בלי תאריך סיום
+                - link "מסמך המאגר":
+                    - /url: https://example.test/registry-a.pdf
+    - region "המסמכים שלי":
+        - heading "המסמכים שלי" [level=2]
+        - list:
+            - listitem:
+                - strong: אישור ניהול ספרים
+                - text: חסר
+                - button "העלאה"
+            - listitem:
+                - strong: אישור ניכוי מס במקור
+                - text: חסר
+                - button "העלאה"
+            - listitem:
+                - strong: אישור קיום ביטוחים
+                - text: חסר
+                - button "העלאה"
+            - listitem:
+                - strong: אישור ניהול תקין
+                - text: חסר
+                - button "העלאה"
+        - paragraph: העירייה בודקת כל מסמך לפני שהוא נכנס לתוקף.
+    - region "המשתמשים שלנו":
+        - heading "המשתמשים שלנו" [level=2]
+        - list:
+            - listitem:
+                - strong: דנה ספקית (אני)
+                - text: · מורשה · supplier@e2e.test
+        - form "הזמנת עובד":
+            - text: דוא"ל הכתובת שאיתה העובד ייכנס
+            - textbox "דוא\"ל"
+            - text: הרשאה מורשה יכול גם להזמין ולהסיר אנשים
+            - combobox "הרשאה":
+                - option "עובד" [selected]
+                - option "מורשה"
+            - button "הזמנת עובד"

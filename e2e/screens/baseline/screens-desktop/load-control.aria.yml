@@ -1,0 +1,43 @@
+- main:
+    - navigation "מיקום במערכת":
+        - button "ניהול, פתיחת תפריט הניהול"
+        - text: בקרת טעינה
+    - heading "בקרת טעינה" [level=1]
+    - paragraph: מה נטען למסד ומה עוד ממתין לבדיקה, לפי רישומי הטעינה במסד.
+    - list "סיכום":
+        - listitem: 0 מזהים ממתינים לאימות של אדם נוסף
+        - listitem:
+            - text: '2'
+            - link "מועמדים ממתינים":
+                - /url: '#/identifiers'
+            - text: 2 מרשם החברות
+        - listitem: 0 שמות ספק כפולים שם זהה אינו הוכחה לאותו ספק
+        - listitem: 0 מתקנים עם פרטי אולם
+    - region "מאגרים":
+        - search:
+            - text: חיפוש מאגר
+            - searchbox "חיפוש מאגר"
+        - region "מאגרים (2), לפי מספר השיוכים בבדיקה":
+            - table "מאגרים (2), לפי מספר השיוכים בבדיקה":
+                - caption: מאגרים (2), לפי מספר השיוכים בבדיקה
+                - rowgroup:
+                    - row "מאגר מצב שיוכים בבדיקה מאומתים":
+                        - columnheader "מאגר"
+                        - columnheader "מצב"
+                        - columnheader "שיוכים"
+                        - columnheader "בבדיקה"
+                        - columnheader "מאומתים"
+                - rowgroup:
+                    - row "מאגר יועצים לדוגמה פעיל 2 2 0":
+                        - rowheader "מאגר יועצים לדוגמה"
+                        - cell "פעיל"
+                        - cell "2"
+                        - cell "2"
+                        - cell "0"
+                    - row "רשימת ספקים לדוגמה פעיל 1 1 0":
+                        - rowheader "רשימת ספקים לדוגמה"
+                        - cell "פעיל"
+                        - cell "1"
+                        - cell "1"
+                        - cell "0"
+    - group: פרטים טכניים
