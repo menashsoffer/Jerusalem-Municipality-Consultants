@@ -50,6 +50,7 @@ export type ApiPath =
   | 'identifiers/kinds/suggest'
   | 'identifiers/kinds/decide'
   | 'usage/summary'
+  | 'admin-queues/inbox'
   | 'admin-queues/addresses'
   | 'admin-queues/load-control'
   | 'admin-queues/error-cases'
@@ -87,6 +88,7 @@ export type ApiPath =
 const GETS: ReadonlySet<ApiPath> = new Set([
   'supplier-accounts/link-queue',
   'supplier-accounts/documents/queue',
+  'admin-queues/inbox',
   'admin-queues/addresses',
   'admin-queues/load-control',
   'admin-queues/error-cases',

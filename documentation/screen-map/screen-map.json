@@ -1286,9 +1286,36 @@
             "level": 2
           },
           {
+            "role": "button",
+            "name": "הכל 3"
+          },
+          {
+            "role": "button",
+            "name": "מזהי ספקים 2"
+          },
+          {
+            "role": "button",
+            "name": "סוגי ספקים 1"
+          },
+          {
             "role": "link",
-            "name": "מועמדי מזהה ספק",
+            "name": "יועץ דמה",
             "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "heading",
+            "name": "מסכי הטיפול",
+            "level": 2
           },
           {
             "role": "link",
@@ -1299,6 +1326,11 @@
             "role": "link",
             "name": "אימות מאגרים",
             "url": "#/registries"
+          },
+          {
+            "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
           },
           {
             "role": "link",
@@ -1363,9 +1395,36 @@
             "level": 2
           },
           {
+            "role": "button",
+            "name": "הכל 3"
+          },
+          {
+            "role": "button",
+            "name": "מזהי ספקים 2"
+          },
+          {
+            "role": "button",
+            "name": "סוגי ספקים 1"
+          },
+          {
             "role": "link",
-            "name": "מועמדי מזהה ספק",
+            "name": "יועץ דמה",
             "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "link",
+            "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
+            "url": "#/identifiers"
+          },
+          {
+            "role": "heading",
+            "name": "מסכי הטיפול",
+            "level": 2
           },
           {
             "role": "link",
@@ -1376,6 +1435,11 @@
             "role": "link",
             "name": "אימות מאגרים",
             "url": "#/registries"
+          },
+          {
+            "role": "link",
+            "name": "מועמדי מזהה ספק",
+            "url": "#/identifiers"
           },
           {
             "role": "link",
