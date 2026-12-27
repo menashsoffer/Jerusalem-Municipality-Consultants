@@ -14,7 +14,6 @@ const root = document.documentElement;
 
 beforeEach(() => {
   localStorage.clear();
-  Element.prototype.scrollIntoView = vi.fn();
   vi.stubGlobal('innerWidth', 1400);
   vi.stubGlobal('matchMedia', () => ({
     matches: true,

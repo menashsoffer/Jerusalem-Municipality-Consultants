@@ -1,13 +1,13 @@
 @layer features {
-  /* The chat home fills the screen under the navigation bar; only the conversation scrolls. */
+  /* The chat home is the whole page under the navigation bar (shell.css gives it the height);
+     only the conversation scrolls. The text keeps a readable width in the middle, while the
+     scrollbar stays at the edge of the page. */
   .home {
+    --chat-gutter: max(0px, (100% - 56rem) / 2);
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    gap: var(--space-md);
-    max-inline-size: 52rem;
-    block-size: calc(100dvb - 13rem);
-    min-block-size: 28rem;
-    margin-inline: auto;
+    gap: var(--space-sm);
+    block-size: 100%;
   }
   .top {
     display: flex;
@@ -15,17 +15,12 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
+    margin-inline: var(--chat-gutter);
     & h1 {
       margin: 0;
-      font-size: var(--font-title);
+      font-size: var(--font-h2);
       line-height: var(--line-height-heading);
     }
-  }
-  .chat {
-    padding: var(--space-md);
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
   }
   /* מנש's opening message: the urgent items, then quick questions to start from. */
   .greeting {
@@ -52,6 +47,7 @@
     padding: var(--space-md);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-panel);
+    background: var(--color-surface);
   }
   .say {
     margin: 0;

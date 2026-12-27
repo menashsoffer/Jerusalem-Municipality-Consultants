@@ -11,7 +11,6 @@ import type { WaitingItem } from '../model/overview.ts';
 
 beforeEach(() => {
   localStorage.clear();
-  Element.prototype.scrollIntoView = vi.fn();
 });
 afterEach(cleanup);
 

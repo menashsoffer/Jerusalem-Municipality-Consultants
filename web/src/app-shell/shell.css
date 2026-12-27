@@ -68,6 +68,21 @@
     }
   }
 
+  /* The chat home (home/chat-home.tsx) is exactly the screen under the header: the page itself
+     never scrolls, so the header and its loading stripe always stay in sight. */
+  #root:has(> .shell-main[data-fill]) {
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvb;
+    min-block-size: 24rem;
+  }
+  .shell-main[data-fill] {
+    flex: 1;
+    inline-size: 100%;
+    min-block-size: 0;
+    padding-block: var(--space-md);
+  }
+
   /* An error or notice that replaces a screen (screen-error.tsx). */
   .shell-notice {
     margin-inline: auto;
@@ -109,6 +124,10 @@
     .shell-main {
       padding: var(--space-xl) var(--space-lg)
         calc(var(--space-3xl) + 3.5rem + env(safe-area-inset-bottom, 0px));
+    }
+    .shell-main[data-fill] {
+      padding-block: var(--space-md)
+        calc(var(--space-sm) + 3.5rem + env(safe-area-inset-bottom, 0px));
     }
   }
   /* מנש's side panel is open (features/assistant/assistant-panel.tsx): the page makes room. */

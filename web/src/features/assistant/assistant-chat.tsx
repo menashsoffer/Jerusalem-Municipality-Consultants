@@ -57,11 +57,12 @@ function ConversationLog({
   onFollowUp: FollowUp | undefined;
 }) {
   const log = useRef<HTMLOListElement>(null);
-  // The dialog keeps its size and only the conversation scrolls: a new line is shown from its
-  // first word, so a long answer is read from the top.
+  // Only the conversation scrolls, never the page around it (scrollIntoView moved both): a new
+  // line is shown from its first word, so a long answer is read from the top.
   useEffect(() => {
-    const newest = log.current?.lastElementChild;
-    newest?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const list = log.current;
+    const newest = list?.lastElementChild;
+    if (list && newest instanceof HTMLElement) list.scrollTop = newest.offsetTop;
   }, [lines]);
   return (
     <ol ref={log} className={styles.log} role="log" aria-label="השיחה עם מנש">
