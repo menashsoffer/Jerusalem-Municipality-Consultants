@@ -1631,6 +1631,94 @@
       "runtime": null
     },
     {
+      "id": "guide",
+      "path": "/guide/:menu?",
+      "title": "תהליכי התקשרות ותשלום",
+      "area": "staff",
+      "section": "requests",
+      "roles": "any",
+      "file": "web/src/features/guide/guide-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/guide",
+      "links": [],
+      "dynamicLinks": 3,
+      "server": {
+        "rpc": [],
+        "api": [
+          "guide/index",
+          "guide/process"
+        ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "guide/index",
+            "guide/process"
+          ]
+        }
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/guide/tests"
+        ]
+      },
+      "spec": [
+        "guide-he.md"
+      ],
+      "runtime": null
+    },
+    {
+      "id": "guide-process",
+      "path": "/guide/process/:id",
+      "title": "תהליך התקשרות ותשלום",
+      "area": "staff",
+      "section": "requests",
+      "roles": "any",
+      "file": "web/src/features/guide/process-page.tsx",
+      "redirectsFrom": [],
+      "scanned": "web/src/features/guide",
+      "links": [
+        "guide"
+      ],
+      "dynamicLinks": 3,
+      "server": {
+        "rpc": [],
+        "api": [
+          "guide/index",
+          "guide/process"
+        ]
+      },
+      "assistant": {
+        "covered": {
+          "rpc": {},
+          "api": {}
+        },
+        "missing": {
+          "rpc": [],
+          "api": [
+            "guide/index",
+            "guide/process"
+          ]
+        }
+      },
+      "tests": {
+        "e2e": [],
+        "unit": [
+          "web/src/features/guide/tests"
+        ]
+      },
+      "spec": [
+        "guide-he.md"
+      ],
+      "runtime": null
+    },
+    {
       "id": "auth",
       "path": "/auth",
       "title": "כניסה והרשאות",

@@ -78,7 +78,10 @@ export type ApiPath =
   | 'portal/members'
   | 'portal/members/invite'
   | 'portal/members/cancel-invite'
-  | 'portal/members/remove';
+  | 'portal/members/remove'
+  | 'guide/index'
+  | 'guide/process'
+  | 'guide/search';
 
 /** Routes the api function serves as GET; every other path is a POST with a JSON body. */
 const GETS: ReadonlySet<ApiPath> = new Set([
@@ -91,6 +94,7 @@ const GETS: ReadonlySet<ApiPath> = new Set([
   'overview/admin',
   'registries/reviews',
   'portal/me',
+  'guide/index',
 ]);
 
 /** Reads that fail in a way that may pass are sent once more; writes never are. */
@@ -107,6 +111,7 @@ const READS: ReadonlySet<ApiPath> = new Set([
   'portal/documents',
   'portal/members',
   'portal/approaches',
+  'guide/process',
   ...GETS,
 ]);
 
