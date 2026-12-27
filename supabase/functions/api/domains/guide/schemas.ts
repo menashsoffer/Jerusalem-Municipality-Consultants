@@ -8,9 +8,11 @@ export const searchInputSchema = z.object({ query: z.string().trim().min(2).max(
 const verification = z.enum(['extracted', 'decided', 'unverified']);
 const id = z.number().int();
 
+const party = z.object({ id, name: z.string(), color: z.string() }).strict();
+
 export const indexSchema = z
   .object({
-    parties: z.array(z.object({ id, name: z.string(), color: z.string() }).strict()),
+    parties: z.array(party),
     processes: z.array(
       z
         .object({ id, title: z.string(), subtitle: z.string().nullable(), hidden: z.boolean() })
@@ -46,6 +48,8 @@ export const processSchema = z
     id,
     title: z.string(),
     subtitle: z.string().nullable(),
+    /** The parties the process's steps name, so one call is enough to read the process. */
+    parties: z.array(party),
     steps: z.array(
       z
         .object({

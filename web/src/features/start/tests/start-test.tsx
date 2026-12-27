@@ -16,5 +16,8 @@ describe('how to start', () => {
     expect(screen.getByRole('link', { name: 'אימות מאגרים' }).getAttribute('href')).toBe(
       '/registries',
     );
+    expect(screen.getByRole('link', { name: 'תהליכי התקשרות ותשלום' }).getAttribute('href')).toBe(
+      '/guide',
+    );
   });
 });

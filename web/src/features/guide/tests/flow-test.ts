@@ -30,7 +30,7 @@ describe('guide flow', () => {
   });
 
   it('keeps steps nothing reaches, after the ones that are reached', () => {
-    const lone = { ...PAYMENT, steps: [...PAYMENT.steps, step(9, 2, 9)], transitions: [] };
+    const lone = { ...PAYMENT, steps: [...PAYMENT.steps, step(9, [2, 9])], transitions: [] };
     assert.deepEqual(
       readingOrder(lone).map((s) => s.id),
       [1, 9, 2, 3, 4, 5],

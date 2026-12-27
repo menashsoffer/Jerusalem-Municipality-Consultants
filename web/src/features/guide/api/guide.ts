@@ -8,8 +8,10 @@ import { z } from '../../../data/zod.ts';
 const id = z.number().int();
 const verification = z.enum(['extracted', 'decided', 'unverified']);
 
+const party = z.object({ id, name: z.string(), color: z.string() });
+
 const indexSchema = z.object({
-  parties: z.array(z.object({ id, name: z.string(), color: z.string() })),
+  parties: z.array(party),
   processes: z.array(
     z.object({ id, title: z.string(), subtitle: z.string().nullable(), hidden: z.boolean() }),
   ),
@@ -37,6 +39,7 @@ const processSchema = z.object({
   id,
   title: z.string(),
   subtitle: z.string().nullable(),
+  parties: z.array(party),
   steps: z.array(
     z.object({
       id,

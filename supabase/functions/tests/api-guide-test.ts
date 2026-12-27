@@ -15,6 +15,7 @@ interface Index {
 }
 interface Process {
   title: string;
+  parties: { id: number; name: string }[];
   steps: { id: number; kind: string; party_id: number | null; has_amount: boolean }[];
   transitions: { from: number | null; to: number | null; verification: string }[];
   links: { step_id: number; kind: string; url: string | null; process_id: number | null }[];
@@ -68,6 +69,9 @@ describe('api /guide', () => {
     const moves = found.links.filter((link) => link.kind === 'process');
     assert.equal(moves.length, 1);
     assert.ok(found.steps.some((step) => step.kind === 'signatures'));
+    const named = new Set(found.parties.map((p) => p.id));
+    assert.ok(found.steps.every((step) => step.party_id === null || named.has(step.party_id)));
+    assert.ok(found.parties.length < 9);
   });
 
   it('answers 404 for a process that is not there', async () => {
