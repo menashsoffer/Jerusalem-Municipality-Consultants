@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#efc79c">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#fbe6cf"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="100" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(168 50) rotate(-4)">
+<g data-move="pop1">
+<rect x="4" y="6" width="148" height="196" rx="14" fill="#2d2b55" opacity=".14"/>
+<rect x="0" y="0" width="148" height="196" rx="14" fill="#2d2b55"/>
+<rect x="12" y="20" width="124" height="164" rx="6" fill="#fffdf8"/>
+<rect x="46" y="-9" width="56" height="24" rx="8" fill="#f2c14e"/>
+<rect x="26" y="44" width="18" height="18" rx="5" fill="#66907a"/>
+<path d="M31 53l4 5 7-9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="46" width="64" height="6" rx="3" fill="#b9b3dc"/>
+<rect x="56" y="56" width="40" height="5" rx="2.5" fill="#ddd8ec"/>
+<rect x="26" y="78" width="18" height="18" rx="5" fill="#66907a"/>
+<path d="M31 87l4 5 7-9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="80" width="50" height="6" rx="3" fill="#b9b3dc"/>
+<rect x="56" y="90" width="60" height="5" rx="2.5" fill="#ddd8ec"/>
+<rect x="26" y="112" width="18" height="18" rx="5" fill="#66907a"/>
+<path d="M31 121l4 5 7-9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="56" y="114" width="58" height="6" rx="3" fill="#b9b3dc"/>
+<rect x="56" y="124" width="34" height="5" rx="2.5" fill="#ddd8ec"/>
+<rect x="26" y="146" width="18" height="18" rx="5" fill="none" stroke="#8f88c0" stroke-width="3"/>
+<rect x="56" y="148" width="40" height="6" rx="3" fill="#b9b3dc"/>
+<rect x="56" y="158" width="52" height="5" rx="2.5" fill="#ddd8ec"/>
+</g>
+</g>
+<g transform="translate(300 216)">
+<g data-move="write">
+<path d="M0 0 8-14 44-68 58-58 20-6z" fill="#f4a261"/>
+<path d="M44-68 50-77q4-4 9-1l5 4q4 4 1 8l-7 8z" fill="#2d2b55"/>
+<path d="M0 0 8-14 20-6z" fill="#eab58d"/>
+<path d="M0 0 3-6 7-3z" fill="#2d2b55"/>
+</g>
+</g>
+</svg>

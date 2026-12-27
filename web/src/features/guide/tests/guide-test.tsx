@@ -1,4 +1,4 @@
-// The procurement guide pages (issue #496): menus, search, a process and its marks.
+// The procurement guide pages (issue #496): menus, search, and all the steps of a process.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -6,7 +6,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import * as apiModule from '../../../data/api.ts';
 import { GuidePage } from '../guide-page.tsx';
 import { loadGuideProcess } from '../api/guide.ts';
-import { ProcessPage } from '../process-page.tsx';
+import { ProcessPage, shouldRevalidate } from '../process-page.tsx';
 import type { GuideProcess } from '../api/guide.ts';
 import { INDEX, PAYMENT } from './fixture.ts';
 
@@ -18,11 +18,12 @@ function showMenu(path = '/guide') {
   render(<RouterProvider router={router} />);
 }
 
+/** The full list of steps; the walk is in walk-screen-test.tsx. */
 function showProcess(process: GuideProcess) {
   const data = { index: INDEX, process };
   const router = createMemoryRouter(
     [{ id: 'process', path: '/', Component: ProcessPage, loader: () => data }],
-    { hydrationData: { loaderData: { process: data } } },
+    { initialEntries: ['/?view=all'], hydrationData: { loaderData: { process: data } } },
   );
   render(<RouterProvider router={router} />);
 }
@@ -45,6 +46,18 @@ describe('guide menus', () => {
     );
     expect(cards.getByRole('link', { name: 'רכישת טובין' })).toBeDefined();
     expect(screen.getByText(/גרסת 19.3.2023/u)).toBeDefined();
+  });
+
+  it('gives every card the picture of its process, hidden from screen readers', () => {
+    showMenu();
+    const pictures = [...document.querySelectorAll('[data-scene]')];
+    expect(pictures.map((p) => p.getAttribute('data-scene'))).toEqual([
+      'pay',
+      'contract',
+      'catalog',
+    ]);
+    expect(pictures.every((p) => p.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(pictures.every((p) => p.querySelector('svg'))).toBe(true);
   });
 
   it('shows a sub menu with its external document', () => {
@@ -104,6 +117,20 @@ describe('guide process', () => {
     showProcess({ ...PAYMENT, id: 2, title: 'פתיחת ספק חדש', subtitle: 'ספק שעוד לא במערכת' });
     expect(screen.getByRole('table', { name: 'מסמכים לפתיחת ספק' })).toBeDefined();
     expect(screen.getByText('ספק שעוד לא במערכת')).toBeDefined();
+  });
+
+  it('asks the server again for another process, not for the next step of this one', () => {
+    const ask = (from: string, to: string) =>
+      shouldRevalidate({
+        currentUrl: new URL(from, 'https://site.test'),
+        nextUrl: new URL(to, 'https://site.test'),
+        currentParams: {},
+        nextParams: {},
+        defaultShouldRevalidate: true,
+      });
+    expect(ask('/guide/process/1', '/guide/process/1?path=1.2')).toBe(false);
+    expect(ask('/guide/process/1', '/guide/process/2')).toBe(true);
+    expect(ask('/guide/process/1', '/guide/process/1')).toBe(true);
   });
 
   it('loads the process with the index, and refuses an id that is not a number', async () => {

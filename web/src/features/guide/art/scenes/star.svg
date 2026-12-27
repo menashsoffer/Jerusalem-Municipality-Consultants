@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#eeb393">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#fbdfd0"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="90" ry="7" fill="#2d2b55" opacity=".13"/>
+<ellipse cx="240" cy="250" rx="96" ry="13" fill="#d49e25"/>
+<ellipse cx="240" cy="244" rx="96" ry="13" fill="#f2c14e"/>
+<g transform="translate(240 244) scale(1.25)">
+<g data-move="sway">
+<path d="M-29-102q0-34 29-34t29 34q2 22 6 38h-70q4-16 6-38z" fill="#2d2b55"/>
+<path d="M-46 0q-2-54 28-58h36q30 4 28 58z" fill="#6093cd"/>
+<path d="M12-58h6q30 4 28 58H22q8-34-10-58z" fill="#1e1c40" opacity=".16"/>
+<path d="M-10-72h20v16q-10 10-20 0z" fill="#c98a5e"/>
+<ellipse cx="0" cy="-94" rx="22" ry="25" fill="#eab58d"/>
+<path d="M-24-106q4-24 24-24t24 24q-22-12-48 0z" fill="#2d2b55"/>
+<circle cx="-8" cy="-94" r="2.6" fill="#1e1c40"/>
+<circle cx="8" cy="-94" r="2.6" fill="#1e1c40"/>
+<path d="M-7-82q7 7 14 0" fill="none" stroke="#1e1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="-86" r="3.4" fill="#f4a261" opacity=".55"/>
+<circle cx="14" cy="-86" r="3.4" fill="#f4a261" opacity=".55"/>
+</g>
+</g>
+<g transform="translate(330 90)">
+<g data-move="float">
+<path d="M0-24 7-8 24-7 11 5 15 22 0 13-15 22-11 5-24-7-7-8z" fill="#f2c14e"/>
+</g>
+</g>
+<g transform="translate(152 104) scale(.7)">
+<g data-move="float late">
+<path d="M0-24 7-8 24-7 11 5 15 22 0 13-15 22-11 5-24-7-7-8z" fill="#e6007e"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#eeb393">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#fbdfd0"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="90" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(240 160)">
+<g data-move="ring">
+<circle cx="0" cy="6" r="78" fill="#2d2b55" opacity=".14"/>
+<circle cx="0" cy="0" r="78" fill="#2d2b55"/>
+<circle cx="0" cy="0" r="63" fill="#fffdf8"/>
+<rect x="-2.5" y="-57" width="5" height="13" rx="2" fill="#8f88c0" transform="rotate(0)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(30)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(60)"/>
+<rect x="-2.5" y="-57" width="5" height="13" rx="2" fill="#8f88c0" transform="rotate(90)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(120)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(150)"/>
+<rect x="-2.5" y="-57" width="5" height="13" rx="2" fill="#8f88c0" transform="rotate(180)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(210)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(240)"/>
+<rect x="-2.5" y="-57" width="5" height="13" rx="2" fill="#8f88c0" transform="rotate(270)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(300)"/>
+<rect x="-2.5" y="-57" width="5" height="7" rx="2" fill="#8f88c0" transform="rotate(330)"/>
+<path d="M0 0 24 14" fill="none" stroke="#2d2b55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-move="hand">
+<path d="M0 0V-44" fill="none" stroke="#e6007e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="0" cy="0" r="7" fill="#2d2b55"/>
+<path d="M-62-66q-26 0-26 26l40-34q-6-2-14 8zM62-66q26 0 26 26L48-74z" fill="#f4a261"/>
+<path d="M-52 66-64 88h16l12-14zM52 66l12 22H48L36 74z" fill="#2d2b55"/>
+</g>
+</g>
+</svg>

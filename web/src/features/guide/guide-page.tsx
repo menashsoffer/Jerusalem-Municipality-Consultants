@@ -4,8 +4,12 @@ import { useState } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 import { PageHeader } from '../../ui/page-header.tsx';
 import { loadGuideIndex, type GuideIndex } from './api/guide.ts';
-import { GuideSource } from './guide-source.tsx';
+import { Scene } from './art/scene.tsx';
+import { GuideFrame } from './guide-frame.tsx';
 import { processPath, safeUrl } from './model/links.ts';
+import { coverOf } from './model/scenes.ts';
+import { useWalkMotion } from './use-walk-motion.ts';
+import { cardDelay } from './walk-parts.tsx';
 import styles from './guide.module.css';
 
 export const loader = loadGuideIndex;
@@ -17,20 +21,38 @@ const MENUS: Readonly<Record<string, string>> = {
 
 type MenuItem = GuideIndex['menu'][number];
 
-function Card({ item }: { item: MenuItem }) {
-  if (item.process_id !== null) {
-    return <Link to={processPath(item.process_id)}>{item.label}</Link>;
-  }
-  if (item.target_menu !== null) {
-    return <Link to={`/guide/${item.target_menu}`}>{item.label}</Link>;
+const MENU_COVERS: Readonly<Record<string, string>> = { 'expert-consultant': 'expert' };
+
+function coverOfItem(item: MenuItem, processes: GuideIndex['processes']): string {
+  if (item.target_menu !== null) return MENU_COVERS[item.target_menu] ?? 'contract';
+  const process = processes.find((p) => p.id === item.process_id);
+  return process ? coverOf(process.title) : 'book';
+}
+
+const menuPath = (item: MenuItem) => item.target_menu && `/guide/${item.target_menu}`;
+
+function Card({ item, cover }: { item: MenuItem; cover: string }) {
+  const picture = <Scene name={cover} className={styles.cover} />;
+  const path = item.process_id === null ? menuPath(item) : processPath(item.process_id);
+  if (path) {
+    return (
+      <Link to={path} className={styles.card}>
+        {picture}
+        <span>{item.label}</span>
+      </Link>
+    );
   }
   const url = safeUrl(item);
   return url ? (
-    <a href={url} target="_blank" rel="noopener noreferrer">
-      {item.label} (מסמך חיצוני)
+    <a href={url} target="_blank" rel="noopener noreferrer" className={styles.card}>
+      {picture}
+      <span>{item.label} (מסמך חיצוני)</span>
     </a>
   ) : (
-    <span>{item.label}</span>
+    <span className={styles.card}>
+      {picture}
+      <span>{item.label}</span>
+    </span>
   );
 }
 
@@ -70,22 +92,22 @@ export function GuidePage() {
   const key = menu && MENUS[menu] ? menu : 'home';
   const cards = index.menu.filter((item) => item.menu === key);
   const tabs = key === 'home' ? index.menu.filter((item) => item.menu === 'tab') : [];
+  useWalkMotion(key);
   return (
-    <div className={styles.page}>
+    <GuideFrame>
       <PageHeader
         title={MENUS[key] ?? 'מה תרצה לבצע?'}
-        lead="תהליכי התקשרות ותשלום בעירייה: השלבים, מי אחראי על כל שלב, הטפסים והקישורים."
+        lead="בוחרים תהליך התקשרות או תשלום, ואנחנו מלווים אותך שלב אחר שלב עד הסוף."
         {...(key === 'home' ? {} : { back: { to: '/guide', label: 'כל התהליכים' } })}
       />
-      <GuideSource />
       <ul className={styles.cards} aria-label="אפשרויות">
-        {[...cards, ...tabs].map((item) => (
-          <li key={item.id}>
-            <Card item={item} />
+        {[...cards, ...tabs].map((item, at) => (
+          <li key={item.id} style={cardDelay(at)}>
+            <Card item={item} cover={coverOfItem(item, index.processes)} />
           </li>
         ))}
       </ul>
       {key === 'home' && <Search processes={index.processes} />}
-    </div>
+    </GuideFrame>
   );
 }

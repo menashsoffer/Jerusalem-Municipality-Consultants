@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#efc79c">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#fbe6cf"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<path d="M60 254q90-104 180-104t180 104z" fill="#8fb39f"/>
+<path d="M240 150q90 0 180 104H280q10-60-40-104z" fill="#66907a"/>
+<path d="M150 252q70-6 66-38t28-54" fill="none" stroke="#fffdf8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 16"/>
+<g transform="translate(242 154)">
+<g data-move="flag">
+<rect x="-3" y="-92" width="7" height="96" rx="3" fill="#2d2b55"/>
+<path d="M4-90q30-14 54 0t40-2v46q-20 14-42 2T4-42z" fill="#e6007e"/>
+</g>
+</g>
+<g transform="translate(176 206) scale(.62)">
+<g data-move="hop">
+<path d="M-46 0q-2-54 28-58h36q30 4 28 58z" fill="#6093cd"/>
+<path d="M12-58h6q30 4 28 58H22q8-34-10-58z" fill="#1e1c40" opacity=".16"/>
+<path d="M-10-72h20v16q-10 10-20 0z" fill="#c98a5e"/>
+<ellipse cx="0" cy="-94" rx="22" ry="25" fill="#eab58d"/>
+<path d="M-25-100q-4-32 25-33 29 0 25 33-4-4-6-12-20 4-36-3-5 6-8 15z" fill="#4a3228"/>
+<circle cx="-8" cy="-94" r="2.6" fill="#1e1c40"/>
+<circle cx="8" cy="-94" r="2.6" fill="#1e1c40"/>
+<path d="M-7-82q7 7 14 0" fill="none" stroke="#1e1c40" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="-86" r="3.4" fill="#f4a261" opacity=".55"/>
+<circle cx="14" cy="-86" r="3.4" fill="#f4a261" opacity=".55"/>
+<path d="M-40-34-62-84M40-34 62-84" fill="none" stroke="#6093cd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-63" cy="-88" r="8" fill="#eab58d"/>
+<circle cx="63" cy="-88" r="8" fill="#eab58d"/>
+</g>
+</g>
+</svg>

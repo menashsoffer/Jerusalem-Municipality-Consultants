@@ -37,4 +37,10 @@ describe('staff routes built from the table', () => {
     const element = built('route-check')?.element as ReactElement<{ to: string }>;
     expect(element.props.to).toBe('/engagement');
   });
+
+  it('passes on the rule of a screen for asking the server again, only when it has one', async () => {
+    const load = (path: string) => (built(path)?.lazy as () => Promise<object>)();
+    expect(await load('guide/process/:id')).toHaveProperty('shouldRevalidate');
+    expect(await load('guide/:menu?')).not.toHaveProperty('shouldRevalidate');
+  });
 });

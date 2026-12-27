@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" color="#c1b9e4">
+<rect x="-900" y="-900" width="2300" height="2000" fill="#e4e0f5"/>
+<circle cx="392" cy="58" r="26" fill="#fff" opacity=".6"/>
+<g data-skyline=""/>
+<ellipse cx="240" cy="252" rx="130" ry="7" fill="#2d2b55" opacity=".13"/>
+<g transform="translate(134 118)">
+<g data-move="joinR">
+<path d="M0 0h76v26q18-10 22 10t-22 14v30H46q8 18-10 20T18 80H0z" fill="#f4a261"/>
+</g>
+</g>
+<g transform="translate(228 118)">
+<g data-move="joinL">
+<path d="M0 0h76v80H0V50q22 4 22-14T0 26z" fill="#6093cd"/>
+</g>
+</g>
+<g transform="translate(222 84)">
+<g data-move="float">
+<path d="M0-20 6-6 20 0 6 6 0 20-6 6-20 0-6-6z" fill="#f2c14e"/>
+</g>
+</g>
+</svg>
