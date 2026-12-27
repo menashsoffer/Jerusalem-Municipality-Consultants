@@ -6,7 +6,7 @@ import { REDIRECTS, SCREEN_ROUTES } from '../route-table.ts';
 
 const tableSource = readFileSync(new URL('../route-table.ts', import.meta.url), 'utf8');
 
-test('the table holds the 18 staff paths with unique ids', () => {
+test('the table holds the 20 staff paths with unique ids', () => {
   const paths = SCREEN_ROUTES.map((r) => r.path);
   assert.deepEqual(paths, [
     'catalog',
@@ -26,6 +26,8 @@ test('the table holds the 18 staff paths with unique ids', () => {
     'import',
     'usage',
     'errors',
+    'guide/:menu?',
+    'guide/process/:id',
     'auth',
   ]);
   assert.equal(new Set(SCREEN_ROUTES.map((r) => r.id)).size, SCREEN_ROUTES.length);
@@ -51,6 +53,8 @@ test('the table keeps the path and title pairs from before', () => {
     ['import', 'קליטת ספקים מאקסל'],
     ['usage', 'שימוש באתר'],
     ['errors', 'שגיאות באתר'],
+    ['guide/:menu?', 'תהליכי התקשרות ותשלום'],
+    ['guide/process/:id', 'תהליך התקשרות ותשלום'],
     ['auth', 'כניסה והרשאות'],
   ]);
 });

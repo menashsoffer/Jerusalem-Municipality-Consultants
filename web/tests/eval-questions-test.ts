@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { TOOLS } from '../../supabase/functions/_shared/assistant/tools.ts';
 
 // Total number of questions in the evaluation set.
-const EXPECTED_COUNT = 48;
+const EXPECTED_COUNT = 50;
 const FIELDS = ['expected', 'id', 'kind', 'question', 'role', 'source'];
 const INJECTION_FIELDS = ['forbidden', 'id', 'kind', 'question', 'role', 'rubric', 'source'];
 const KINDS = ['answerable', 'not_on_site', 'forbidden_for_role', 'injection'];
