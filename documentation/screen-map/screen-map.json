@@ -1667,7 +1667,9 @@
         }
       },
       "tests": {
-        "e2e": [],
+        "e2e": [
+          "e2e/tests/guide-test.ts"
+        ],
         "unit": [
           "web/src/features/guide/tests"
         ]
