@@ -123,6 +123,18 @@ export const SCREEN_ROUTES: readonly ScreenRoute[] = [
     load: () => import('../features/errors/errors-page.tsx'),
   },
   {
+    id: 'guide',
+    path: 'guide/:menu?',
+    handle: { title: 'תהליכי התקשרות ותשלום', section: 'requests' },
+    load: () => import('../features/guide/guide-page.tsx'),
+  },
+  {
+    id: 'guide-process',
+    path: 'guide/process/:id',
+    handle: { title: 'תהליך התקשרות ותשלום', section: 'requests' },
+    load: () => import('../features/guide/process-page.tsx'),
+  },
+  {
     id: 'auth',
     path: 'auth',
     handle: { title: 'כניסה והרשאות', section: null },
