@@ -6,6 +6,7 @@ import { asksAmount, coverOf, optionScene, sceneOf } from '../model/scenes.ts';
 import {
   buildWalk,
   optionsAfter,
+  pathBefore,
   pathTo,
   picksOf,
   readPath,
@@ -50,12 +51,20 @@ describe('guide walk', () => {
     const option = optionsAfter(plain, [1, 2]).find((o) => o.to === 4);
     assert.ok(option);
     assert.deepEqual(pathTo(plain, [1, 2], option), [1, 2, 4, 5]);
+    assert.deepEqual(pathBefore(plain, [1, 2, 4, 5]), [1, 2]);
     const linked = buildWalk({
       ...PAYMENT,
       transitions,
       links: [{ step_id: 4, kind: 'document', url: 'https://sp.test/b', process_id: null }],
     });
     assert.deepEqual(pathTo(linked, [1, 2], option), [1, 2, 4]);
+  });
+
+  it('goes back one screen at a time, to the opening choice too', () => {
+    assert.deepEqual(pathBefore(walk, [1, 2, 3, 5]), [1, 2, 3]);
+    assert.deepEqual(pathBefore(walk, [1, 2, 4, 5]), [1, 2, 4]);
+    assert.deepEqual(pathBefore(walk, [1, 2]), [1]);
+    assert.deepEqual(pathBefore(walk, [1]), []);
   });
 
   it('reads a path from the address and stops at what the chart does not allow', () => {

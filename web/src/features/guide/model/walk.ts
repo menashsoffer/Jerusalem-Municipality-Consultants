@@ -115,6 +115,14 @@ export function readPath(walk: Walk, text: string | null): number[] {
   return path.length > 0 ? path : startPath(walk);
 }
 
+/** The path of the screen before this one: the way back also passes over an unrepeated option. */
+export function pathBefore(walk: Walk, path: readonly number[]): number[] {
+  const fork = path.slice(0, -2);
+  const pick = optionsAfter(walk, fork).find((option) => option.to === path.at(-2));
+  const skipped = pick && pathTo(walk, fork, pick).length === path.length;
+  return skipped ? fork : path.slice(0, -1);
+}
+
 /** The options picked at the forks behind the current screen. */
 export function picksOf(walk: Walk, path: readonly number[]): GuideStep[] {
   return path.slice(0, -1).flatMap((id, i) => {
