@@ -4,6 +4,8 @@ import type { ApiEnv, AppDeps } from '../../server/context.ts';
 import { asUser } from '../../server/db.ts';
 import { output } from '../../server/errors.ts';
 import { input } from '../../server/input.ts';
+import { inboxSchema } from './inbox-schemas.ts';
+import { readInbox } from './inbox-service.ts';
 import {
   addressesSchema,
   daysSchema,
@@ -21,6 +23,7 @@ import { decideCategory, decideIdentifier, decideThreshold } from './service.ts'
 
 // POST /api/admin-queues/<queue>/decide: an admin decides an identifier candidate, a monthly
 // threshold proposal or a category request. Each answers 200 with the id it made, or null.
+// GET /api/admin-queues/inbox: everything that waits for the caller's decision, in one list.
 
 export function adminQueueRoutes(deps: AppDeps): Hono<ApiEnv> {
   const routes = new Hono<ApiEnv>();
@@ -38,6 +41,10 @@ export function adminQueueRoutes(deps: AppDeps): Hono<ApiEnv> {
     const decision = await input(c.req.raw, categoryDecisionSchema);
     const id = await asUser(deps.db, c.get('caller'), (db) => decideCategory({ db }, decision));
     return c.json(output(decidedSchema, { id }));
+  });
+  routes.get('/inbox', async (c) => {
+    const found = await asUser(deps.db, c.get('caller'), (db) => readInbox({ db }));
+    return c.json(output(inboxSchema, found));
   });
   routes.get('/addresses', async (c) => {
     const found = await asUser(deps.db, c.get('caller'), (db) => readAddresses({ db }));
