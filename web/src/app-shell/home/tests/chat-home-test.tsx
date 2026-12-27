@@ -63,3 +63,8 @@ it('remembers the choice of the pages home', () => {
   fireEvent.click(screen.getByRole('button', { name: 'תצוגת עמודים' }));
   expect(readHomeView()).toBe('pages');
 });
+
+it('leads to the procurement guide', () => {
+  open(0);
+  expect(screen.getByRole('link', { name: 'לומדת התהליכים' }).getAttribute('href')).toBe('/guide');
+});

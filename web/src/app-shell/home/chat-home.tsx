@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { AssistantChat, AVATAR } from '../../features/assistant/assistant-chat.tsx';
-import { Button } from '../../ui/button.tsx';
+import { Button, buttonClass } from '../../ui/button.tsx';
+import { Icon } from '../../ui/icon.tsx';
 import { useMyName } from '../account-name.ts';
 import type { WaitingItem } from './model/overview.ts';
 import { greeting } from './model/popular.ts';
@@ -83,14 +84,20 @@ export function ChatHome({ items }: { items: readonly WaitingItem[] }) {
         <h1 id="home-title" tabIndex={-1} data-volatile>
           {greeting(new Date(), firstName)}
         </h1>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            setHomeView('pages');
-          }}
-        >
-          תצוגת עמודים
-        </Button>
+        <div className={styles.actions}>
+          <Link to="/guide" className={buttonClass('secondary')}>
+            <Icon name="sheet" />
+            לומדת התהליכים
+          </Link>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setHomeView('pages');
+            }}
+          >
+            תצוגת עמודים
+          </Button>
+        </div>
       </div>
       <AssistantChat starter={(ask) => <Greeting items={items} ask={ask} />} />
     </section>

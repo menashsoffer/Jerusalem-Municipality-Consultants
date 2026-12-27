@@ -23,7 +23,7 @@
 
 | מסך | כתובת | מה יש בו | אפיון שקובע |
 |---|---|---|---|
-| בית | `/` | חיפוש ספק, "מחכה לך", פעולות מהירות ומצב המאגרים. מבקר בלי גישה מועבר לאיתור ספקים | עיצוב שאושר ב-25.11 ([alignment-review-2026-11-25-he.md](alignment-review-2026-11-25-he.md)) |
+| בית | `/` | חיפוש ספק, "מחכה לך", פעולות מהירות (גם כניסה ללומדת התהליכים) ומצב המאגרים. מבקר בלי גישה מועבר לאיתור ספקים | עיצוב שאושר ב-25.11 ([alignment-review-2026-11-25-he.md](alignment-review-2026-11-25-he.md)) |
 | איתור ספקים | `/catalog` | חיפוש וסינון לפי תחום, מאגר ותוקף, ומתקנים | [catalog-portal-spec-he.md](catalog-portal-spec-he.md), [catalog-snapshot-contract-he.md](catalog-snapshot-contract-he.md) |
 | דף ספק | `/supplier/:id` | פס "מותר / לא מותר / לבדוק", רישום במאגרים, יצירת קשר, זיהוי, מקור המידע, היסטוריה, האזור האישי | [supplier-page-spec-he.md](supplier-page-spec-he.md) |
 | עריכת ספק | חלון בדף הספק | שינוי שם, סוג ישות ופרטי קשר, עם בדיקה אוטומטית לפני שמירה | [supplier-edit-checks-spec-he.md](supplier-edit-checks-spec-he.md) |
