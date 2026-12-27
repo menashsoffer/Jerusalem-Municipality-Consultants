@@ -60,11 +60,13 @@ export function ProcessPage() {
   const { index, process } = useLoaderData<typeof loader>();
   const items = flow(process);
   const names = new Map(process.steps.map((s) => [s.id, s.body]));
+  // The chart's own title is shown as a heading above its steps, so it is not repeated as lead.
+  const hasTitle = process.steps.some((s) => s.kind === 'title');
   return (
     <div className={styles.page}>
       <PageHeader
         title={process.title}
-        {...(process.subtitle ? { lead: process.subtitle } : {})}
+        {...(process.subtitle && !hasTitle ? { lead: process.subtitle } : {})}
         back={{ to: '/guide', label: 'כל התהליכים' }}
       />
       <GuideSource />
