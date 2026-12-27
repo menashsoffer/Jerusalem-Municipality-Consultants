@@ -14,7 +14,8 @@ interface Extra {
 
 function supplier(id: string, name: string, extra: Extra = {}): unknown[] {
   const names = extra.former ? [[extra.former, null, null]] : [];
-  const [version, field] = (extra.link ?? 'v1:f1').split(':');
+  // Links are positions in `versions` and `fields`, as the api sends them.
+  const [version, field] = (extra.link ?? '0:0').split(':').map(Number);
   return [id, name, null, null, null, null, null, names, [[version, field, 0]], []];
 }
 
@@ -22,19 +23,19 @@ const SNAPSHOT = {
   catalog: {
     suppliers: [
       supplier(ID, 'אֲרִיאֵל, יועצים בע"מ', { former: 'שם ישן' }),
-      supplier('s2', 'אחר', { link: 'v2:f2' }),
+      supplier('s2', 'אחר', { link: '1:1' }),
     ],
     registries: [
       ['r1', 'מאגר ייעוץ'],
       ['r2', 'מאגר הנדסה'],
     ],
     versions: [
-      ['v1', 'r1'],
-      ['v2', 'r2'],
+      ['v1', 0],
+      ['v2', 1],
     ],
     fields: [
-      ['f1', 'r1', 'x'],
-      ['f2', 'r2', 'y'],
+      ['f1', 0, 'x'],
+      ['f2', 1, 'y'],
     ],
     categories: [
       ['c1', 'תכנון עירוני', null],
