@@ -66,11 +66,12 @@ describe('help pack', () => {
     }
   });
 
-  it('puts the current thresholds in one thresholds topic', () => {
+  it('sends threshold questions to the tool in one thresholds topic, with no fixed amounts', () => {
     const ok = topics.some(
       (t, i) =>
         pageLines[i] === 'עמוד: #/thresholds' &&
-        ['170,500', '416,400', '832,800'].every((a) => t.join('\n').includes(a)),
+        t.join('\n').includes('current_threshold') &&
+        !/\d{3},\d{3}/u.test(t.join('\n')),
     );
     assert.ok(ok);
   });

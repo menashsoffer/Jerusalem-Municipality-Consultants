@@ -134,6 +134,7 @@ describe('runTool validation', () => {
         'guide_search',
         'guide_process',
         'waiting_for_me',
+        'current_threshold',
         'propose_supplier_status',
         'propose_engagement_request',
         'propose_identifier_decision',

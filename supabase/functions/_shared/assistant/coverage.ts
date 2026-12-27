@@ -2,6 +2,7 @@
 // and are never part of ToolDefinition, because TOOLS is sent to the model as it is.
 import { GUIDE_COVERS } from './guide.ts';
 import { PROPOSAL_COVERS } from './proposals.ts';
+import { THRESHOLD_COVERS } from './thresholds.ts';
 import { BASE_COVERS } from './tools.ts';
 import { READ_COVERS } from './tools-read.ts';
 import { WAITING_COVERS } from './waiting.ts';
@@ -18,5 +19,6 @@ export const TOOL_COVERS: Covers = {
   ...READ_COVERS,
   ...GUIDE_COVERS,
   ...WAITING_COVERS,
+  ...THRESHOLD_COVERS,
   ...PROPOSAL_COVERS,
 };

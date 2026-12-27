@@ -7,6 +7,7 @@ import { GUIDE_TOOLS, planGuide } from './guide.ts';
 import { PENDING_TOOL, planRead, TOOLS_READ, type ReadRequest } from './tools-read.ts';
 import { shapeCandidates } from './pending-candidates.ts';
 import { searchSuppliers } from './supplier-search.ts';
+import { currentThreshold, israelToday, THRESHOLD_READ, THRESHOLD_TOOL } from './thresholds.ts';
 import { WAITING_TOOL, waitingItems } from './waiting.ts';
 import { isProposalTool, PROPOSAL_TOOLS, runProposal } from './proposals.ts';
 
@@ -44,8 +45,9 @@ export const TOOLS: readonly ToolDefinition[] = [
   {
     name: 'search_suppliers',
     description:
-      'Returns up to 10 suppliers {id, name, categories, registries, page} by name, or by ' +
-      'company or nonprofit number (ח.פ. / ע.ר.), whole or partial, with or without dashes.',
+      'Returns up to 10 suppliers {id, name, categories, registries, page} by name, ' +
+      'category (field of work) or registry, or by company or nonprofit number (ח.פ. / ע.ר.), ' +
+      'whole or partial, with or without dashes.',
     input_schema: {
       type: 'object',
       properties: { query: { type: 'string' } },
@@ -69,6 +71,7 @@ export const TOOLS: readonly ToolDefinition[] = [
   ...TOOLS_READ,
   ...GUIDE_TOOLS,
   WAITING_TOOL,
+  THRESHOLD_TOOL,
   ...PROPOSAL_TOOLS,
 ];
 
@@ -139,10 +142,17 @@ async function runWaiting(ctx: ToolContext): Promise<ToolOutput> {
   return { content: capped({ items: waitingItems(admin.data, home.data) }), isError: false };
 }
 
+async function runThreshold(ctx: ToolContext): Promise<ToolOutput> {
+  const read = await fetchAs(THRESHOLD_READ, ctx);
+  if (!read.ok) return read.out;
+  return { content: capped(currentThreshold(read.data, israelToday())), isError: false };
+}
+
 /** Run one tool as the caller. Unknown tools and bad input never reach the database. */
 export async function runTool(name: string, input: unknown, ctx: ToolContext): Promise<ToolOutput> {
   if (isProposalTool(name)) return runProposal(input, name);
   if (name === WAITING_TOOL.name) return isRecord(input) ? runWaiting(ctx) : fail(BAD_INPUT);
+  if (name === THRESHOLD_TOOL.name) return runThreshold(ctx);
   const request = plan(name, input);
   if (!request) return fail(BAD_INPUT);
   const fetched = await fetchAs(request, ctx);
