@@ -45,7 +45,7 @@ it('lists the first three items as links and asks for the rest in the chat', asy
   expect(screen.getByRole('link', { name: 'פתח 1' }).getAttribute('href')).toBe('/x1');
   expect(screen.queryByText('נושא 4')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'יש עוד 2 דברים שמחכים לך. להציג?' }));
-  expect(asker).toHaveBeenCalledWith('מה מחכה לי?');
+  expect(asker).toHaveBeenCalledWith('מה מחכה לי?', []);
   expect(await screen.findByText('תשובה')).toBeTruthy();
 });
 

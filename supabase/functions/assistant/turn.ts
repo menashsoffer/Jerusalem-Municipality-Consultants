@@ -13,6 +13,7 @@ import { runLoop } from '../_shared/assistant/loop.ts';
 import type { ServerEnv } from '../_shared/http/env.ts';
 import { failure, json } from '../_shared/http/respond.ts';
 import { failedStatus, rest } from '../_shared/http/rest.ts';
+import { readHistory } from './history.ts';
 import { readRoleLine, subject } from './roles.ts';
 
 export interface Turn {
@@ -20,6 +21,8 @@ export interface Turn {
   readonly apiKey: string;
   readonly token: string;
   readonly question: string;
+  /** Ids of the earlier turns this question continues. */
+  readonly previous: readonly string[];
   readonly fetcher: typeof fetch;
 }
 
@@ -44,13 +47,19 @@ function failureOf(status: number): Response {
   return status === 401 ? failure(SIGN_IN, 401) : failure(UNAVAILABLE, status === 403 ? 403 : 502);
 }
 
+/** The id of the logged turn; the site sends it back with the next question. */
+function savedId(body: unknown): string | null {
+  const [row] = Array.isArray(body) ? (body as { id?: unknown }[]) : [];
+  return typeof row?.id === 'string' ? row.id : null;
+}
+
 export { subject };
 
 export async function answer(turn: Turn): Promise<Response> {
   const refused = await checkQuota(turn);
   if (refused) return refused;
-  const roleLine = await readRoleLine(turn);
-  if (roleLine === null) return failure(SYSTEM_FAULT, 502);
+  const [roleLine, history] = await Promise.all([readRoleLine(turn), readHistory(turn)]);
+  if (roleLine === null || history === null) return failure(SYSTEM_FAULT, 502);
   const { env, token, fetcher } = turn;
   const model = await runLoop(
     {
@@ -58,6 +67,7 @@ export async function answer(turn: Turn): Promise<Response> {
       system: `${HELP_PACK}\n\n${TOOL_RULES}`,
       question: turn.question,
       roleLine,
+      history,
       tools: { env, token, fetcher },
     },
     fetcher,
@@ -77,5 +87,5 @@ export async function answer(turn: Turn): Promise<Response> {
   const call = { path: 'assistant_turns', body: row, as: 'service' } as const;
   const saved = await rest(turn.env, call, turn.fetcher);
   if (saved.status !== 201) return failure(SYSTEM_FAULT, 502);
-  return json({ answer: model.answer, proposals: model.proposals });
+  return json({ answer: model.answer, proposals: model.proposals, turn: savedId(saved.body) });
 }

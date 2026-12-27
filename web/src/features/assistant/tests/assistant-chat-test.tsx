@@ -90,7 +90,7 @@ describe('the chat', () => {
     const box = screen.getByLabelText('השאלה שלך');
     fireEvent.change(box, { target: { value: 'איפה מחפשים ספק?' } });
     fireEvent.keyDown(box, { key: 'Enter' });
-    expect(asker).toHaveBeenCalledWith('איפה מחפשים ספק?');
+    expect(asker).toHaveBeenCalledWith('איפה מחפשים ספק?', []);
     const link = await screen.findByRole('link', { name: 'איתור ספקים' });
     expect(link.getAttribute('href')).toBe('#/catalog');
     expect(screen.getAllByRole('link')).toHaveLength(1);
@@ -125,7 +125,7 @@ describe('the chat', () => {
   it('asks a follow-up question with one click', async () => {
     const asker = await answered('תשובה\n» מי עוד?');
     fireEvent.click(screen.getByRole('button', { name: 'מי עוד?' }));
-    expect(asker).toHaveBeenLastCalledWith('מי עוד?');
+    expect(asker).toHaveBeenLastCalledWith('מי עוד?', []);
   });
 
   it('shows a refusal as a line in the conversation', async () => {
