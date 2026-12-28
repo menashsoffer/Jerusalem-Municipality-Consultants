@@ -51,15 +51,35 @@ const PARTS: Readonly<Record<InboxType, RawBuilder<unknown>>> = {
     where r.status = 'pending' and private.may_decide_change(r)`,
 };
 
+/** The candidate `c` is the only number that waits for its supplier. */
+const ALONE = sql<boolean>`not exists (select 1 from public.identifier_candidates o
+  where o.supplier_id = c.supplier_id and o.id <> c.id and o.status = 'pending')`;
+
+export type WaitingRow = Omit<Inbox['items'][number], 'bulk'> & { readonly alone: boolean };
+
 /** The waiting items of the given types, the longest wait first. */
-export async function waitingItems(db: Db, types: readonly InboxType[]): Promise<Inbox['items']> {
+export async function waitingItems(db: Db, types: readonly InboxType[]): Promise<WaitingRow[]> {
   const parts = sql.join(
     types.map((type) => PARTS[type]),
     sql` union all `,
   );
-  const result = await sql<{ items: Inbox['items'] }>`
-    with waiting (type, id, name, what, value, source, since) as (${parts})
-    select coalesce(jsonb_agg(to_jsonb(w) order by w.since, w.id), '[]'::jsonb) as items
-    from waiting w`.execute(db);
+  const result = await sql<{ items: WaitingRow[] }>`
+    with waiting (type, id, name, what, value, source, since) as (${parts}),
+    rows as (
+      select w.*, c.registrar_name as registered, c.registrar_status, ${ALONE} as alone
+      from waiting w
+      left join public.identifier_candidates c on w.type = 'identifier' and c.id = w.id
+    )
+    select coalesce(jsonb_agg(to_jsonb(r) order by r.since, r.id), '[]'::jsonb) as items
+    from rows r`.execute(db);
   return result.rows[0]?.items ?? [];
+}
+
+/** What decides whether a waiting candidate may be decided in bulk; undefined when none waits. */
+export async function identifierFacts(db: Db, id: string) {
+  const result = await sql<{ supplier: string; registered: string | null; alone: boolean }>`
+    select s.display_name as supplier, c.registrar_name as registered, ${ALONE} as alone
+    from public.identifier_candidates c join public.suppliers s on s.id = c.supplier_id
+    where c.id = ${id}::uuid and c.status = 'pending'`.execute(db);
+  return result.rows[0];
 }
