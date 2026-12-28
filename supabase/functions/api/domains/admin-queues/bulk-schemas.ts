@@ -16,7 +16,8 @@ export const bulkDecisionSchema = z
 /**
  * done: decided as asked. sent: accepted, and an admin still has to approve the change.
  * already_decided: someone was first, or the supplier's kind is known by now.
- * one_by_one: the registry's name differs, or the supplier has another waiting number.
+ * one_by_one: the registry's name differs, the supplier has another waiting number, or a content
+ * rule refused it. Nothing was saved, and its own screen explains why.
  * taken: the number belongs to another supplier. failed: unexpected, nothing was saved.
  */
 export const OUTCOMES = [
