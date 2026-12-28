@@ -102,7 +102,7 @@ describe('identifier candidates from a pool file', () => {
     );
   });
 
-  it('turns an accepted file candidate into an identifier that still needs review', async () => {
+  it('turns a file candidate the only admin accepts into a verified identifier (#527)', async () => {
     const pending = await db.query<{ id: string }>(
       "select id from public.identifier_candidates where value = '007654321'",
     );
@@ -115,7 +115,7 @@ describe('identifier candidates from a pool file', () => {
       "select scheme, source, review_status from public.supplier_identifiers where value = '007654321'",
     );
     assert.deepEqual(added.rows, [
-      { scheme: 'personal_id', source: 'pool_file', review_status: 'needs_review' },
+      { scheme: 'personal_id', source: 'pool_file', review_status: 'verified' },
     ]);
   });
 });

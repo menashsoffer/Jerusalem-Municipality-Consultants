@@ -16,11 +16,19 @@ const g = recording('api-admin-queues');
 const MISSING = '40000000-0000-0000-0000-0000000000ff';
 const BASE = '/admin-queues';
 
+const SECOND_ADMIN = '10000000-0000-0000-0000-0000000000a2';
+
 describe('identifier candidate decisions answer as the SQL function did', () => {
   let h: Harness;
   let serial = 0;
   before(async () => {
     h = await harness();
+    // The function was recorded before the rule of one admin (#527), so a second one is here.
+    await h.pg.exec(`insert into auth.users (id) values ('${SECOND_ADMIN}');
+      insert into public.profiles (user_id, first_name, last_name, email, job_title, purpose,
+        status, reviewed_at) values ('${SECOND_ADMIN}', 'second', 'test', 'second@example.test',
+        'staff', 'testing access', 'active', now());
+      insert into public.role_grants (user_id, role) values ('${SECOND_ADMIN}', 'admin');`);
   });
   after(async () => {
     await h.close();

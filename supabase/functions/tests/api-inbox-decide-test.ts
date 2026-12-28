@@ -93,6 +93,22 @@ describe('api /admin-queues/inbox/decide', () => {
     );
   });
 
+  it('verifies what the only admin accepts, and leaves it to another person once there are two', async () => {
+    const verified = `public.supplier_identifiers where review_status = 'verified'
+      and verified_by = '${USERS.admin}' and verified_at is not null`;
+    await decide(USERS.admin, { type: 'identifier', ids: [candidate(1)], accept: true });
+    assert.equal(await count(`${verified} and value = '513396234'`), 1);
+    await h.pg.exec(`insert into public.role_grants (user_id, role)
+      values ('${USERS.editor}', 'admin')`);
+    const second = await decide(USERS.admin, {
+      type: 'identifier',
+      ids: [candidate(2)],
+      accept: true,
+    });
+    assert.deepEqual(second, [[candidate(2), 'done']]);
+    assert.equal(await count(verified), 1);
+  });
+
   it('refuses a similar name and a supplier with two numbers, and still does the rest', async () => {
     const ids = [candidate(3), candidate(4), candidate(6), MISSING, candidate(1)];
     assert.deepEqual(await decide(USERS.admin, { type: 'identifier', ids, accept: true }), [
