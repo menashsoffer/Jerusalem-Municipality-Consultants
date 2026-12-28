@@ -49,18 +49,22 @@
         - heading "מצב המאגרים" [level=2]
         - list:
             - listitem:
-                - text: ספקים פעילים
+                - link "ספקים פעילים":
+                    - /url: '#/catalog'
                 - strong: '4'
                 - text: ב-2 מאגרים
             - listitem:
-                - text: שיוכים שנבדקו
+                - link "שיוכים שנבדקו":
+                    - /url: '#/registries'
                 - strong: 0 מתוך 3
                 - meter "0% מהשיוכים נבדקו"
             - listitem:
-                - text: ספקים עם מזהה מאושר
+                - link "ספקים עם מזהה מאושר":
+                    - /url: '#/identifiers'
                 - strong: '0'
                 - text: חסר ל-4
             - listitem:
-                - text: בקשות התקשרות פתוחות
+                - link "בקשות התקשרות פתוחות":
+                    - /url: '#/engagement'
                 - strong: '0'
                 - text: ביחידות שלך

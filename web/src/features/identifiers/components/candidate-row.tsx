@@ -1,5 +1,6 @@
 import { useActionState, useState } from 'react';
 import { Button } from '../../../ui/button.tsx';
+import { Icon } from '../../../ui/icon.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { decide, INITIAL_DECISION } from '../api/decision.ts';
 import { SCHEMES, SOURCES, evidenceHint, fromFile } from '../model/candidate.ts';
@@ -70,6 +71,7 @@ export function CandidateRow({ candidate, supplier, level }: Listed) {
           </span>
           <span className={styles.source}>{SOURCES[candidate.source]}</span>
         </span>
+        <Icon name="open" className={styles.chevron} />
       </summary>
       <dl className={styles.names}>
         <dt>באתר</dt>

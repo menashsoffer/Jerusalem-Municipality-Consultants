@@ -3,7 +3,6 @@ import { useLoaderData, useNavigation, useSearchParams } from 'react-router';
 import { Button } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
 import { FormField } from '../../ui/form-field.tsx';
-import { Notice } from '../../ui/notice.tsx';
 import { ADMIN_BACK, PageHeader } from '../../ui/page-header.tsx';
 import { SelectField } from '../../ui/select-field.tsx';
 import { Skeleton } from '../../ui/skeleton.tsx';
@@ -111,10 +110,10 @@ export function IdentifiersPage() {
   const shown = listCandidates(all, useDeferredValue(filter));
   return (
     <div className={styles.page}>
-      <PageHeader title={`מועמדי מזהה ספק (${String(all.length)})`} back={ADMIN_BACK} />
-      <Notice
-        tone="info"
-        title="מועמד הוא הצעה בלבד. קבלה מאמתת את המספר, כל עוד יש מנהל מערכת יחיד."
+      <PageHeader
+        title={`מועמדי מזהה ספק (${String(all.length)})`}
+        lead="מועמד הוא הצעה בלבד. קבלה מאמתת את המספר, כל עוד יש מנהל מערכת יחיד."
+        back={ADMIN_BACK}
       />
       {navigation.state === 'loading' ? (
         <Skeleton />

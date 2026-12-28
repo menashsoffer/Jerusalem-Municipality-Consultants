@@ -19,7 +19,7 @@
         "start",
         "supplier-new"
       ],
-      "dynamicLinks": 2,
+      "dynamicLinks": 5,
       "server": {
         "rpc": [],
         "api": [
@@ -3416,6 +3416,26 @@
           "role": "heading",
           "name": "מצב המאגרים",
           "level": 2
+        },
+        {
+          "role": "link",
+          "name": "ספקים פעילים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "link",
+          "name": "שיוכים שנבדקו",
+          "url": "#/registries"
+        },
+        {
+          "role": "link",
+          "name": "ספקים עם מזהה מאושר",
+          "url": "#/identifiers"
+        },
+        {
+          "role": "link",
+          "name": "בקשות התקשרות פתוחות",
+          "url": "#/engagement"
         }
       ],
       "phone": [
@@ -3513,6 +3533,26 @@
           "role": "heading",
           "name": "מצב המאגרים",
           "level": 2
+        },
+        {
+          "role": "link",
+          "name": "ספקים פעילים",
+          "url": "#/catalog"
+        },
+        {
+          "role": "link",
+          "name": "שיוכים שנבדקו",
+          "url": "#/registries"
+        },
+        {
+          "role": "link",
+          "name": "ספקים עם מזהה מאושר",
+          "url": "#/identifiers"
+        },
+        {
+          "role": "link",
+          "name": "בקשות התקשרות פתוחות",
+          "url": "#/engagement"
         }
       ]
     },
