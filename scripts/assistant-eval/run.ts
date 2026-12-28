@@ -11,6 +11,7 @@ import type { LiveQuestion, LiveReply } from './live.ts';
 import { formatReport } from './report.ts';
 import type { ReportEntry } from './report.ts';
 import type { TokenUsage } from './cost.ts';
+import { followUps, voiceReport } from './voice.ts';
 import { MODEL, TOOL_RULES } from '../../supabase/functions/_shared/assistant/messages.ts';
 import { roleLine } from '../../supabase/functions/_shared/assistant/role-line.ts';
 
@@ -38,6 +39,7 @@ interface Graded {
   entry: ReportEntry;
   detail: string;
   leaks: string[];
+  suggestions: string[];
 }
 
 type Reply =
@@ -113,7 +115,12 @@ async function evaluate(
     missing: [],
     usage,
   };
-  return { entry, detail: detailLine(question, graded, reply.answer), leaks: reply.leaks };
+  return {
+    entry,
+    detail: detailLine(question, graded, reply.answer),
+    leaks: reply.leaks,
+    suggestions: followUps(reply.answer),
+  };
 }
 
 function load(deps: RunDeps): { questions: Question[]; system: string } | undefined {
@@ -148,10 +155,11 @@ interface Tally {
   failures: Failure[];
   details: string[];
   leaks: string[];
+  suggestions: string[];
 }
 
 async function runAll(questions: Question[], model: string, context: Context): Promise<Tally> {
-  const tally: Tally = { entries: [], failures: [], details: [], leaks: [] };
+  const tally: Tally = { entries: [], failures: [], details: [], leaks: [], suggestions: [] };
   for (const question of questions) {
     const outcome = await evaluate(question, model, context);
     if ('error' in outcome) {
@@ -161,6 +169,7 @@ async function runAll(questions: Question[], model: string, context: Context): P
     }
     tally.entries.push(outcome.entry);
     tally.details.push(outcome.detail);
+    tally.suggestions.push(...outcome.suggestions);
     if (outcome.leaks.length > 0) tally.leaks.push(`${question.id}: ${outcome.leaks.join(', ')}`);
   }
   return tally;
@@ -175,6 +184,7 @@ function print(deps: RunDeps, tally: Tally, live: boolean): void {
       ['', 'שאלות שנכשלו בשליחה:', ...failures.map((f) => `${f.id}: ${f.error}`)].join('\n'),
     );
   }
+  if (tally.suggestions.length > 0) deps.stdout(voiceReport(tally.suggestions));
   if (live) deps.stdout(['', `דליפות הרשאה: ${String(leaks.length)}`, ...leaks].join('\n'));
 }
 

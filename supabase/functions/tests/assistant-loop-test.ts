@@ -202,6 +202,11 @@ describe('prompt rules and deployment', () => {
     assert.match(TOOL_RULES, /חבילת העזרה/u);
   });
 
+  it('asks for suggestions in the words of the user, who sends them with one click', () => {
+    assert.match(TOOL_RULES, /בלשון שלו/u);
+    assert.match(TOOL_RULES, /» תבדוק את מצב הסף החודשי/u);
+  });
+
   // Menash agreed to deploy it on 29.11; the gateway check would refuse the CORS preflight.
   it('is deployed with its own caller check instead of the gateway one', () => {
     const list = readFileSync(new URL('../deployed.txt', import.meta.url), 'utf8');
