@@ -1,79 +1,67 @@
 - main:
     - heading "ניהול" [level=1]
-    - paragraph: עבודה שממתינה לטיפול, והמסכים שמותרים לך.
     - region "ממתין לטיפול":
         - heading "ממתין לטיפול" [level=2]
         - list "סינון לפי סוג":
             - listitem:
                 - button "הכל 3" [pressed]
             - listitem:
-                - button "מזהי ספקים 2"
+                - button "מזהים 2"
             - listitem:
-                - button "סוגי ספקים 1"
+                - button "סוגים 1"
         - list "פריטים שממתינים":
             - listitem:
+                - text: מזהה ספק
                 - link "יועץ דמה":
                     - /url: '#/identifiers'
-                - text: /מזהה ספק מספר חברה \d+ רשם החברות · ממתין מ-\d+\.\d+\.\d+/
+                - text: /ח\.פ\. \d+ ממתין מ- \d+\.\d+\.\d+/
             - listitem:
+                - text: מזהה ספק
                 - link "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ":
                     - /url: '#/identifiers'
-                - text: /מזהה ספק מספר חברה \d+ רשם החברות · ממתין מ-\d+\.\d+\.\d+/
+                - text: /ח\.פ\. \d+ ממתין מ- \d+\.\d+\.\d+/
             - listitem:
+                - text: סוג ספק
                 - link "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ":
                     - /url: '#/identifiers'
-                - text: /סוג ספק לסווג כחברה רמז בינוני · ממתין מ-\d+\.\d+\.\d+/
-    - region "מסכי הטיפול":
-        - heading "מסכי הטיפול" [level=2]
+                - text: "/סיווג: חברה ממתין מ- \\d+\\.\\d+\\.\\d+/"
+    - region "מסכים":
+        - heading "מסכים" [level=2]
         - list:
             - listitem:
                 - link "משתמשים ותפקידים":
                     - /url: '#/users'
-                - text: מי נכנס לאתר ובאיזו הרשאה
             - listitem:
                 - link "אימות מאגרים":
                     - /url: '#/registries'
-                - text: כל ספק מול מסמך המאגר
             - listitem:
                 - link "מועמדי מזהה ספק":
                     - /url: '#/identifiers'
-                - text: אישור ח.פ. שנמצא לספק
             - listitem:
                 - link "בקשות קטגוריה":
                     - /url: '#/categories'
-                - text: אישור תחומים ששויכו לספקים
             - listitem:
                 - link "אישור הסף החודשי":
                     - /url: '#/thresholds'
-                - text: ספי ההתקשרות לפי מדד החודש
             - listitem:
                 - link "כתובות לבדיקה":
                     - /url: '#/addresses'
-                - text: כתובות שלא אותרו במפה אין ממתינים
+                - text: אין ממתינים
             - listitem:
                 - link "שיוכים ומסמכים":
                     - /url: '#/supplier-links'
-                - text: ספקים שביקשו להיכנס, ומסמכים שהעלו
-    - region "כלים":
-        - heading "כלים" [level=2]
-        - list:
             - listitem:
                 - link "הוספת ספק למאגר":
                     - /url: '#/supplier/new'
-                - text: רישום ספק חדש באחד המאגרים
             - listitem:
                 - link "קליטת ספקים מאקסל":
                     - /url: '#/import'
-                - text: קובץ ספקים, בדיקה ואישור לפני קליטה
             - listitem:
                 - link "שימוש באתר":
                     - /url: '#/usage'
-                - text: כמה נכנסו, איפה לוחצים ואיפה עוזבים
             - listitem:
                 - link "שגיאות באתר":
                     - /url: '#/errors'
-                - text: איזו שגיאה ראו, איפה ולמה
             - listitem:
                 - link "בקרת טעינה":
                     - /url: '#/load-control'
-                - text: מה נטען מהמאגרים ומה חסר

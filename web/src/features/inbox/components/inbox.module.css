@@ -48,13 +48,21 @@
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) 7rem minmax(0, 2fr) minmax(0, 1.5fr);
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto auto;
     gap: var(--space-xs) var(--space-lg);
-    align-items: baseline;
-    padding: var(--space-md) var(--space-xl);
+    align-items: center;
+    padding: var(--space-md) var(--space-lg);
     overflow-wrap: anywhere;
     & + & {
       border-block-start: var(--border-width) solid var(--color-border);
+    }
+    &:first-child {
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+    }
+    &:last-child {
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
     }
     &:hover {
       background: var(--color-brand-soft);
@@ -64,9 +72,19 @@
       outline-offset: calc(-1 * var(--focus-width));
     }
   }
+  .mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    color: var(--color-brand);
+    background: var(--color-brand-soft);
+    border-radius: var(--radius-pill);
+  }
   /* The link covers the whole row, so the row is one click target. */
   .name {
-    color: var(--color-brand);
+    color: var(--color-text);
     font-weight: var(--font-weight-strong);
     text-decoration: none;
     &::after {
@@ -78,23 +96,67 @@
       outline: none;
     }
   }
-  .type,
-  .meta {
+  .proposal,
+  .since {
     color: var(--color-muted);
     font-size: var(--font-small);
+  }
+  .since {
+    position: relative;
+    font-variant-numeric: tabular-nums;
+  }
+  .open {
+    color: var(--color-muted);
   }
   .none {
     margin-block: 0 var(--space-lg);
     color: var(--color-muted);
   }
+  .srOnly {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   @media (width < 48rem) {
-    .row {
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding-inline: var(--space-lg);
+    /* Icon and number only; the chosen filter shows its word too. */
+    .filter {
+      padding-inline: var(--space-md);
     }
-    .proposal,
-    .meta {
-      grid-column: 1 / -1;
+    .filter:has(svg):not([aria-pressed='true']) .label {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .name bdi {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+    .row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0 var(--space-md);
+    }
+    .mark,
+    .since {
+      grid-row: 1 / 3;
+    }
+    .proposal {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .since {
+      grid-column: 3;
+    }
+    .open {
+      display: none;
     }
   }
 }

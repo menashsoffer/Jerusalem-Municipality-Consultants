@@ -95,12 +95,12 @@ describe('top bar', () => {
 });
 
 describe('admin home', () => {
-  it('shows an auditor only load control, under tools', async () => {
+  it('shows an auditor only load control', async () => {
     signedIn(['auditor']);
     at('/admin', <HomePage />);
     expect(await screen.findByRole('link', { name: 'בקרת טעינה' })).toBeDefined();
     expect(screen.getAllByRole('link')).toHaveLength(1);
-    expect(screen.getByRole('region', { name: 'כלים' })).toBeDefined();
+    expect(screen.getByRole('region', { name: 'מסכים' })).toBeDefined();
     expect(screen.queryByRole('region', { name: 'ממתין לטיפול' })).toBeNull();
   });
 

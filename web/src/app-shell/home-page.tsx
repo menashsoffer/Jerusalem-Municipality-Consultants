@@ -6,13 +6,14 @@ import { identity } from '../data/rpc.ts';
 import { z } from '../data/zod.ts';
 import { loadInbox, type Inbox as InboxData } from '../features/inbox/api/inbox.ts';
 import { Inbox } from '../features/inbox/components/inbox.tsx';
+import { Icon } from '../ui/icon.tsx';
 import { Notice } from '../ui/notice.tsx';
 import { PageHeader } from '../ui/page-header.tsx';
 import {
   allowedScreens,
+  badgeText,
   busy,
   busyFirst,
-  IDLE,
   waitingText,
   type AdminScreen,
   type OverviewKey,
@@ -36,6 +37,7 @@ interface CardsProps {
   counts: Counts;
 }
 
+/** One small tile per screen: its icon and name, and a number when work waits there. */
 function Cards({ title, screens, counts }: CardsProps) {
   if (!screens.length) return null;
   return (
@@ -44,11 +46,11 @@ function Cards({ title, screens, counts }: CardsProps) {
       <ul className={styles.grid}>
         {busyFirst(screens, counts).map((screen) => (
           <li key={screen.to} className={styles.card} data-busy={busy(screen, counts) || undefined}>
+            <Icon name={screen.icon} />
             <Link to={screen.to} className={styles.link}>
               {screen.title}
             </Link>
-            <span className={styles.description}>{screen.description}</span>
-            <Waiting text={waitingText(screen, counts)} />
+            <Waiting screen={screen} counts={counts} />
           </li>
         ))}
       </ul>
@@ -56,10 +58,20 @@ function Cards({ title, screens, counts }: CardsProps) {
   );
 }
 
-function Waiting({ text }: { text: string | null }) {
+function Waiting({ screen, counts }: { screen: AdminScreen; counts: Counts }) {
+  const text = waitingText(screen, counts);
   if (!text) return null;
-  const idle = text === IDLE;
-  return <span className={idle ? styles.idle : styles.waiting}>{text}</span>;
+  const count = screen.waiting ? counts[screen.waiting.key] : undefined;
+  return (
+    <>
+      {busy(screen, counts) && (
+        <span aria-hidden="true" className={styles.badge}>
+          {badgeText(count ?? 0)}
+        </span>
+      )}
+      <span className={styles.srOnly}>{text}</span>
+    </>
+  );
 }
 
 /** Counters are a convenience: if they cannot be read, the cards show without them. */
@@ -101,7 +113,7 @@ export function HomePage() {
   const { counts = {}, inbox } = useLoaderData<HomeData | null>() ?? {};
   return (
     <>
-      <PageHeader title="ניהול" lead="עבודה שממתינה לטיפול, והמסכים שמותרים לך." />
+      <PageHeader title="ניהול" />
       {access && !screens.length && (
         <Notice tone="info" title="אין לך מסכי ניהול.">
           המסכים כאן מיועדים לעורכים, למנהלי יחידות, למבקרים ולמנהל המערכת.
@@ -109,11 +121,10 @@ export function HomePage() {
       )}
       {screens.length > 0 && inbox !== undefined && <Inbox inbox={inbox} />}
       <Cards
-        title="מסכי הטיפול"
-        screens={screens.filter((s) => s.group === 'work')}
+        title="מסכים"
+        screens={screens}
         counts={inbox ? { addresses_not_found: counts.addresses_not_found } : counts}
       />
-      <Cards title="כלים" screens={screens.filter((s) => s.group === 'tools')} counts={counts} />
     </>
   );
 }

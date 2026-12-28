@@ -14,7 +14,6 @@ const item = (over: Partial<InboxItem>): InboxItem => ({
   name: 'יועץ דמה',
   what: 'company',
   value: '512345678',
-  source: 'companies_registrar',
   since: '2026-10-12T06:00:00+00:00',
   ...over,
 });
@@ -27,38 +26,36 @@ const show = (inbox: InboxData | null) =>
 const rows = () => within(screen.getByRole('list', { name: 'פריטים שממתינים' }));
 
 describe('the inbox', () => {
-  it('says what waits, from where and since when, and links to the deciding screen', () => {
+  it('says what waits and since when, and links to the deciding screen', () => {
     show({ types: [...INBOX_TYPES], items: [item({})] });
     const row = rows().getByRole('listitem');
-    expect(row.textContent).toBe(
-      'יועץ דמהמזהה ספקמספר חברה 512345678רשם החברות · ממתין מ-12.10.2026',
-    );
+    expect(row.textContent).toBe('מזהה ספקיועץ דמהח.פ. 512345678ממתין מ-12.10.26');
     expect(within(row).getByRole('link', { name: 'יועץ דמה' }).getAttribute('href')).toBe(
       '/identifiers',
     );
   });
 
   it.each<[Partial<InboxItem>, string, string]>([
-    [{ type: 'kind', what: 'company', source: 'strong' }, 'לסווג כחברה', '/identifiers'],
-    [{ type: 'category', value: 'ייעוץ' }, 'קטגוריה חדשה תחת ייעוץ', '/categories'],
-    [{ type: 'category', value: null, source: null }, 'קטגוריה חדשה', '/categories'],
+    [{ type: 'kind', what: 'company' }, 'סיווג: חברה', '/identifiers'],
+    [{ type: 'category', value: 'ייעוץ' }, 'חדשה תחת ייעוץ', '/categories'],
+    [{ type: 'category', value: null }, 'קטגוריה חדשה', '/categories'],
     [
       { type: 'threshold', name: '2027-01-16', value: '171000' },
-      'פטור ממכרז עד 171,000 ₪',
+      'פטור עד 171,000 ₪',
       '/thresholds',
     ],
     [
       { type: 'link', what: 'pending', value: 'דנה כהן' },
-      'דנה כהן · מבקש להיכנס לאזור האישי',
+      'דנה כהן · בקשת כניסה',
       '/supplier-links',
     ],
-    [{ type: 'link', what: 'active', value: null }, 'שויך אוטומטית, לבדיקה', '/supplier-links'],
+    [{ type: 'link', what: 'active', value: null }, 'שויך אוטומטית', '/supplier-links'],
     [
       { type: 'document', what: 'insurance', value: '2027-12-31' },
-      'אישור קיום ביטוחים · בתוקף עד 31.12.2027',
+      'ביטוחים · עד 31.12.2027',
       '/supplier-links',
     ],
-    [{ type: 'access', what: 'sign_up', value: 'אגף 1' }, 'הרשמה לאתר · אגף 1', '/users'],
+    [{ type: 'access', what: 'sign_up', value: 'אגף 1' }, 'הרשמה · אגף 1', '/users'],
     [{ type: 'access', name: null, what: 'details', value: null }, 'עדכון פרטים', '/users'],
   ])('words %o', (over, proposal, to) => {
     show({ types: [...INBOX_TYPES], items: [item(over)] });
@@ -72,10 +69,10 @@ describe('the inbox', () => {
     const filters = within(screen.getByRole('list', { name: 'סינון לפי סוג' }));
     expect(filters.getAllByRole('button').map((b) => b.textContent)).toEqual([
       'הכל 2',
-      'מזהי ספקים 1',
-      'סוגי ספקים 1',
+      'מזהים 1',
+      'סוגים 1',
     ]);
-    fireEvent.click(filters.getByRole('button', { name: 'סוגי ספקים 1' }));
+    fireEvent.click(filters.getByRole('button', { name: 'סוגים 1' }));
     expect(rows().getAllByRole('link')).toHaveLength(1);
     expect(rows().getByRole('link', { name: 'שני' })).toBeDefined();
     fireEvent.click(filters.getByRole('button', { name: 'הכל 2' }));
@@ -83,19 +80,19 @@ describe('the inbox', () => {
   });
 
   it('shows a long list in parts', () => {
-    const items = Array.from({ length: 60 }, (_, i) => item({ id: String(i) }));
+    const items = Array.from({ length: 56 }, (_, i) => item({ id: String(i) }));
     show({ types: ['identifier'], items });
     expect(screen.queryByRole('list', { name: 'סינון לפי סוג' })).toBeNull();
-    expect(rows().getAllByRole('link')).toHaveLength(25);
-    fireEvent.click(screen.getByRole('button', { name: 'הצגת עוד (נותרו 35)' }));
-    fireEvent.click(screen.getByRole('button', { name: 'הצגת עוד (נותרו 10)' }));
-    expect(rows().getAllByRole('link')).toHaveLength(60);
+    expect(rows().getAllByRole('link')).toHaveLength(6);
+    fireEvent.click(screen.getByRole('button', { name: 'עוד 50' }));
+    fireEvent.click(screen.getByRole('button', { name: 'עוד 25' }));
+    expect(rows().getAllByRole('link')).toHaveLength(56);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('tells an empty list, a failed read and a role that decides nothing apart', () => {
     show({ types: ['access'], items: [] });
-    expect(screen.getByText('אין פריטים שממתינים לטיפול שלך.')).toBeDefined();
+    expect(screen.getByText('הכל טופל.')).toBeDefined();
     cleanup();
     show(null);
     expect(screen.getByRole('alert').textContent).toContain('לא הצלחנו לטעון');

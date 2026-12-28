@@ -21,7 +21,6 @@ const inboxSchema = z.object({
       name: z.string().nullable(),
       what: z.string().nullable(),
       value: z.string().nullable(),
-      source: z.string().nullable(),
       since: z.string(),
     }),
   ),

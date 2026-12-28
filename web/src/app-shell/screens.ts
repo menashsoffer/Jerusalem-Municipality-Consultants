@@ -65,7 +65,7 @@ const CARDS: readonly AdminCard[] = [
     title: 'בקשות קטגוריה',
     description: 'אישור תחומים ששויכו לספקים',
     group: 'work',
-    icon: 'check',
+    icon: 'tag',
     waiting: { key: 'categories_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
   },
   {
