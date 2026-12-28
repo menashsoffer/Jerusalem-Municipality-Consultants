@@ -1,6 +1,7 @@
 import { useActionState, useState } from 'react';
 import { Button } from '../../../ui/button.tsx';
 import { EmptyState } from '../../../ui/empty-state.tsx';
+import { Icon } from '../../../ui/icon.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { decideKind, INITIAL_KIND, suggestKinds } from '../api/kinds.ts';
 import { kindLabel, reasonText, STRENGTHS, type KindSuggestion } from '../model/kinds.ts';
@@ -64,6 +65,7 @@ function Row({ suggestion, supplier }: KindRow) {
             {STRENGTHS[suggestion.strength]}
           </span>
         </span>
+        <Icon name="open" className={styles.chevron} />
       </summary>
       <ul className={styles.hint}>
         {suggestion.reasons.map((reason, index) => (
@@ -94,10 +96,9 @@ export function KindSuggestions({ rows }: { rows: KindRow[] }) {
   return (
     <section aria-labelledby="kinds-title" className={styles.page}>
       <h2 id="kinds-title">הצעות סוג ישות ({String(rows.length)})</h2>
-      <Notice
-        tone="info"
-        title="הצעה היא רמז בלבד. קבלה שולחת שינוי סוג רגיל, שעובר את הבדיקות ואת האישורים."
-      />
+      <p className={styles.lead}>
+        הצעה היא רמז בלבד. קבלה שולחת שינוי סוג רגיל, שעובר את הבדיקות ואת האישורים.
+      </p>
       <Run />
       {rows.length ? (
         <div className={styles.list}>

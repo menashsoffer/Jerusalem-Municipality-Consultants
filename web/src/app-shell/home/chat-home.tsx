@@ -90,7 +90,7 @@ export function ChatHome({ items }: { items: readonly WaitingItem[] }) {
             לומדת התהליכים
           </Link>
           <Button
-            variant="secondary"
+            variant="quiet"
             onClick={() => {
               setHomeView('pages');
             }}

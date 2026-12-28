@@ -95,6 +95,22 @@ describe('home screen', () => {
     expect(screen.getByRole('region', { name: 'מצב המאגרים' }).textContent).toContain('1,276');
   });
 
+  it('links each number to the screen that changes it, for whoever may open it', async () => {
+    const linked = () =>
+      ['ספקים פעילים', 'שיוכים שנבדקו', 'ספקים עם מזהה מאושר', 'בקשות התקשרות פתוחות'].map(
+        (name) => screen.queryByRole('link', { name })?.getAttribute('href') ?? null,
+      );
+    signIn(ACCESS, HOME);
+    open();
+    await screen.findByText('ספקים פעילים');
+    expect(linked()).toEqual(['/catalog', '/registries', '/identifiers', '/engagement']);
+    cleanup();
+    signIn({ ...ACCESS, admin: false }, HOME);
+    open();
+    await screen.findByText('ספקים פעילים');
+    expect(linked()).toEqual(['/catalog', null, null, '/engagement']);
+  });
+
   it('leads every member of staff to the procurement guide', async () => {
     signIn({ ...ACCESS, admin: false }, HOME);
     open();

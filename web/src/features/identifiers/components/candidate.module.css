@@ -28,7 +28,8 @@
     }
     & > summary {
       display: grid;
-      gap: var(--space-xs);
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs) var(--space-md);
       padding: var(--space-md) var(--space-lg);
       cursor: pointer;
       min-block-size: var(--control-min-size);
@@ -39,6 +40,19 @@
     & > :not(summary) {
       margin-inline: var(--space-lg);
     }
+  }
+  /* Points to the row's content: forward while closed, down while open. */
+  .chevron {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    color: var(--color-muted);
+    [open] > summary > & {
+      rotate: -90deg;
+    }
+  }
+  .lead {
+    margin: 0;
+    color: var(--color-muted);
   }
   .meta {
     display: flex;

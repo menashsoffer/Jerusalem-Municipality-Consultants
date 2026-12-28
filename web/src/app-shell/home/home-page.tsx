@@ -124,7 +124,7 @@ function PopularChips({ popular }: { popular: readonly PopularSearch[] }) {
 function ChatSwitch() {
   return (
     <Button
-      variant="secondary"
+      variant="quiet"
       onClick={() => {
         setHomeView('chat');
       }}
@@ -174,7 +174,7 @@ export function HomePage() {
         <QuickActions access={who.access} />
         <WaitingList items={items} />
         {home ? (
-          <RegistryState overview={home} />
+          <RegistryState overview={home} access={who.access} />
         ) : (
           <div className={styles.state}>
             <Notice tone="info" title="מצב המאגרים לא נטען.">
