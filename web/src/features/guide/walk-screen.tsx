@@ -1,25 +1,20 @@
-// One screen of the walk through a guide process (issue #504, design approved by Menash on
-// 27.12.2026): a picture of the step, its text, and the options the Excel chart draws from it.
-// Picking an option slides to the next screen.
-import { Link } from 'react-router';
-import { buttonClass } from '../../ui/button.tsx';
-import { Icon } from '../../ui/icon.tsx';
+// One screen of the walk through a guide process (issues #504 and #540, designs approved by Menash
+// on 27 and 28.12.2026): a picture of the step, a few large words, the added knowledge by its
+// shape, and the options the Excel chart draws from it. Picking one slides to the next screen.
 import type { GuideIndex, GuideProcess, GuideStep } from './api/guide.ts';
 import { Scene } from './art/scene.tsx';
-import { asksAmount, coverOf, sceneOf } from './model/scenes.ts';
-import {
-  buildWalk,
-  optionsAfter,
-  pathBefore,
-  picksOf,
-  readPath,
-  startPath,
-  stepsAhead,
-} from './model/walk.ts';
+import { FinishScreen } from './finish-screen.tsx';
+import { GuideIcon } from './guide-icon.tsx';
+import { KnowledgeBox } from './knowledge-box.tsx';
+import { knowledgeOf, stepText } from './model/knowledge.ts';
+import { nextProcesses } from './model/links.ts';
+import { leftText, screensAhead, screensPassed, type Ahead } from './model/progress.ts';
+import { coverOf, sceneOf } from './model/scenes.ts';
+import { buildWalk, isEnd, optionsAfter, pathBefore, readPath, startPath } from './model/walk.ts';
 import type { Option } from './model/walk.ts';
-import { Explanation, Marks, Party, StepLinks } from './step-details.tsx';
-import { GOING_BACK, useWalkMotion } from './use-walk-motion.ts';
-import { Confetti, firstLine, Loose, Options, Progress, walkSearch, WayOn } from './walk-parts.tsx';
+import { useWalkMotion } from './use-walk-motion.ts';
+import { Doubt, OtherProcesses, ShortLinks, Who } from './walk-details.tsx';
+import { BackLink, Loose, Options, Progress, walkSearch, WayOn } from './walk-parts.tsx';
 import type { WalkState } from './walk-parts.tsx';
 import styles from './walk.module.css';
 
@@ -28,32 +23,14 @@ interface Current {
   /** None on the opening screen of a process with several starting points. */
   readonly step: GuideStep | undefined;
   readonly options: readonly Option[];
-}
-
-/** The end shape says "you finished" and then how to use the Excel buttons, which are not here. */
-const END_LINES = 2;
-function headline(step: GuideStep | undefined): string {
-  if (!step) return 'מאיפה מתחילים?';
-  return step.kind === 'end' ? step.body.split('\n').slice(0, END_LINES).join(', ') : step.body;
-}
-
-function BackLink({ walk, path }: Pick<WalkState, 'walk' | 'path'>) {
-  const opening = path.length <= startPath(walk).length;
-  const to = opening ? '/guide' : { search: walkSearch(pathBefore(walk, path)) };
-  return (
-    <Link to={to} state={GOING_BACK} className={styles.back}>
-      <Icon name="back" />
-      חזרה
-    </Link>
-  );
+  readonly ahead: Ahead;
 }
 
 function Stage({ current }: { current: Current }) {
-  const { state, step, options } = current;
+  const { state, step, options, ahead } = current;
   const { process, walk, path } = state;
   const steps = options.map((option) => option.step);
-  const done = Math.max(1, path.length);
-  const over = step !== undefined && options.length === 0;
+  const opening = path.length <= startPath(walk).length;
   return (
     <div className={styles.stage}>
       <Scene
@@ -62,70 +39,80 @@ function Stage({ current }: { current: Current }) {
         className={styles.scene}
         moving
       />
-      {over && <Confetti />}
       <div className={styles.bar}>
-        <BackLink walk={walk} path={path} />
-        <span className={styles.name}>{process.title}</span>
+        <BackLink to={opening ? '/guide' : { search: walkSearch(pathBefore(walk, path)) }} />
+        <div className={styles.trip}>
+          <span>{process.title}</span>
+          <Progress key={path.join('.')} passed={screensPassed(walk, path)} ahead={ahead} />
+        </div>
       </div>
-      <Progress done={done} total={path.length + stepsAhead(walk, path)} />
     </div>
   );
 }
 
-function Picks({ state }: { state: WalkState }) {
-  const picks = picksOf(state.walk, state.path);
-  if (picks.length === 0) return null;
+function Left({ ahead }: { ahead: Ahead }) {
+  const last = ahead.most === 0;
   return (
-    <p className={styles.picks}>
-      הבחירות שלך:{' '}
-      {picks.map((step) => (
-        <span key={step.id}>{firstLine(step)}</span>
-      ))}
+    <p className={styles.left} data-last={last}>
+      {last && <GuideIcon name="flag" />}
+      {leftText(ahead)}
     </p>
   );
 }
 
-function StepText({
-  index,
-  process,
-  step,
-}: { step: GuideStep } & Omit<WalkState, 'walk' | 'path'>) {
+const LONG_TEXT = 60;
+
+function StepParts({ state, step, last }: { state: WalkState; step: GuideStep; last: boolean }) {
+  const { more, list } = stepText(step.body);
+  const { links } = state.process;
+  const asides = state.walk.asides.get(step.id) ?? [];
   return (
     <>
-      <p className={styles.meta}>
-        <Marks step={step} />
-      </p>
-      <Explanation step={step} />
-      <StepLinks links={process.links.filter((link) => link.step_id === step.id)} index={index} />
+      {more && <p className={styles.more}>{more}</p>}
+      <KnowledgeBox knowledge={list} />
+      <KnowledgeBox knowledge={knowledgeOf(step.popup)} />
+      {asides.map((aside) => (
+        <KnowledgeBox
+          key={aside.id}
+          knowledge={{ kind: 'text', title: 'שימו לב', text: aside.body }}
+        />
+      ))}
+      {[step, ...asides].map((one) => (
+        <ShortLinks key={one.id} step={one} links={links} />
+      ))}
+      {/* On the last step the finish screen offers the next process. */}
+      {!last && <OtherProcesses index={state.index} ids={nextProcesses(links, step.id)} />}
     </>
   );
 }
 
-function Finish({ step }: { step: GuideStep | undefined }) {
+interface Motion {
+  readonly heading: ReturnType<typeof useWalkMotion>;
+}
+
+/** Everything the screen says that may still carry a "not checked" mark. */
+function shownSteps({ state, step, options }: Current): GuideStep[] {
+  const own = step ? [step, ...(state.walk.asides.get(step.id) ?? [])] : [];
+  return options.length > 1 ? [...own, ...options.map((option) => option.step)] : own;
+}
+
+function Panel({ current, heading }: { current: Current } & Motion) {
+  const { state, step, options, ahead } = current;
+  const head = step ? stepText(step.body).head : 'מאיפה מתחילים?';
+  const fork = options.length > 1;
   return (
-    <div className={styles.finish}>
-      {step?.kind !== 'end' && <p>כאן התרשים מסתיים. כל הכבוד, עברת את כל המסלול!</p>}
-      <Link to={{ search: '' }} state={GOING_BACK} className={buttonClass()}>
-        מתחילים מההתחלה
-      </Link>
-      <Link to="/guide" state={GOING_BACK} className={buttonClass('secondary')}>
-        לכל התהליכים
-      </Link>
+    <div className={styles.panel}>
+      <Left ahead={ahead} />
+      {step && <Who index={state.index} id={step.party_id} />}
+      <h1 ref={heading} tabIndex={-1} data-long={head.length > LONG_TEXT}>
+        {head}
+      </h1>
+      {step && <StepParts state={state} step={step} last={options.length === 0} />}
+      {fork && <Options state={state} options={options} />}
+      <Doubt steps={shownSteps(current)} options={options} />
+      {!fork && <WayOn state={state} option={options[0]} />}
+      {state.path.length <= 1 && <Loose state={state} />}
     </div>
-  );
-}
-
-function Choice({ current }: { current: Current }) {
-  const { state, step, options } = current;
-  const [first, ...others] = options;
-  if (!first) return <Finish step={step} />;
-  if (others.length === 0) return <WayOn state={state} option={first} />;
-  const amount = asksAmount(options.map((option) => option.step));
-  return (
-    <>
-      {step && <h2>{amount ? 'מה הסכום?' : 'מה מתאים למקרה שלך?'}</h2>}
-      <Options key={state.path.join('.')} state={state} options={options} />
-    </>
   );
 }
 
@@ -134,28 +121,24 @@ interface Props {
   process: GuideProcess;
   /** The path as written in the address. */
   path: string | null;
+  /** The visitor said the last step is done. */
+  done: boolean;
 }
 
-export function WalkScreen({ index, process, path: written }: Props) {
+export function WalkScreen({ index, process, path: written, done }: Props) {
   const walk = buildWalk(process);
   const path = readPath(walk, written);
   const state = { index, process, walk, path };
   const step = walk.byId.get(path.at(-1) ?? 0);
-  const current = { state, step, options: optionsAfter(walk, path) };
-  const heading = useWalkMotion(path.join('.'));
+  const options = optionsAfter(walk, path);
+  const finished = isEnd(walk, path) || (done && options.length === 0);
+  const heading = useWalkMotion(`${path.join('.')}${finished ? ' done' : ''}`);
+  if (step && finished) return <FinishScreen state={state} step={step} heading={heading} />;
+  const current = { state, step, options, ahead: screensAhead(walk, path) };
   return (
     <section className={styles.walk} aria-label={process.title}>
       <Stage current={current} />
-      <div className={styles.panel}>
-        <Picks state={state} />
-        {step && <Party index={index} id={step.party_id} />}
-        <h1 ref={heading} tabIndex={-1}>
-          {headline(step)}
-        </h1>
-        {step && <StepText index={index} process={process} step={step} />}
-        <Choice current={current} />
-        {path.length <= 1 && <Loose state={state} />}
-      </div>
+      <Panel current={current} heading={heading} />
     </section>
   );
 }

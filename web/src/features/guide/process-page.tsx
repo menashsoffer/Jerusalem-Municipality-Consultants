@@ -8,6 +8,7 @@ import { PageHeader } from '../../ui/page-header.tsx';
 import { loadGuideProcess, type GuideIndex } from './api/guide.ts';
 import { GuideFrame } from './guide-frame.tsx';
 import { ProcessList } from './process-list.tsx';
+import { DONE } from './walk-parts.tsx';
 import { WalkScreen } from './walk-screen.tsx';
 
 export const loader = loadGuideProcess;
@@ -52,7 +53,7 @@ export function ProcessPage() {
   // The chart's own title is shown as a heading above its steps, so it is not repeated as lead.
   const hasTitle = process.steps.some((s) => s.kind === 'title');
   return (
-    <GuideFrame>
+    <GuideFrame brief={!all}>
       {all ? (
         <>
           <PageHeader
@@ -65,7 +66,12 @@ export function ProcessPage() {
         </>
       ) : (
         <>
-          <WalkScreen index={index} process={process} path={search.get('path')} />
+          <WalkScreen
+            index={index}
+            process={process}
+            path={search.get('path')}
+            done={search.has(DONE)}
+          />
           <Link to={{ search: '?view=all' }}>כל השלבים ברשימה</Link>
         </>
       )}

@@ -1,0 +1,154 @@
+/* The added knowledge of a step (issue #540), large enough to read at a glance. */
+@layer features {
+  .box {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border: calc(var(--border-width) * 2) solid transparent;
+    border-radius: var(--radius-panel);
+    font-size: 1.25rem;
+    & h2 {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: 0;
+      font-size: var(--font-h2);
+      line-height: var(--line-height-heading);
+      & svg {
+        flex: none;
+      }
+    }
+    & p {
+      margin: 0;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    &[data-look='signers'] {
+      background: var(--color-surface);
+      border-color: var(--color-border);
+      & h2 {
+        color: var(--color-brand);
+      }
+    }
+    &[data-look='list'] {
+      background: var(--color-badge-success-surface);
+      & :is(h2, svg) {
+        color: var(--color-badge-success-text);
+      }
+    }
+    &[data-look='tip'] {
+      background: var(--color-badge-warning-surface);
+      & h2 {
+        color: var(--color-badge-warning-text);
+      }
+    }
+  }
+  /* Inside the green box of extra documents a list needs a ground of its own. */
+  details .box[data-look='list'] {
+    background: var(--color-surface);
+  }
+  .chain {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    & li {
+      position: relative;
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+      min-block-size: 3.5rem;
+      font-weight: var(--font-weight-label);
+      line-height: var(--line-height-heading);
+    }
+    & li + li::before {
+      content: '';
+      position: absolute;
+      inset-block-start: -50%;
+      inset-inline-start: 1.125rem;
+      inline-size: 0.25rem;
+      block-size: 100%;
+      background: var(--color-brand-line);
+    }
+  }
+  .number {
+    position: relative;
+    z-index: var(--layer-raised);
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    background: var(--color-brand);
+    border-radius: var(--radius-pill);
+    color: var(--color-on-brand);
+    font-weight: var(--font-weight-strong);
+  }
+  .items {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    & li {
+      display: flex;
+      gap: var(--space-md);
+      line-height: var(--line-height-heading);
+    }
+    & svg {
+      flex: none;
+      margin-block-start: 0.125rem;
+    }
+  }
+  /* One amount at a time, so only the people of that amount are on the screen. */
+  .tiers {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+    background: var(--color-brand-soft);
+    border-radius: var(--radius-control);
+    & label {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-block-size: 3.5rem;
+      padding: var(--space-xs);
+      border-radius: calc(var(--radius-control) - var(--space-xs));
+      color: var(--color-brand);
+      font-size: var(--font-body-size);
+      font-weight: var(--font-weight-strong);
+      line-height: var(--line-height-heading);
+      text-align: center;
+      cursor: pointer;
+      &:has(:checked) {
+        background: var(--color-brand);
+        color: var(--color-on-brand);
+      }
+      &:has(:focus-visible) {
+        outline: var(--focus-width) solid var(--color-focus);
+        outline-offset: var(--space-xs);
+      }
+    }
+    & input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chain li,
+    .items li {
+      animation: rise 450ms var(--ease-spring) backwards;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+}

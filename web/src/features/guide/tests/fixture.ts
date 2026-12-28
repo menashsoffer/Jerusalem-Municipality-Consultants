@@ -77,7 +77,11 @@ export const PAYMENT: GuideProcess = {
       verification: 'decided',
     }),
     step(2, [3, 4], { has_amount: true, popup: 'במידה ויש יתרה שלילית' }),
-    step(3, [5, 2], { kind: 'signatures', popup: 'א. מנהל\nב. חשב', party_id: 2 }),
+    step(3, [5, 2], {
+      kind: 'signatures',
+      popup: 'סבב חתימות לפי הסדר:\nא. מנהל\nב. חשב',
+      party_id: 2,
+    }),
     step(4, [5, 6], { verification: 'unverified' }),
   ],
   transitions: [

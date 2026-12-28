@@ -2765,7 +2765,7 @@
       "redirectsFrom": [],
       "scanned": "web/src/features/guide",
       "links": [],
-      "dynamicLinks": 9,
+      "dynamicLinks": 14,
       "server": {
         "rpc": [],
         "api": [
@@ -2889,7 +2889,7 @@
       "links": [
         "guide"
       ],
-      "dynamicLinks": 9,
+      "dynamicLinks": 14,
       "server": {
         "rpc": [],
         "api": [

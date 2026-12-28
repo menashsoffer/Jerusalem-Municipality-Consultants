@@ -1,0 +1,184 @@
+/* The end of a process (issue #540): one full green screen that cannot be missed. */
+@layer features {
+  .finish {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 74dvh;
+    padding: 4.5rem var(--space-lg) var(--space-2xl);
+    overflow: clip;
+    background: var(--color-badge-success-text);
+    border-radius: var(--radius-panel);
+    color: var(--color-on-brand);
+    &[data-stopped='true'] {
+      background: var(--color-muted);
+      & h1 {
+        font-size: clamp(2rem, 1.4rem + 3vi, 3.25rem);
+      }
+      & .medal {
+        color: var(--color-muted);
+      }
+    }
+    & h1 {
+      margin: 0;
+      font-size: clamp(3.5rem, 2rem + 7vi, 5.5rem);
+      font-weight: var(--font-weight-title);
+      line-height: 1;
+    }
+  }
+  .back {
+    position: absolute;
+    inset-block-start: var(--space-md);
+    inset-inline-start: var(--space-md);
+    z-index: var(--layer-raised);
+  }
+  .column {
+    position: relative;
+    display: grid;
+    gap: var(--space-lg);
+    justify-items: center;
+    inline-size: min(100%, 32rem);
+    text-align: center;
+    & > p {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: var(--font-weight-label);
+      line-height: var(--line-height-heading);
+    }
+  }
+  .medal {
+    display: grid;
+    place-items: center;
+    inline-size: 7.5rem;
+    block-size: 7.5rem;
+    background: var(--color-surface);
+    border-radius: var(--radius-pill);
+    color: var(--color-badge-success-text);
+    & svg {
+      inline-size: 4.5rem;
+      block-size: 4.5rem;
+    }
+  }
+  .picks {
+    display: grid;
+    gap: var(--space-sm);
+    justify-items: start;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-lg);
+    line-height: var(--line-height-heading);
+    list-style: none;
+    text-align: start;
+    & li {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    & svg {
+      flex: none;
+    }
+  }
+  .next {
+    display: grid;
+    grid-template-columns: 5.75rem 1fr auto;
+    gap: var(--space-lg);
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block-start: var(--space-sm);
+    padding: var(--space-sm);
+    padding-inline-end: var(--space-lg);
+    background: var(--color-surface);
+    border-radius: var(--radius-panel);
+    color: var(--color-text);
+    text-align: start;
+    text-decoration: none;
+    & > span:not(.picture) {
+      display: grid;
+    }
+    & small {
+      color: var(--color-muted);
+      font-size: var(--font-body-size);
+      font-weight: var(--font-weight-label);
+    }
+    & strong {
+      font-size: 1.25rem;
+      line-height: var(--line-height-heading);
+    }
+    &:hover strong {
+      text-decoration: underline;
+    }
+  }
+  .picture {
+    block-size: 4.75rem;
+    border-radius: var(--radius-control);
+    & > svg {
+      transform: scale(1.4);
+      transform-origin: 50% 80%;
+    }
+  }
+  .exits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+    inline-size: 100%;
+    & a {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: center;
+      min-block-size: 3.75rem;
+      padding-inline: var(--space-sm);
+      border: calc(var(--border-width) * 2) solid;
+      border-radius: var(--radius-control);
+      color: var(--color-on-brand);
+      font-size: var(--font-lg);
+      font-weight: var(--font-weight-strong);
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+    & svg {
+      flex: none;
+    }
+  }
+  .confetti > span {
+    position: absolute;
+    inset-block-start: -1rem;
+    display: none;
+    inline-size: 0.5625rem;
+    block-size: 0.875rem;
+    background: var(--color-jlm-pink);
+    border-radius: 0.125rem;
+    &:nth-child(4n + 2) {
+      background: var(--color-jlm-orange);
+    }
+    &:nth-child(4n + 3) {
+      background: var(--color-jlm-lime);
+    }
+    &:nth-child(4n) {
+      background: var(--color-jlm-blue);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .medal {
+      animation: pop 700ms 150ms var(--ease-spring) backwards;
+    }
+    .confetti > span {
+      display: block;
+      animation: fall 2.6s ease-in both;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.7);
+    }
+  }
+  @keyframes fall {
+    to {
+      inset-block-start: 104%;
+      transform: rotate(420deg);
+    }
+  }
+}
