@@ -145,7 +145,7 @@ describe('identifier candidates', () => {
     assert.equal(await read(USERS.auditor), 0);
   });
 
-  it('turns an accepted candidate into an identifier that still needs review', async () => {
+  it('turns what the only admin accepts into a verified identifier (#527)', async () => {
     const [company] = (await save(db, [])).filter((c) => c.value === '515301596');
     assert.ok(company);
     for (const user of [USERS.viewer, USERS.editor, USERS.manager]) {
@@ -156,7 +156,7 @@ describe('identifier candidates', () => {
       "select review_status, source, created_by from public.supplier_identifiers where value = '515301596'",
     );
     assert.deepEqual(added.rows, [
-      { review_status: 'needs_review', source: 'companies_registrar', created_by: USERS.admin },
+      { review_status: 'verified', source: 'companies_registrar', created_by: USERS.admin },
     ]);
     assert.equal(
       await errorCode(decide(api, USERS.admin, { id: company.id, accept: true })),

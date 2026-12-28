@@ -81,6 +81,19 @@ export async function insertIdentifier(db: Db, c: Candidate): Promise<string> {
   return row.id;
 }
 
+/**
+ * While there is one active admin, accepting a number is also its verification (#527). With a
+ * second admin this changes nothing, and the number waits for another person.
+ */
+export async function verifyIfSoleAdmin(db: Db, identifier: string): Promise<void> {
+  await db
+    .updateTable('supplier_identifiers')
+    .set({ review_status: 'verified' })
+    .where('id', '=', identifier)
+    .where(sql<boolean>`(select private.sole_admin())`)
+    .execute();
+}
+
 /** The row of an approved proposal: unofficial, ending on the last day of its month. */
 export async function insertThreshold(db: Db, p: Proposal): Promise<string> {
   const row = await db

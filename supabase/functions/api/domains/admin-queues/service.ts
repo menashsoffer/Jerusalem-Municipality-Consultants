@@ -12,6 +12,7 @@ import {
   pendingCandidate,
   pendingProposal,
   pendingRequest,
+  verifyIfSoleAdmin,
   type Request,
 } from './queries.ts';
 import type { CategoryDecision, IdentifierDecision, ThresholdDecision } from './schemas.ts';
@@ -53,6 +54,7 @@ export async function decideIdentifier(
   const row = await pendingCandidate(db, candidate);
   if (!row) throw alreadyDecided();
   const identifier = accept ? await addIdentifier(db, row) : null;
+  if (identifier) await verifyIfSoleAdmin(db, identifier);
   await decideCandidate(db, candidate, { status: accept ? 'accepted' : 'dismissed', identifier });
   return identifier;
 }
