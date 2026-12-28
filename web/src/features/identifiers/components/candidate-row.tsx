@@ -2,7 +2,7 @@ import { useActionState, useState } from 'react';
 import { Button } from '../../../ui/button.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { decide, INITIAL_DECISION } from '../api/decision.ts';
-import { SCHEMES, SOURCES, evidenceHint } from '../model/candidate.ts';
+import { SCHEMES, SOURCES, evidenceHint, fromFile } from '../model/candidate.ts';
 import { diffWords, MATCH_LABELS, type Listed } from '../model/match.ts';
 import styles from './candidate.module.css';
 
@@ -74,7 +74,7 @@ export function CandidateRow({ candidate, supplier, level }: Listed) {
       <dl className={styles.names}>
         <dt>באתר</dt>
         <dd>{supplier}</dd>
-        <dt>{candidate.source === 'pool_file' ? 'בקובץ' : 'בחיפוש'}</dt>
+        <dt>{fromFile(candidate) ? 'בקובץ' : 'בחיפוש'}</dt>
         <dd>
           <Name name={candidate.searched_name} supplier={supplier} />
         </dd>
