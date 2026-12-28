@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import { useLoaderData, type LoaderFunctionArgs } from 'react-router';
+import type { Access } from '../../data/access.ts';
 import { freshToken, identity, permitted, sessionToken } from '../../data/rpc.ts';
 import { getScreenData } from '../../data/screen-data.ts';
 import type { ChangeRequest } from '../../data/supplier-changes.ts';
@@ -42,6 +43,14 @@ const fetchChanges = (id: string) => () =>
 /** Each load takes a current token: a save reloads the card long after the visit began. */
 const fetchDetail = (id: string) => async () => detail(await freshToken(), id);
 
+/** The same people the registries screen lets in: an admin, or the manager of the unit. */
+const managesUnit = (access: Access | null | undefined) => (unitId: string | null) =>
+  access?.state === 'active' &&
+  (access.admin ||
+    access.grants.some(
+      (g) => g.role === 'unit_manager' && (g.unitId === null || g.unitId === unitId),
+    ));
+
 interface DetailProps {
   resource: SupplierDetailResource;
   changes: ChangeRequest[] | null;
@@ -61,6 +70,7 @@ function Detail({ resource, changes }: DetailProps) {
       today={israelToday()}
       editor={editor}
       admin={admin}
+      manages={managesUnit(access)}
       pending={{ changes: pending, userId: resource.userId }}
     />
   );

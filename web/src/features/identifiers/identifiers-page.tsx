@@ -1,5 +1,5 @@
 import { useDeferredValue, useState } from 'react';
-import { useLoaderData, useNavigation } from 'react-router';
+import { useLoaderData, useNavigation, useSearchParams } from 'react-router';
 import { Button } from '../../ui/button.tsx';
 import { EmptyState } from '../../ui/empty-state.tsx';
 import { FormField } from '../../ui/form-field.tsx';
@@ -104,7 +104,9 @@ function Results({ shown, pages, more }: { shown: Listed[]; pages: number; more:
 export function IdentifiersPage() {
   const { candidates: all, kinds } = useList();
   const navigation = useNavigation();
-  const [filter, setFilter] = useState<ListFilter>({ source: '', query: '' });
+  // The supplier page links here with the supplier's name.
+  const [params] = useSearchParams();
+  const [filter, setFilter] = useState<ListFilter>({ source: '', query: params.get('q') ?? '' });
   const [pages, setPages] = useState(1);
   const shown = listCandidates(all, useDeferredValue(filter));
   return (

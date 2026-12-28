@@ -36,6 +36,7 @@ function detail(listings: Listing[], extra: Record<string, unknown> = {}): Suppl
       id: `r${String(i)}`,
       name: `מאגר ${String(i)}`,
       status: l.closed ? 'closed' : 'active',
+      owner_unit_id: null,
     })),
     fields: [],
     documents: [],
@@ -83,5 +84,27 @@ describe('the supplier verdict band', () => {
     assert.equal(result.kind, 'blocked');
     assert.equal(result.summary, 'הספק סומן כלא פעיל.');
     assert.equal(result.rows[0]?.detail, 'פירוק');
+  });
+
+  it('names what settles a row, and where', () => {
+    const waiting = verdict(detail([{ review: 'needs_review' }], { identifiers: [] }), TODAY);
+    const at = { version: 'v0', unitId: null };
+    assert.deepEqual(
+      waiting.rows.map((r) => r.fix),
+      [
+        { kind: 'validity', ...at },
+        { kind: 'document', ...at },
+        { kind: 'find-number' },
+        undefined,
+      ],
+    );
+    const lapsed = verdict(detail([{ versionUntil: '2026-01-01' }]), TODAY);
+    assert.equal(lapsed.rows[0]?.fix?.kind, 'validity');
+  });
+
+  it('offers no registry date where the supplier’s own date decides', () => {
+    const own = verdict(detail([{ until: '2026-01-01', versionUntil: '2028-01-01' }]), TODAY);
+    assert.equal(own.rows[0]?.state, 'bad');
+    assert.equal(own.rows[0].fix, undefined);
   });
 });

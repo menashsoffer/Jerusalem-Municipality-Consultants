@@ -649,9 +649,10 @@
       "scanned": "web/src/features/supplier",
       "links": [
         "catalog",
+        "identifiers",
         "supplier-detail"
       ],
-      "dynamicLinks": 1,
+      "dynamicLinks": 2,
       "server": {
         "rpc": [],
         "api": [
@@ -854,9 +855,10 @@
       "redirectsFrom": [],
       "scanned": "web/src/features/supplier",
       "links": [
-        "catalog"
+        "catalog",
+        "identifiers"
       ],
-      "dynamicLinks": 1,
+      "dynamicLinks": 2,
       "server": {
         "rpc": [],
         "api": [
@@ -938,6 +940,20 @@
             "level": 2
           },
           {
+            "role": "link",
+            "name": "קביעת תוקף",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          },
+          {
+            "role": "link",
+            "name": "בדיקה מול המסמך",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          },
+          {
+            "role": "button",
+            "name": "חיפוש מספר ברשם"
+          },
+          {
             "role": "heading",
             "name": "רישום במאגרים",
             "level": 2
@@ -1003,6 +1019,20 @@
             "role": "heading",
             "name": "לבדוק",
             "level": 2
+          },
+          {
+            "role": "link",
+            "name": "קביעת תוקף",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          },
+          {
+            "role": "link",
+            "name": "בדיקה מול המסמך",
+            "url": "#/registries/d3000000-0000-0000-0000-000000000002"
+          },
+          {
+            "role": "button",
+            "name": "חיפוש מספר ברשם"
           },
           {
             "role": "heading",
