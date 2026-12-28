@@ -29,6 +29,10 @@ describe('what waits on the home screen', () => {
         ['info', '23 מאגרים בלי יחידה אחראית'],
       ],
     );
+    assert.deepEqual(
+      items.map((i) => i.to),
+      ['/catalog', '/admin?type=identifier', '/admin?type=kind', '/load-control'],
+    );
     assert.match(items[0]?.detail ?? '', /07\.11\.2026/);
     assert.deepEqual(items[0]?.linkState, { registry: 'r1', validity: 'expired' });
   });

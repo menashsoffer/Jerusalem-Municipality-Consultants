@@ -57,6 +57,7 @@ function lapsedItems(overview: HomeOverview): WaitingItem[] {
   }));
 }
 
+/** Identifiers open in the inbox on /admin, where several are decided together (#517). */
 function screenItems(screens: readonly AdminScreen[], counts: AdminCounts): WaitingItem[] {
   return screens.flatMap((screen) => {
     const waiting = screen.waiting;
@@ -69,9 +70,9 @@ function screenItems(screens: readonly AdminScreen[], counts: AdminCounts): Wait
         tone: 'warning',
         badge: BADGES.warning,
         title: `${screen.title}: ${text}`,
-        detail: screen.description,
+        detail: waiting.why,
         action: 'לטיפול',
-        to: screen.to,
+        to: screen.id === 'identifiers' ? '/admin?type=identifier' : screen.to,
       },
     ];
   });
@@ -88,7 +89,7 @@ function adminItems(overview: HomeOverview): WaitingItem[] {
       title: `${kinds.toLocaleString('he-IL')} הצעות לסוג ישות`,
       detail: 'חברה, עמותה או עוסק. נדרש כדי לבדוק את הספק ברשם הנכון.',
       action: 'לבדיקה',
-      to: '/identifiers',
+      to: '/admin?type=kind',
     });
   const orphans = overview.registries_without_unit ?? 0;
   if (orphans > 0)

@@ -18,7 +18,6 @@ it('throws for a card whose id has no row', () => {
   const card = {
     id: 'no-such-row',
     title: 't',
-    description: 'd',
     group: 'work',
     icon: 'check',
   } as const;

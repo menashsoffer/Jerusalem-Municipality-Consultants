@@ -1,5 +1,6 @@
 // Asks before an action that is hard to undo (ui-building-blocks-spec-he.md 6.2): a title that
-// says what will happen, one sentence on the result, Cancel (focused) and the red action.
+// says what will happen, one sentence on the result, Cancel (focused) and the action, red
+// unless it is an approval.
 import { useId, useState, type ReactNode } from 'react';
 import { Button } from './button.tsx';
 import { Notice } from './notice.tsx';
@@ -11,7 +12,7 @@ interface Props {
   title: string;
   children: ReactNode;
   /** `run` resolves to an error message, or '' when the action succeeded. */
-  action: { label: string; run: () => Promise<string> };
+  action: { label: string; run: () => Promise<string>; variant?: 'danger' | 'primary' };
 }
 export function ConfirmDialog({ id, title, children, action }: Props) {
   const titleId = useId();
@@ -45,7 +46,7 @@ export function ConfirmDialog({ id, title, children, action }: Props) {
           ביטול
         </Button>
         <Button
-          variant="danger"
+          variant={action.variant ?? 'danger'}
           pending={pending}
           pendingLabel="מבצע…"
           onClick={(event) => {
