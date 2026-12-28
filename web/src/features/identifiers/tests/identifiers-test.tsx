@@ -44,7 +44,7 @@ describe('manual identifier candidates', () => {
     await userEvent.click(screen.getByText('שמות זהים'));
     expect(screen.getByText(/זהו רמז בלבד/)).toBeDefined();
     expect(within(screen.getByRole('group')).getByText('רשם החברות')).toBeDefined();
-    expect(screen.getByText(/קבלה שולחת אותו לאימות של אדם נוסף/)).toBeDefined();
+    expect(screen.getByText(/קבלה מאמתת את המספר, כל עוד יש מנהל מערכת יחיד/)).toBeDefined();
     expect(decide).not.toHaveBeenCalled();
   });
   it('opens on the supplier the link names', async () => {
@@ -109,7 +109,7 @@ describe('manual identifier candidates', () => {
           };
         }),
     );
-    await userEvent.click(await screen.findByRole('button', { name: 'קבלה לבדיקה נוספת' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'אישור המספר' }));
     expect(screen.getByText('מצב במרשם')).toBeDefined();
     // Only the pressed button saves; the other keeps its label, off (25.11.2026).
     expect(screen.getAllByRole('button', { name: 'שומר…' })).toHaveLength(1);

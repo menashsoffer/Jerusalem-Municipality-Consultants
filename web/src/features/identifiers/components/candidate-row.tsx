@@ -36,7 +36,7 @@ function Decision({ id, supplier }: { id: string; supplier: string }) {
         pending={pending && pressed === 'accept'}
         disabled={result.committed || (pending && pressed !== 'accept')}
       >
-        קבלה לבדיקה נוספת
+        אישור המספר
       </Button>
       <Button
         name="decision"

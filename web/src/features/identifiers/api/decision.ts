@@ -8,8 +8,7 @@ export async function decide(id: string, form: FormData) {
   const decision = form.get('decision');
   if (decision !== 'accept' && decision !== 'dismiss')
     return { ...INITIAL_DECISION, error: 'יש לבחור החלטה.' };
-  let message =
-    decision === 'accept' ? 'המועמד הועבר לבדיקה נוספת. המזהה עדיין אינו מאומת.' : 'המועמד נדחה.';
+  let message = decision === 'accept' ? 'המספר אושר ונוסף לספק.' : 'המועמד נדחה.';
   try {
     await decideCandidate(id, decision === 'accept');
   } catch (error) {

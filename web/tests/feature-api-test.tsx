@@ -181,7 +181,7 @@ describe('identifier decision', () => {
   });
 
   it('accepts or dismisses, and says when the list did not refresh', async () => {
-    expect((await decide('c', form({ decision: 'accept' }))).message).toMatch(/לבדיקה נוספת/u);
+    expect((await decide('c', form({ decision: 'accept' }))).message).toMatch(/המספר אושר/u);
     failRefresh();
     const dismissed = await decide('c', form({ decision: 'dismiss' }));
     expect(dismissed.message).toBe('המועמד נדחה. יש לרענן את הרשימה לפני פעולה נוספת.');

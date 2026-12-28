@@ -131,7 +131,7 @@ test('an identifier candidate opens with its two decision buttons, neither savin
   await page.goto('/#/identifiers');
   await page.getByText('512345678').first().click();
   const decision = page.getByRole('form', { name: /החלטה על מועמד/ }).first();
-  await expect(decision.getByRole('button', { name: 'קבלה לבדיקה נוספת' })).toBeVisible();
+  await expect(decision.getByRole('button', { name: 'אישור המספר' })).toBeVisible();
   await expect(decision.getByRole('button', { name: 'דחיית המועמד' })).toBeVisible();
   await checkScreen(page, 'identifiers-open');
 });
