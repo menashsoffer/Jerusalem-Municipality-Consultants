@@ -54,10 +54,10 @@ try {
   if (start) window.history.replaceState(null, '', `#${start}`);
   const router = createAdminRouter();
   watchSession(keeper, router);
-  // Speed and usage tracking load after the first screen, outside the initial bundle.
-  void import('./data/monitoring.ts').then(
+  // Tracking and the quick search load after the first screen, outside the initial bundle.
+  void import('./app-shell/after-start.ts').then(
     (m) => {
-      m.startMonitoring({ win: window, router, telemetry: batcher });
+      m.afterStart({ win: window, router, telemetry: batcher });
     },
     () => {
       setTelemetryReporter(plain);
