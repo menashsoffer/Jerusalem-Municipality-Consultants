@@ -5,6 +5,7 @@ import { Dialog } from '../../../ui/dialog.tsx';
 import { FormActions } from '../../../ui/form-actions.tsx';
 import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { decideMember, type Member } from '../api/registries.ts';
 import { STATUS_LABELS, memberUntil } from '../model/review.ts';
 import styles from './registries.module.css';
@@ -23,7 +24,10 @@ function Reject({ member, version }: Omit<Props, 'registryUntil'>) {
     const note = typeof value === 'string' ? value.trim() : '';
     if (note.length < 2) return 'צריך לכתוב למה הספק לא תואם למסמך.';
     const message = await decideMember(version, { id: member.id, note });
-    if (!message) (document.getElementById(id) as HTMLDialogElement | null)?.close();
+    if (!message) {
+      (document.getElementById(id) as HTMLDialogElement | null)?.close();
+      showSaved(`${member.supplier}: הרישום נדחה.`);
+    }
     return message;
   }, '');
   return (
@@ -50,10 +54,11 @@ function Reject({ member, version }: Omit<Props, 'registryUntil'>) {
 }
 
 function Verify({ member, version }: Omit<Props, 'registryUntil'>) {
-  const [error, action, saving] = useActionState(
-    () => decideMember(version, { id: member.id, note: null }),
-    '',
-  );
+  const [error, action, saving] = useActionState(async () => {
+    const message = await decideMember(version, { id: member.id, note: null });
+    if (!message) showSaved(`${member.supplier}: הרישום אומת.`);
+    return message;
+  }, '');
   return (
     <form action={action} aria-label={`אימות ${member.supplier}`}>
       <Button type="submit" pending={saving} pendingLabel="מאמת…">

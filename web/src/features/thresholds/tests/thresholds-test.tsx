@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { ThresholdsPage } from '../thresholds-page.tsx';
+import * as message from '../../../ui/saved-message.ts';
 import * as api from '../api/proposals.ts';
 import * as dates from '../../../lib/dates.ts';
 import { DataError } from '../../../data/client.ts';
@@ -92,12 +93,14 @@ describe('monthly threshold decisions', () => {
     expect(screen.queryByRole('table')).toBeNull();
   });
   it('approves only from the dialog that repeats the amounts', async () => {
+    const saved = vi.spyOn(message, 'showSaved');
     const decide = decideInDatabase(page());
     const form = await approveDialog();
     expect(within(form).getByText(/100,400/)).toBeDefined();
     expect(decide).not.toHaveBeenCalled();
     await userEvent.click(within(form).getByRole('button', { name: 'אישור הספים' }));
     expectSent(decide, true, null);
+    expect(saved).toHaveBeenCalledWith('הספים אושרו.');
     expect(await screen.findByRole('heading', { name: 'אין הצעות ממתינות' })).toBeDefined();
   });
   it('keeps an error in the dialog and the proposal on screen', async () => {
@@ -109,10 +112,12 @@ describe('monthly threshold decisions', () => {
     expect(screen.getByRole('table')).toBeDefined();
   });
   it('refreshes when another admin already decided the proposal', async () => {
+    const saved = vi.spyOn(message, 'showSaved');
     decideInDatabase(page(), new DataError(404));
     const form = await approveDialog();
     await userEvent.click(within(form).getByRole('button', { name: 'אישור הספים' }));
     expect(await screen.findByRole('heading', { name: 'אין הצעות ממתינות' })).toBeDefined();
+    expect(saved).not.toHaveBeenCalled();
   });
   it('rejects only with a reason, then refreshes', async () => {
     const decide = decideInDatabase(page());

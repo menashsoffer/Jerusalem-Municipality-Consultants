@@ -5,6 +5,7 @@ import { FormActions } from '../../../ui/form-actions.tsx';
 import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { approveProfile, type Profile, type Unit } from '../api/users.ts';
 import { decideReview, INITIAL_REVIEW } from '../api/review.ts';
 import { parseGrant } from '../model/permissions.ts';
@@ -42,6 +43,7 @@ function useApprove({ profile, scope }: Props) {
       return failure(error);
     }
     closeDialog(approveId(profile.user_id));
+    showSaved('הגישה אושרה והתפקיד ניתן.');
     return '';
   }, '');
 }
@@ -77,7 +79,10 @@ export function RejectDialog({ profile, name }: Omit<Props, 'scope'>) {
     async (_: typeof INITIAL_REVIEW, form: FormData) => {
       form.set('decision', 'rejected');
       const done = await decideReview(profile.user_id, form);
-      if (done.committed) closeDialog(rejectId(profile.user_id));
+      if (done.committed) {
+        closeDialog(rejectId(profile.user_id));
+        showSaved('הבקשה נדחתה.');
+      }
       return done;
     },
     INITIAL_REVIEW,

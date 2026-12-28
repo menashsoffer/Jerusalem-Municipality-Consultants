@@ -7,6 +7,7 @@ import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
 import { dayOf } from '../../../lib/dates.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { DOCUMENT_LABELS } from '../api/document-kinds.ts';
 import { approveDocument, rejectDocument, type QueuedDocument } from '../api/documents.ts';
 import { proofUrl } from '../api/links.ts';
@@ -29,7 +30,10 @@ function Decide({ doc }: { doc: QueuedDocument }) {
     const message = approve
       ? await approveDocument(doc.id, until && until !== doc.valid_until ? until : null)
       : await rejectDocument(doc.id, note);
-    if (!message) (document.getElementById(id) as HTMLDialogElement | null)?.close();
+    if (!message) {
+      (document.getElementById(id) as HTMLDialogElement | null)?.close();
+      showSaved(approve ? 'המסמך אושר.' : 'המסמך נדחה.');
+    }
     return message;
   }, '');
   return (

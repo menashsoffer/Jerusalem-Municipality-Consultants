@@ -3,6 +3,7 @@ import { z } from '../../../data/zod.ts';
 import { DataError } from '../../../data/client.ts';
 import { errorText } from '../../../data/errors.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { DECISION_TEXT } from '../model/kinds.ts';
 import { CANDIDATES_KEY } from './candidates.ts';
 
@@ -37,7 +38,9 @@ export async function decideKind(id: string, form: FormData) {
     }
     message = 'ההצעה כבר טופלה.';
   }
-  return { error: '', message: await refreshed(message), committed: true };
+  message = await refreshed(message);
+  showSaved(message);
+  return { error: '', message, committed: true };
 }
 
 /** Admin only: suggests a kind for every supplier whose kind is still unknown. */

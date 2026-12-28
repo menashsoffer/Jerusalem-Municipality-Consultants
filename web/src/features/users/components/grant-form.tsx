@@ -4,6 +4,7 @@ import { Dialog } from '../../../ui/dialog.tsx';
 import { FormActions } from '../../../ui/form-actions.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { addGrant, type Profile, type Unit } from '../api/users.ts';
 import { parseGrant } from '../model/permissions.ts';
 import { GrantFields } from './grant-fields.tsx';
@@ -26,6 +27,7 @@ function useGrant(scope: Props['scope']) {
     }
     const dialog = document.getElementById(GRANT_DIALOG);
     if (dialog instanceof HTMLDialogElement) dialog.close();
+    showSaved('התפקיד ניתן.');
     return '';
   }, '');
 }

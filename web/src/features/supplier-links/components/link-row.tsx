@@ -7,6 +7,7 @@ import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
 import { dayOf } from '../../../lib/dates.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { approveLink, proofUrl, rejectLink, revokeLink, type SupplierLink } from '../api/links.ts';
 import styles from './links.module.css';
 
@@ -32,7 +33,10 @@ function ReasonDialog({ link }: { link: SupplierLink }) {
     const reason = note(form);
     if (reason.length < 2) return 'צריך לכתוב סיבה. האדם יראה אותה.';
     const message = await (pending ? rejectLink(link.id, reason) : revokeLink(link.id, reason));
-    if (!message) (document.getElementById(id) as HTMLDialogElement | null)?.close();
+    if (!message) {
+      (document.getElementById(id) as HTMLDialogElement | null)?.close();
+      showSaved(pending ? 'השיוך נדחה.' : 'השיוך בוטל.');
+    }
     return message;
   }, '');
   return (
@@ -78,7 +82,11 @@ function Proof({ path }: { path: string }) {
 }
 
 function Approve({ link }: { link: SupplierLink }) {
-  const [error, action, saving] = useActionState(() => approveLink(link.id), '');
+  const [error, action, saving] = useActionState(async () => {
+    const message = await approveLink(link.id);
+    if (!message) showSaved('השיוך אושר.');
+    return message;
+  }, '');
   return (
     <form action={action}>
       <Button type="submit" pending={saving} pendingLabel="מאשר…">

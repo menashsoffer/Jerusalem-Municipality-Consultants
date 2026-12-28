@@ -2,6 +2,7 @@ import { errorText } from '../../../data/errors.ts';
 import { DataError } from '../../../data/client.ts';
 import { CANDIDATES_KEY, decideCandidate } from './candidates.ts';
 import { refreshScreen } from '../../../data/screen-data.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 export const INITIAL_DECISION = { error: '', message: '', committed: false };
 export async function decide(id: string, form: FormData) {
   const decision = form.get('decision');
@@ -24,5 +25,6 @@ export async function decide(id: string, form: FormData) {
   } catch {
     message += ' יש לרענן את הרשימה לפני פעולה נוספת.';
   }
+  showSaved(message);
   return { error: '', message, committed: true };
 }

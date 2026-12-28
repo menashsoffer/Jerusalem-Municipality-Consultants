@@ -1,0 +1,35 @@
+@layer ui {
+  /* Centred at the bottom, above the phone's tab bar; empty, it takes no room and no clicks. */
+  .message {
+    position: fixed;
+    inset-inline: var(--space-lg);
+    inset-block-end: calc(var(--space-xl) + env(safe-area-inset-bottom, 0px));
+    z-index: calc(var(--layer-raised) + 1);
+    inline-size: fit-content;
+    max-inline-size: 28rem;
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-xl);
+    border: var(--border-width) solid var(--color-badge-success-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-badge-success-text);
+    background: var(--color-badge-success-surface);
+    box-shadow: var(--shadow-overlay);
+    font-weight: var(--font-weight-label);
+    text-align: center;
+    pointer-events: none;
+    &::before {
+      content: '✓ ' / '';
+    }
+    &:empty {
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      &::before {
+        content: none;
+      }
+    }
+    @media (width < 40rem) {
+      inset-block-end: calc(3.5rem + var(--space-lg) + env(safe-area-inset-bottom, 0px));
+    }
+  }
+}

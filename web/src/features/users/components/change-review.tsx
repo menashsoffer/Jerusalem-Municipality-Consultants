@@ -5,6 +5,7 @@ import { FormField } from '../../../ui/form-field.tsx';
 import { errorText } from '../../../data/errors.ts';
 import { dayOf } from '../../../lib/dates.ts';
 import { changeSummary, detailsText } from '../../../data/access-change-labels.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { decideChange, type PendingChange } from '../api/changes.ts';
 import type { GrantRow, Profile } from '../api/users.ts';
 import { noteError } from '../model/permissions.ts';
@@ -31,6 +32,7 @@ function useDecision(id: string) {
     if (invalid) return { ...IDLE, fieldError: invalid };
     try {
       await decideChange(id, approve, note);
+      showSaved(approve ? 'השינוי אושר.' : 'השינוי נדחה.');
       return IDLE;
     } catch (error) {
       return { ...IDLE, error: errorText(error) };
