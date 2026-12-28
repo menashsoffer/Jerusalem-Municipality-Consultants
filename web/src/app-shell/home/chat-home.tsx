@@ -49,7 +49,7 @@ function Greeting({ items, ask }: { items: readonly WaitingItem[]; ask: (q: stri
               ask('מה מחכה לי?');
             }}
           >
-            {`יש עוד ${String(more)} דברים שמחכים לך. להציג?`}
+            {`תציג לי עוד ${String(more)} דברים שמחכים לי`}
           </Button>
         ) : null}
         <p className={styles.say}>אפשר לכתוב לי מה צריך, או להתחיל מאחת השאלות:</p>
