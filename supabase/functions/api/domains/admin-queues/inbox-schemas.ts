@@ -29,6 +29,11 @@ export const inboxSchema = z
           value: z.string().nullable(),
           source: z.string().nullable(),
           since: z.string(),
+          /** For an identifier: the registry's name and status of that number. */
+          registered: z.string().nullable(),
+          registrar_status: z.string().nullable(),
+          /** May be decided together with others; the decision checks it again. */
+          bulk: z.boolean(),
         })
         .strict(),
     ),
