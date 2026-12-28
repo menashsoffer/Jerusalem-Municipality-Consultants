@@ -51,6 +51,7 @@ export type ApiPath =
   | 'identifiers/kinds/decide'
   | 'usage/summary'
   | 'admin-queues/inbox'
+  | 'admin-queues/inbox/decide'
   | 'admin-queues/addresses'
   | 'admin-queues/load-control'
   | 'admin-queues/error-cases'

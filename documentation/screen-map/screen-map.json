@@ -78,12 +78,12 @@
           {
             "role": "link",
             "name": "לטיפול",
-            "url": "#/identifiers"
+            "url": "#/admin?type=identifier"
           },
           {
             "role": "link",
             "name": "לבדיקה",
-            "url": "#/identifiers"
+            "url": "#/admin?type=kind"
           },
           {
             "role": "button",
@@ -124,12 +124,12 @@
           {
             "role": "link",
             "name": "לטיפול",
-            "url": "#/identifiers"
+            "url": "#/admin?type=identifier"
           },
           {
             "role": "link",
             "name": "לבדיקה",
-            "url": "#/identifiers"
+            "url": "#/admin?type=kind"
           },
           {
             "role": "button",
@@ -1298,14 +1298,30 @@
             "name": "סוגים 1"
           },
           {
+            "role": "checkbox",
+            "name": "סימון הכל (3)"
+          },
+          {
+            "role": "checkbox",
+            "name": ""
+          },
+          {
             "role": "link",
             "name": "יועץ דמה",
             "url": "#/identifiers"
           },
           {
+            "role": "checkbox",
+            "name": ""
+          },
+          {
             "role": "link",
             "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
             "url": "#/identifiers"
+          },
+          {
+            "role": "checkbox",
+            "name": "סימון: חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ, סיווג: חברה"
           },
           {
             "role": "link",
@@ -1402,14 +1418,30 @@
             "name": "סוגים 1"
           },
           {
+            "role": "checkbox",
+            "name": "סימון הכל (3)"
+          },
+          {
+            "role": "checkbox",
+            "name": ""
+          },
+          {
             "role": "link",
             "name": "יועץ דמה",
             "url": "#/identifiers"
           },
           {
+            "role": "checkbox",
+            "name": ""
+          },
+          {
             "role": "link",
             "name": "חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ",
             "url": "#/identifiers"
+          },
+          {
+            "role": "checkbox",
+            "name": "סימון: חברת דמה למערכות ניהול נוכחות, מצוקה ובקרת עובדים מהשטח בע\"מ, סיווג: חברה"
           },
           {
             "role": "link",

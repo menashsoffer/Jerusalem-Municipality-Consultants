@@ -13,12 +13,12 @@ import { SCREEN_ROUTES } from './route-table.ts';
 export interface AdminCard {
   id: string;
   title: string;
-  description: string;
   group: 'work' | 'tools';
   /** The row's icon in the admin menu (navigation-spec-he.md 3.2). */
   icon: IconName;
-  /** The overview/admin counter for this card, with its singular and plural wording. */
-  waiting?: { key: OverviewKey; one: string; many: string };
+  /** The overview/admin counter for this card, with its singular and plural wording, and
+   *  the line that explains the work on the home screen. */
+  waiting?: { key: OverviewKey; one: string; many: string; why: string };
 }
 
 /** A card with the path and roles of its row. */
@@ -40,90 +40,108 @@ const CARDS: readonly AdminCard[] = [
   {
     id: 'users',
     title: 'משתמשים ותפקידים',
-    description: 'מי נכנס לאתר ובאיזו הרשאה',
     group: 'work',
     icon: 'person',
-    waiting: { key: 'users_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
+    waiting: {
+      key: 'users_pending',
+      one: 'בקשה ממתינה אחת',
+      many: 'בקשות ממתינות',
+      why: 'מי נכנס לאתר ובאיזו הרשאה',
+    },
   },
   {
     id: 'registries',
     title: 'אימות מאגרים',
-    description: 'כל ספק מול מסמך המאגר',
     group: 'work',
     icon: 'verified',
   },
   {
     id: 'identifiers',
     title: 'מועמדי מזהה ספק',
-    description: 'אישור ח.פ. שנמצא לספק',
     group: 'work',
     icon: 'shield',
-    waiting: { key: 'identifiers_pending', one: 'מועמד ממתין אחד', many: 'מועמדים ממתינים' },
+    waiting: {
+      key: 'identifiers_pending',
+      one: 'מועמד ממתין אחד',
+      many: 'מועמדים ממתינים',
+      why: 'אישור ח.פ. שנמצא לספק',
+    },
   },
   {
     id: 'categories',
     title: 'בקשות קטגוריה',
-    description: 'אישור תחומים ששויכו לספקים',
     group: 'work',
     icon: 'tag',
-    waiting: { key: 'categories_pending', one: 'בקשה ממתינה אחת', many: 'בקשות ממתינות' },
+    waiting: {
+      key: 'categories_pending',
+      one: 'בקשה ממתינה אחת',
+      many: 'בקשות ממתינות',
+      why: 'אישור תחומים ששויכו לספקים',
+    },
   },
   {
     id: 'thresholds',
     title: 'אישור הסף החודשי',
-    description: 'ספי ההתקשרות לפי מדד החודש',
     group: 'work',
     icon: 'calendar',
-    waiting: { key: 'thresholds_pending', one: 'הצעה ממתינה אחת', many: 'הצעות ממתינות' },
+    waiting: {
+      key: 'thresholds_pending',
+      one: 'הצעה ממתינה אחת',
+      many: 'הצעות ממתינות',
+      why: 'ספי ההתקשרות לפי מדד החודש',
+    },
   },
   {
     id: 'addresses',
     title: 'כתובות לבדיקה',
-    description: 'כתובות שלא אותרו במפה',
     group: 'work',
     icon: 'pin',
-    waiting: { key: 'addresses_not_found', one: 'כתובת אחת לבדיקה', many: 'כתובות לבדיקה' },
+    waiting: {
+      key: 'addresses_not_found',
+      one: 'כתובת אחת לבדיקה',
+      many: 'כתובות לבדיקה',
+      why: 'כתובות שלא אותרו במפה',
+    },
   },
   {
     id: 'supplier-links',
     title: 'שיוכים ומסמכים',
-    description: 'ספקים שביקשו להיכנס, ומסמכים שהעלו',
     group: 'work',
     icon: 'mail',
-    waiting: { key: 'supplier_links_pending', one: 'פריט אחד לבדיקה', many: 'פריטים לבדיקה' },
+    waiting: {
+      key: 'supplier_links_pending',
+      one: 'פריט אחד לבדיקה',
+      many: 'פריטים לבדיקה',
+      why: 'ספקים שביקשו להיכנס, ומסמכים שהעלו',
+    },
   },
   {
     id: 'supplier-new',
     title: 'הוספת ספק למאגר',
-    description: 'רישום ספק חדש באחד המאגרים',
     group: 'tools',
     icon: 'personPlus',
   },
   {
     id: 'import',
     title: 'קליטת ספקים מאקסל',
-    description: 'קובץ ספקים, בדיקה ואישור לפני קליטה',
     group: 'tools',
     icon: 'sheet',
   },
   {
     id: 'usage',
     title: 'שימוש באתר',
-    description: 'כמה נכנסו, איפה לוחצים ואיפה עוזבים',
     group: 'tools',
     icon: 'info',
   },
   {
     id: 'errors',
     title: 'שגיאות באתר',
-    description: 'איזו שגיאה ראו, איפה ולמה',
     group: 'tools',
     icon: 'error',
   },
   {
     id: 'load-control',
     title: 'בקרת טעינה',
-    description: 'מה נטען מהמאגרים ומה חסר',
     group: 'tools',
     icon: 'refresh',
   },

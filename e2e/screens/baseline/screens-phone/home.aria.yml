@@ -9,11 +9,11 @@
             - listitem:
                 - text: 'מועמדי מזהה ספק: 2 מועמדים ממתינים'
                 - link "לטיפול":
-                    - /url: '#/identifiers'
+                    - /url: '#/admin?type=identifier'
             - listitem:
                 - text: 1 הצעות לסוג ישות
                 - link "לבדיקה":
-                    - /url: '#/identifiers'
+                    - /url: '#/admin?type=kind'
         - paragraph: 'אפשר לכתוב לי מה צריך, או להתחיל מאחת השאלות:'
         - button "מה מחכה לי?"
         - button "צריך יועץ תנועה, מי במאגר?"

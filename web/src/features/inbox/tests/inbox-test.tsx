@@ -15,11 +15,14 @@ const item = (over: Partial<InboxItem>): InboxItem => ({
   what: 'company',
   value: '512345678',
   since: '2026-10-12T06:00:00+00:00',
+  registered: null,
+  registrar_status: null,
+  bulk: false,
   ...over,
 });
-const show = (inbox: InboxData | null) =>
+const show = (inbox: InboxData | null, at = '/admin') =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[at]}>
       <Inbox inbox={inbox} />
     </MemoryRouter>,
   );
@@ -76,6 +79,15 @@ describe('the inbox', () => {
     expect(rows().getAllByRole('link')).toHaveLength(1);
     expect(rows().getByRole('link', { name: 'שני' })).toBeDefined();
     fireEvent.click(filters.getByRole('button', { name: 'הכל 2' }));
+    expect(rows().getAllByRole('link')).toHaveLength(2);
+  });
+
+  it('opens on the type a link asks for, and on everything when none of it waits', () => {
+    const items = [item({}), item({ type: 'kind', id: '2', name: 'שני' })];
+    show({ types: [...INBOX_TYPES], items }, '/admin?type=kind');
+    expect(rows().getAllByRole('link')).toHaveLength(1);
+    cleanup();
+    show({ types: [...INBOX_TYPES], items }, '/admin?type=category');
     expect(rows().getAllByRole('link')).toHaveLength(2);
   });
 
