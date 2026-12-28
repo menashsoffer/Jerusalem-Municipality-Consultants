@@ -267,4 +267,15 @@ describe('registration validity', () => {
     assert.equal(withDates('2026-06-30', '2026-12-24'), '2026-06-30');
     assert.equal(withDates(null, null), null);
   });
+
+  it('takes the registry start date when the supplier has none, like the supplier page', () => {
+    const data = compactCatalog(wireCatalog());
+    data.versions = data.versions.map((v) => ({ ...v, valid_from: '2027-01-01' }));
+    const from = (own: string | null) => {
+      data.memberships = data.memberships.map((m) => ({ ...m, registered_from: own }));
+      return buildCatalog(data)[0]?.memberships[0]?.validFrom;
+    };
+    assert.equal(from(null), '2027-01-01');
+    assert.equal(from('2026-01-01'), '2026-01-01');
+  });
 });

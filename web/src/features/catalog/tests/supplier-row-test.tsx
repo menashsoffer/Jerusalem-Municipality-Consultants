@@ -45,6 +45,8 @@ function withMember(over: Partial<Supplier['memberships'][number]>) {
   };
 }
 
+const unitCell = () => screen.getByText(/רשום אצל/u).parentElement?.textContent;
+
 describe('SupplierRow', () => {
   it('links the name to the supplier page with fromCatalog state', async () => {
     const s = row();
@@ -83,22 +85,42 @@ describe('SupplierRow', () => {
         ],
       };
     });
-    expect(screen.getByText(/רשום אצל/u).textContent).toContain('אגף א');
-    expect(screen.getByText(/רשום אצל/u).textContent).toContain('ועוד 2');
+    expect(unitCell()).toBe('רשום אצל אגף א ועוד 2');
     cleanup();
     row(withMember({ unitId: null, unit: '', registry: 'מאגר ג' }));
-    expect(screen.getByText(/רשום אצל/u).textContent).toContain('מאגר ג');
+    expect(unitCell()).toBe('רשום אצל מאגר ג');
   });
 
-  it('shows עד for a future date, פג for a past one, and nothing without a date', () => {
-    row(withMember({ validUntil: '2027-01-02' }));
-    expect(screen.getByText(/עד/u).textContent).toContain('02.01.2027');
-    cleanup();
-    row(withMember({ validUntil: '2020-01-02' }));
-    expect(screen.getByText(/פג/u).textContent).toContain('02.01.2020');
-    cleanup();
-    row(withMember({ validUntil: null }));
-    expect(screen.queryByText(/ · (עד|פג)/u)).toBeNull();
+  it('says in every row whether the registration is in force', () => {
+    const cases: [Partial<Supplier['memberships'][number]>, string][] = [
+      [{ validUntil: '2027-01-02' }, 'עד 02.01.2027'],
+      [{ validUntil: '2020-01-02' }, 'פג 02.01.2020'],
+      [{ validFrom: '2027-01-02', validUntil: '2028-01-02' }, 'מ-02.01.2027'],
+      [{ validUntil: null }, 'אין תאריך תוקף'],
+      [{ validUntil: '2027-01-02', registryClosed: true }, 'המאגר סגור'],
+    ];
+    for (const [over, words] of cases) {
+      row(withMember({ validFrom: null, registryClosed: false, ...over }));
+      expect(screen.getByRole('listitem').textContent).toContain(words);
+      cleanup();
+    }
+  });
+
+  it('names the registry whose date is shown', () => {
+    row((s) => {
+      const [m] = s.memberships;
+      if (!m) throw Error('missing membership');
+      const at = { ...m, unitId: null, registryClosed: false, validFrom: null };
+      return {
+        ...s,
+        memberships: [
+          { ...at, registry: 'מאגר ישן', validUntil: '2020-01-02' },
+          { ...at, registry: 'מאגר חדש', validUntil: '2027-01-02' },
+        ],
+      };
+    });
+    expect(unitCell()).toBe('רשום אצל מאגר חדש ועוד 1');
+    expect(screen.getByRole('listitem').textContent).toContain('עד 02.01.2027');
   });
 
   it('shows the inactive badge only for an inactive supplier', () => {

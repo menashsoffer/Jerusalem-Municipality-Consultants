@@ -21,6 +21,7 @@ const SCREENS: Screen[] = [
     path: '/supplier/d6000000-0000-0000-0000-000000000003',
     heading: 'יועץ דמה',
   },
+  { name: 'catalog-all', path: '/catalog?all=1', heading: 'איתור ספקים' },
   { name: 'categories', path: '/categories', heading: 'בקשות קטגוריה' },
   { name: 'addresses', path: '/addresses', heading: 'כתובות לבדיקה' },
   { name: 'start', path: '/start', heading: 'איך מתחילים' },

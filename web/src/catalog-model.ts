@@ -127,8 +127,8 @@ function member(row: MemberRow, refs: Lookup): Membership | null {
     ...labels(row, { registry, version }, refs),
     categories: categoryLabels(row.registry_field_id, refs),
     unitId: registry.owner_unit_id,
-    validFrom: row.registered_from,
-    // The supplier's own date wins; otherwise the registry's (Menash, 25.11).
+    // The supplier's own dates win; otherwise the registry's (Menash, 25.11).
+    validFrom: row.registered_from ?? version.valid_from,
     validUntil: row.registered_until ?? version.valid_until,
     page: row.source_page,
     reviewStatus: row.review_status,

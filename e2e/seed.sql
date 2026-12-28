@@ -99,3 +99,7 @@ update public.identifier_candidates set found_at = '2026-10-12 09:00+03'
 where id::text like 'e2e00000-%';
 update public.kind_suggestions set created_at = '2026-10-14 09:00+03'
 where id::text like 'e2e00000-%';
+
+-- One dated registration, for the picture of the supplier list; the others have no date.
+update public.memberships set registered_until = '2099-12-31'
+where supplier_id = 'd6000000-0000-0000-0000-000000000001';
