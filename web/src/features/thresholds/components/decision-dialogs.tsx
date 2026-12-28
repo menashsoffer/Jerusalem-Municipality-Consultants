@@ -8,6 +8,7 @@ import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
 import { DataError } from '../../../data/client.ts';
 import { dayOf } from '../../../lib/dates.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { decideProposal, type Proposal } from '../api/proposals.ts';
 import { AMOUNT_LABELS, formatMoney } from '../model/comparison.ts';
 
@@ -19,6 +20,7 @@ function useDecide(id: string) {
   return async (approve: boolean, note: string | null = null): Promise<string> => {
     try {
       await decideProposal(id, approve, note);
+      showSaved(approve ? 'הספים אושרו.' : 'ההצעה נדחתה.');
     } catch (error) {
       if (error instanceof DataError && error.status === 404) {
         return '';

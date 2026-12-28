@@ -9,6 +9,7 @@ import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { DataError } from '../../../data/client.ts';
 import { check, decisionNote } from '../../../lib/rules/forms.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { cancelRequest, type SavedRequest } from '../api/saved.ts';
 import styles from './route-check.module.css';
 
@@ -36,6 +37,7 @@ function useSave(dialogId: string) {
       return failure(cause);
     }
     closeDialog(dialogId);
+    showSaved('הבקשה בוטלה.');
     return '';
   };
 }

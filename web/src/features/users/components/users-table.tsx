@@ -6,6 +6,7 @@ import { DataTable } from '../../../ui/data-table.tsx';
 import { EmptyState } from '../../../ui/empty-state.tsx';
 import { FormField } from '../../../ui/form-field.tsx';
 import { errorText } from '../../../data/errors.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { removeGrant, type GrantRow, type Profile } from '../api/users.ts';
 import { matchesPerson } from '../model/people.ts';
 import { ROLE_LABELS } from '../model/permissions.ts';
@@ -67,6 +68,7 @@ function useRevoke(grant: GrantRow | null) {
     if (!grant) return '';
     try {
       await removeGrant(grant.id);
+      showSaved('התפקיד הוסר.');
       return '';
     } catch (error) {
       return errorText(error);

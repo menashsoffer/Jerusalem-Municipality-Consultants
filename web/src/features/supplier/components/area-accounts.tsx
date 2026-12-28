@@ -6,6 +6,7 @@ import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import { errorText } from '../../../data/errors.ts';
 import { dayOf } from '../../../lib/dates.ts';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { loadAreaAccounts, revokeAreaAccount, type AreaAccount } from '../api/invite.ts';
 import styles from './supplier.module.css';
 
@@ -31,6 +32,7 @@ function Revoke({ account, onDone }: { account: AreaAccount; onDone: () => void 
     const message = await revokeAreaAccount(account.id, note);
     if (!message) {
       (document.getElementById(id) as HTMLDialogElement | null)?.close();
+      showSaved('השיוך בוטל.');
       onDone();
     }
     return message;

@@ -4,6 +4,7 @@ import { Dialog } from '../../../ui/dialog.tsx';
 import { FormActions } from '../../../ui/form-actions.tsx';
 import { FormField } from '../../../ui/form-field.tsx';
 import { Notice } from '../../../ui/notice.tsx';
+import { showSaved } from '../../../ui/saved-message.ts';
 import { decideRequest, INITIAL_DECISION, type DecisionState } from '../api/requests.ts';
 import type { CategoryRequest } from '../model/decision.ts';
 import { CategoryPicker } from './category-picker.tsx';
@@ -36,6 +37,7 @@ function useDecision({ request, kind }: Props) {
       if (done.committed) {
         const dialog = document.getElementById(dialogId(request.id, kind));
         if (dialog instanceof HTMLDialogElement) dialog.close();
+        showSaved('ההחלטה נשמרה.');
       }
       const typed = { note: text(form, 'note'), category: text(form, 'category_id') };
       return { ...done, ...typed, attempt: previous.attempt + 1 };
