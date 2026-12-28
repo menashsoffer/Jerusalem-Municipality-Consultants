@@ -33,7 +33,12 @@ async function oneKind(db: Db, { id, accept }: Item): Promise<Outcome> {
 }
 
 const ONE = { identifier: oneIdentifier, kind: oneKind };
-const REFUSED: Readonly<Record<number, Outcome>> = { 404: 'already_decided', 409: 'taken' };
+const REFUSED: Readonly<Record<number, Outcome>> = {
+  // A content rule, such as a wrong check digit: the item's own screen says which.
+  400: 'one_by_one',
+  404: 'already_decided',
+  409: 'taken',
+};
 
 /** A caller who may not decide is refused as a whole; every other refusal belongs to its item. */
 export async function decideTogether(

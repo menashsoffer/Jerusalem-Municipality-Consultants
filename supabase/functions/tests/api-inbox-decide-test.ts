@@ -106,6 +106,16 @@ describe('api /admin-queues/inbox/decide', () => {
     assert.equal(left.length, 5);
   });
 
+  it('leaves a number with a wrong check digit to its own screen', async () => {
+    await h.pg.exec(`update public.identifier_candidates set value = '512345678'
+      where id = '${candidate(1)}'`);
+    const ids = [candidate(1), candidate(2)];
+    assert.deepEqual(await decide(USERS.admin, { type: 'identifier', ids, accept: true }), [
+      [candidate(1), 'one_by_one'],
+      [candidate(2), 'done'],
+    ]);
+  });
+
   it('dismisses in bulk under the same rule', async () => {
     const ids = [candidate(1), candidate(3)];
     assert.deepEqual(await decide(USERS.admin, { type: 'identifier', ids, accept: false }), [
