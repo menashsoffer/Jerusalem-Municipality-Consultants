@@ -26,7 +26,7 @@ describe('identifier evidence', () => {
     const nonprofit = { ...row, scheme: 'nonprofit', source: 'nonprofits_registrar' };
     assert.equal(candidateSchema.safeParse(nonprofit).success, true);
   });
-  it('asks for a registrar check on a number taken from a pool file', () => {
+  it('asks for a registrar check on a number taken from a file', () => {
     const row = candidateSchema.parse({
       id: 'c',
       supplier_id: 's',
@@ -39,6 +39,8 @@ describe('identifier evidence', () => {
       found_at: '2026-11-17',
     });
     assert.match(evidenceHint(row, 'ספק א'), /לפי השם בלבד/);
+    const imported = candidateSchema.parse({ ...row, source: 'excel_import' });
+    assert.match(evidenceHint(imported, 'ספק א'), /לפי השם בלבד/);
     assert.match(evidenceHint({ ...row, source: 'guidestar' }, 'ספק א'), /ידנית/);
   });
 });

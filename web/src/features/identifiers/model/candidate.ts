@@ -4,7 +4,13 @@ export const candidateSchema = z.object({
   supplier_id: z.string(),
   scheme: z.enum(['company', 'nonprofit', 'vat_dealer', 'personal_id']),
   value: z.string().regex(/^[0-9]{5,9}$/),
-  source: z.enum(['companies_registrar', 'nonprofits_registrar', 'guidestar', 'pool_file']),
+  source: z.enum([
+    'companies_registrar',
+    'nonprofits_registrar',
+    'guidestar',
+    'pool_file',
+    'excel_import',
+  ]),
   registrar_name: z.string().nullable(),
   registrar_status: z.string().nullable(),
   searched_name: z.string(),
@@ -16,7 +22,11 @@ export const SOURCES = {
   nonprofits_registrar: 'רשם העמותות',
   guidestar: 'GuideStar — רשם העמותות',
   pool_file: 'קובץ מאגר מאוחד (לא נבדק מול רשם)',
+  excel_import: 'קליטת אקסל (לא נבדק מול רשם)',
 };
+/** A number a person wrote in a file; no registry was asked about it. */
+export const fromFile = ({ source }: Candidate) =>
+  source === 'pool_file' || source === 'excel_import';
 export const SCHEMES = {
   company: 'מספר חברה',
   nonprofit: 'מספר עמותה',
@@ -24,7 +34,7 @@ export const SCHEMES = {
   personal_id: 'מספר זהות או עוסק',
 };
 export function evidenceHint(candidate: Candidate, supplier: string): string {
-  return candidate.source === 'pool_file'
+  return fromFile(candidate)
     ? 'המספר נלקח מקובץ ושויך לספק לפי השם בלבד. יש לבדוק אותו במרשם לפני אישור.'
     : nameHint(supplier, candidate.registrar_name);
 }
