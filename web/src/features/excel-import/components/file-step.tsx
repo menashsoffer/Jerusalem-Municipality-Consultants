@@ -7,6 +7,7 @@ import { SelectField } from '../../../ui/select-field.tsx';
 import { dayOf } from '../../../lib/dates.ts';
 import type { ImportContext, Target } from '../api/import.ts';
 import { FILE_PROBLEMS, openFile, type OpenedFile } from '../model/read.ts';
+import { FileDrop } from './file-drop.tsx';
 import styles from './import.module.css';
 
 const NONE = '';
@@ -123,18 +124,20 @@ export function FileStep({ context, onOpened }: Props) {
     <form action={action} className={styles.panel} aria-labelledby="import-file" noValidate>
       <h2 id="import-file">בחירת קובץ</h2>
       {error && <Notice tone="error" title={error} />}
-      <FormField
-        field={{ label: 'קובץ ספקים', hint: '.xlsx או .csv, עד 5 MB ועד 5,000 שורות.' }}
-        input={{
-          name: 'file',
-          type: 'file',
-          accept: '.xlsx,.csv',
-          required: true,
-          onChange: (e) => {
-            setFile(e.currentTarget.files?.[0] ?? null);
-          },
-        }}
-      />
+      <FileDrop onFile={setFile}>
+        <FormField
+          field={{ label: 'קובץ ספקים', hint: '.xlsx או .csv, עד 5 MB ועד 5,000 שורות.' }}
+          input={{
+            name: 'file',
+            type: 'file',
+            accept: '.xlsx,.csv',
+            required: true,
+            onChange: (e) => {
+              setFile(e.currentTarget.files?.[0] ?? null);
+            },
+          }}
+        />
+      </FileDrop>
       <RegistryFields context={context} registry={registry} onRegistry={setRegistry} />
       <FormActions>
         <Button type="submit" pending={opening} pendingLabel="קורא את הקובץ…">
