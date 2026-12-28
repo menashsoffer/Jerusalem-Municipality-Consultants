@@ -1,0 +1,35 @@
+@layer features {
+  .drop {
+    display: grid;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    border: var(--border-width) dashed var(--color-input-border);
+    border-radius: var(--radius-panel);
+    &[data-over] {
+      border-color: var(--color-brand);
+      background: var(--color-subtle);
+    }
+    /* A phone has nothing to drag: only the field remains. */
+    @media (hover: none) {
+      padding: 0;
+      border: 0;
+    }
+  }
+  .invite {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+    color: var(--color-muted);
+    @media (hover: none) {
+      display: none;
+    }
+  }
+  .problem {
+    margin: 0;
+    color: var(--color-error);
+    &:empty {
+      display: none;
+    }
+  }
+}
