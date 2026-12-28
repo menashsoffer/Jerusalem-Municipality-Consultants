@@ -3,7 +3,15 @@
 import { Icon } from '../../ui/icon.tsx';
 import styles from './guide.module.css';
 
-export function GuideSource() {
+export function GuideSource({ brief }: { brief: boolean }) {
+  if (brief) {
+    return (
+      <p className={styles.source}>
+        <Icon name="info" />
+        <span>לפי &quot;הכלי המחשובי&quot; של החשבות, מרץ 2023. עוד לא נבדק מול המצב היום.</span>
+      </p>
+    );
+  }
   return (
     <p className={styles.source}>
       <Icon name="info" />

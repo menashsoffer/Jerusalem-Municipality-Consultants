@@ -5,13 +5,13 @@ import type { GuideProcess } from '../api/guide.ts';
 import { asksAmount, coverOf, optionScene, sceneOf } from '../model/scenes.ts';
 import {
   buildWalk,
+  isEnd,
   optionsAfter,
   pathBefore,
   pathTo,
   picksOf,
   readPath,
   startPath,
-  stepsAhead,
 } from '../model/walk.ts';
 import { PAYMENT, step } from './fixture.ts';
 
@@ -74,13 +74,13 @@ describe('guide walk', () => {
     assert.deepEqual(readPath(walk, null), [1]);
   });
 
-  it('remembers the picks at forks only, and counts what is still ahead', () => {
+  it('remembers the picks at forks only, without the closing shape', () => {
     assert.deepEqual(
       picksOf(walk, [1, 2, 3, 5]).map((s) => s.id),
       [3],
     );
-    assert.equal(stepsAhead(walk, [1]), 3);
-    assert.equal(stepsAhead(walk, [1, 2, 3, 5]), 0);
+    assert.equal(isEnd(walk, [1, 2, 3, 5]), true);
+    assert.equal(isEnd(walk, [1, 2, 3]), false);
   });
 
   it('asks where to start when there are several starts, and never walks in a circle', () => {
@@ -96,6 +96,30 @@ describe('guide walk', () => {
       [2, 1],
     );
     assert.deepEqual(optionsAfter(several, [1, 3, 4]), []);
+  });
+
+  it('takes a remark out of the choices and keeps it beside its step (#540)', () => {
+    const remark = { body: 'במידה ומדובר בספק יחיד, יש לפנות לוועדה' };
+    const process: GuideProcess = {
+      ...PAYMENT,
+      steps: [step(1, [1, 1]), step(2, [2, 1]), step(3, [2, 5], remark), step(4, [3, 1], remark)],
+      transitions: [extracted(1, 2), extracted(1, 3), extracted(2, 4)],
+    };
+    const noted = buildWalk(process);
+    assert.deepEqual(
+      optionsAfter(noted, [1]).map((o) => o.to),
+      [2],
+    );
+    assert.deepEqual(
+      noted.asides.get(1)?.map((s) => s.id),
+      [3],
+    );
+    // The only way on stays a step, whatever its words are.
+    assert.deepEqual(
+      optionsAfter(noted, [1, 2]).map((o) => o.to),
+      [4],
+    );
+    assert.deepEqual(noted.loose, []);
   });
 
   it('leads an arrow whose end was lost to the start right below it, not verified', () => {

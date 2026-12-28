@@ -1,0 +1,84 @@
+/* Who is responsible, what was not checked, and the links of a walk screen (issue #540). */
+@layer features {
+  .who {
+    display: inline-flex;
+    gap: var(--space-sm);
+    align-items: center;
+    justify-self: start;
+    font-size: var(--font-lg);
+    font-weight: var(--font-weight-strong);
+  }
+  .sign {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    background: var(--color-surface);
+    border: calc(var(--border-width) * 3) solid;
+    border-radius: var(--radius-pill);
+    & svg {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+    }
+  }
+  a .who {
+    font-size: var(--font-body-size);
+    font-weight: var(--font-weight-label);
+    & .sign {
+      inline-size: 1.75rem;
+      block-size: 1.75rem;
+    }
+    & svg {
+      inline-size: 0.875rem;
+      block-size: 0.875rem;
+    }
+  }
+  .doubt {
+    display: flex;
+    gap: var(--space-sm);
+    align-items: center;
+    margin: 0;
+    color: var(--color-badge-warning-text);
+    font-weight: var(--font-weight-label);
+    & svg {
+      flex: none;
+    }
+  }
+  .links {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    & a {
+      display: flex;
+      gap: var(--space-md);
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: 3.75rem;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--color-brand-soft);
+      border-radius: var(--radius-control);
+      color: var(--color-brand);
+      font-size: 1.25rem;
+      font-weight: var(--font-weight-strong);
+      text-decoration: none;
+      &:hover {
+        background: var(--color-brand-line);
+      }
+    }
+    & svg {
+      flex: none;
+    }
+    & small {
+      font-size: var(--font-small);
+      font-weight: var(--font-weight-label);
+    }
+  }
+  @media (width >= 64rem) {
+    .links:has(> :nth-child(2)) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}

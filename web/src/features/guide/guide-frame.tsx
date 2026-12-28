@@ -5,12 +5,18 @@ import { GuideSource } from './guide-source.tsx';
 import styles from './guide.module.css';
 import './slide.css';
 
-export function GuideFrame({ children }: { children: ReactNode }) {
+interface Props {
+  children: ReactNode;
+  /** One short line about the source, on the screens of the walk (issue #540). */
+  brief?: boolean;
+}
+
+export function GuideFrame({ children, brief = false }: Props) {
   return (
     <ViewTransition name="guide-screen">
       <div className={styles.page}>
         {children}
-        <GuideSource />
+        <GuideSource brief={brief} />
       </div>
     </ViewTransition>
   );

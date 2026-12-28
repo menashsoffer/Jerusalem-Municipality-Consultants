@@ -23,6 +23,8 @@ function walk(search = '', process: GuideProcess = PAYMENT) {
   return router;
 }
 const title = () => screen.getByRole('heading', { level: 1 });
+/** The next screen is drawn in a transition, so it comes a moment after the click. */
+const heading = (name: string) => screen.findByRole('heading', { level: 1, name });
 const move = () => document.documentElement.dataset.guideMove;
 
 beforeEach(() => {
@@ -37,26 +39,40 @@ describe('guide walk', () => {
     expect(screen.getByRole('link', { name: 'ממשיכים' }).getAttribute('href')).toBe(
       `${PATH}?path=1.2`,
     );
-    expect(screen.getByText('השלב הבא: שלב 2')).toBeDefined();
-    expect(screen.getByRole('img', { name: 'שלב 1 מתוך 4 לכל היותר' })).toBeDefined();
     expect(screen.queryByRole('list', { name: 'אפשרויות' })).toBeNull();
+  });
+
+  it('has a part of the line for every step, one more full on every screen (#540)', () => {
+    const parts = () =>
+      [...screen.getByRole('img').children].map((p) => p.hasAttribute('data-full'));
+    walk();
+    expect(screen.getByRole('img', { name: 'שלב 1 מתוך 3' })).toBeDefined();
+    expect(parts()).toEqual([true, false, false]);
+    expect(screen.getByText('נשארו עוד 2 שלבים')).toBeDefined();
+    cleanup();
+    walk('?path=1.2');
+    expect(parts()).toEqual([true, true, false]);
+    expect(screen.getByText('נשאר עוד שלב אחד')).toBeDefined();
+    cleanup();
+    walk('?path=1.2.3');
+    expect(parts()).toEqual([true, true, true]);
+    expect(screen.getByText('שלב אחרון')).toBeDefined();
   });
 
   it('offers the options of a fork, and a pick leads to its screen', async () => {
     const router = walk('?path=1.2');
-    expect(screen.getByRole('heading', { name: 'מה מתאים למקרה שלך?' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'מה מתאים לך?' })).toBeDefined();
     const options = within(screen.getByRole('list', { name: 'אפשרויות' }));
     expect(options.getAllByRole('link').length).toBe(2);
     expect(options.getByText('נבחרי ציבור')).toBeDefined();
-    expect(options.getByText('לא אומת')).toBeDefined();
+    expect(options.queryByText('לא אומת')).toBeNull();
 
     await userEvent.click(options.getByRole('link', { name: /שלב 3/u }));
     expect(router.state.location.search).toBe('?path=1.2.3');
     expect(title().textContent).toBe('שלב 3');
     expect(document.activeElement).toBe(title());
     expect(move()).toBe('forward');
-    expect(screen.getByText('סדר החותמים').closest('details')?.open).toBe(true);
-    expect(screen.getByText('השלב הבא: סיימת')).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'מי חותם, לפי הסדר' })).toBeDefined();
   });
 
   it('goes back one screen, and from the first one to the menu', async () => {
@@ -81,29 +97,68 @@ describe('guide walk', () => {
     expect(title().textContent).toBe('מאיפה מתחילים?');
   });
 
-  it('marks what was not checked, with its links and explanation', () => {
+  it('marks what was not checked in one line, with its links and knowledge', () => {
     walk('?path=1.2');
-    expect(screen.getByText('סכום מ-2023, לא אומת')).toBeDefined();
-    expect(screen.getByText('הסבר').closest('details')?.open).toBe(false);
-    expect(screen.getByRole('link', { name: 'מסמך או טופס' }).getAttribute('href')).toBe(
+    expect(screen.getByText('הסכומים מ-2023, לא אומתו')).toBeDefined();
+    const tip = screen.getByRole('heading', { name: 'טוב לדעת' }).closest('section');
+    expect(tip?.textContent).toContain('במידה ויש יתרה שלילית');
+    expect(screen.getByRole('link', { name: 'לטופס' }).getAttribute('href')).toBe(
       'https://sp.test/a',
     );
+    expect(screen.getByText('הקישור שמור במקור בצורה שגויה')).toBeDefined();
     cleanup();
     walk('?path=1.2.4');
-    expect(screen.getByText('החיבור לא אומת')).toBeDefined();
+    expect(screen.getByText('לא אומת')).toBeDefined();
   });
 
-  it('ends with the picks, the next process, and a fresh start', async () => {
-    const router = walk('?path=1.2.3.5');
-    expect(title().textContent).toBe('סיימת');
-    expect(screen.getByText('הבחירות שלך:', { exact: false }).textContent).toContain('שלב 3');
-    expect(
-      screen.getByRole('link', { name: 'ממשיכים בתהליך: פתיחת ספק חדש' }).getAttribute('href'),
-    ).toBe('/guide/process/2');
-    expect(screen.queryByText(/כאן התרשים מסתיים/u)).toBeNull();
-    await userEvent.click(screen.getByRole('link', { name: 'מתחילים מההתחלה' }));
+  it('ends on a finish screen with the picks, the next process, and a fresh start', async () => {
+    const router = walk('?path=1.2.3');
+    await userEvent.click(screen.getByRole('link', { name: 'ממשיכים' }));
+    expect(router.state.location.search).toBe('?path=1.2.3.5');
+    expect(await heading('סיימת!')).toBeDefined();
+    expect(document.activeElement).toBe(title());
+    const picks = within(screen.getByRole('list', { name: 'הבחירות שלך' }));
+    expect(picks.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['שלב 3']);
+    const next = screen.getByRole('link', { name: 'התהליך הבא פתיחת ספק חדש' });
+    expect(next.getAttribute('href')).toBe('/guide/process/2');
+    expect(screen.getByRole('link', { name: 'כל התהליכים' }).getAttribute('href')).toBe('/guide');
+    await userEvent.click(screen.getByRole('link', { name: 'חזרה' }));
+    expect(await heading('שלב 3')).toBeDefined();
+    await userEvent.click(screen.getByRole('link', { name: 'ממשיכים' }));
+    await userEvent.click(await screen.findByRole('link', { name: 'מההתחלה' }));
     expect(router.state.location.search).toBe('');
-    expect(title().textContent).toBe('ביצוע השרות');
+    expect(await heading('ביצוע השרות')).toBeDefined();
+  });
+
+  it('asks to confirm the last step of a chart that simply stops, then finishes', async () => {
+    const steps = [step(1, [1, 1]), step(2, [2, 1], { body: 'הבקשה נסגרת' })];
+    const transitions = [{ from: 1, to: 2, verification: 'extracted' }] as const;
+    const router = walk('?path=1.2', { ...PAYMENT, steps, transitions: [...transitions] });
+    await userEvent.click(screen.getByRole('link', { name: 'סיימתי' }));
+    expect(router.state.location.search).toBe('?path=1.2&done=1');
+    // This one ended with a refusal, so there is nothing to celebrate.
+    expect(await heading('המסלול נעצר כאן')).toBeDefined();
+    expect(screen.getByText('הבקשה נסגרת')).toBeDefined();
+    await userEvent.click(screen.getByRole('link', { name: 'חזרה' }));
+    expect(router.state.location.search).toBe('?path=1.2');
+  });
+
+  it('keeps a remark beside its step, and opens a related process on the way', () => {
+    const process: GuideProcess = {
+      ...PAYMENT,
+      steps: [step(1, [1, 1]), step(2, [2, 1]), step(3, [2, 5], { body: 'במקביל, שריון תקציב' })],
+      transitions: [
+        { from: 1, to: 2, verification: 'extracted' },
+        { from: 1, to: 3, verification: 'extracted' },
+      ],
+      links: [{ step_id: 1, kind: 'process', url: null, process_id: 2 }],
+    };
+    walk('', process);
+    expect(screen.getByRole('heading', { name: 'שימו לב' })).toBeDefined();
+    expect(screen.getByText('במקביל, שריון תקציב')).toBeDefined();
+    expect(screen.getByRole('link', { name: 'ממשיכים' })).toBeDefined();
+    const related = within(screen.getByRole('list', { name: 'תהליכים קשורים' }));
+    expect(related.getByRole('link', { name: 'פתיחת ספק חדש' })).toBeDefined();
   });
 
   it('asks where to start, asks for the amount, and keeps what stands beside the chart', () => {
@@ -125,15 +180,14 @@ describe('guide walk', () => {
     };
     walk('', process);
     expect(title().textContent).toBe('מאיפה מתחילים?');
-    expect(screen.getByText('עוד מידע ומסמכים בתהליך (1)')).toBeDefined();
+    expect(screen.getByText('עוד מסמכים ומידע').textContent).toBe('עוד מסמכים ומידע1');
     expect(screen.getByText('נוהל רכש')).toBeDefined();
     cleanup();
     walk('?path=1', process);
     expect(screen.getByRole('heading', { name: 'מה הסכום?' })).toBeDefined();
     cleanup();
     walk('?path=1.3', process);
-    expect(screen.getByText(/כאן התרשים מסתיים/u)).toBeDefined();
-    expect(screen.getByRole('link', { name: 'לכל התהליכים' })).toBeDefined();
+    expect(screen.getByRole('link', { name: 'סיימתי' })).toBeDefined();
   });
 
   it('leads to the full list of steps and back', async () => {

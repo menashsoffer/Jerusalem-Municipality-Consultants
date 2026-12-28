@@ -15,6 +15,8 @@ export interface Walk {
   readonly starts: readonly GuideStep[];
   /** Steps no arrow touches: documents and notes that stand beside the chart. */
   readonly loose: readonly GuideStep[];
+  /** Remarks an arrow of a step leads to, by the step's id. They are shown beside it. */
+  readonly asides: ReadonlyMap<number, readonly GuideStep[]>;
   /** Steps with a document, a system or another process to open. */
   readonly linked: ReadonlySet<number>;
 }
@@ -53,6 +55,28 @@ function joinLostEnds(process: GuideProcess, steps: readonly GuideStep[], moves:
   }
 }
 
+/** How a shape opens that only adds a remark ("in case that", "at the same time"). */
+const REMARK = /^(?:במידה ו|במקביל|במצב של)/u;
+
+/**
+ * A shape no arrow leaves that only adds a remark is not a choice, so it is taken out of the
+ * moves (issue #540). A step's only way on always stays.
+ */
+function takeAsides(steps: readonly GuideStep[], moves: Moves): Map<number, GuideStep[]> {
+  const asides = new Map<number, GuideStep[]>();
+  const leaves = steps.filter((s) => (moves.get(s.id) ?? []).length === 0 && REMARK.test(s.body));
+  for (const [from, list] of moves) {
+    const remarks = leaves.filter((s) => list.some((move) => move.to === s.id));
+    if (remarks.length === 0 || remarks.length === list.length) continue;
+    asides.set(from, remarks);
+    moves.set(
+      from,
+      list.filter((move) => !remarks.some((s) => s.id === move.to)),
+    );
+  }
+  return asides;
+}
+
 export function buildWalk(process: GuideProcess): Walk {
   const { steps } = process;
   const moves: Moves = new Map(steps.map((s) => [s.id, []]));
@@ -65,7 +89,9 @@ export function buildWalk(process: GuideProcess): Walk {
   const starts = startsOf(steps, moves).sort(byColumn);
   const loose = steps.filter((s) => !reached.has(s.id) && !starts.includes(s)).sort(byRow);
   const linked = new Set(process.links.map((link) => link.step_id));
-  return { byId: new Map(steps.map((s) => [s.id, s])), next: moves, starts, loose, linked };
+  const asides = takeAsides(steps, moves);
+  const byId = new Map(steps.map((s) => [s.id, s]));
+  return { byId, next: moves, starts, loose, asides, linked };
 }
 
 /** What can be picked after the path, in the order the chart shows it from the right. */
@@ -123,16 +149,17 @@ export function pathBefore(walk: Walk, path: readonly number[]): number[] {
   return skipped ? fork : path.slice(0, -1);
 }
 
-/** The options picked at the forks behind the current screen. */
+/** The options picked at the forks on the way. The closing shape is not a pick. */
 export function picksOf(walk: Walk, path: readonly number[]): GuideStep[] {
-  return path.slice(0, -1).flatMap((id, i) => {
+  return path.flatMap((id, i) => {
     const step = walk.byId.get(id);
-    return step && optionsAfter(walk, path.slice(0, i)).length > 1 ? [step] : [];
+    const forked = optionsAfter(walk, path.slice(0, i)).length > 1;
+    return step && forked && step.kind !== 'end' ? [step] : [];
   });
 }
 
-/** The most steps still ahead on any way from here. */
-export function stepsAhead(walk: Walk, path: readonly number[]): number {
-  const options = optionsAfter(walk, path);
-  return Math.max(0, ...options.map((o) => 1 + stepsAhead(walk, [...path, o.to])));
+/** The path came to the Excel's closing shape, so the process is finished. */
+export function isEnd(walk: Walk, path: readonly number[]): boolean {
+  const step = walk.byId.get(path.at(-1) ?? 0);
+  return step?.kind === 'end' && optionsAfter(walk, path).length === 0;
 }
