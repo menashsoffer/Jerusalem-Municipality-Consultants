@@ -112,7 +112,10 @@ export function IdentifiersPage() {
   return (
     <div className={styles.page}>
       <PageHeader title={`מועמדי מזהה ספק (${String(all.length)})`} back={ADMIN_BACK} />
-      <Notice tone="info" title="מועמד הוא הצעה בלבד. קבלה שולחת אותו לאימות של אדם נוסף." />
+      <Notice
+        tone="info"
+        title="מועמד הוא הצעה בלבד. קבלה מאמתת את המספר, כל עוד יש מנהל מערכת יחיד."
+      />
       {navigation.state === 'loading' ? (
         <Skeleton />
       ) : all.length === 0 ? (

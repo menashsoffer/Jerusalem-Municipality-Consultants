@@ -18,7 +18,7 @@ function stats(data: LoadControl): Stat[] {
     .map(([source, n]) => `${number.format(n)} מ${sourceLabel(source)}`)
     .join(', ');
   return [
-    { label: 'מזהים ממתינים', value: data.identifiers_pending, note: 'לאימות של אדם נוסף' },
+    { label: 'מזהים ממתינים', value: data.identifiers_pending, note: 'עוד לא אומתו' },
     {
       label: 'מועמדים ממתינים',
       value: candidateTotal(data.candidates),

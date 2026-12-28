@@ -12,7 +12,7 @@ export const question = (accept: boolean, n: number) => `${accept ? 'לאשר' :
 /** What the decision leads to, one sentence per type that needs it. */
 export function consequence(accept: boolean, chosen: readonly InboxItem[]): string {
   const has = (type: InboxItem['type']) => chosen.some((item) => item.type === type);
-  if (accept) return has('identifier') ? 'מזהה שאושר עובר לאימות של אדם נוסף.' : '';
+  if (accept) return has('identifier') ? 'מזהה שאושר נחשב מאומת, כל עוד יש מנהל מערכת יחיד.' : '';
   return has('kind') ? 'סוג שנדחה לא יוצע שוב לאותו ספק.' : '';
 }
 

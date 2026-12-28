@@ -116,7 +116,7 @@ describe('deciding together', () => {
     press('אישור');
     const dialog = screen.getByRole('dialog', { name: 'לאשר 2 פריטים?' });
     expect(dialog.textContent).toContain('ברשם: ספק א בע"מ · פעילה');
-    expect(dialog.textContent).toContain('עובר לאימות של אדם נוסף');
+    expect(dialog.textContent).toContain('נחשב מאומת, כל עוד יש מנהל מערכת יחיד');
     confirm('אישור');
     const status = await screen.findByRole('status');
     expect(status.textContent).toBe('אושר פריט אחד.כבר טופלו: 1');
