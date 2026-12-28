@@ -11,7 +11,12 @@ export interface VerdictRow {
   state: RowState;
   title: string;
   detail: string;
+  fix?: Fix;
 }
+/** What settles a row: a visit to the registry's page, or a search for the missing number. */
+export type Fix =
+  | { kind: 'validity' | 'document'; version: string; unitId: string | null }
+  | { kind: 'find-number' };
 export interface Verdict {
   kind: VerdictKind;
   label: string;
@@ -24,6 +29,10 @@ const ID_SCHEMES = new Set(['company', 'nonprofit', 'vat_dealer']);
 
 interface Registration {
   registry: string;
+  version: string;
+  unitId: string | null;
+  /** The supplier has its own end date, which the registry's validity does not change. */
+  ownUntil: boolean;
   from: string | null;
   until: string | null;
   verified: boolean;
@@ -39,6 +48,9 @@ function registrations(data: SupplierDetail): Registration[] {
     return [
       {
         registry: registry.name,
+        version: version.id,
+        unitId: registry.owner_unit_id,
+        ownUntil: m.registered_until !== null,
         from: m.registered_from ?? version.valid_from,
         until: m.registered_until ?? version.valid_until,
         verified: m.review_status === 'verified',
@@ -50,6 +62,10 @@ function registrations(data: SupplierDetail): Registration[] {
 function latest(items: Registration[]): Registration | undefined {
   return [...items].sort((a, b) => (b.until ?? '').localeCompare(a.until ?? ''))[0];
 }
+
+const registryFix = (r: Registration, kind: 'validity' | 'document'): { fix: Fix } => ({
+  fix: { kind, version: r.version, unitId: r.unitId },
+});
 
 function registrationRow(items: Registration[], today: string): VerdictRow {
   const current = items.filter((r) => r.until && r.until >= today && (!r.from || r.from <= today));
@@ -66,6 +82,7 @@ function registrationRow(items: Registration[], today: string): VerdictRow {
       state: 'warn',
       title: 'לא ידוע עד מתי הרישום בתוקף',
       detail: `${undated.registry}: אין תאריך תוקף לספק או למאגר`,
+      ...registryFix(undated, 'validity'),
     };
   const ended = latest(items);
   if (ended?.until && ended.until < today)
@@ -73,6 +90,7 @@ function registrationRow(items: Registration[], today: string): VerdictRow {
       state: 'bad',
       title: 'הרישום במאגר פג',
       detail: `${ended.registry}, פג ב-${dateLabel(ended.until)}`,
+      ...(ended.ownUntil ? {} : registryFix(ended, 'validity')),
     };
   if (ended?.from)
     return {
@@ -84,12 +102,14 @@ function registrationRow(items: Registration[], today: string): VerdictRow {
 }
 
 function reviewRow(items: Registration[]): VerdictRow {
+  const first = latest(items);
   return items.some((r) => r.verified)
     ? { state: 'ok', title: 'השיוך למאגר נבדק', detail: 'נבדק מול מסמך המאגר' }
     : {
         state: 'warn',
         title: 'השיוך למאגר עוד לא נבדק',
         detail: 'צריך לוודא מול מסמך המאגר שהספק מופיע בו',
+        ...(first && registryFix(first, 'document')),
       };
 }
 
@@ -105,7 +125,12 @@ function identifierRow(data: SupplierDetail): VerdictRow {
       title: 'מספר מזהה עוד לא אושר',
       detail: 'נמצא מספר, וצריך אישור של אדם',
     };
-  return { state: 'warn', title: 'אין מספר מזהה', detail: 'בלי מספר אי אפשר לבדוק את הספק ברשם' };
+  return {
+    state: 'warn',
+    title: 'אין מספר מזהה',
+    detail: 'בלי מספר אי אפשר לבדוק את הספק ברשם',
+    fix: { kind: 'find-number' },
+  };
 }
 
 function summaryOf(kind: VerdictKind, rows: VerdictRow[], until: string | null): string {

@@ -24,10 +24,11 @@ function data(): Awaited<ReturnType<typeof api.loadCandidates>> {
     suppliers: [{ id: 'supplier', display_name: 'יועצי העיר' }],
   };
 }
-function page(value = data()) {
-  const router = createMemoryRouter([
-    { path: '/', Component: IdentifiersPage, loader: () => value },
-  ]);
+function page(value = data(), at = '/') {
+  const router = createMemoryRouter(
+    [{ path: '/', Component: IdentifiersPage, loader: () => value }],
+    { initialEntries: [at] },
+  );
   render(<RouterProvider router={router} />);
   return value;
 }
@@ -45,6 +46,16 @@ describe('manual identifier candidates', () => {
     expect(within(screen.getByRole('group')).getByText('רשם החברות')).toBeDefined();
     expect(screen.getByText(/קבלה שולחת אותו לאימות של אדם נוסף/)).toBeDefined();
     expect(decide).not.toHaveBeenCalled();
+  });
+  it('opens on the supplier the link names', async () => {
+    const value = data();
+    const [first] = value.candidates;
+    if (!first) throw new Error('fixture');
+    value.candidates = [first, { ...first, id: 'b', supplier_id: 'other', value: '520000001' }];
+    value.suppliers = [...value.suppliers, { id: 'other', display_name: 'בונים' }];
+    page(value, `/?q=${encodeURIComponent('בונים')}`);
+    expect(await screen.findByText('מוצגים 1 מתוך 1')).toBeDefined();
+    expect(screen.getByRole('searchbox')).toHaveProperty('value', 'בונים');
   });
   it('marks the words a registry name adds, and filters by source and name', async () => {
     const value = data();

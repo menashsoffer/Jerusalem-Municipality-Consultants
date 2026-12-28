@@ -1,5 +1,6 @@
 import type { SupplierDetail } from '../../../data/supplier-detail.ts';
 import { verdict, type RowState } from '../model/verdict.ts';
+import { FixAction, type FixRights } from './fix-action.tsx';
 import styles from './verdict.module.css';
 
 const MARKS: Record<RowState, string> = { ok: '✓', warn: '!', bad: '✕', none: '–' };
@@ -10,8 +11,14 @@ const SPOKEN: Record<RowState, string> = {
   none: 'לא נבדק',
 };
 
+interface Props {
+  data: SupplierDetail;
+  today: string;
+  rights: FixRights;
+}
+
 /** May the municipality contract with this supplier through a registry, and until when. */
-export function VerdictBand({ data, today }: { data: SupplierDetail; today: string }) {
+export function VerdictBand({ data, today, rights }: Props) {
   const result = verdict(data, today);
   return (
     <section aria-labelledby="supplier-verdict" className={styles.band} data-kind={result.kind}>
@@ -35,6 +42,7 @@ export function VerdictBand({ data, today }: { data: SupplierDetail; today: stri
               </strong>
               <span>{row.detail}</span>
             </span>
+            {row.fix && <FixAction fix={row.fix} supplier={data.supplier} rights={rights} />}
           </li>
         ))}
       </ul>
