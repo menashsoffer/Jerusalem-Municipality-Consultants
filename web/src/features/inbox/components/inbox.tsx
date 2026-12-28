@@ -1,52 +1,55 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-import { dayOf } from '../../../lib/dates.ts';
 import { Button } from '../../../ui/button.tsx';
+import { Icon, type IconName } from '../../../ui/icon.tsx';
 import { Notice } from '../../../ui/notice.tsx';
 import type { Inbox as InboxData, InboxItem, InboxType } from '../api/inbox.ts';
-import { nameText, proposalText, sourceText, TYPES } from '../model/wording.ts';
+import { nameText, proposalText, shortDay, TYPES } from '../model/wording.ts';
 import styles from './inbox.module.css';
 
-/** Rows shown at first, and added by each "הצגת עוד". */
-const PAGE = 25;
+/** Rows shown at first, so the screen opens calm, and rows that "עוד" adds. */
+const FIRST = 6;
+const MORE = 25;
 
 function Row({ item }: { item: InboxItem }) {
-  const source = sourceText(item);
+  const type = TYPES[item.type];
   return (
     <li className={styles.row}>
-      <Link to={TYPES[item.type].to} className={styles.name}>
+      <span className={styles.mark}>
+        <Icon name={type.icon} />
+        <span className={styles.srOnly}>{type.one}</span>
+      </span>
+      <Link to={type.to} className={styles.name}>
         <bdi>{nameText(item)}</bdi>
       </Link>
-      <span className={styles.type}>{TYPES[item.type].one}</span>
       <span className={styles.proposal}>
         <bdi>{proposalText(item)}</bdi>
       </span>
-      <span className={styles.meta}>
-        {source && (
-          <>
-            <bdi>{source}</bdi>
-            {' · '}
-          </>
-        )}
-        ממתין מ-{dayOf(item.since)}
+      <span className={styles.since}>
+        <span className={styles.srOnly}>ממתין מ-</span>
+        {shortDay(item.since)}
       </span>
+      <Icon name="open" className={styles.open} />
     </li>
   );
 }
 
 interface FilterProps {
   label: string;
+  icon?: IconName;
   count: number;
   pressed: boolean;
   onPress: () => void;
 }
 
-function Filter({ label, count, pressed, onPress }: FilterProps) {
+function Filter({ label, icon, count, pressed, onPress }: FilterProps) {
   return (
     <li>
       <Button variant="plain" className={styles.filter} aria-pressed={pressed} onClick={onPress}>
-        {label} <bdi className={styles.count}>{count.toLocaleString('he-IL')}</bdi>
+        {icon && <Icon name={icon} />}
+        <span className={styles.label}>{label}</span>{' '}
+        <bdi className={styles.count}>{count.toLocaleString('he-IL')}</bdi>
       </Button>
     </li>
   );
@@ -77,6 +80,7 @@ function Filters({ types, items, chosen, onChoose }: FiltersProps) {
         <Filter
           key={type}
           label={TYPES[type].many}
+          icon={TYPES[type].icon}
           count={count}
           pressed={chosen === type}
           onPress={() => {
@@ -90,12 +94,12 @@ function Filters({ types, items, chosen, onChoose }: FiltersProps) {
 
 function List({ types, items }: InboxData) {
   const [chosen, setChosen] = useState<InboxType | null>(null);
-  const [limit, setLimit] = useState(PAGE);
-  if (!items.length) return <p className={styles.none}>אין פריטים שממתינים לטיפול שלך.</p>;
+  const [limit, setLimit] = useState(FIRST);
+  if (!items.length) return <p className={styles.none}>הכל טופל.</p>;
   const matching = chosen ? items.filter((item) => item.type === chosen) : items;
   const choose = (type: InboxType | null) => {
     setChosen(type);
-    setLimit(PAGE);
+    setLimit(FIRST);
   };
   const left = matching.length - limit;
   return (
@@ -108,12 +112,13 @@ function List({ types, items }: InboxData) {
       </ul>
       {left > 0 && (
         <Button
-          variant="secondary"
+          variant="quiet"
+          icon="plus"
           onClick={() => {
-            setLimit(limit + PAGE);
+            setLimit(limit + MORE);
           }}
         >
-          {`הצגת עוד (נותרו ${left.toLocaleString('he-IL')})`}
+          {`עוד ${left.toLocaleString('he-IL')}`}
         </Button>
       )}
     </>

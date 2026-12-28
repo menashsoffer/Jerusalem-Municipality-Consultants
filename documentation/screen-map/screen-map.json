@@ -1291,11 +1291,11 @@
           },
           {
             "role": "button",
-            "name": "מזהי ספקים 2"
+            "name": "מזהים 2"
           },
           {
             "role": "button",
-            "name": "סוגי ספקים 1"
+            "name": "סוגים 1"
           },
           {
             "role": "link",
@@ -1314,7 +1314,7 @@
           },
           {
             "role": "heading",
-            "name": "מסכי הטיפול",
+            "name": "מסכים",
             "level": 2
           },
           {
@@ -1351,11 +1351,6 @@
             "role": "link",
             "name": "שיוכים ומסמכים",
             "url": "#/supplier-links"
-          },
-          {
-            "role": "heading",
-            "name": "כלים",
-            "level": 2
           },
           {
             "role": "link",
@@ -1400,11 +1395,11 @@
           },
           {
             "role": "button",
-            "name": "מזהי ספקים 2"
+            "name": "מזהים 2"
           },
           {
             "role": "button",
-            "name": "סוגי ספקים 1"
+            "name": "סוגים 1"
           },
           {
             "role": "link",
@@ -1423,7 +1418,7 @@
           },
           {
             "role": "heading",
-            "name": "מסכי הטיפול",
+            "name": "מסכים",
             "level": 2
           },
           {
@@ -1460,11 +1455,6 @@
             "role": "link",
             "name": "שיוכים ומסמכים",
             "url": "#/supplier-links"
-          },
-          {
-            "role": "heading",
-            "name": "כלים",
-            "level": 2
           },
           {
             "role": "link",
